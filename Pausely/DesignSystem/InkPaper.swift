@@ -337,14 +337,14 @@ extension View {
         frame(maxWidth: .infinity)
             .background(Color.ink.ignoresSafeArea())
             .overlay(alignment: .top) {
-                GeometryReader { proxy in
-                    Color.ink
-                        .frame(height: proxy.safeAreaInsets.top)
-                        .frame(maxHeight: .infinity, alignment: .top)
-                        .ignoresSafeArea(edges: .top)
-                }
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+                // Decoration: a line with no height at the top of the safe area, whose ink reaches up under the clock.
+                // A colour is no element, so VoiceOver and the accessibility audit never meet it. It was a
+                // GeometryReader marked `accessibilityHidden`, and that mark made an element of its own, which the
+                // audit reported as having no description (0,0 402x62, 2026-11-28; gone without the mark, 2026-11-29).
+                Color.ink
+                    .ignoresSafeArea(edges: .top)
+                    .frame(height: 0)
+                    .allowsHitTesting(false)
             }
     }
 

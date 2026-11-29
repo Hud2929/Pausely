@@ -10,6 +10,78 @@ extension ScreenshotParser {
         let hasKeyword: Bool
     }
 
+    /// How a page writes a date of two small numbers, "02/11/2026": month first or day first.
+    enum SlashOrder: Sendable { case monthFirst, dayFirst }
+
+    /// What a bank's page says about itself, read once before its rows: the order of its slash dates (`slashOrder(of:)`),
+    /// whether Vision misread the mark in front of its amounts (`marksMisread(_:)`), and whether its rows carry a UK
+    /// statement's payment codes (`carriesPaymentCodes(_:)`). Outside a page, nothing: the reader's locale decides.
+    struct PageReading: Sendable {
+        var slashOrder: SlashOrder?
+        var marksMisread = false
+        var paymentCodes = false
+        /// Most of the page's amounts carry a money-out mark, so one with none is money in (`unmarkedIsMoneyIn(_:)`).
+        var unmarkedIsMoneyIn = false
+        /// A bank's page, not Apple's: its days are charges already made, so a day without a year is never after today.
+        var bank = false
+        /// Most amounts carry no mark and some a minus: the minus is money back (`minusIsMoneyIn(_:)`).
+        var minusIsMoneyIn = false
+        /// The usual height of the rows' amounts (`pageRows(_:now:calendar:)`).
+        var amountHeight: CGFloat?
+        /// G9: the middle of the line a bank's list starts at (its heading, a state's heading or a day). Nothing above it is
+        /// a row or gives a date; nil when the page shows none of these (a crop of rows).
+        var listTop: CGFloat?
+        /// The towns the page's rows print before their region (`pageTowns(_:)`).
+        var towns: Set<String> = []
+    }
+
+    @TaskLocal static var page = PageReading()
+
+    private static let pageSlashDate = try? NSRegularExpression(pattern: #"(?<![\d/])(\d{1,2})/(\d{1,2})(?:/(\d{4}|\d{2}))?(?![\d/])"#)
+
+    /// The order a bank's page writes its dates in, from its own dates: a first number over 12 is a day, a second number
+    /// over 12 is a day, with or without a year ("14/11" says the page is day first). When every date could be either, the
+    /// order that puts none of its dated charges after today: a page of charges lists what was paid. ("12/11/2026" month
+    /// first is 11 December, still to come, so "02/11/2026" is 2 November.) Dates with a word of when ("Renews", "Due") are
+    /// left out: those are rightly still to come. Nil when the page doesn't say.
+    static func slashOrder(of texts: [String], now: Date, calendar: Calendar) -> SlashOrder? {
+        var dayFirst = false, monthFirst = false, laterIfMonthFirst = false, laterIfDayFirst = false
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
+        for text in texts {
+            let normalized = ReceiptTextAnalyzer.normalizingDigits(text)
+            let lower = normalized.lowercased()
+            guard !dateKeywords.contains(where: lower.contains) else { continue }
+            let ns = normalized as NSString
+            for match in pageSlashDate?.matches(in: normalized, range: NSRange(location: 0, length: ns.length)) ?? [] {
+                guard let a = Int(ns.substring(with: match.range(at: 1))), let b = Int(ns.substring(with: match.range(at: 2))),
+                      (1...31).contains(a), (1...31).contains(b), !(a == 24 && b == 7), !(a == 7 && b == 24) else { continue }
+                let year = match.range(at: 3).location == NSNotFound ? nil : normalizeYear(ns.substring(with: match.range(at: 3)))
+                if let year, !(2020...2035).contains(year) { continue }
+                if a > 12, b <= 12 { dayFirst = true; continue }
+                if b > 12, a <= 12 { monthFirst = true; continue }
+                guard let year, a != b, a <= 12, b <= 12 else { continue }
+                func day(_ month: Int, _ day: Int) -> Date? { calendar.date(from: DateComponents(year: year, month: month, day: day)) }
+                if let date = day(a, b), date >= tomorrow { laterIfMonthFirst = true }
+                if let date = day(b, a), date >= tomorrow { laterIfDayFirst = true }
+            }
+        }
+        if dayFirst != monthFirst { return dayFirst ? .dayFirst : .monthFirst }
+        guard !dayFirst, laterIfMonthFirst != laterIfDayFirst else { return nil }
+        return laterIfMonthFirst ? .dayFirst : .monthFirst
+    }
+
+    private static let detailSeparators = try? NSRegularExpression(pattern: #"\s*[.·•|,\-–—]\s+(?=\p{L})"#)
+
+    /// A day and what it was, under a row: "Nov 19 · Automatic Payment", "Nov 19. Payment", "16 Nov - Money Received". The
+    /// row's date; the words after it are a status, never a new row.
+    static func datedDetail(_ text: String, now: Date, calendar: Calendar, ahead: Bool = false) -> Date? {
+        let ns = text as NSString
+        for match in detailSeparators?.matches(in: text, range: NSRange(location: 0, length: ns.length)) ?? [] {
+            if let day = dayOnlyLine(ns.substring(to: match.range.location), now: now, calendar: calendar, ahead: ahead) { return day }
+        }
+        return nil
+    }
+
     private static let futureDateKeywords = [
         "renews", "renew", "next bill", "next charge", "next payment", "next ", "billing date", "due ",
         "trial ends", "free trial", "se renouvelle", "renouvellement", "verlängert", "se renueva",
@@ -102,6 +174,88 @@ extension ScreenshotParser {
         return (text, nil)
     }
 
+    /// The day a line names when that is all it says: a date over a group of a bank's rows ("Nov 19, 2026",
+    /// "19.11.2026", "Thu, 19 Nov", "Today", "Gestern", "19 Nov, 08:12"). Nil when the line says anything else,
+    /// a period or a keyword ("Monthly · next 19 Dec") included, or names a month without a day ("November 2026").
+    /// `ahead` is a list of renewals still to come ("Upcoming"): a weekday there is the next such day, today included.
+    static func dayOnlyLine(_ text: String, now: Date, calendar: Calendar, ahead: Bool = false) -> Date? {
+        if let weekday = weekdays[text.trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()] {
+            let forward = (weekday - calendar.component(.weekday, from: now) + 7) % 7
+            let days = ahead ? forward : forward == 0 ? -7 : forward - 7
+            return calendar.noon(of: calendar.date(byAdding: .day, value: days, to: now) ?? now)
+        }
+        var lower = ReceiptTextAnalyzer.normalizingDigits(text).lowercased()
+            .replacingOccurrences(of: #"(?<![\d:])\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?(?![\d:])"#, with: " ", options: .regularExpression)
+        var offset: Int?
+        for (word, back) in relativeDays where lower.contains(word) {
+            let bounded = word.unicodeScalars.allSatisfy { $0.value < 0x0590 }
+                ? lower.range(of: #"(?<!\p{L})\#(NSRegularExpression.escapedPattern(for: word))(?!\p{L})"#, options: .regularExpression) != nil
+                : true
+            guard bounded else { continue }
+            offset = back
+            lower = lower.replacingOccurrences(of: word, with: " ")
+        }
+        guard offset != nil || lower.contains(where: \.isNumber) else { return nil }
+        let words = lower.replacingOccurrences(of: "[年月日曜火水木金土()（）]", with: " ", options: .regularExpression)
+            .split { !$0.isLetter }.map(String.init)
+        guard words.allSatisfy({ monthMap[$0] != nil || dayWords.contains($0) }) else { return nil }
+        let info = extractDateInfo(in: lower, now: now, calendar: calendar)
+        guard !info.hasKeyword, extractFrequency(in: lower) == nil else { return nil }
+        if let date = info.date, lower.range(of: #"(?<!\d)\d{1,2}(?!\d)"#, options: .regularExpression) != nil || lower.contains("日") {
+            return date
+        }
+        guard words.isEmpty, let offset, lower.trimmingCharacters(in: .punctuationCharacters.union(.whitespaces)).isEmpty else { return nil }
+        return calendar.noon(of: calendar.date(byAdding: .day, value: -offset, to: now) ?? now)
+    }
+
+    static func isMonthName(_ word: String) -> Bool {
+        monthMap[word.lowercased().trimmingCharacters(in: .punctuationCharacters)] != nil
+    }
+
+    /// A weekday alone, as an app heads this week's rows ("Saturday", "Samstag"): the last such day before today (the next
+    /// one, today included, in a list of renewals to come), in the app's six languages (1 is Sunday, as `Calendar` counts).
+    private static let weekdays: [String: Int] = [
+        "sunday": 1, "monday": 2, "tuesday": 3, "wednesday": 4, "thursday": 5, "friday": 6, "saturday": 7,
+        "sonntag": 1, "montag": 2, "dienstag": 3, "mittwoch": 4, "donnerstag": 5, "freitag": 6, "samstag": 7,
+        "dimanche": 1, "lundi": 2, "mardi": 3, "mercredi": 4, "jeudi": 5, "vendredi": 6, "samedi": 7,
+        "domingo": 1, "lunes": 2, "martes": 3, "miércoles": 4, "jueves": 5, "viernes": 6, "sábado": 7,
+        "日曜日": 1, "月曜日": 2, "火曜日": 3, "水曜日": 4, "木曜日": 5, "金曜日": 6, "土曜日": 7,
+        "الأحد": 1, "الاثنين": 2, "الإثنين": 2, "الثلاثاء": 3, "الأربعاء": 4, "الخميس": 5, "الجمعة": 6, "السبت": 7]
+
+    /// A day counted from today ("in 3 days · Monthly", "dans 3 jours", "in 3 Tagen", "en 3 días", "3日後", "بعد 3 أيام"):
+    /// a renewal still to come.
+    private static let daysAhead = try? NSRegularExpression(pattern:
+        #"(?i)(?:\bin|\bdans|\ben|بعد)\s+(\d{1,3})\s+(days?|weeks?|jours?|semaines?|tagen|tag|wochen|woche|d[ií]as?|semanas?|يوم|أيام|أسبوع|أسابيع)(?!\p{L})|(\d{1,3})\s*(日|週間)後"#)
+
+    static func daysFromNow(_ text: String, now: Date, calendar: Calendar) -> Date? {
+        let text = ReceiptTextAnalyzer.normalizingDigits(text), ns = text as NSString
+        guard let match = daysAhead?.firstMatch(in: text, range: NSRange(location: 0, length: ns.length)) else { return nil }
+        let first = match.range(at: 1).location != NSNotFound
+        guard let count = Int(ns.substring(with: match.range(at: first ? 1 : 3))) else { return nil }
+        let unit = ns.substring(with: match.range(at: first ? 2 : 4)).lowercased()
+        let weeks = ["week", "semaine", "woche", "semana", "週", "أسبوع", "أسابيع"].contains { unit.hasPrefix($0) }
+        return calendar.date(byAdding: .day, value: weeks ? count * 7 : count, to: now).map { calendar.noon(of: $0) }
+    }
+
+    /// "Today", "Yesterday" and "Tomorrow" in the app's six languages, and how many days back each is (tomorrow is one
+    /// ahead, as a list of renewals to come heads its rows).
+    private static let relativeDays: [(String, Int)] = [
+        ("aujourd'hui", 0), ("aujourd’hui", 0), ("today", 0), ("heute", 0), ("hoy", 0), ("今日", 0), ("本日", 0), ("اليوم", 0),
+        ("yesterday", 1), ("gestern", 1), ("hier", 1), ("ayer", 1), ("昨日", 1), ("الأمس", 1), ("أمس", 1), ("امس", 1),
+        ("tomorrow", -1), ("morgen", -1), ("demain", -1), ("mañana", -1), ("明日", -1), ("غدًا", -1), ("غداً", -1), ("غدا", -1)
+    ]
+
+    /// Words a date line may hold besides the month: weekdays, "de", "le", "at".
+    private static let dayWords: Set<String> = [
+        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+        "mon", "tue", "tues", "wed", "thu", "thur", "thurs", "fri", "sat", "sun",
+        "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag", "mo", "di", "mi", "do", "fr", "sa", "so",
+        "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "lun", "mer", "jeu", "ven", "sam", "dim",
+        "lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo", "mié", "jue", "vie", "sáb", "dom",
+        "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد",
+        "st", "nd", "rd", "th", "er", "de", "le", "of", "the", "at", "um", "à", "a", "las", "am"
+    ]
+
     // MARK: - Internal Parsers
 
     private static let leadingDateRegexes: [NSRegularExpression?] = [
@@ -155,7 +309,8 @@ extension ScreenshotParser {
         guard let candidate else { return nil }
         let delta = calendar.calendarDays(from: now, to: candidate)
         if preferPast {
-            if delta > 14 {
+            // A renewal may be days away; a bank's charge never is ("Nov 30" on 23 Nov is last year's).
+            if delta > (page.bank ? 0 : 14) {
                 return exactDate(year: currentYear - 1) ?? candidate
             }
         } else {
@@ -222,7 +377,7 @@ extension ScreenshotParser {
                 sawOutOfRangeYear = true
                 continue
             }
-            if (1...12).contains(a), (1...12).contains(b), prefersDayFirstSlashDates() {
+            if (1...12).contains(a), (1...12).contains(b), page.slashOrder.map({ $0 == .dayFirst }) ?? prefersDayFirstSlashDates() {
                 if let date = buildDate(month: b, day: a, year: y, now: now, calendar: calendar, preferPast: preferPast) {
                     return .matched(date)
                 }

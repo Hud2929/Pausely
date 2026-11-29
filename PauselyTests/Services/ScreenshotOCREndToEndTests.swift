@@ -389,4 +389,105 @@ final class ScreenshotOCREndToEndTests: XCTestCase {
         XCTAssertEqual(dataItems.first?.amount, Decimal(string: "11.99"))
         XCTAssertEqual(dataItems.first?.renewalDate, day(2026, 12, 18))
     }
+
+    // MARK: - 5. Bank and card screens (the corpus of 2026-11-28, `StatementCorpus`)
+
+    /// Draws a corpus screen, lets Vision read it, and parses what Vision read.
+    private func scan(_ shot: StatementShot, _ currency: String, label: String) async throws -> [ScreenshotParser.DetectedItem] {
+        let image = renderScreenshot(width: shot.width, height: shot.height, darkMode: shot.dark, items: shot.inks.map {
+            DrawItem($0.text, x: $0.x, y: $0.y, size: $0.size, bold: $0.bold, muted: $0.muted, rightAlign: $0.right)
+        })
+        let observations = try await ScreenshotOCR.recognizeText(in: try XCTUnwrap(image.pngData()))
+        let items = ScreenshotParser.parse(pages: [observations], defaultCurrency: currency, now: day(2026, 11, 23), calendar: calendar)
+        let drawn = Set(shot.inks.map(\.text))
+        let misread = observations.map(\.text).filter { !drawn.contains($0) }
+        print("CORPUS live \(label) vision: \(observations.map(\.text))")
+        print("CORPUS live \(label) not as drawn: \(misread)")
+        print("CORPUS live \(label): \(StatementCorpus.describe(items, calendar: calendar))")
+        return items
+    }
+
+    private func assertOnlyCharges(_ items: [ScreenshotParser.DetectedItem], _ charges: [String],
+                                   file: StaticString = #filePath, line: UInt = #line) {
+        let allowed = Set(charges.compactMap { Decimal(string: $0) })
+        for item in items {
+            guard let amount = item.amount else { continue }
+            XCTAssertTrue(allowed.contains(amount), "\(item.name) shows \(amount), not a charge on the screen", file: file, line: line)
+        }
+    }
+
+    func testLiveOCRUSFeedReadsTheChargeNotTheBalanceUnderIt() async throws {
+        let items = try await scan(StatementCorpus.usFeed, "USD", label: "C1")
+        assertOnlyCharges(items, ["15.49", "11.99", "5.25"])
+        XCTAssertEqual(items.count, 3, "\(items.map(\.name))")
+        XCTAssertEqual(items.first { $0.name == "Netflix" }?.amount, Decimal(string: "15.49"))
+        XCTAssertEqual(items.first { $0.name == "Netflix" }?.renewalDate, day(2026, 11, 19))
+        XCTAssertEqual(items.first { $0.name == "Spotify" }?.amount, Decimal(string: "11.99"))
+        XCTAssertEqual(items.first { $0.name == "Spotify" }?.renewalDate, day(2026, 11, 19))
+        let starbucks = items.first { $0.name.lowercased().hasPrefix("starbucks") }
+        XCTAssertEqual(starbucks?.amount, Decimal(string: "5.25"))
+        XCTAssertEqual(starbucks?.renewalDate, day(2026, 11, 18))
+        XCTAssertEqual(starbucks?.doubt, .mayNotRepeat)
+    }
+
+    func testLiveOCRStatementTableReadsTheWithdrawalsColumnOnly() async throws {
+        let items = try await scan(StatementCorpus.canadianStatement, "CAD", label: "C2")
+        assertOnlyCharges(items, ["16.49", "11.99", "24.99", "50.00"])
+        XCTAssertEqual(Set(items.map(\.name)), ["Netflix", "Spotify", "Planet Fitness"])
+        XCTAssertEqual(items.first { $0.name == "Netflix" }?.amount, Decimal(string: "16.49"))
+        XCTAssertEqual(items.first { $0.name == "Netflix" }?.renewalDate, day(2026, 11, 3))
+        XCTAssertEqual(items.first { $0.name == "Spotify" }?.amount, Decimal(string: "11.99"))
+        let gym = items.first { $0.name == "Planet Fitness" }
+        XCTAssertEqual(gym?.amount, Decimal(string: "24.99"))
+        XCTAssertEqual(gym?.renewalDate, day(2026, 11, 10))
+        XCTAssertNil(gym?.doubt)
+        XCTAssertEqual(gym?.periodAssumed, false)
+    }
+
+    func testLiveOCRCardStatementTakesTheTransactionDateAndSkipsThePayment() async throws {
+        let items = try await scan(StatementCorpus.cardStatement, "USD", label: "C3")
+        assertOnlyCharges(items, ["16.49", "11.99", "43.17", "24.99"])
+        XCTAssertEqual(items.count, 4, "\(items.map(\.name))")
+        XCTAssertEqual(items.first { $0.name == "Netflix" }?.renewalDate, day(2026, 11, 3))
+        XCTAssertEqual(items.first { $0.name == "Spotify" }?.amount, Decimal(string: "11.99"))
+        XCTAssertEqual(items.first { $0.name == "Planet Fitness" }?.amount, Decimal(string: "24.99"))
+        XCTAssertEqual(items.first { $0.name == "Planet Fitness" }?.renewalDate, day(2026, 11, 15))
+        XCTAssertNil(items.first { $0.name.lowercased().contains("payment") })
+    }
+
+    func testLiveOCRGermanFeedSkipsTheBalanceAndTheSalary() async throws {
+        let items = try await scan(StatementCorpus.germanFeed, "EUR", label: "C5")
+        assertOnlyCharges(items, ["13.99", "11.99", "62.18"])
+        XCTAssertEqual(items.count, 3, "\(items.map(\.name))")
+        XCTAssertEqual(items.first { $0.name == "Netflix" }?.amount, Decimal(string: "13.99"))
+        XCTAssertEqual(items.first { $0.name == "Netflix" }?.renewalDate, day(2026, 11, 19))
+        XCTAssertEqual(items.first { $0.name == "Spotify" }?.renewalDate, day(2026, 11, 19))
+        let rewe = items.first { $0.name.lowercased().hasPrefix("rewe") }
+        XCTAssertEqual(rewe?.amount, Decimal(string: "62.18"))
+        XCTAssertEqual(rewe?.renewalDate, day(2026, 11, 18))
+        XCTAssertEqual(rewe?.doubt, .mayNotRepeat)
+    }
+
+    /// The two pictures the live proof (`scripts/statement_import_proof.sh`) puts in the simulator's photo library: the
+    /// US bank's feed (C1) and the statement table (C2), drawn as the tests above draw them. Runs only when the script
+    /// names the folder (`PAUSELY_STATEMENT_PNG_DIR`).
+    func testWritesTheLiveProofImages() throws {
+        let folder = ProcessInfo.processInfo.environment["PAUSELY_STATEMENT_PNG_DIR"] ?? ""
+        try XCTSkipIf(folder.isEmpty, "Set PAUSELY_STATEMENT_PNG_DIR to write the live proof's pictures")
+        for (name, shot) in [("feed", StatementCorpus.usFeed), ("statement", StatementCorpus.canadianStatement)] {
+            let image = renderScreenshot(width: shot.width, height: shot.height, darkMode: shot.dark, items: shot.inks.map {
+                DrawItem($0.text, x: $0.x, y: $0.y, size: $0.size, bold: $0.bold, muted: $0.muted, rightAlign: $0.right)
+            })
+            let url = URL(fileURLWithPath: folder).appendingPathComponent("pausely_\(name).png")
+            try XCTUnwrap(image.pngData()).write(to: url)
+            XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+        }
+    }
+
+    /// A statement page as a bank's PDF prints it, small text and all: how many rows Vision gives back is not
+    /// asserted, only that no amount shown is anything but a withdrawal.
+    func testLiveOCRSmallTextStatementPageNeverShowsAWrongAmount() async throws {
+        let items = try await scan(StatementCorpus.statementPage, "CAD", label: "C12")
+        assertOnlyCharges(items, ["16.49", "11.99", "24.99", "50.00"])
+    }
 }

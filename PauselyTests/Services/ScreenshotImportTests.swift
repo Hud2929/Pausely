@@ -83,6 +83,7 @@ final class ScreenshotImportTests: XCTestCase {
         ]
 
         let items = ScreenshotParser.parse(pages: [observations], defaultCurrency: "USD", now: now, calendar: calendar)
+        // "Club" after Equinox is not what a bank adds after a service's name, so the row keeps its own (G5, 2026-11-28).
         XCTAssertEqual(items.map(\.name), ["Equinox Club", "Netflix", "Spotify"])
         XCTAssertEqual(items.first { $0.name == "Netflix" }?.renewalDate, day(2026, 12, 5))
         XCTAssertEqual(items.first { $0.name == "Spotify" }?.amount, Decimal(string: "12.99"))
@@ -322,7 +323,8 @@ final class ScreenshotImportTests: XCTestCase {
         XCTAssertTrue(ScreenshotParser.isChromeNoise("Abonnements", lower: "abonnements"))
         XCTAssertTrue(ScreenshotParser.isChromeNoise("定期支払い", lower: "定期支払い"))
 
-        // Second sighting across screenshot batches clears .mayNotRepeat and marks eligible for selection.
+        // A second sighting with no dates keeps .mayNotRepeat: the same screenshot scanned twice, or two screenshots
+        // that overlap, look exactly like a repeat when the rows carry no dates (decided 2026-11-28).
         var list = [ScreenshotParser.DetectedItem(id: "candle", name: "Cosmic Candle", category: "Other",
                                                   amount: Decimal(string: "11.99"), currency: "EUR",
                                                   frequency: .monthly, renewalDate: nil, trialEndsAt: nil,
@@ -332,8 +334,8 @@ final class ScreenshotImportTests: XCTestCase {
                                                     frequency: .monthly, renewalDate: nil, trialEndsAt: nil,
                                                     isCancelled: false, doubt: .mayNotRepeat)]
         let newlyEligible = ScreenshotParser.mergeBatch(batch2, into: &list)
-        XCTAssertNil(list[0].doubt)
-        XCTAssertTrue(newlyEligible.contains("candle"))
+        XCTAssertEqual(list[0].doubt, .mayNotRepeat)
+        XCTAssertFalse(newlyEligible.contains("candle"))
     }
 
     // MARK: - Hardening regressions (2026-11-24)

@@ -6,31 +6,31 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أضف تواريخ التجديد في Pausely لمعرفة ما التالي"
+            "value": "أضف تواريخ التجديد في P⁠a⁠u⁠s⁠e⁠l⁠y لمعرفة ما التالي"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tragen Sie in Pausely Verlängerungsdaten ein, um zu sehen, was als Nächstes kommt"
+            "value": "Tragen Sie in P⁠a⁠u⁠s⁠e⁠l⁠y Verlängerungsdaten ein, um zu sehen, was als Nächstes kommt"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añade fechas de renovación en Pausely para ver qué viene"
+            "value": "Añade fechas de renovación en P⁠a⁠u⁠s⁠e⁠l⁠y para ver qué viene"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajoutez des dates de renouvellement dans Pausely pour voir la suite"
+            "value": "Ajoutez des dates de renouvellement dans P⁠a⁠u⁠s⁠e⁠l⁠y pour voir la suite"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pauselyで更新日を追加すると、次の請求が表示されます"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yで更新日を追加すると、次の請求が表示されます"
           }
         }
       }
@@ -40,31 +40,31 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أضف ما تدفع مقابله في Pausely"
+            "value": "أضف ما تدفع مقابله في P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tragen Sie in Pausely ein, wofür Sie zahlen"
+            "value": "Tragen Sie in P⁠a⁠u⁠s⁠e⁠l⁠y ein, wofür Sie zahlen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añade en Pausely lo que pagas"
+            "value": "Añade en P⁠a⁠u⁠s⁠e⁠l⁠y lo que pagas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajoutez dans Pausely ce que vous payez"
+            "value": "Ajoutez dans P⁠a⁠u⁠s⁠e⁠l⁠y ce que vous payez"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "支払っているものをPauselyに追加"
+            "value": "支払っているものをP⁠a⁠u⁠s⁠e⁠l⁠yに追加"
           }
         }
       }
@@ -346,31 +346,31 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "افتح Pausely"
+            "value": "افتح P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausely öffnen"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Pausely"
+            "value": "Abre P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Pausely"
+            "value": "Ouvrez P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pauselyを開く"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yを開く"
           }
         }
       }
@@ -380,31 +380,31 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausely"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausely"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausely"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausely"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausely"
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y"
           }
         }
       }

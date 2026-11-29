@@ -14,6 +14,13 @@ extension ScreenshotParser {
         return plans.contains(String(full.dropFirst(r.count + 1)))
     }
 
+    /// The words that were read, spelt as the catalog spells them: "CHATGPT" where the catalog has "ChatGPT Plus" is "ChatGPT".
+    static func spelled(_ raw: String, as resolved: String) -> String {
+        let read = raw.trimmingCharacters(in: .whitespaces)
+        let catalogs = String(resolved.prefix(read.count))
+        return catalogs.lowercased() == read.lowercased() ? catalogs : read
+    }
+
     /// Headers of a list whose every row repeats: a bank's or card's recurring payments, standing orders.
     static let recurringListHeaders: Set<String> = [
         "recurring", "recurring payments", "recurring charges", "upcoming bills", "bills & subscriptions",
@@ -64,27 +71,36 @@ extension ScreenshotParser {
 
     /// Money coming in, never a subscription: a "+" before the amount, or a word that says so.
     static func isIncomeOrTransfer(_ lower: String, inAppleSubscriptions: Bool = false) -> Bool {
-        // The "+" stands on its own: in "Disney+ $159.99" it is part of a name.
-        if lower.range(of: #"(?<![\p{L}\p{N}])\+\s*(?:(?:[a-z]{1,3})?[€$£¥₹₺₩₽]|[a-z]{3}\s)?\s*\d"#, options: .regularExpression) != nil {
-            return true
-        }
-        // Word-boundary ASCII words so "Pinterest" does not match "interest".
-        if lower.range(of: #"\b(?:salary|payroll|paycheck|deposit|refund|transfer|interest|cashback|reimbursement)\b"#,
-                       options: .regularExpression) != nil {
-            return true
-        }
+        let range = NSRange(location: 0, length: (lower as NSString).length)
+        func has(_ regex: NSRegularExpression?) -> Bool { regex?.firstMatch(in: lower, range: range) != nil }
+        if has(incomeSign) || has(incomeWords) || has(conversion) { return true }
         if !inAppleSubscriptions {
-            if lower.range(of: #"\b(?:available\s+balance|current\s+balance|account\s+balance|total\s+balance|ending\s+balance|balance|available)\b"#,
-                           options: .regularExpression) != nil {
-                return true
-            }
+            if has(balanceWords) || ["残高", "利用可能額", "رصيد"].contains(where: lower.contains) { return true }
+        }
+        // Cash out of a machine, and paying a card's bill: money moved, nothing bought.
+        if has(cashWords) || ["payment - thank you", "payment thank you", "thank you for your payment", "payment received",
+                              "paiement reçu", "zahlung erhalten", "pago recibido"].contains(where: lower.contains) {
+            return true
         }
         let localized = [
-            "gehalt", "lohn", "überweisung", "erstattung", "salaire", "virement", "remboursement",
-            "nómina", "salario", "transferencia", "reembolso", "給与", "振込", "返金", "راتب", "تحويل", "استرداد"
+            "gehalt", "lohn", "überweisung", "erstattung", "gutschrift", "salaire", "virement", "remboursement",
+            "nómina", "salario", "transferencia", "reembolso", "ingreso", "給与", "振込", "返金", "入金", "راتب", "تحويل", "استرداد", "إيداع"
         ]
         return localized.contains { lower.contains($0) }
     }
+
+    /// The "+" stands on its own: in "Disney+ $159.99" it is part of a name.
+    private static let incomeSign = try? NSRegularExpression(
+        pattern: #"(?<![\p{L}\p{N}])\+\s*(?:(?:[a-z]{1,3})?[€$£¥₹₺₩₽]|[a-z]{3}\s)?\s*\d"#)
+    /// Whole words, so "Pinterest" does not match "interest".
+    private static let incomeWords = try? NSRegularExpression(
+        pattern: #"\b(?:salary|payroll|paycheck|deposit|refund|transfer|interest|cashback|reimbursement|zelle|dir dep|direct dep|ach credit)\b"#)
+    /// A balance, in English and in German, French and Spanish ("Kontostand", "Solde", "Saldo disponible").
+    private static let balanceWords = try? NSRegularExpression(
+        pattern: #"\b(?:available\s+balance|current\s+balance|account\s+balance|total\s+balance|ending\s+balance|balance|available)\b"#
+            + #"|(?<!\p{L})(?:kontostand|saldo|solde|disponible|verfügbar)(?!\p{L})"#)
+    private static let cashWords = try? NSRegularExpression(
+        pattern: #"(?<!\p{L})(?:atm|withdrawal|bargeldauszahlung|geldautomat|retrait|retiro|cajero)(?!\p{L})"#)
 
     /// A row's own label in a bank's list: how it was paid, not who was paid.
     static func isRowLabel(_ lower: String) -> Bool {
@@ -100,14 +116,223 @@ extension ScreenshotParser {
          "tous les 2 mois", "cada 2 meses", "2か月ごと", "2ヶ月ごと", "كل شهرين"].contains { lower.contains($0) }
     }
 
-    /// Rent, insurance, energy and the like: recurring, but a bill rather than a subscription.
-    static func isBill(_ name: String) -> Bool {
+    /// What a card's descriptor names after its "*": the product first ("ADOBE *CREATIVE CLOUD", "OPENAI *CHATGPT"), then
+    /// the merchant with it, then the merchant alone ("UBER *TRIP"), whichever the catalog knows. A reference after the "*"
+    /// ("AMAZON PRIME*2K4LL8YH3") and a payment processor before it ("PAYPAL *", "SQ *") are `cleanCandidateServiceName`'s.
+    static func starDescriptorName(_ text: String, catalog: MerchantCatalog) -> String? {
+        guard let star = text.firstIndex(of: "*") else { return nil }
+        let merchant = text[..<star].trimmingCharacters(in: .whitespaces)
+        let detail = text[text.index(after: star)...].trimmingCharacters(in: .whitespaces)
+        let processors: Set<String> = ["google", "apl", "paypal", "sq", "sp", "tst", "stripe", "pp"]
+        guard !merchant.isEmpty, let first = detail.split(separator: " ").first, !first.contains(where: \.isNumber),
+              !processors.contains(merchant.lowercased()) else { return nil }
+        for candidate in [detail, merchant + " " + detail, merchant] {
+            guard let cleaned = cleanCandidateServiceName(candidate) else { continue }
+            let resolved = resolveService(cleaned.name, catalog: catalog)
+            if resolved.isKnown { return resolved.name }
+        }
+        return nil
+    }
+
+    /// The most one charge on a bank's page can be: about five thousand dollars in the page's money, and never less than
+    /// the flat ceilings it replaces (5,000, or 2,000,000 in a money without cents). ₹1,25,000 is a charge someone makes.
+    static func largestCharge(in currency: String) -> Decimal {
+        let flat: Decimal = ReceiptTextAnalyzer.wholeUnitCurrencies.contains(currency) ? 2_000_000 : 5_000
+        return max(flat, CurrencyRates.fallback.convert(5_000, from: "USD", to: currency) ?? flat)  // money-guard: a ceiling for one charge, in any money
+    }
+
+    /// A descriptor naming a membership or a subscription, in the app's languages, is for one: the charge repeats.
+    static let membershipWords = try? NSRegularExpression(pattern:
+        #"(?i)(?<!\p{L})(?:membership|subscription|subscr|mitgliedschaft|abonnement|abo|suscripci[oó]n|membres[ií]a|adh[ée]sion|cotisation|会員|会費|月額|اشتراك|عضوية|club\s+fee|(?:member|monthly|annual)\s+(?:fee|dues)|dues|mitgliedsbeitrag|cuota)(?!\p{L})"#)
+
+    /// Money moved from one currency into another in one account ("Converted 500.00 GBP to 627.40 USD", "Exchanged"):
+    /// nothing bought.
+    private static let conversion = try? NSRegularExpression(pattern:
+        #"\d[\d,.]*\s?[a-z]{3}\s+(?:to|into|→|->)\s+\d[\d,.]*\s?[a-z]{3}\b|^(?:converted|exchanged)\b|\bcurrency exchange\b"#)
+
+    /// A bare number with two decimals and a money-out mark on a bank's row ("15.99-", "-15.99", "15.99 DR"). Without a
+    /// mark a bare number is not read there: it may be a balance, a store's number, or money in.
+    private static let markedBareAmount = try? NSRegularExpression(pattern:
+        #"(?<![\d,.])([-−])?(\d{1,3}(?:[,\x{00A0} ]\d{3})*\.\d{2}|\d{1,3}(?:[.\x{00A0} ]\d{3})*,\d{2})(?:([-−])|\s?(DR|Dr|DB)\b)?(?![\d,.])"#)
+
+    static func markedBareAmount(in text: String, reader: String) -> PriceMatch? {
+        let ns = text as NSString
+        for match in markedBareAmount?.matches(in: text, range: NSRange(location: 0, length: ns.length)) ?? [] {
+            let marked = (1...4).contains { $0 != 2 && match.range(at: $0).location != NSNotFound }
+            guard marked, let parsed = ReceiptTextAnalyzer.parseAmount(ns.substring(with: match.range(at: 2)), currency: reader),
+                  parsed.value > 0, parsed.value < largestCharge(in: reader) else { continue }
+            return PriceMatch(amount: parsed.value, currency: reader, range: match.range, earliestRange: match.range,
+                              latestRange: match.range, currencyAssumed: true)
+        }
+        return nil
+    }
+
+    /// The shops that also sell one-off things, by their names' words ("uber", "amazon").
+    private static let shopNames: [[String]] = MerchantCatalog.builtin.profiles.filter { $0.kind == .mixedCommerce }.map { runs($0.displayName) }
+
+    /// A row that starts with a shop's name and does not hold the whole name of the service a name-key match found
+    /// ("UBER EATS" is not "Uber One"): a purchase at the shop.
+    static func namesAShopNotItsService(_ raw: String, service: String) -> Bool {
+        let words = runs(raw), serviceWords = runs(service).filter { $0 != "+" }
+        guard shopNames.contains(where: { !$0.isEmpty && words.starts(with: $0) }) else { return false }
+        return !serviceWords.allSatisfy(words.contains)
+    }
+
+    /// A store's number, four digits or more, and the town after it, at the end of a descriptor ("TESCO STORES 2041 LEEDS",
+    /// "WHOLEFDS MKT 10234"). Shorter numbers are a product's own ("Microsoft 365 Family").
+    static let storeNumberAndTown = try? NSRegularExpression(pattern: #"(?<=\p{L})\s+(?:#\d{3,}|\d{4,})(?:\s+\p{L}[\p{L}\s.'-]*)?$"#)
+
+    /// A figure grouped the Indian way, in twos above the thousands: "1,25,000.00", "12,34,567".
+    static let indianGrouped = try? NSRegularExpression(pattern: #"(?<![\d,.])\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d{1,2})?(?![\d,])"#)
+
+    // MARK: - Money out and money in by their marks
+
+    enum MoneyMark { case out, into, none }
+
+    private static let markWords = try? NSRegularExpression(pattern: #"(?i)\b(?:dr|db|cr)\b"#)
+    private static let bareAmountAlone = try? NSRegularExpression(pattern:
+        #"^[+\-−(]?\s?(\d{1,3}(?:[,.\x{00A0} ]\d{3})*[.,]\d{2})\s?[-−)]?\s?(?:DR|Dr|DB|CR|Cr)?$"#)
+
+    /// The marks of a run that is one amount and nothing else ("-$15.49", "($212.47)", "₹649.00 Dr", "+£2,150.00",
+    /// "$500.00"): money out (a minus before or after it, brackets, Dr, DB), money in ("+", Cr), or none. Nil for a run that
+    /// is not one amount alone.
+    static func moneyMark(of text: String) -> MoneyMark? {
+        var figures: [(range: NSRange, Void)] = statementMoneyFigures(in: text).map { ($0.range, ()) }
+        // A bare number alone ("15.99-", "1,850.00") counts too, on a page that writes no money's mark.
+        if figures.isEmpty, let bare = bareAmountAlone?.firstMatch(in: text, range: NSRange(location: 0, length: (text as NSString).length)) {
+            figures = [(bare.range(at: 1), ())]
+        }
+        guard figures.count == 1, let figure = figures.first else { return nil }
+        let rest = (text as NSString).replacingCharacters(in: figure.range, with: " ")
+        let bare = replacing(markWords, in: rest).trimmingCharacters(in: CharacterSet(charactersIn: " +-−–()"))
+        guard bare.isEmpty else { return nil }
+        if rest.contains(where: { "-−–(".contains($0) }) || rest.range(of: #"(?i)\b(?:dr|db)\b"#, options: .regularExpression) != nil { return .out }
+        if rest.contains("+") || rest.range(of: #"(?i)\bcr\b"#, options: .regularExpression) != nil { return .into }
+        return MoneyMark.none
+    }
+
+    private static func replacing(_ regex: NSRegularExpression?, in text: String) -> String {
+        regex?.stringByReplacingMatches(in: text, range: NSRange(location: 0, length: (text as NSString).length), withTemplate: " ") ?? text
+    }
+
+    /// A page of one amount column whose amounts mostly carry a money-out mark: there, an amount with no mark is money
+    /// in (a deposit with no word saying so, beside charges in brackets) and never a row.
+    static func unmarkedIsMoneyIn(_ marks: [MoneyMark?]) -> Bool {
+        let marks = marks.compactMap { $0 }
+        return marks.count >= 3 && marks.filter({ $0 == .out }).count * 2 >= marks.count
+    }
+
+    /// On a page that marks one way (`PageReading`), whether the row's amount is money in by its mark alone: an unmarked
+    /// amount where most carry a minus (G2), or one with a minus where most carry none (a payment or a refund back to a
+    /// card: "CARD AUTOPAY PYMT -$250.00" among unmarked charges).
+    static func isMoneyInByMarks(_ text: String, at range: NSRange) -> Bool {
+        if page.unmarkedIsMoneyIn { return isUnmarked(text, at: range) }
+        guard page.minusIsMoneyIn else { return false }
+        let ns = text as NSString
+        let own = ns.substring(with: range), before = ns.substring(to: range.location).trimmingCharacters(in: .whitespaces)
+        return own.contains(where: { "-−–(".contains($0) }) || before.hasSuffix("-") || before.hasSuffix("−") || before.hasSuffix("(")
+    }
+
+    /// Where the rows' amounts carry no mark and a few carry a minus (a third as many at most), the minus is money back
+    /// (G2's mirror). A page that writes the balance under each row is read by its rows, never by this.
+    static func minusIsMoneyIn(_ marks: [MoneyMark?]) -> Bool {
+        let marks = marks.compactMap { $0 }
+        let unmarked = marks.filter { $0 == .none }.count, minus = marks.filter { $0 == .out }.count
+        return unmarked >= 3 && minus >= 1 && minus * 3 <= unmarked
+    }
+
+    /// Vision reads a capital I as a small l and back ("OpenAl" for OpenAI): the name read the other way, or nil.
+    static func otherIOrL(_ text: String) -> String? {
+        var characters = Array(text), changed = false
+        for index in characters.indices.dropFirst() {
+            if characters[index] == "l", characters[index - 1].isUppercase { characters[index] = "I"; changed = true }
+            else if characters[index] == "I", characters[index - 1].isLowercase { characters[index] = "l"; changed = true }
+        }
+        return changed ? String(characters) : nil
+    }
+
+    /// Whether the amount at this place in a row's text has no mark of either way around it.
+    static func isUnmarked(_ text: String, at range: NSRange) -> Bool {
+        let ns = text as NSString
+        // A mark the amount carries itself ("126.40-", "(15.99)", "15.99 DR") counts as much as one beside it.
+        let own = ns.substring(with: range)
+        if own.contains(where: { "-−–()+".contains($0) }) || own.range(of: #"(?i)\b(?:dr|db|cr)\b"#, options: .regularExpression) != nil { return false }
+        let before = ns.substring(to: range.location).trimmingCharacters(in: .whitespaces)
+        let after = ns.substring(from: range.location + range.length).trimmingCharacters(in: .whitespaces)
+        return !before.hasSuffix("-") && !before.hasSuffix("−") && !before.hasSuffix("–") && !before.hasSuffix("+") && !before.hasSuffix("(")
+            && after.range(of: #"(?i)^(?:[-−–)]|dr\b|db\b|cr\b)"#, options: .regularExpression) == nil
+    }
+
+    /// On a page whose marks Vision misread (`marksMisread`), one stray character glued to an amount ("S412.00",
+    /// "·5,000.00") is that misread mark: the reader's own symbol stands in for it, and the amount is read.
+    private static let strayMark = try? NSRegularExpression(
+        pattern: #"(?<![\p{L}\d])[^\s\d+\-−.,()\p{Sc}](?=\d{1,3}(?:[,.\x{00A0} ]?\d{2,3})*[.,]\d{2}(?!\d))"#)
+
+    /// For money with no cents (the yen, the won): a mark in front of a whole amount ("·1,490", "·580").
+    private static let strayWholeMark = try? NSRegularExpression(
+        pattern: #"(?<![\p{L}\d])[^\s\d+\-−.,()\p{Sc}](?=(?:\d{1,3}(?:,\d{3})+|\d{3,})(?![\d.,]))"#)
+
+    static func readingStrayMarks(_ text: String, as reader: String) -> String {
+        let regex = ReceiptTextAnalyzer.wholeUnitCurrencies.contains(reader) ? strayWholeMark : strayMark
+        // The money's bare symbol ("¥", not "JP¥"): letters beside it would read as a name.
+        let symbol = MoneyFormat.symbol(for: reader), bare = symbol.filter { !$0.isLetter }
+        return regex?.stringByReplacingMatches(in: text, range: NSRange(location: 0, length: (text as NSString).length),
+                                               withTemplate: NSRegularExpression.escapedTemplate(for: bare.isEmpty ? symbol : bare)) ?? text
+    }
+
+    /// A whole run that is an amount with one mark in front of it ("$649.00 Dr", "S412.00", "·5,000.00"): the mark.
+    private static let markedAmount = try? NSRegularExpression(
+        pattern: #"^[+\-−]?\s?([^\s\d+\-−.,()])\s?\d{1,3}(?:[,.\x{00A0} ]?\d{2,3})*[.,]\d{2}(?:\s?(?:Dr|Cr|DR|CR))?$"#)
+    private static let markedWholeAmount = try? NSRegularExpression(pattern: #"^[+\-−]?\s?([^\s\d+\-−.,()#№])(?:\d{1,3}(?:,\d{3})+|\d{3,})$"#)
+
+    /// Vision gives one page's amounts one money's mark. When the marks in front of a page's amounts disagree, none of them
+    /// on more than half, and some are no money's mark at all, Vision could not read the symbol (one rupee sign after
+    /// another came back as "$", "S", "₴" and "·" on one page): the amounts are the reader's money, and assumed. A single
+    /// misread on a page of one mark ("S5.25" among "$" rows) changes nothing.
+    /// The same mark, no money's, on every one of three amounts or more ("·1,490", "·580", "·980" where the screen shows "¥"):
+    /// Vision read the money's symbol as that mark every time. For money with no cents, whole amounts count.
+    static func marksMisread(_ texts: [String], reader: String) -> Bool {
+        let whole = ReceiptTextAnalyzer.wholeUnitCurrencies.contains(reader)
+        let marks: [Character] = texts.compactMap { text in
+            let ns = text as NSString, range = NSRange(location: 0, length: ns.length)
+            guard let match = markedAmount?.firstMatch(in: text, range: range)
+                    ?? (whole ? markedWholeAmount?.firstMatch(in: text, range: range) : nil) else { return nil }
+            return ns.substring(with: match.range(at: 1)).first
+        }
+        guard marks.count >= 3 else { return false }
+        let isMoney: (Character) -> Bool = { $0.unicodeScalars.allSatisfy { $0.properties.generalCategory == .currencySymbol } }  // money-guard: tells a money mark from a misread one on a screenshot
+        let notMoney = marks.contains { !isMoney($0) }
+        let mostOfOne = Dictionary(grouping: marks, by: { $0 }).values.map(\.count).max() ?? 0
+        let oneMisreadMark = Set(marks).count == 1 && !isMoney(marks[0])
+        return notMoney && (mostOfOne * 2 <= marks.count || oneMisreadMark)
+    }
+
+    /// Whether a page's rows carry a UK statement's payment codes in front of their names ("DD NETFLIX.COM",
+    /// "02/11/2026 SO MR A LANDLORD"): only then is "BP" a bill payment and not the petrol brand.
+    static func carriesPaymentCodes(_ lines: [String], now: Date, calendar: Calendar) -> Bool {
+        lines.contains { line in
+            let text = stripLeadingDate(from: line, now: now, calendar: calendar).remainder
+            return text.range(of: #"^(?:DDR?|S/?O|STO|FPO|DEB|VIS|TFR)\s"#, options: .regularExpression) != nil
+        }
+    }
+
+    /// A descriptor's last word saying the charge repeats ("OPENAI *CHATGPT SUBSCR", "NYTIMES DIGITAL SUBSCRIPTION"): it
+    /// comes off the name, and the row repeats.
+    static func strippingRepeatWord(_ text: String) -> (text: String, repeats: Bool) {
+        guard let word = text.range(of: #"(?<=\S)\s+(?:subscr|subscription|recurring|autopay)\.?$"#,
+                                    options: [.regularExpression, .caseInsensitive]) else { return (text, false) }
+        return (String(text[..<word.lowerBound]), true)
+    }
+
+    /// Rent, insurance, energy and the like: recurring, but a bill rather than a subscription. "Gas" is the utility only
+    /// on a row that repeats (a direct debit, a biller); on a card's one charge it is a filling station.
+    static func isBill(_ name: String, repeats: Bool = true) -> Bool {
         let lower = name.lowercased()
         let words = Set(lower.split { !$0.isLetter }.map(String.init))
-        let bills: Set<String> = ["rent", "insurance", "electric", "electricity", "energy", "gas", "water", "mortgage", "loan",
+        let bills: Set<String> = ["rent", "insurance", "electric", "electricity", "energy", "water", "mortgage", "loan",
                                   "utility", "utilities", "hydro", "council", "miete", "versicherung", "strom", "loyer",
-                                  "assurance", "électricité", "alquiler", "seguro", "luz", "家賃", "保険"]
-        if !words.isDisjoint(with: bills) { return true }
+                                  "assurance", "électricité", "alquiler", "seguro", "luz", "facture", "factura", "家賃", "保険"]
+        if !words.isDisjoint(with: bills) || (repeats && words.contains("gas")) { return true }
         // German and Japanese compound nouns ("Hausratversicherung", "Kaltmiete", "生命保険", "家賃振込").
         let compoundRoots = ["versicherung", "miete", "strom", "家賃", "保険"]
         return compoundRoots.contains { lower.contains($0) }
@@ -203,7 +428,8 @@ extension ScreenshotParser {
     }
 
     static func isInactiveHeader(_ lower: String) -> Bool {
-        ["inactive", "expired", "inactive subscriptions", "cancelled", "canceled",
+        ["inactive", "expired", "inactive subscriptions", "cancelled", "canceled", "ended", "ended subscriptions", "beendet", "terminés",
+         "finalizadas", "終了",
          "inactifs", "inaktiv", "abgelaufen", "gekündigt", "inactivas", "期限切れ", "منتهية", "غير نشطة", "ملغاة"]
             .contains(lower.trimmingCharacters(in: .whitespaces))
     }
@@ -231,12 +457,16 @@ extension ScreenshotParser {
             .contains { lower.contains($0) }
     }
 
-    static func startsWithDateOrBillingKeyword(_ lower: String) -> Bool {
+    /// `bankRow`: a bank's descriptor, whose amount stands in its own column, so a word that opens an offer's price line
+    /// ("Now $15.49") opens a name there ("NOW TV MEMBERSHIP"); alone it is still no name.
+    static func startsWithDateOrBillingKeyword(_ lower: String, bankRow: Bool = false) -> Bool {
         let trimmed = lower.trimmingCharacters(in: .whitespacesAndNewlines)
         let exactPromo: Set<String> = [
             "was", "now", "save", "only", "just", "then", "from", "regular", "promo", "intro", "instead"
         ]
         if exactPromo.contains(trimmed) { return true }
+        let promoOpenings = ["then ", "was ", "now ", "save ", "only ", "just ", "starting ", "intro ", "after ", "afterwards", "from ", "per "]
+        if bankRow, promoOpenings.contains(where: { trimmed.hasPrefix($0) }) { return false }
         let prefixes = ["renews", "renew", "expires", "expired", "trial", "free trial", "total", "subtotal", "tax",
                         "next ", "billed ", "charged ", "due ", "upcoming", "monthly total", "yearly total",
                         "estimated total", "upcoming total", "total spent",

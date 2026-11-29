@@ -38,6 +38,11 @@ enum CatalogData {
         .init("Plex Pass", .entertainment, "https://www.plex.tv/subscription"),
         .init("Mubi", .entertainment, "https://mubi.com/"),
         .init("Criterion Channel", .entertainment, "https://www.criterionchannel.com/account"),
+        // Read from Arabic and Japanese banks' rows (G6). No cancel link: each link is asked for by
+        // `scripts/links/check_links.py` before it is offered, and these have not been asked yet.
+        .init("Shahid", .entertainment, nil),
+        .init("U-NEXT", .entertainment, nil),
+        .init("ABEMA", .entertainment, nil),
         .init("Audible", .entertainment, "https://www.audible.com/account/cancellation"),
         .init("Kindle Unlimited", .entertainment, "https://www.amazon.com/kindleunlimited"),
         .init("Scribd", .entertainment, "https://www.scribd.com/"),
@@ -50,6 +55,7 @@ enum CatalogData {
         .init("Tidal", .music, "https://account.tidal.com/subscription"),
         .init("Qobuz", .music, "https://www.qobuz.com/"),
         .init("Deezer", .music, "https://www.deezer.com/account/subscription"),
+        .init("Anghami", .music, nil),
         .init("Amazon Music Prime", .music, "https://www.amazon.com/"),
         .init("YouTube Music Premium", .music, "https://www.youtube.com/paid_memberships"),
         .init("Microsoft 365", .productivity, "https://account.microsoft.com/services"),

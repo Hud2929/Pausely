@@ -39,4 +39,163 @@ final class ScreenshotImportUITests: XCTestCase {
         XCTAssertTrue(confirm.tap(until: done.exists))
         XCTAssertTrue(app.staticTexts["Added to your list"].exists)
     }
+
+    /// A bank's feed as the parser reads it: the title counts the three rows that look like subscriptions, the shop
+    /// purchases and the bill wait unticked under "Other charges", and ticking one adds it too.
+    func testABankScreenshotCountsOnlyLikelySubscriptionsAndOffersTheRest() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "--demo-mode", "--empty-demo-data", "--demo-screenshot-import=bank",
+                               "-AppleLanguages", "(en)", "-debug_free_pro", "NO", "-debug_premium_override", "NO"]
+        app.launch()
+
+        let confirm = app.buttons["confirmScreenshotImportButton"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Found 3 subscriptions"].exists, "not the seven rows")
+        XCTAssertTrue(app.staticTexts["Other charges"].exists)
+        XCTAssertEqual(confirm.label, "Add 3 to my list")
+
+        let coffee = app.buttons["screenshotRow_Starbucks Store"]
+        XCTAssertTrue(coffee.waitForExistence(timeout: 5))
+        XCTAssertFalse(coffee.isSelected, "a shop purchase starts unticked")
+        for _ in 0..<4 where !coffee.isHittable { app.swipeUp() }
+        XCTAssertTrue(coffee.tap(until: confirm.label == "Add 4 to my list"))
+        XCTAssertTrue(coffee.isSelected)
+
+        let done = app.buttons["screenshotDoneButton"]
+        XCTAssertTrue(confirm.tap(until: done.exists))
+        XCTAssertTrue(app.staticTexts["Added to your list"].exists)
+        let added = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Added' AND label CONTAINS '4'"))
+        XCTAssertTrue(added.firstMatch.exists, "four added")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Starbucks Store'")).firstMatch.exists)
+    }
+
+    private func launchImport(_ state: String, list: String = "--empty-demo-data") -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "--demo-mode", list, "--demo-screenshot-import=\(state)",
+                               "-AppleLanguages", "(en)", "-debug_free_pro", "NO", "-debug_premium_override", "NO"]
+        app.launch()
+        return app
+    }
+
+    /// Ticks a row on the review, scrolling down to it first.
+    private func tick(_ name: String, in app: XCUIApplication, until arrived: @autoclosure () -> Bool) {
+        let row = app.buttons["screenshotRow_\(name)"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5), name)
+        for _ in 0..<6 where !row.isHittable { app.swipeUp() }
+        XCTAssertTrue(row.tap(until: arrived()), name)
+    }
+
+    /// Seven rows on the free plan, which tracks five: the choice opens, five are added and two wait for room, and
+    /// Pro is offered under Done.
+    func testTickingEveryRowPastTheFreeLimitAsksWhichFiveAndKeepsTwoWaiting() {
+        let app = launchImport("bank")
+        let confirm = app.buttons["confirmScreenshotImportButton"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        tick("Hydro One", in: app, until: confirm.label == "Add 4 to my list")
+        tick("Shell Oil", in: app, until: confirm.label == "Add 5 to my list")
+        tick("Target", in: app, until: confirm.label == "Add 6 to my list")
+        tick("Starbucks Store", in: app, until: confirm.label == "Add 7 to my list")
+
+        let save = app.buttons["saveFreePickerButton"]
+        XCTAssertTrue(confirm.tap(until: save.exists), "the choice of which to track opens")
+        // Five come chosen, the priciest; the person swaps one of them for Spotify.
+        XCTAssertEqual(save.label, "Track these 5")
+        for (name, after) in [("Shell Oil", "Track these 4"), ("Spotify", "Track these 5")] {
+            let row = app.buttons["freePickerRow_\(name)"]
+            XCTAssertTrue(row.waitForExistence(timeout: 5), name)
+            for _ in 0..<6 where !row.isHittable { app.swipeUp() }
+            XCTAssertTrue(row.tap(until: save.label == after), name)
+        }
+        XCTAssertTrue(app.buttons["freePickerRow_Spotify"].isSelected)
+        XCTAssertFalse(app.buttons["freePickerRow_Shell Oil"].isSelected)
+
+        let done = app.buttons["screenshotDoneButton"]
+        XCTAssertTrue(save.tap(until: done.exists))
+        XCTAssertTrue(app.staticTexts["Added to your list"].exists)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Added' AND label CONTAINS '5'")).firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Waiting for room' AND label CONTAINS '2'")).firstMatch.exists)
+        XCTAssertTrue(app.buttons["Track all with Pro"].exists, "Pro is offered below Done")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Spotify'")).firstMatch.exists, "Spotify was chosen")
+    }
+
+    /// Two of the feed's services are on the list already: Netflix at another price offers the change, Spotify at the
+    /// same price has nothing to add and cannot be ticked.
+    func testARowAlreadyOnTheListOffersOnlyWhatChanged() {
+        let app = launchImport("bank-listed")
+        let confirm = app.buttons["confirmScreenshotImportButton"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertEqual(confirm.label, "Add 1 & update 1")
+        let netflix = app.buttons["screenshotRow_Netflix"]
+        XCTAssertTrue(netflix.label.contains("Price changed"), netflix.label)
+        XCTAssertTrue(netflix.isSelected)
+        let spotify = app.descendants(matching: .any)["screenshotRow_Spotify"]
+        XCTAssertTrue(spotify.label.contains("Already on your list"), spotify.label)
+        XCTAssertFalse(spotify.isSelected)
+        _ = spotify.tap(until: confirm.label != "Add 1 & update 1", within: 2)
+        XCTAssertEqual(confirm.label, "Add 1 & update 1", "Spotify cannot be ticked")
+
+        let done = app.buttons["screenshotDoneButton"]
+        XCTAssertTrue(confirm.tap(until: done.exists))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Prices updated'")).firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Added' AND label CONTAINS '1'")).firstMatch.exists)
+    }
+
+    /// A1: a row's name and day corrected on the review are what is added. The gym is renamed "planet fitness", which the
+    /// catalog writes as Planet Fitness, and its last charge is moved to today; it stays ticked, and the list gets Planet
+    /// Fitness, never Corner Gym.
+    func testARowsNameAndDayCorrectedOnTheReviewAreWhatIsAdded() {
+        let app = launchImport("bank")
+        let confirm = app.buttons["confirmScreenshotImportButton"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertEqual(confirm.label, "Add 3 to my list")
+        let pencil = app.buttons["screenshotRowEdit_Corner Gym"]
+        XCTAssertTrue(pencil.waitForExistence(timeout: 5))
+        for _ in 0..<6 where !pencil.isHittable { app.swipeUp() }
+        XCTAssertEqual(pencil.label, "Correct Corner Gym")
+        let save = app.buttons["priceSaveButton"]
+        XCTAssertTrue(pencil.tap(until: save.exists), "the editor opens")
+
+        // The day: cleared, then set again, which is today (a charge can be no later).
+        let clear = app.buttons["Clear, Charged on"]
+        XCTAssertTrue(clear.waitForExistence(timeout: 5), "the row's day is a charge, and can be cleared")
+        clear.tap()
+        let setDate = app.buttons["Charged on, Set date"]
+        XCTAssertTrue(setDate.waitForExistence(timeout: 5), "an undated row can be given a day")
+        setDate.tap()
+
+        let name = app.descendants(matching: .any)["rowEditName"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        // At the field's far end, so the cursor is after the name and the deletes take it all.
+        name.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24) + "planet fitness")
+        for _ in 0..<3 where !save.isHittable { app.swipeUp() }
+        save.tap()
+
+        let renamed = app.buttons["screenshotRow_Planet Fitness"]
+        XCTAssertTrue(renamed.waitForExistence(timeout: 5), "the catalog's own name")
+        XCTAssertFalse(app.buttons["screenshotRow_Corner Gym"].exists)
+        XCTAssertTrue(renamed.isSelected, "ticked as it was")
+        let today = Date()
+        let month = today.formatted(.dateTime.month(.abbreviated).locale(Locale(identifier: "en_US")))
+        let dayNumber = today.formatted(.dateTime.day().locale(Locale(identifier: "en_US")))
+        XCTAssertTrue(renamed.label.contains("\(month)\u{00A0}\(dayNumber)") || renamed.label.contains("\(dayNumber)\u{00A0}\(month)"), "charged today: \(renamed.label)")
+        XCTAssertEqual(confirm.label, "Add 3 to my list")
+
+        let done = app.buttons["screenshotDoneButton"]
+        XCTAssertTrue(confirm.tap(until: done.exists))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Planet Fitness'")).firstMatch.exists, "added as corrected")
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Corner Gym'")).firstMatch.exists)
+    }
+
+    /// An image that could not be read says so: alone, on the page of nothing found; beside others, above the slip.
+    func testAnUnreadableImageIsNamed() {
+        var app = launchImport("unreadable")
+        XCTAssertTrue(app.staticTexts["Couldn't read that image"].waitForExistence(timeout: 10), "titled as not read, not as read and empty")
+        XCTAssertTrue(app.staticTexts["Check that the photo is downloaded to this iPhone, then try again."].exists)
+        XCTAssertFalse(app.staticTexts["No subscriptions found in that image"].exists)
+        app.terminate()
+        app = launchImport("bank-unreadable")
+        XCTAssertTrue(app.staticTexts["1 image couldn't be read and was skipped."].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Found 3 subscriptions"].exists)
+    }
 }

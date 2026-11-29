@@ -208,8 +208,9 @@ final class ScreenTourTests: XCTestCase {
     /// Every page is followed to its last line, however many screens down that is at the reader's
     /// text size: a scroll that changes nothing ends it, and this many is the most. Until 2026-11-17
     /// a page was followed one scroll down unless it was named, and at the largest text size that
-    /// left the lower half of most pages on no capture at all (97 of 160 states).
-    private static let mostScrolls = 16
+    /// left the lower half of most pages on no capture at all (97 of 160 states). Each scroll is half
+    /// a screen (`scrollHalfAScreen`), so this many reaches as deep as sixteen swipes did.
+    private static let mostScrolls = 24
 
     /// Lists of one kind of row, thousands of points long: two scrolls show what a row is.
     private static let sampledLists: [String: Int] = ["currency": 2, "browser": 2, "browser-category": 2, "add": 2]
@@ -349,6 +350,23 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-auth", "--demo-link-problem"], "welcome-linkproblem"),
             (["--fresh-demo-data", "--demo-tab=0", "--demo-notice"], "home-notice"),
             (["--fresh-demo-data", "--demo-tab=0", "--demo-banner"], "home-demobanner"),
+            // The screenshot importer: its first page, rows as Apple Subscriptions gives them, a bank's feed as the
+            // parser reads it (followed to its end), and a screenshot with nothing found.
+            (["--demo-screenshot-import=ready"], "import-ready"),
+            (["--empty-demo-data", "--demo-screenshot-import=results"], "import-results"),
+            (["--empty-demo-data", "--demo-screenshot-import=bank"], "import-bank"),
+            (["--demo-screenshot-import=nothing"], "import-nothing"),
+            // Reading, an image that could not be read (alone, and beside a read one), and a feed whose rows are partly
+            // on the list already (one at another price, one the same).
+            (["--demo-screenshot-import=reading"], "import-reading"),
+            (["--demo-screenshot-import=unreadable"], "import-unreadable"),
+            (["--empty-demo-data", "--demo-screenshot-import=bank-unreadable"], "import-bank-unreadable"),
+            (["--empty-demo-data", "--demo-screenshot-import=bank-listed"], "import-bank-listed"),
+            // A second screenshot that added nothing to the rows already read.
+            (["--empty-demo-data", "--demo-screenshot-import=bank-nothing-new"], "import-nothing-new"),
+            // A row's editor open (the gym's), and the review once the gym's name and day were corrected.
+            (["--empty-demo-data", "--demo-screenshot-import=bank-editing"], "import-editor"),
+            (["--empty-demo-data", "--demo-screenshot-import=bank-edited"], "import-edited"),
         ]
         for screen in screens where wanted(screen.name) {
             let app = launch(screen.flags)
@@ -366,6 +384,8 @@ final class ScreenTourTests: XCTestCase {
             self.tap(app, "datePicker-Netflix")
         }
         state("home-decide", varied + ["--demo-tab=0"]) { app in self.tap(app, "decideRow") }
+        // The sheet that chooses which to track, opened from Home: the importer opens the same one ("import-limit").
+        state("home-picker", ["--fresh-demo-data", "--demo-tab=0", "--demo-waiting"]) { app in self.tap(app, "waitingRow") }
         state("list-nomatch", varied + ["--demo-tab=1"], still: true) { app in self.type(app, "subscriptionSearchField", "zzzz") }
         // The list's first row: a list builds its rows as they come near, so one further down does
         // not exist yet at the largest text size.
@@ -449,6 +469,24 @@ final class ScreenTourTests: XCTestCase {
         }
         state("reveal-price", ["--demo-first-run=reveal"], still: true) { app in self.tap(app, "revealLine") }
         state("inbox-why", ["--demo-gmail-results"]) { app in self.tap(app, "foundRowWhy") }
+        // What a bank's feed adds to an empty list: the outcome page after "Add 3 to my list".
+        state("import-added", ["--empty-demo-data", "--demo-screenshot-import=bank"]) { app in
+            self.tap(app, "confirmScreenshotImportButton")
+        }
+        state("import-listed-added", ["--empty-demo-data", "--demo-screenshot-import=bank-listed"]) { app in
+            self.tap(app, "confirmScreenshotImportButton")
+        }
+        // Every row ticked on the free plan: seven for five places, so the choice of which opens; then Spotify swapped in.
+        let tickEveryRow = { (app: XCUIApplication) in
+            for name in ["Hydro One", "Shell Oil", "Target", "Starbucks Store"] { self.tick(app, "screenshotRow_\(name)") }
+            self.tap(app, "confirmScreenshotImportButton")
+        }
+        state("import-limit", ["--empty-demo-data", "--demo-screenshot-import=bank"]) { app in tickEveryRow(app) }
+        state("import-limit-added", ["--empty-demo-data", "--demo-screenshot-import=bank"]) { app in
+            tickEveryRow(app)
+            for name in ["Shell Oil", "Spotify"] { self.tap(app, "freePickerRow_\(name)") }   // five come chosen: one swapped
+            self.tap(app, "saveFreePickerButton")
+        }
     }
 
     /// Launches with `flags`, does `open`, captures what is then on screen and follows the page to
@@ -485,6 +523,29 @@ final class ScreenTourTests: XCTestCase {
         app.launch()
         sleep(3)
         return app
+    }
+
+    /// Ticks a row by its tick, on the leading side: the middle of a row can be its price, which opens the price's own
+    /// editor (in Arabic the price takes the left half, and the tour's tap on the middle opened it, 2026-11-28). The row
+    /// is first brought clear of the buttons pinned under the page: a tap there on a row just above the screen's edge
+    /// pressed "Add 3 to my list" instead.
+    private func tick(_ app: XCUIApplication, _ identifier: String) {
+        let row = app.descendants(matching: .any)[identifier].firstMatch
+        guard row.waitForExistence(timeout: 4) else { return missed("\(identifier): not on the page") }
+        bringIntoView(app, row)
+        let screen = app.windows.firstMatch.frame
+        for _ in 0..<6 where row.frame.maxY > screen.maxY - screen.height * 0.3 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)),
+                       withVelocity: .slow, thenHoldForDuration: 0.3)
+            sleep(1)
+        }
+        guard row.isHittable, row.frame.maxY <= screen.maxY - screen.height * 0.15 else {
+            return missed("\(identifier): could not be brought into reach")
+        }
+        let rightToLeft = ProcessInfo.processInfo.environment["PAUSELY_TOUR_VARIANT"] == "ar"
+        row.coordinate(withNormalizedOffset: CGVector(dx: rightToLeft ? 0.94 : 0.06, dy: 0.3)).tap()
+        sleep(1)
     }
 
     /// Scrolls until the element is on the screen, clear of its edges. `isHittable` is true for a
@@ -619,14 +680,19 @@ final class ScreenTourTests: XCTestCase {
     @discardableResult
     private func scrollCapture(_ app: XCUIApplication, _ name: String) {
         let knownToBeLong = Self.knownToBeLong.contains(name)
+        // Every place this page has been captured at. A scroll is compared with all of them, not
+        // only the last: the audit puts a page at its end back at its top when it changes the text
+        // size, a half-screen drag then lands short of the end, and the page went between those two
+        // places until the last scroll (the three bank pages, twenty-four captures each, 2026-11-28).
+        var captured = [lastTree]
         for index in 1...(Self.sampledLists[name] ?? Self.mostScrolls) {
-            app.swipeUp()
+            scrollHalfAScreen(app)
             // Until the scroll has come to rest: the audit measured rows where they had been a
             // moment earlier and called their contrast failed.
             sleep(2)
             // A screen that fits has nothing further down: a second capture of it would be the same
             // picture and the same audit again (on iPad that was most of them, and most of the time).
-            var moved = Self.atRest(app.debugDescription) != lastTree
+            var moved = Self.isNew(Self.atRest(app.debugDescription), among: captured)
             // A swipe that brings nothing is made once more, as a tap is (`tap(until:)`): the
             // simulator sometimes takes a touch back before it counts, and the page was then
             // taken to have ended. The mailbox results lost their first swipe twice (the largest
@@ -634,14 +700,63 @@ final class ScreenTourTests: XCTestCase {
             // deep in one run of thirty-seven pages (2026-11-17). Two swipes that bring nothing
             // are the end of the page.
             if !moved {
-                app.swipeUp()
+                scrollHalfAScreen(app)
                 sleep(2)
-                moved = Self.atRest(app.debugDescription) != lastTree
+                moved = Self.isNew(Self.atRest(app.debugDescription), among: captured)
                 if !moved, index == 1, knownToBeLong { missed("\(name): the page did not scroll") }
             }
             guard moved else { return }
             capture(app, "\(name)-scroll\(index)")
+            captured.append(lastTree)
         }
+    }
+
+    /// A tree no capture of the page already shows.
+    private static func isNew(_ tree: String, among captured: [String]) -> Bool {
+        captured.allSatisfy { moved(from: $0, to: tree) }
+    }
+
+    /// Moves the page up by half the screen and lets go at rest. A swipe flings it on by however far
+    /// its speed carries, about three quarters of a screen: on a page with buttons pinned under it
+    /// that is more than the space between its title and the buttons, and at the largest text size
+    /// the line under "Other charges" was cut by the buttons on one capture and by the top edge on
+    /// the next (2026-11-28). Half a screen leaves a fifth of it on both captures.
+    private func scrollHalfAScreen(_ app: XCUIApplication) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)),
+                   withVelocity: .slow, thenHoldForDuration: 0.3)
+    }
+
+    /// Whether two trees show the page at different places: not the same elements, or one of them at
+    /// least `leastMove` higher or lower. Less is the same place, settled slightly differently: after
+    /// the audit a page at its end came to rest 2 to 6 points from where it had been captured.
+    private static func moved(from old: String, to new: String) -> Bool {
+        let before = heights(in: old), after = heights(in: new)
+        guard Set(before.keys) == Set(after.keys) else { return true }
+        return before.contains { abs($0.value - (after[$0.key] ?? $0.value)) >= leastMove }
+    }
+
+    /// Less than a line of text at the smallest size the tour reads.
+    private static let leastMove: CGFloat = 16
+
+    /// Each element of a tree by what it is (its line without its frame, and which of its kind it is)
+    /// and how far down it sits.
+    private static func heights(in tree: String) -> [String: CGFloat] {
+        var seen: [String: Int] = [:], heights: [String: CGFloat] = [:]
+        for line in tree.components(separatedBy: "\n") {
+            guard let open = line.range(of: "{{"),
+                  let close = line.range(of: "}}", range: open.upperBound..<line.endIndex) else { continue }
+            let figures = line[open.upperBound..<close.lowerBound]
+                .replacingOccurrences(of: "}, {", with: ", ")
+                .split(separator: ",")
+                .compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+            guard figures.count == 4 else { continue }
+            let what = String(line[..<open.lowerBound]) + String(line[close.upperBound...])
+            let count = seen[what, default: 0]
+            seen[what] = count + 1
+            heights["\(what)#\(count)"] = CGFloat(figures[1])
+        }
+        return heights
     }
 
     /// What was on screen at the last capture: every element and where it is.

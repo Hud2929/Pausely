@@ -88,6 +88,8 @@ struct OptionalDatePicker: View {
     @Binding var date: Date?
     /// The earliest day that can be chosen, if there is one.
     var earliest: Date?
+    /// The latest day that can be chosen, if there is one (a charge already made is never after today).
+    var latest: Date? = nil
     /// Shows a clear button once a date is chosen so the person can remove an optional date.
     var allowClear: Bool = false
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -113,7 +115,7 @@ struct OptionalDatePicker: View {
                 .sheet(isPresented: $choosing) {
                     NavigationStack {
                         ScrollView {
-                            DatePicker(title, selection: selection, in: (earliest ?? .distantPast)..., displayedComponents: .date)
+                            DatePicker(title, selection: selection, in: (earliest ?? .distantPast)...(latest ?? .distantFuture), displayedComponents: .date)
                                 .datePickerStyle(.graphical)
                                 .tint(Color.inkText)
                                 .environment(\.locale, L10n.locale)
@@ -140,7 +142,7 @@ struct OptionalDatePicker: View {
                 }
             } else {
                 HStack(spacing: 4) {
-                    DatePicker(title, selection: selection, in: (earliest ?? .distantPast)..., displayedComponents: .date)
+                    DatePicker(title, selection: selection, in: (earliest ?? .distantPast)...(latest ?? .distantFuture), displayedComponents: .date)
                         .labelsHidden()
                         .tint(Color.inkText)
                         // Written in the app's language, not the phone's ("2026-12-02" beside Arabic dates, 2026-11-23).
@@ -162,7 +164,7 @@ struct OptionalDatePicker: View {
             }
         } else {
             Button {
-                date = max(Date(), earliest ?? .distantPast)
+                date = min(max(Date(), earliest ?? .distantPast), latest ?? .distantFuture)
             } label: {
                 Text("Set date")
                     .font(.body.weight(.semibold))

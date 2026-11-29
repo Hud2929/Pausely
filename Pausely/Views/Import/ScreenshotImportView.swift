@@ -9,7 +9,9 @@ struct ScreenshotImportView: View {
     /// of committing immediately into `SubscriptionStore`.
     var onPickForTally: (([TallyLine]) -> Void)? = nil
     #if DEBUG
-    var startWithDemoResults: Bool = false
+    /// A demo state to open on (`--demo-screenshot-import=…`): `results`, `bank` or `nothing`, and the rest
+    /// `applyDemo` names (`bank-editing` opens a row's editor; `bank-edited` shows a row corrected).
+    var demoState: String? = nil
     #endif
 
     @Environment(\.dismiss) private var dismiss
@@ -22,9 +24,10 @@ struct ScreenshotImportView: View {
     @State private var phase: Phase = .ready
     @State private var detected: [ScreenshotParser.DetectedItem] = []
     @State private var selectedIDs: Set<String> = []
-    @State private var editingPrice: ScreenshotParser.DetectedItem?
+    @State private var editing: ScreenshotRowEditing?
     @State private var outcome: TallyImporter.Outcome?
     @State private var scanNote: String?
+    @State private var unreadable: ScreenshotImportSupport.UnreadablePage?
     @State private var paywallTrigger: ProFeature?
     @State private var showingManualAdd = false
     @State private var showingFreePicker = false
@@ -48,6 +51,20 @@ struct ScreenshotImportView: View {
 
     private var inactiveDetected: [ScreenshotParser.DetectedItem] {
         detected.filter(\.isCancelled)
+    }
+
+    /// Rows that look like subscriptions, on the first slip; the rest under "Other charges".
+    private var likelyDetected: [ScreenshotParser.DetectedItem] {
+        activeDetected.filter(ScreenshotImportSupport.isLikely)
+    }
+
+    private var otherDetected: [ScreenshotParser.DetectedItem] {
+        activeDetected.filter { !ScreenshotImportSupport.isLikely($0) }
+    }
+
+    /// What is sent to the list for the chosen rows.
+    private var chosenLines: [TallyLine] {
+        chosenItems.compactMap { ScreenshotImportSupport.tallyLine(for: $0, existing: onPickForTally == nil ? existingSubscription(for: $0) : nil) }
     }
 
     private var chosenItems: [ScreenshotParser.DetectedItem] {
@@ -83,7 +100,7 @@ struct ScreenshotImportView: View {
                     case .review:
                         reviewContent
                     case .nothingFound:
-                        ScreenshotNothingFoundView(note: scanNote)
+                        ScreenshotNothingFoundView(note: scanNote, unreadable: unreadable)
                     }
                 }
             }
@@ -113,15 +130,12 @@ struct ScreenshotImportView: View {
         }
         .onAppear {
             #if DEBUG
-            if startWithDemoResults, detected.isEmpty {
-                loadDemoResults()
-            }
+            if let demoState, detected.isEmpty { applyDemo(demoState) }
             #endif
         }
-        .sheet(item: $editingPrice) { item in
-            PriceSheet(name: item.name, placeholder: item.amount, currency: item.currency, frequency: item.frequency,
-                       onSaveFrequency: { freq in updateFrequency(freq, for: item.id) }) { amount in
-                updateAmount(amount, for: item.id)
+        .sheet(item: $editing) { editing in
+            ScreenshotRowEditor(item: editing.item, focusesAmount: editing.focusesAmount) { edit in
+                save(edit, for: editing.item.id, ticks: editing.ticksOnSave)
             }
         }
         .sheet(item: $paywallTrigger) { trigger in
@@ -133,7 +147,7 @@ struct ScreenshotImportView: View {
                     if let current = outcome {
                         outcome = ScreenshotImportSupport.promotedOutcome(current)
                     } else if !chosenItems.isEmpty {
-                        let lines = chosenItems.compactMap { $0.tallyLine() }
+                        let lines = chosenLines
                         Task { await commitImport(lines: lines, preferredNames: []) }
                     }
                 }
@@ -152,11 +166,7 @@ struct ScreenshotImportView: View {
 
     private var reviewContent: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(activeDetected.isEmpty
-                 ? L10n.string("No active subscriptions found")
-                 : activeDetected.count == 1
-                 ? L10n.string("Found 1 subscription")
-                 : L10n.string("Found \(activeDetected.count) subscriptions"))
+            Text(verbatim: ScreenshotImportSupport.reviewTitle(likelyCount: likelyDetected.count))
                 .font(.question(.title))
                 .foregroundStyle(Color.inkText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -179,16 +189,27 @@ struct ScreenshotImportView: View {
                     .padding(.top, 8)
             }
 
-            if !activeDetected.isEmpty {
-                PaperSlip(tornTop: true, tornBottom: true) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array(activeDetected.enumerated()), id: \.element.id) { index, item in
-                            if index > 0 { Perforation().padding(.vertical, 8) }
-                            detectedRow(item)
-                        }
-                    }
+            if !likelyDetected.isEmpty {
+                rowSlip(likelyDetected, inOtherCharges: false)
+                    .padding(.top, 20)
+            }
+
+            // Shop purchases and bills read from a bank's screen: shown, never ticked for the person, and never
+            // counted in the title (a statement of three subscriptions and seventeen purchases said "Found 20").
+            if !otherDetected.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Other charges")
+                        .font(.headline)
+                        .foregroundStyle(Color.inkText)
+                        .padding(.top, 24)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Not counted as subscriptions. Tick any you want to track.")
+                        .font(.footnote)
+                        .foregroundStyle(Color.inkTextMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    rowSlip(otherDetected, inOtherCharges: true)
+                        .padding(.top, 4)
                 }
-                .padding(.top, 20)
             }
 
             if !inactiveDetected.isEmpty {
@@ -210,115 +231,30 @@ struct ScreenshotImportView: View {
             }
 
             if !canBatchImport {
-                Button {
-                    Feel.selection()
-                    paywallTrigger = .batchScreenshotImport
-                } label: {
-                    HStack(spacing: 10) {
-                        LineOrStack(spacing: 8, lineSpacing: 4) {
-                            Text("Import up to \(ScreenshotImportReadyView.proBatch) screenshots at once")
-                                .font(.subheadline.weight(.medium))
-                                .foregroundStyle(Color.inkText)
-                                .multilineTextAlignment(.leading)
-                            ProPill()
-                        }
-                        Spacer(minLength: 8)
-                        RowChevron()
-                    }
-                    .padding(.vertical, 14)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("reviewBatchProButton")
-                .padding(.top, 16)
+                ProOfferRow(title: L10n.string("Import up to \(ScreenshotImportReadyView.proBatch) screenshots at once"),
+                            titleFont: .subheadline.weight(.medium)) { paywallTrigger = .batchScreenshotImport }
+                    .accessibilityIdentifier("reviewBatchProButton")
+                    .padding(.top, 16)
             }
         }
     }
 
-    private func detectedRow(_ item: ScreenshotParser.DetectedItem) -> some View {
-        let existing = onPickForTally == nil ? existingSubscription(for: item) : nil
-        let onList = existing != nil
-        let fillsDate = existing.map { ScreenshotImportSupport.canFillDate(existing: $0, item: item) } ?? false
-        let updatesPrice = existing.map { ScreenshotImportSupport.canUpdatePrice(existing: $0, item: item) } ?? false
-        let keptForLater = isKeptForLater(item)
-        let selectable = !onList || fillsDate || updatesPrice
-        let isOn = selectable && selectedIDs.contains(item.id)
-
-        return MarkedWords(alignment: .top, spacing: 12) {
-            Image(systemName: selectable ? (isOn ? "checkmark.circle.fill" : "circle") : "checkmark.circle")
-                .font(.title3)
-                .foregroundStyle(isOn ? Color.paperInk : Color.paperMuted)
-                .tapArea(.topLeading)
-                .accessibilityHidden(true)
-        } words: {
-            VStack(alignment: .leading, spacing: 4) {
-                LineOrStack(spacing: 8, lineSpacing: 4, spread: true, besideShare: 0.45) {
-                    Text(verbatim: item.name)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(selectable ? Color.paperInk : Color.paperMuted)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                    Button {
-                        Feel.selection()
-                        editingPrice = item
-                    } label: {
-                        Group {
-                            if let amount = item.amount {
-                                PricePerPeriod(
-                                    amount: MoneyFormat.string(amount, item.currency, locale: L10n.locale),
-                                    frequency: item.frequency,
-                                    amountFont: .subheadline.weight(.bold).monospacedDigit(),
-                                    periodFont: .footnote.weight(.medium),
-                                    periodColor: .paperMuted
-                                )
-                                .foregroundStyle(Color.paperInk)
-                                .underline(true, color: Color.paperInk.opacity(0.35))
-                            } else {
-                                Text("Add price")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(Color.paperDue)
-                                    .underline()
-                            }
-                        }
-                        .tapArea(.trailing)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(item.amount != nil
-                                        ? L10n.string("Edit price for \(item.name)")
-                                        : L10n.string("Add price for \(item.name)"))
-                }
-
-                if let detail = ScreenshotImportSupport.detailLine(for: item, existing: existing, fillsDate: fillsDate,
-                                                                   updatesPrice: updatesPrice, keptForLater: keptForLater) {
-                    let isHike = updatesPrice && existing.map {
-                        ScreenshotImportSupport.isPriceIncrease(existing: $0, item: item, rates: currencyManager.rates)
-                    } == true
-                    Facts(detail)
-                        .font(.footnote)
-                        .foregroundStyle(isHike ? Color.paperDue : Color.paperMuted)
-                        .fixedSize(horizontal: false, vertical: true)
+    private func rowSlip(_ items: [ScreenshotParser.DetectedItem], inOtherCharges: Bool) -> some View {
+        PaperSlip(tornTop: true, tornBottom: true) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    if index > 0 { Perforation().padding(.vertical, 8) }
+                    detectedRow(item, inOtherCharges: inOtherCharges)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, 6)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            guard selectable else { return }
-            if item.amount == nil { editingPrice = item } else { toggle(item.id) }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: ScreenshotImportSupport.rowSummary(
-            item, existing: existing, fillsDate: fillsDate, updatesPrice: updatesPrice, keptForLater: keptForLater)))
-        .accessibilityAddTraits(selectable ? (isOn ? [.isButton, .isSelected] : .isButton) : [])
-        .accessibilityAction {
-            guard selectable else { return }
-            if item.amount == nil { editingPrice = item } else { toggle(item.id) }
-        }
-        .accessibilityAction(named: item.amount != nil ? Text("Edit price") : Text("Add price")) { editingPrice = item }
-        .accessibilityIdentifier("screenshotRow_\(item.name)")
+    }
+
+    private func detectedRow(_ item: ScreenshotParser.DetectedItem, inOtherCharges: Bool) -> some View {
+        ScreenshotReviewRow(item: item, existing: onPickForTally == nil ? existingSubscription(for: item) : nil,
+                            keptForLater: isKeptForLater(item), inOtherCharges: inOtherCharges,
+                            isOn: selectedIDs.contains(item.id), rates: currencyManager.rates,
+                            onToggle: { toggle(item.id) }, onEdit: { editing = $0 })
     }
 
     // MARK: - Actions
@@ -410,7 +346,7 @@ struct ScreenshotImportView: View {
     // MARK: - Helpers
 
     private func existingSubscription(for item: ScreenshotParser.DetectedItem) -> Subscription? {
-        store.subscriptions.charging.first { ServiceName.same($0.name, item.name) }
+        ScreenshotImportSupport.listed(item, in: store.subscriptions)
     }
 
     /// Kept for later from an earlier add: known already, so not chosen again (its price was overwritten by each
@@ -429,15 +365,24 @@ struct ScreenshotImportView: View {
         }
     }
 
-    private func updateAmount(_ amount: Decimal, for id: String) {
-        guard amount > 0, let idx = detected.firstIndex(where: { $0.id == id }) else { return }
-        detected[idx].amount = amount
-        selectedIDs.insert(id)
+    /// The person's correction, made to the row it was opened on. A ticked row stays ticked under its new name; a row with
+    /// no price is ticked only when the tap that opened the editor was a tick asked for (`ticks`).
+    private func save(_ edit: ScreenshotRowEdit, for id: String, ticks: Bool) {
+        guard let index = detected.firstIndex(where: { $0.id == id }) else { return }
+        let before = detected[index]
+        let after = edit.applied(to: before, among: detected, catalog: ScreenshotParser.serviceCatalog())
+        detected[index] = after
+        if selectedIDs.remove(before.id) != nil || (ticks && before.amount == nil && after.amount != nil) {
+            selectedIDs.insert(after.id)
+        }
     }
 
-    private func updateFrequency(_ frequency: BillingFrequency, for id: String) {
-        guard let idx = detected.firstIndex(where: { $0.id == id }) else { return }
-        detected[idx].frequency = frequency
+    /// Ticks the rows that start ticked (`ScreenshotImportSupport.startsTicked`), the one rule for scans and demos alike.
+    private func tickWhatStartsTicked(_ items: [ScreenshotParser.DetectedItem]) {
+        for item in items where ScreenshotImportSupport.startsTicked(
+            item, existing: onPickForTally == nil ? existingSubscription(for: item) : nil, keptForLater: isKeptForLater(item)) {
+            selectedIDs.insert(item.id)
+        }
     }
 
     private var reviewPrimaryTitle: String {
@@ -450,6 +395,7 @@ struct ScreenshotImportView: View {
     private func process(_ items: [PhotosPickerItem]) async {
         phase = .reading(count: items.count)
         scanNote = nil
+        unreadable = nil
         let currency = currencyManager.selectedCurrency
         var pages: [[ScreenshotParser.TextObservation]] = []
         var failedCount = 0
@@ -473,11 +419,12 @@ struct ScreenshotImportView: View {
 
         let parsed = ScreenshotParser.parse(pages: pages, defaultCurrency: currency, rates: currencyManager.rates)
         pickerItems = []
-        let failureNote = ScreenshotImportSupport.unreadableNote(failed: failedCount, total: items.count)
+        let failureNote = ScreenshotImportSupport.unreadableNote(failed: failedCount)
 
         if parsed.isEmpty {
             if detected.isEmpty {
-                scanNote = failureNote
+                unreadable = ScreenshotImportSupport.unreadablePage(failed: failedCount, total: items.count)
+                scanNote = unreadable == nil ? failureNote : nil
                 phase = .nothingFound
             } else {
                 scanNote = failureNote ?? (items.count == 1
@@ -491,27 +438,16 @@ struct ScreenshotImportView: View {
         // Merge with any earlier batch scanned in this sheet session without losing user edits or ticks.
         var combined = detected
         let addedIDs = ScreenshotParser.mergeBatch(parsed, into: &combined, defaultCurrency: currency, rates: currencyManager.rates)
+        let nothingNew = !detected.isEmpty && ScreenshotImportSupport.addsNothing(before: detected, after: combined)
         detected = combined
-        for item in combined where addedIDs.contains(item.id) {
-            guard !item.isCancelled, let amount = item.amount, amount > 0,
-                  item.doubt != .mayNotRepeat, item.doubt != .aBill,
-                  !isKeptForLater(item) else { continue }
-            if onPickForTally == nil, let existing = existingSubscription(for: item) {
-                if ScreenshotImportSupport.canFillDate(existing: existing, item: item)
-                    || ScreenshotImportSupport.canUpdatePrice(existing: existing, item: item) {
-                    selectedIDs.insert(item.id)
-                }
-            } else {
-                selectedIDs.insert(item.id)
-            }
-        }
-        scanNote = failureNote
+        tickWhatStartsTicked(combined.filter { addedIDs.contains($0.id) })
+        scanNote = failureNote ?? (nothingNew ? ScreenshotImportSupport.nothingNewNote(images: items.count) : nil)
         phase = .review
         Feel.landed()
     }
 
     private func handleAddTapped() {
-        let lines = chosenItems.compactMap { $0.tallyLine() }
+        let lines = chosenLines
         guard !lines.isEmpty else { return }
         if let onPickForTally {
             Feel.landed()
@@ -531,61 +467,13 @@ struct ScreenshotImportView: View {
     }
 
     private var freePickerSheet: some View {
-        let display = currencyManager.selectedCurrency
-        let rates = currencyManager.rates
-        let room = FreeTier.room(in: store.subscriptions)
-        let newLines = chosenItems.compactMap { $0.tallyLine() }.filter { line in
-            !store.subscriptions.charging.contains { ServiceName.same($0.name, line.name) }
-        }
-        if room == 0 {
-            let activeCandidates = store.subscriptions.charging.map { sub in
-                FreeLimitPickerSheet.Candidate(
-                    name: sub.name, category: sub.category ?? SubscriptionCategory.other.rawValue,
-                    amount: sub.amount, currency: sub.currency, frequency: sub.billingFrequency,
-                    yearlyInDisplay: rates.convert(sub.annualCost, from: sub.currency, to: display)
-                )
-            }
-            let newCandidates = newLines.map { line in
-                FreeLimitPickerSheet.Candidate(
-                    name: line.name, category: line.category, amount: line.amount, currency: line.currency,
-                    frequency: line.frequency ?? .monthly,
-                    yearlyInDisplay: rates.convert(line.yearlyCost, from: line.currency, to: display)
-                )
-            }
-            let existingWaiting = TallyImporter.waitingLines().map { line in
-                FreeLimitPickerSheet.Candidate(
-                    name: line.name, category: line.category, amount: line.amount, currency: line.currency,
-                    frequency: line.frequency ?? .monthly,
-                    yearlyInDisplay: rates.convert(line.yearlyCost, from: line.currency, to: display)
-                )
-            }
-            return FreeLimitPickerSheet(
-                candidates: activeCandidates + newCandidates + existingWaiting,
-                initialSelection: Set(store.subscriptions.charging.map(\.name)),
-                maxSelection: FreeTier.room(in: []),
-                displayCurrency: display,
-                onSave: { chosen in
-                    Task { await commitSwapImport(lines: chosenItems.compactMap { $0.tallyLine() }, chosenActiveNames: chosen) }
-                },
-                onSeePro: { pendingPaywallFromPicker = true }
-            )
-        }
-        return FreeLimitPickerSheet(
-            candidates: newLines.map { line in
-                FreeLimitPickerSheet.Candidate(
-                    name: line.name, category: line.category, amount: line.amount, currency: line.currency,
-                    frequency: line.frequency ?? .monthly,
-                    yearlyInDisplay: rates.convert(line.yearlyCost, from: line.currency, to: display)
-                )
-            },
-            initialSelection: [],
-            maxSelection: max(1, room),
-            displayCurrency: display,
-            onSave: { chosen in
-                Task { await commitImport(lines: chosenItems.compactMap { $0.tallyLine() }, preferredNames: chosen) }
-            },
-            onSeePro: { pendingPaywallFromPicker = true }
-        )
+        FreeLimitPickerSheet(importing: chosenLines, listed: store.subscriptions, waiting: TallyImporter.waitingLines(),
+                             displayCurrency: currencyManager.selectedCurrency, rates: currencyManager.rates,
+                             onSaveSwap: { chosen in Task { await commitSwapImport(lines: chosenLines, chosenActiveNames: chosen) } },
+                             onSaveAdd: { chosen in Task { await commitImport(lines: chosenLines, preferredNames: chosen) } },
+                             onSeePro: { pendingPaywallFromPicker = true })
+            // As Home and the list present it: on iPad a form sheet was shorter than seven rows and its two buttons.
+            .presentationSizing(.page)
     }
 
     private func commitSwapImport(lines: [TallyLine], chosenActiveNames: Set<String>) async {
@@ -618,29 +506,40 @@ struct ScreenshotImportView: View {
     }
 
     #if DEBUG
-    private func loadDemoResults() {
-        let cal = Calendar.billing
-        let now = Date()
-        let dec14 = cal.date(byAdding: .day, value: 14, to: now)
-        let dec3 = cal.date(byAdding: .day, value: 5, to: now)
-        let dec1 = cal.date(byAdding: .day, value: 9, to: now)
+    /// Opens on a demo state, ticked by the same rule as a scan (`ScreenshotImportDemo` holds the rows).
+    private func applyDemo(_ state: String) {
         let currency = currencyManager.selectedCurrency
-        detected = [
-            ScreenshotParser.DetectedItem(id: "paramount+", name: "Paramount+", category: "Entertainment",
-                                          amount: Decimal(string: "12.99"), currency: currency,
-                                          frequency: .monthly, renewalDate: dec14, trialEndsAt: nil, isCancelled: false, paymentMethod: "Apple"),
-            ScreenshotParser.DetectedItem(id: "headspace", name: "Headspace", category: "Health & Fitness",
-                                          amount: Decimal(string: "69.99"), currency: currency,
-                                          frequency: .yearly, renewalDate: dec3, trialEndsAt: dec3, isCancelled: false, paymentMethod: "Apple"),
-            ScreenshotParser.DetectedItem(id: "dropbox", name: "Dropbox", category: "Cloud Storage",
-                                          amount: Decimal(string: "11.99"), currency: currency,
-                                          frequency: .monthly, renewalDate: dec1, trialEndsAt: nil, isCancelled: false, paymentMethod: "Apple"),
-            ScreenshotParser.DetectedItem(id: "hulu", name: "Hulu", category: "Entertainment",
-                                          amount: Decimal(string: "18.99"), currency: currency,
-                                          frequency: .monthly, renewalDate: nil, trialEndsAt: nil, isCancelled: true, paymentMethod: "Apple"),
-        ]
-        selectedIDs = ["paramount+", "headspace", "dropbox"]
+        switch state {
+        case "reading":
+            phase = .reading(count: 1)
+        case "nothing", "unreadable":
+            unreadable = state == "unreadable" ? ScreenshotImportSupport.unreadablePage(failed: 1, total: 1) : nil
+            phase = .nothingFound
+        case "results":
+            detected = ScreenshotImportDemo.results(currency: currency)
+        case "bank", "bank-unreadable", "bank-listed", "bank-nothing-new", "bank-editing", "bank-edited":
+            detected = ScreenshotImportDemo.bank(currency: currency, rates: currencyManager.rates)
+            if state == "bank-listed" { store.subscriptions = ScreenshotImportDemo.listed(matching: detected) }
+            if state == "bank-unreadable" { scanNote = ScreenshotImportSupport.unreadableNote(failed: 1) }
+            if state == "bank-nothing-new" { scanNote = ScreenshotImportSupport.nothingNewNote(images: 1) }
+        default:
+            break
+        }
+        guard !detected.isEmpty else { return }
+        tickWhatStartsTicked(detected)
         phase = .review
+        // The editor open on the gym's row, or the review once the gym's name and day were corrected.
+        guard let row = detected.first(where: { $0.name == ScreenshotImportDemo.correctedRow }) else { return }
+        if state == "bank-editing" { editing = ScreenshotRowEditing(item: row) }
+        if state == "bank-edited" { save(ScreenshotImportDemo.correction(of: row), for: row.id, ticks: false) }
     }
     #endif
+}
+
+extension VerticalAlignment {
+    /// The middle of a row's first line of words.
+    enum NameLineMiddle: AlignmentID {
+        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[VerticalAlignment.center] }
+    }
+    static let nameLineMiddle = VerticalAlignment(NameLineMiddle.self)
 }

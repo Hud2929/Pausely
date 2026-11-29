@@ -26,6 +26,8 @@ struct FreeLimitPickerSheet: View {
     /// Set when a pick past the limit was refused, so the page says what to do.
     @State private var refusedNote = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// From the name's first baseline up to the middle of its first line, where the row's tick is centred.
+    @ScaledMetric(relativeTo: .body) private var nameLineMiddle: CGFloat = 6
 
     @MainActor
     init(candidates: [Candidate], initialSelection: Set<String>, maxSelection: Int,
@@ -206,10 +208,12 @@ struct FreeLimitPickerSheet: View {
         return Button {
             toggle(item.name)
         } label: {
-            MarkedWords(alignment: .top, spacing: 12) {
+            // The tick is centred on the name's first line: the row's middle, and the first line where the name wraps.
+            MarkedWords(alignment: .nameLineMiddle, spacing: 12) {
                 Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(isOn ? Color.paper : (atCap ? Color.inkTextFaint : Color.inkTextMuted))
+                    .alignmentGuide(.nameLineMiddle) { $0[VerticalAlignment.center] }
                     .accessibilityHidden(true)
             } words: {
                 HStack(spacing: 12) {
@@ -222,6 +226,7 @@ struct FreeLimitPickerSheet: View {
                             .font(.body.weight(.medium))
                             .foregroundStyle(atCap ? Color.inkTextMuted : Color.inkText)
                             .multilineTextAlignment(.leading)
+                            .alignmentGuide(.nameLineMiddle) { $0[.firstTextBaseline] - nameLineMiddle }
                         Text(verbatim: item.frequency.pricedShort(MoneyFormat.string(item.amount, item.currency, locale: L10n.locale)))
                             .font(.body.monospacedDigit())
                             .foregroundStyle(Color.inkTextMuted)
@@ -255,5 +260,36 @@ struct FreeLimitPickerSheet: View {
             refusedNote = true
             AccessibilityNotification.Announcement(L10n.string("Untick one to choose this instead")).post()
         }
+    }
+}
+
+extension FreeLimitPickerSheet {
+    /// The sheet for an import that would go over the free plan's limit. With room left, the person picks which new
+    /// lines fill it; with none, which of everything (listed, new and waiting) to keep tracking.
+    @MainActor
+    init(importing lines: [TallyLine], listed: [Subscription], waiting: [TallyLine], displayCurrency display: String,
+         rates: CurrencyRates, onSaveSwap: @escaping (Set<String>) -> Void, onSaveAdd: @escaping (Set<String>) -> Void,
+         onSeePro: @escaping () -> Void) {
+        let room = FreeTier.room(in: listed)
+        let charging = listed.charging
+        let newLines = lines.filter { line in !charging.contains { ServiceName.same($0.name, line.name) } }
+        func candidate(_ line: TallyLine) -> Candidate {
+            Candidate(name: line.name, category: line.category, amount: line.amount, currency: line.currency,
+                      frequency: line.frequency ?? .monthly,
+                      yearlyInDisplay: rates.convert(line.yearlyCost, from: line.currency, to: display))
+        }
+        guard room == 0 else {
+            self.init(candidates: newLines.map(candidate), initialSelection: [], maxSelection: max(1, room),
+                      displayCurrency: display, onSave: onSaveAdd, onSeePro: onSeePro)
+            return
+        }
+        let active = charging.map { sub in
+            Candidate(name: sub.name, category: sub.category ?? SubscriptionCategory.other.rawValue,
+                      amount: sub.amount, currency: sub.currency, frequency: sub.billingFrequency,
+                      yearlyInDisplay: rates.convert(sub.annualCost, from: sub.currency, to: display))
+        }
+        self.init(candidates: active + newLines.map(candidate) + waiting.map(candidate),
+                  initialSelection: Set(charging.map(\.name)), maxSelection: FreeTier.room(in: []),
+                  displayCurrency: display, onSave: onSaveSwap, onSeePro: onSeePro)
     }
 }

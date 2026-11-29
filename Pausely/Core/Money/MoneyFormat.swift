@@ -66,6 +66,14 @@ enum MoneyFormat {
         return cachedFormatter(code: code, locale: locale, wholeUnits: false).currencySymbol ?? code
     }
 
+    /// The currencies of the picker's list written with a bare "$" at home: the US, Canadian, Australian and other
+    /// dollars, and the pesos of Mexico, Chile, Colombia and others. Read from the system's narrow symbol for each, so
+    /// it is not a second list to keep. A "$" on a screenshot is one of these and never a riyal or a euro.
+    static let dollarSignCurrencies: Set<String> = Set(CurrencyManager.shared.currencies.map(\.code).filter { code in
+        let written = Decimal(1).formatted(.currency(code: code).presentation(.narrow).locale(Locale(identifier: "en")))
+        return written.filter { !$0.isNumber && !$0.isWhitespace && $0 != "." && $0 != "," } == "$"
+    })
+
     /// How many digits a currency uses after the decimal point (JPY 0, USD 2, KWD 3).
     static func fractionDigits(for currency: String) -> Int {
         let code = normalizedCode(currency)

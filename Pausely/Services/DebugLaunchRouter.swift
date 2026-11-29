@@ -41,7 +41,7 @@ enum DebugLaunchRouter {
         case dates
         case receipt
         case browser
-        case screenshotImport(demoResults: Bool)
+        case screenshotImport(String)
     }
 
     private static func currentDestination() -> Destination? {
@@ -75,9 +75,9 @@ enum DebugLaunchRouter {
         if LaunchFlag.isSet("--demo-dates") { return .dates }
         if LaunchFlag.value(of: "--demo-receipt") != nil { return .receipt }
         if LaunchFlag.isSet("--demo-browser") { return .browser }
-        if let mode = LaunchFlag.value(of: "--demo-screenshot-import") {
-            return .screenshotImport(demoResults: mode == "results")
-        }
+        // `ready`, `results` (rows as Apple Subscriptions gives them), `bank` (what the parser reads from a
+        // bank's feed) or `nothing` (the page for a screenshot with nothing found).
+        if let mode = LaunchFlag.value(of: "--demo-screenshot-import") { return .screenshotImport(mode) }
         return nil
     }
 
@@ -174,8 +174,8 @@ enum DebugLaunchRouter {
             SavingsReceiptView()
         case .browser:
             SubscriptionBrowserView()
-        case .screenshotImport(let demoResults):
-            ScreenshotImportView(startWithDemoResults: demoResults)
+        case .screenshotImport(let mode):
+            ScreenshotImportView(demoState: mode)
         }
     }
 
