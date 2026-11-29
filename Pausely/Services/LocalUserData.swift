@@ -46,7 +46,7 @@ enum LocalUserData {
         "first_run_tally_waiting", "first_run_tally_waiting_version", "onboarding_profile_v1",
         "gmail_connected_email", "gmail_last_history_id", "mailbox_accounts_v1",
         "auth_reset_requested_at", "auth_link_requested_email", "auth_link_requested_at",
-        "subscription_price_history", InboxScanner.assumedDollarKey, InboxScanner.lastSearchKey, InboxScanner.selectionKey,
+        "subscription_price_history", DecideLaterLog.storageKey, InboxScanner.assumedDollarKey, InboxScanner.lastSearchKey, InboxScanner.selectionKey,
     ]
 
     /// Saved once per subscription, under its name (the hours a person typed in), once per account,
@@ -69,6 +69,7 @@ enum LocalUserData {
         AuthManager.clearPendingSignupPassword()
         LifecycleEventLog.shared.removeAll()
         PausePlanStore.shared.removeAll()
+        DecideLaterLog.shared.removeAll()
         SubscriptionStore.shared.removeAllLocalData()
         CancelDifficultyService.shared.reset()
         PendingTally.clear()
@@ -91,6 +92,8 @@ enum LocalUserData {
     /// not Spotlight, not a reminder on the Lock Screen, not a Shortcut.
     static func hideWhileSignedOut() {
         SubscriptionStore.shared.hideList()
+        // What was put off is not kept for whoever signs in next, even the same person.
+        DecideLaterLog.shared.removeAll()
         CancelDifficultyService.shared.reset()
         VerdictCenter.shared.forget()
         removeReminders()

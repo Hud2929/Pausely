@@ -16,6 +16,7 @@ enum ReminderPlanner {
         case planCancel         // Pause Plan: cancel this one before it renews
         case planStart          // Pause Plan: this one's month starts today
         case savingsAvoided     // Cancelled subscription charge day passed: celebrates money kept
+        case decideLater        // "Decide later": the one time the person asked to be asked again
     }
 
     struct Reminder: Equatable {
@@ -64,10 +65,11 @@ enum ReminderPlanner {
                      cyclesAhead: Int = 2, budget: Int = defaultBudget,
                      preferences: Preferences = Preferences(), kept: Set<String> = [],
                      pausePlan: PausePlan? = nil,
-                     avoidedCharges: [AvoidedCharge] = []) -> [Reminder] {
+                     avoidedCharges: [AvoidedCharge] = [],
+                     asks: [DecideLater.Deferral] = []) -> [Reminder] {
         chosen(from: ranked(for: subscriptions, now: now, calendar: calendar, cyclesAhead: cyclesAhead,
                             preferences: preferences, kept: kept, pausePlan: pausePlan,
-                            avoidedCharges: avoidedCharges), budget: budget)
+                            avoidedCharges: avoidedCharges, asks: asks), budget: budget)
     }
 
     /// When to ask the person to open Pausely, so that reminders don't quietly stop. Reminders are
@@ -79,12 +81,13 @@ enum ReminderPlanner {
                            cyclesAhead: Int = 2, budget: Int = defaultBudget,
                            preferences: Preferences = Preferences(), kept: Set<String> = [],
                            pausePlan: PausePlan? = nil,
-                           avoidedCharges: [AvoidedCharge] = []) -> Date? {
+                           avoidedCharges: [AvoidedCharge] = [],
+                           asks: [DecideLater.Deferral] = []) -> Date? {
         // Rank-3 savings milestones must never distort `refillDate` (neither starving active renewal
         // refreshes nor triggering false refill warnings when a milestone is dropped).
         let activeAll = ranked(for: subscriptions, now: now, calendar: calendar, cyclesAhead: cyclesAhead,
                                preferences: preferences, kept: kept, pausePlan: pausePlan,
-                               avoidedCharges: avoidedCharges)
+                               avoidedCharges: avoidedCharges, asks: asks)
             .filter { $0.reminder.kind != .savingsAvoided }
         let planned = chosen(from: activeAll, budget: budget)
         guard let last = planned.last else { return nil }
@@ -105,7 +108,8 @@ enum ReminderPlanner {
     private static func ranked(for subscriptions: [Subscription], now: Date, calendar: Calendar, cyclesAhead: Int,
                                preferences: Preferences, kept: Set<String>,
                                pausePlan: PausePlan?,
-                               avoidedCharges: [AvoidedCharge]) -> [(reminder: Reminder, rank: Int)] {
+                               avoidedCharges: [AvoidedCharge],
+                               asks: [DecideLater.Deferral]) -> [(reminder: Reminder, rank: Int)] {
         var all: [(reminder: Reminder, rank: Int)] = []
         // Subscriptions in a Pause Plan get the plan's reminders instead of the usual renewal ones.
         let rotating = pausePlan.map { Set($0.subscriptionIds) } ?? []
@@ -158,6 +162,17 @@ enum ReminderPlanner {
                     all.append((ending, 0))
                 }
             }
+        }
+        // "Decide later" with a time: the one reminder asked for, as long as the charge it is about is
+        // still ahead and undecided, and renewal reminders are wanted ("Remind me: Off" means none).
+        let byId = Dictionary(subscriptions.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for ask in asks where preferences.renewals && ask.askAt > now {
+            guard let sub = byId[ask.subscriptionId], sub.renewsAutomatically, sub.notifyBeforeDays > 0,
+                  let charge = calendar.noon(onDayStamped: ask.renewalDay), ask.askAt < charge,
+                  !kept.contains(RenewalDecisions.key(sub.id, charge, calendar)) else { continue }
+            all.append((Reminder(identifier: "\(identifierPrefix)\(Kind.decideLater.rawValue).\(sub.id.uuidString).\(ask.renewalDay)",
+                                 kind: .decideLater, subscriptionId: sub.id, fireDate: ask.askAt, eventDate: charge,
+                                 daysBefore: calendar.calendarDays(from: ask.askAt, to: charge)), 0))
         }
         if preferences.savingsMilestones {
             let subsById = Dictionary(subscriptions.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })

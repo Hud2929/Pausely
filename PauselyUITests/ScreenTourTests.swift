@@ -292,6 +292,8 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-age-gate=underage"], "age-underage"),
             (["--demo-age-gate=locked"], "age-locked"),
             (varied + ["--demo-verdict=Netflix"], "verdict-usage"),
+            // Put off nine weeks ago and renewed twice since: what waiting has cost.
+            (["--demo-verdict=Netflix", "--demo-decide-later"], "verdict-waited"),
             (varied + ["--demo-verdict=Adobe Creative Cloud"], "verdict-undated"),
             (varied + ["--demo-verdict=Hulu"], "verdict-cancelled"),
             (["--fresh-demo-data", "--demo-savings", "--demo-verdict=Pausely Pro"], "verdict-own"),
@@ -445,6 +447,12 @@ final class ScreenTourTests: XCTestCase {
         }
         state("verdict-kept", varied + ["--demo-verdict=Apple One"]) { app in self.tap(app, "verdictKeepButton") }
         state("verdict-adddate", varied + ["--demo-verdict=Adobe Creative Cloud"]) { app in self.tap(app, "verdictAddDateButton") }
+        // "Decide later" asks when (Netflix renews in five days), and a time chosen.
+        state("verdict-later", ["--demo-verdict=Netflix", "--demo-reminders=on"]) { app in self.tap(app, "verdictLaterButton") }
+        state("verdict-later-set", ["--demo-verdict=Netflix", "--demo-reminders=on"]) { app in
+            self.tap(app, "verdictLaterButton")
+            self.tap(app, "decideLater_tomorrow")
+        }
         state("cancel-done", ["--demo-cancel"]) { app in self.tap(app, "iCancelledItButton") }
         state("receipt-share", ["--demo-receipt"], still: true) { app in self.tap(app, "receiptShare") }
         state("pauseplan-end", varied + ["--demo-pause-plan", "--demo-plan-active"], still: true) { app in self.tap(app, "endPausePlanButton") }

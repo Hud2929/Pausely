@@ -52397,6 +52397,278 @@
           }
         }
       }
+    },
+    "When should Pausely ask again?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متى يسألك P⁠a⁠u⁠s⁠e⁠l⁠y مرة أخرى؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann soll P⁠a⁠u⁠s⁠e⁠l⁠y Sie wieder fragen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuándo debe volver a preguntarte P⁠a⁠u⁠s⁠e⁠l⁠y?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand P⁠a⁠u⁠s⁠e⁠l⁠y doit-il vous redemander ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いつもう一度P⁠a⁠u⁠s⁠e⁠l⁠yから確認しますか？"
+          }
+        }
+      }
+    },
+    "This weekend": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في عطلة نهاية هذا الأسبوع"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Wochenende"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este fin de semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce week-end"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週末"
+          }
+        }
+      }
+    },
+    "The day before it renews": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في اليوم السابق للتجديد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Tag vor der Verlängerung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El día antes de que se renueve"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La veille du renouvellement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新日の前日"
+          }
+        }
+      }
+    },
+    "Pausely will ask you again on %@ at %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيسألك P⁠a⁠u⁠s⁠e⁠l⁠y مرة أخرى في %1$@ الساعة %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y fragt Sie am %1$@ um %2$@ wieder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y te volverá a preguntar el %1$@ a las %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y vous redemandera le %1$@ à %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@にP⁠a⁠u⁠s⁠e⁠l⁠yがもう一度確認します。"
+          }
+        }
+      }
+    },
+    "You asked to decide on %@ today. It renews %@: %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلبت أن تقرر بشأن %1$@ اليوم. يتجدد في %2$@ مقابل %3$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie wollten heute über %1$@ entscheiden. Es verlängert sich am %2$@: %3$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pediste decidir hoy sobre %1$@. Se renueva el %2$@: %3$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous vouliez décider aujourd'hui pour %1$@. Il se renouvelle le %2$@ : %3$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日%1$@について決めると設定しました。%2$@に%3$@で更新されます。"
+          }
+        }
+      }
+    },
+    "You first put this off on %@. It has charged %@ since.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أجّلت هذا أول مرة في %1$@. ومنذ ذلك الحين خُصم %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie haben das zuerst am %1$@ verschoben. Seitdem wurden %2$@ abgebucht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo aplazaste por primera vez el %1$@. Desde entonces ha cobrado %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez remis cette décision à plus tard le %1$@. Depuis, %2$@ ont été prélevés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初に先送りしたのは%1$@です。それ以降%2$@が請求されています。"
+          }
+        }
+      }
+    },
+    "What you've already paid is spent either way. This decides the next %@ on %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما دفعته قد أُنفق في الحالتين. هذا القرار يخص الدفعة التالية %1$@ في %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was Sie bezahlt haben, ist so oder so ausgegeben. Hier geht es um die nächsten %1$@ am %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que ya pagaste está gastado de todos modos. Esto decide los próximos %1$@ del %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous avez déjà payé est dépensé dans tous les cas. Ceci décide des prochains %1$@ du %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払った分はどちらにしても戻りません。ここで決めるのは%2$@の次の%1$@です。"
+          }
+        }
+      }
+    },
+    "You asked to decide on %@ today. Its free trial ends %@, then it costs %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلبت أن تقرر بشأن %1$@ اليوم. تنتهي تجربته المجانية في %2$@، ثم يكلّف %3$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie wollten heute über %1$@ entscheiden. Die Testphase endet am %2$@, danach kostet es %3$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pediste decidir hoy sobre %1$@. Su prueba gratis termina el %2$@ y después cuesta %3$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous vouliez décider aujourd'hui pour %1$@. Son essai gratuit se termine le %2$@, puis il coûte %3$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日%1$@について決めると設定しました。無料トライアルは%2$@に終わり、その後%3$@かかります。"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

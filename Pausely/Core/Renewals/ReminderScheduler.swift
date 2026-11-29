@@ -45,6 +45,8 @@ final class ReminderScheduler {
         let pending = await center.pendingNotificationRequests()
         let ours = pending.map(\.identifier).filter(Self.isPauselyReminder)
         center.removePendingNotificationRequests(withIdentifiers: ours)
+        // A keep, a cancel or a removal since clears what was put off before it.
+        DecideLaterLog.shared.prune(events: LifecycleEventLog.shared.events)
 
         let settings = await center.notificationSettings()
         let allowed: Set<UNAuthorizationStatus> = [.authorized, .provisional, .ephemeral]
@@ -55,8 +57,9 @@ final class ReminderScheduler {
         let pausePlan = PaymentManager.shared.isUnlocked(.pausePlan) ? PausePlanStore.shared.activePlan : nil
         let avoided = Self.upcomingAvoidedCharges(subscriptions: subscriptions, now: now)
         let goal = OnboardingProfile.chosenGoal()
+        let asks = DecideLater.asks(DecideLaterLog.shared.entries, events: LifecycleEventLog.shared.events, now: now)
         for reminder in ReminderPlanner.plan(for: subscriptions, now: now, preferences: Self.preferences, kept: kept,
-                                             pausePlan: pausePlan, avoidedCharges: avoided) {
+                                             pausePlan: pausePlan, avoidedCharges: avoided, asks: asks) {
             guard let sub = byId[reminder.subscriptionId] else { continue }
             await add(UNNotificationRequest(
                 identifier: reminder.identifier,
@@ -67,7 +70,7 @@ final class ReminderScheduler {
         // Reminders are planned a couple of renewals ahead. If the app isn't opened in all that time,
         // the last thing it sends says so, instead of going quiet.
         if let refill = ReminderPlanner.refillDate(for: subscriptions, now: now, preferences: Self.preferences, kept: kept,
-                                                   pausePlan: pausePlan, avoidedCharges: avoided) {
+                                                   pausePlan: pausePlan, avoidedCharges: avoided, asks: asks) {
             await add(UNNotificationRequest(
                 identifier: ReminderPlanner.refillIdentifier,
                 content: Self.refillContent(),
@@ -181,6 +184,11 @@ final class ReminderScheduler {
         case .planStart:
             content.title = L10n.string("Pause Plan: \(sub.name) is on")
             content.body = L10n.string("Its month starts today. Start it again whenever you're ready to watch.")
+        case .decideLater:
+            content.title = L10n.string("Keep \(sub.name)?")
+            content.body = sub.status == .trial
+                ? L10n.string("You asked to decide on \(sub.name) today. Its free trial ends \(day), then it costs \(amount).")
+                : L10n.string("You asked to decide on \(sub.name) today. It renews \(day): \(amount).")
         case .savingsAvoided:
             let keptAmount = reminder.amountText ?? amount
             content.title = L10n.string("You just kept \(keptAmount)")
@@ -214,6 +222,7 @@ extension ReminderPlanner.Kind {
         case .planCancel: return "pause_plan_cancel"
         case .planStart: return "pause_plan_start"
         case .savingsAvoided: return "savings_avoided"
+        case .decideLater: return "decide_later"
         }
     }
 }

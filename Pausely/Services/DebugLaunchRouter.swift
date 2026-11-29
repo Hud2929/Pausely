@@ -208,6 +208,7 @@ enum DebugLaunchRouter {
             }
         }
         if LaunchFlag.isSet("--demo-waiting") { TallyImporter.keepWaitingForDemo() }
+        if LaunchFlag.isSet("--demo-decide-later") { DemoHistory.seedPutOff() }
         if LaunchFlag.isSet("--demo-notice") {
             Task {
                 try? await Task.sleep(for: .seconds(2))
