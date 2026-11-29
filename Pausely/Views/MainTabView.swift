@@ -8,8 +8,14 @@ struct MainTabView: View {
     private static var launchTab: Int {
         LaunchFlag.value(of: "--demo-tab").flatMap(Int.init) ?? 0
     }
+    /// DEBUG only: `--demo-first-run-plan` opens the three setup questions over Home (`=lead` at the
+    /// reminder-lead question), as they open after a first sign-up, for captures and UI tests.
+    private static var demoPlanStep: Int? {
+        LaunchFlag.value(of: "--demo-first-run-plan").map { $0 == "lead" ? 1 : 0 }
+    }
     @State private var deepLinkedSubscription: Subscription?
     @State private var showingFirstRunPaywall = false
+    @State private var hasOpenedDemoPlan = false
     @AppStorage("hasSeenFirstRunPaywall") private var hasSeenFirstRunPaywall = false
     @AppStorage("pendingFirstRunPlan") private var pendingFirstRunPlan = false
     @ObservedObject private var authManager = AuthManager.shared
@@ -121,7 +127,15 @@ struct MainTabView: View {
             SavingsReceiptView()
         }
         .sheet(isPresented: $showingFirstRunPaywall) {
-            FirstRunPlanFlow()
+            FirstRunPlanFlow(startStep: Self.demoPlanStep ?? 0)
+        }
+        .task {
+            // Once the launch mark has gone, as after a real sign-up: opened under it, the questions
+            // took no taps in two UI test runs of four.
+            guard Self.demoPlanStep != nil, !hasOpenedDemoPlan else { return }
+            hasOpenedDemoPlan = true
+            try? await Task.sleep(for: .seconds(1.5))
+            showingFirstRunPaywall = true
         }
         .whatsNewSheet()
     }

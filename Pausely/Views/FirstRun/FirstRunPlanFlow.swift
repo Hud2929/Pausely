@@ -8,15 +8,23 @@ struct FirstRunPlanFlow: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var store = SubscriptionStore.shared
     @ObservedObject private var currencyManager = CurrencyManager.shared
+    private var notifications = NotificationManager.shared
 
-    @State private var step = 0
+    @State private var step: Int
     @State private var profile = OnboardingProfile.load()
     @State private var initialReminderDays = OnboardingProfile.load().validReminderDays
     @State private var savingsMilestones: Bool = UserDefaults.standard.object(forKey: ReminderScheduler.savingsMilestonesKey) as? Bool ?? true
     @State private var showingPlan = false
     @State private var isFinishing = false
+    /// The system prompt is up: nothing else is chosen until it is answered.
+    @State private var isAsking = false
 
     private let totalSteps = 3
+
+    /// `startStep` is for captures and UI tests (`--demo-first-run-plan=lead`); a person starts at the first question.
+    init(startStep: Int = 0) {
+        _step = State(initialValue: min(max(startStep, 0), 2))
+    }
 
     var body: some View {
         Group {
@@ -32,6 +40,7 @@ struct FirstRunPlanFlow: View {
             }
         }
         .task {
+            await notifications.refreshStatus()
             await StoreKitManager.shared.loadProducts()
         }
     }
@@ -54,6 +63,7 @@ struct FirstRunPlanFlow: View {
                     .foregroundStyle(Color.inkTextMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 8)
+                    .accessibilityIdentifier("planQuestionCaption")
 
                 optionsList
                     .padding(.top, 20)
@@ -108,7 +118,11 @@ struct FirstRunPlanFlow: View {
     private var questionSubtitle: String {
         switch step {
         case 0: return L10n.string("Shapes your Home screen, Insights, and plan. Change anytime in Settings.")
-        case 1: return L10n.string("Sets your default reminder window across all subscriptions.")
+        case 1:
+            let window = L10n.string("Sets your default reminder window across all subscriptions.")
+            // Said only when iOS has never asked: the prompt comes right after the choice.
+            guard PermissionMoment.captionSaysItWillAsk(status: notifications.status) else { return window }
+            return L10n.sentences([window, L10n.string("Pausely will then ask to send you notifications so it can remind you.")])
         default: return L10n.string("One last pick — then your plan is ready.")
         }
     }
@@ -118,7 +132,8 @@ struct FirstRunPlanFlow: View {
             switch step {
             case 0:
                 ForEach(OnboardingProfile.Goal.allCases) { option in
-                    choiceButton(title: option.title, detail: option.detail, selected: profile.goal == option) {
+                    choiceButton(title: option.title, detail: option.detail, selected: profile.goal == option,
+                                 id: "planGoal_\(option.rawValue)") {
                         profile.goal = option
                         advance()
                     }
@@ -127,16 +142,17 @@ struct FirstRunPlanFlow: View {
                 ForEach([7, 3, 1], id: \.self) { days in
                     choiceButton(title: SubscriptionEditDraft.reminderLabel(days),
                                  detail: leadDetail(days),
-                                 selected: profile.reminderDays == days) {
+                                 selected: profile.reminderDays == days, id: "planLead_\(days)") {
                         profile.reminderDays = days
-                        advance()
+                        chooseLead(days)
                     }
                 }
             default:
                 choiceButton(
                     title: L10n.string("Yes, send savings milestones"),
                     detail: L10n.string("A quiet note when a cancelled subscription's charge day passes without billing you."),
-                    selected: savingsMilestones
+                    selected: savingsMilestones,
+                    id: "planMilestonesOn"
                 ) {
                     savingsMilestones = true
                     Task { await finishCuration() }
@@ -144,14 +160,15 @@ struct FirstRunPlanFlow: View {
                 choiceButton(
                     title: L10n.string("Keep alerts to renewals only"),
                     detail: L10n.string("Only renewal and free-trial alerts — change anytime in Settings."),
-                    selected: !savingsMilestones
+                    selected: !savingsMilestones,
+                    id: "planMilestonesOff"
                 ) {
                     savingsMilestones = false
                     Task { await finishCuration() }
                 }
             }
         }
-        .disabled(isFinishing)
+        .disabled(isFinishing || isAsking)
     }
 
     private func leadDetail(_ days: Int) -> String {
@@ -162,7 +179,8 @@ struct FirstRunPlanFlow: View {
         }
     }
 
-    private func choiceButton(title: String, detail: String?, selected: Bool, action: @escaping () -> Void) -> some View {
+    private func choiceButton(title: String, detail: String?, selected: Bool, id: String,
+                              action: @escaping () -> Void) -> some View {
         Button {
             Feel.tick()
             action()
@@ -196,6 +214,22 @@ struct FirstRunPlanFlow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(id)
+    }
+
+    /// A lead time is the moment the reminders become real, so it is when iOS is asked, if it never
+    /// has been. Whatever the answer, the questions go on; allowed or refused earlier, nothing is asked.
+    private func chooseLead(_ days: Int) {
+        guard PermissionMoment.asksForNotifications(after: .lead(days: days), status: notifications.status) else {
+            advance()
+            return
+        }
+        isAsking = true
+        Task {
+            await notifications.requestPermission()
+            isAsking = false
+            advance()
+        }
     }
 
     private func advance() {

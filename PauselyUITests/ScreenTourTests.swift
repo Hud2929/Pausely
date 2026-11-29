@@ -339,6 +339,11 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-settings=notifications", "--demo-reminders=on"], "notifications-on"),
             (["--demo-settings=notifications", "--demo-reminders=hidden"], "notifications-hidden"),
             (["--demo-settings=notifications", "--demo-reminders=late"], "notifications-late"),
+            // The setup questions after a first sign-up: the goal, and the reminder-lead question when iOS has never
+            // asked for notifications (its caption says the prompt follows) and when reminders are already on.
+            (["--demo-first-run-plan"], "plan-goal"),
+            (["--demo-first-run-plan=lead", "--demo-reminders=ask"], "plan-lead-ask"),
+            (["--demo-first-run-plan=lead", "--demo-reminders=on"], "plan-lead-on"),
             (["--empty-demo-data", "--demo-tab=0", "--demo-loading"], "home-loading"),
             (["--empty-demo-data", "--demo-tab=1", "--demo-loading"], "list-loading"),
             (["--empty-demo-data", "--demo-tab=2", "--demo-loading"], "insights-loading"),

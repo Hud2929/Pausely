@@ -63,7 +63,7 @@ final class NotificationManager {
         #if DEBUG
         // `--demo-reminders=ask|denied|on|hidden|late` shows a permission state the simulator is
         // not in, so each one's row on Home and its page in Settings can be looked at.
-        if let shown = LaunchFlag.value(of: "--demo-reminders"), let demo = Self.demoState(shown) {
+        if let shown = LaunchFlag.value(of: "--demo-reminders"), let demo = demoAnswer ?? Self.demoState(shown) {
             status = demo.status
             delivery = demo.delivery
             return
@@ -78,6 +78,9 @@ final class NotificationManager {
     }
 
     #if DEBUG
+    /// What a demo launch answered when it was asked (see `requestPermission`).
+    private var demoAnswer: (status: UNAuthorizationStatus, delivery: ReminderDelivery)?
+
     nonisolated static func demoState(_ name: String) -> (status: UNAuthorizationStatus, delivery: ReminderDelivery)? {
         switch name {
         case "ask": return (.notDetermined, .shown)
@@ -93,6 +96,17 @@ final class NotificationManager {
     /// Shows the system prompt (iOS only shows it once), then rebuilds reminders so they start now.
     @discardableResult
     func requestPermission() async -> Bool {
+        #if DEBUG
+        // A demo launch shows a permission state the simulator is not in, so the simulator's own
+        // prompt would answer for the simulator, not for the state on screen (and shows only once).
+        // It answers "Allow" as the prompt would, or "Don't Allow" with `--demo-permission-answer=deny`.
+        if LaunchFlag.value(of: "--demo-reminders") != nil, status == .notDetermined {
+            let allowed = LaunchFlag.value(of: "--demo-permission-answer") != "deny"
+            demoAnswer = allowed ? (.authorized, .shown) : (.denied, .shown)
+            await refreshStatus()
+            return allowed
+        }
+        #endif
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
         await refreshStatus()
         ReminderActions.registerCategories(on: center)

@@ -52057,6 +52057,40 @@
           }
         }
       }
+    },
+    "Pausely will then ask to send you notifications so it can remind you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد ذلك سيطلب P⁠a⁠u⁠s⁠e⁠l⁠y إذنك بإرسال الإشعارات حتى يتمكن من تذكيرك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danach fragt P⁠a⁠u⁠s⁠e⁠l⁠y, ob es Ihnen Mitteilungen senden darf, damit es Sie erinnern kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después, P⁠a⁠u⁠s⁠e⁠l⁠y te pedirá permiso para enviarte notificaciones y así poder avisarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y vous demandera ensuite l'autorisation d'envoyer des notifications pour pouvoir vous prévenir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このあと、リマインドのためにP⁠a⁠u⁠s⁠e⁠l⁠yが通知の送信を許可するか確認します。"
+          }
+        }
+      }
     }
   },
   "version": "1.1"
