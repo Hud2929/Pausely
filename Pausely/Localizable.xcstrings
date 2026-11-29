@@ -52091,6 +52091,312 @@
           }
         }
       }
+    },
+    "%@ on %@. Do you still use it?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ في %2$@. هل ما زلت تستخدمه؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ am %2$@. Nutzen Sie es noch?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ el %2$@. ¿Todavía la usas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ le %2$@. L'utilisez-vous encore ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@に%1$@。今も使っていますか？"
+          }
+        }
+      }
+    },
+    "%@ on %@. Is it this month's pick?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ في %2$@. هل هو اختيارك لهذا الشهر؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ am %2$@. Ist es Ihre Wahl für diesen Monat?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ el %2$@. ¿Es tu elección de este mes?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ le %2$@. Est-ce votre choix du mois ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@に%1$@。今月はこれを選びますか？"
+          }
+        }
+      }
+    },
+    "%@ for a whole year, on %@. Keep it or cancel it?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ لعام كامل، في %2$@. أتبقيه أم تلغيه؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ für ein ganzes Jahr, am %2$@. Behalten oder kündigen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ por un año entero, el %2$@. ¿La mantienes o la cancelas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pour une année entière, le %2$@. Le garder ou le résilier ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@に1年分の%1$@。継続しますか、解約しますか？"
+          }
+        }
+      }
+    },
+    "%@ tomorrow. Do you still use it? If not, cancel today.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ غدًا. هل ما زلت تستخدمه؟ إن لم تكن، فألغِه اليوم."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ morgen. Nutzen Sie es noch? Wenn nicht, kündigen Sie heute."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mañana. ¿Todavía la usas? Si no, cancela hoy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ demain. L'utilisez-vous encore ? Sinon, résiliez aujourd'hui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明日%@。今も使っていますか？使っていなければ今日中に解約してください。"
+          }
+        }
+      }
+    },
+    "%@ tomorrow. Is it this month's pick? If not, cancel today.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ غدًا. هل هو اختيارك لهذا الشهر؟ إن لم يكن، فألغِه اليوم."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ morgen. Ist es Ihre Wahl für diesen Monat? Wenn nicht, kündigen Sie heute."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mañana. ¿Es tu elección de este mes? Si no, cancela hoy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ demain. Est-ce votre choix du mois ? Sinon, résiliez aujourd'hui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明日%@。今月はこれを選びますか？選ばないなら今日中に解約してください。"
+          }
+        }
+      }
+    },
+    "%@ for a whole year, tomorrow. Cancel today if you don't want it to renew.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ لعام كامل، غدًا. ألغِه اليوم إذا كنت لا تريد تجديده."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ für ein ganzes Jahr, morgen. Kündigen Sie heute, wenn es sich nicht verlängern soll."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ por un año entero, mañana. Cancela hoy si no quieres que se renueve."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pour une année entière, demain. Résiliez aujourd'hui si vous ne voulez pas le renouveler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明日、1年分の%@。更新したくない場合は今日中に解約してください。"
+          }
+        }
+      }
+    },
+    "%@ is due today. Do you still use it?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ مستحق اليوم. هل ما زلت تستخدمه؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist heute fällig. Nutzen Sie es noch?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vence hoy. ¿Todavía la usas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est dû aujourd'hui. L'utilisez-vous encore ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本日%@の支払い日です。今も使っていますか？"
+          }
+        }
+      }
+    },
+    "%@ is due today. Is it this month's pick?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ مستحق اليوم. هل هو اختيارك لهذا الشهر؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist heute fällig. Ist es Ihre Wahl für diesen Monat?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vence hoy. ¿Es tu elección de este mes?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est dû aujourd'hui. Est-ce votre choix du mois ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本日%@の支払い日です。今月はこれを選びますか？"
+          }
+        }
+      }
+    },
+    "%@ for a whole year is due today.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ لعام كامل مستحق اليوم."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ für ein ganzes Jahr ist heute fällig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ por un año entero vence hoy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pour une année entière est dû aujourd'hui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本日、1年分の%@の支払い日です。"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

@@ -54,12 +54,13 @@ final class ReminderScheduler {
         let kept = RenewalDecisions.keptKeys(in: LifecycleEventLog.shared.events)
         let pausePlan = PaymentManager.shared.isUnlocked(.pausePlan) ? PausePlanStore.shared.activePlan : nil
         let avoided = Self.upcomingAvoidedCharges(subscriptions: subscriptions, now: now)
+        let goal = OnboardingProfile.chosenGoal()
         for reminder in ReminderPlanner.plan(for: subscriptions, now: now, preferences: Self.preferences, kept: kept,
                                              pausePlan: pausePlan, avoidedCharges: avoided) {
             guard let sub = byId[reminder.subscriptionId] else { continue }
             await add(UNNotificationRequest(
                 identifier: reminder.identifier,
-                content: Self.content(for: reminder, subscription: sub),
+                content: Self.content(for: reminder, subscription: sub, goal: goal),
                 trigger: UNCalendarNotificationTrigger(dateMatching: Self.triggerDate(for: reminder.fireDate), repeats: false)
             ))
         }
@@ -140,20 +141,25 @@ final class ReminderScheduler {
         identifier.hasPrefix(ReminderPlanner.identifierPrefix) || legacyPrefixes.contains { identifier.hasPrefix($0) }
     }
 
-    static func content(for reminder: ReminderPlanner.Reminder, subscription sub: Subscription) -> UNMutableNotificationContent {
+    /// A reminder's words. A renewal reminder ends with the question the person's own goal asks
+    /// (`ReminderWording`); nil goal is the wording for someone who never chose one.
+    static func content(for reminder: ReminderPlanner.Reminder, subscription sub: Subscription,
+                        goal: OnboardingProfile.Goal? = nil) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         let amount = sub.displayAmount
         let day = DayText.date(reminder.eventDate, locale: L10n.locale, now: reminder.fireDate)
+        let closing = ReminderWording.closing(goal: goal, frequency: sub.billingFrequency,
+                                              rotates: PausePlanSchedule.isEligible(sub))
         switch reminder.kind {
         case .renewalHeadsUp:
             content.title = L10n.string("\(sub.name) renews \(L10n.relativeDay(reminder.daysBefore))")
-            content.body = L10n.string("\(amount) on \(day). Keep it or cancel it?")
+            content.body = ReminderWording.renewalBody(.renewalHeadsUp, amount: amount, day: day, closing: closing) ?? ""
         case .renewalTomorrow:
             content.title = L10n.string("\(sub.name) charges tomorrow")
-            content.body = L10n.string("\(amount) tomorrow. Cancel today if you don't want it to renew.")
+            content.body = ReminderWording.renewalBody(.renewalTomorrow, amount: amount, day: day, closing: closing) ?? ""
         case .renewalToday:
             content.title = L10n.string("\(sub.name) renews today")
-            content.body = L10n.string("\(amount) is due today.")
+            content.body = ReminderWording.renewalBody(.renewalToday, amount: amount, day: day, closing: closing) ?? ""
         case .trialHeadsUp:
             content.title = L10n.string("\(sub.name) trial ends in 2 days")
             content.body = L10n.string("Cancel by tomorrow so you aren't charged \(amount). Keep it or cancel it?")
