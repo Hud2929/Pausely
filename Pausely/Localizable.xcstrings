@@ -53702,244 +53702,6 @@
         }
       }
     },
-    "On the 1st: what you paid last month, what changed and what renews next, on one slip.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "في أول كل شهر: ما دفعته الشهر الماضي، وما تغيّر، وما سيتجدد بعده، على إيصال واحد."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Am Ersten jedes Monats: was Sie letzten Monat bezahlt haben, was sich geändert hat und was sich als Nächstes verlängert, auf einem Beleg."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El día 1: lo que pagaste el mes pasado, qué cambió y qué se renueva después, en un solo recibo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le 1er du mois : ce que vous avez payé le mois dernier, ce qui a changé et ce qui se renouvelle ensuite, sur un seul reçu."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "毎月1日に、先月の支払い・変わったこと・次の更新を1枚のレシートにまとめます。"
-          }
-        }
-      }
-    },
-    "Decide later asks when": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«قرّر لاحقًا» يسألك متى"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„Später entscheiden“ fragt, wann"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«Decidir más tarde» pregunta cuándo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "« Décider plus tard » demande quand"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「あとで決める」でタイミングを選べます"
-          }
-        }
-      }
-    },
-    "Pick tomorrow, the weekend or the day before it renews, and Pausely asks again then.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر الغد أو عطلة نهاية الأسبوع أو اليوم السابق للتجديد، وسيسألك P⁠a⁠u⁠s⁠e⁠l⁠y مرة أخرى حينها."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wählen Sie morgen, das Wochenende oder den Tag vor der Verlängerung, dann fragt P⁠a⁠u⁠s⁠e⁠l⁠y Sie erneut."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige mañana, el fin de semana o el día antes de que se renueve, y P⁠a⁠u⁠s⁠e⁠l⁠y te volverá a preguntar entonces."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez demain, le week-end ou la veille du renouvellement, et P⁠a⁠u⁠s⁠e⁠l⁠y vous redemandera à ce moment-là."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "明日、週末、更新日の前日から選ぶと、そのときにP⁠a⁠u⁠s⁠e⁠l⁠yがもう一度確認します。"
-          }
-        }
-      }
-    },
-    "Reminders with the amount and the day": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تذكيرات بالمبلغ واليوم"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erinnerungen mit Betrag und Tag"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recordatorios con el importe y el día"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rappels avec le montant et le jour"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "金額と日付つきのリマインダー"
-          }
-        }
-      }
-    },
-    "Every renewal reminder now says what will be charged and when.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كل تذكير بالتجديد يذكر الآن ما سيُخصم ومتى."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jede Verlängerungserinnerung nennt jetzt, was abgebucht wird und wann."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada recordatorio de renovación indica ahora cuánto se cobrará y cuándo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chaque rappel de renouvellement indique maintenant ce qui sera prélevé et quand."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新のリマインダーに、請求される金額と日付が表示されるようになりました。"
-          }
-        }
-      }
-    },
-    "Correct any imported row": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صحّح أي صف مستورد"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jede importierte Zeile korrigieren"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Corrige cualquier fila importada"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Corrigez toute ligne importée"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "読み込んだ行を修正"
-          }
-        }
-      }
-    },
-    "Screenshot import lets you fix a row's name, price, currency or date before adding it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتيح لك الاستيراد من لقطات الشاشة تصحيح اسم الصف أو سعره أو عملته أو تاريخه قبل إضافته."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beim Import aus Screenshots können Sie Name, Preis, Währung oder Datum einer Zeile korrigieren, bevor Sie sie hinzufügen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al importar desde capturas puedes corregir el nombre, el precio, la moneda o la fecha de una fila antes de añadirla."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'import depuis des captures vous permet de corriger le nom, le prix, la devise ou la date d'une ligne avant de l'ajouter."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スクリーンショットから読み込むとき、追加する前に行の名前・料金・通貨・日付を修正できます。"
-          }
-        }
-      }
-    },
     "Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPhone's Keychain and goes only to your email provider; you can remove it there whenever you like.": {
       "localizations": {
         "en": {
@@ -54836,6 +54598,186 @@
           "stringUnit": {
             "state": "translated",
             "value": "メールアドレスを入力してから、Microsoftでサインインしてください。"
+          }
+        }
+      }
+    },
+    "Import right after setup": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستيراد بعد الإعداد مباشرةً"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import direkt nach der Einrichtung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar justo después de configurar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer dès la configuration"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初期設定の直後に読み込み"
+          }
+        }
+      }
+    },
+    "After the setup questions, Pausely offers to bring in your subscriptions from screenshots or your email, or to add one by hand.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد أسئلة الإعداد، يعرض عليك P⁠a⁠u⁠s⁠e⁠l⁠y إضافة اشتراكاتك من لقطات الشاشة أو بريدك الإلكتروني، أو إضافة اشتراك يدويًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach den Einrichtungsfragen bietet P⁠a⁠u⁠s⁠e⁠l⁠y an, Ihre Abos aus Screenshots oder E-Mails zu übernehmen oder eines von Hand hinzuzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras las preguntas de configuración, P⁠a⁠u⁠s⁠e⁠l⁠y te ofrece traer tus suscripciones desde capturas o tu correo, o añadir una a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après les questions de configuration, P⁠a⁠u⁠s⁠e⁠l⁠y propose d'ajouter vos abonnements depuis des captures ou vos e-mails, ou d'en ajouter un à la main."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初期設定の質問のあと、スクリーンショットやメールからサブスクを取り込むか、手動で追加するかを選べます。"
+          }
+        }
+      }
+    },
+    "Gmail, iCloud Mail, Yahoo Mail and AOL Mail connect with an app password, Outlook and Hotmail with Microsoft's own sign-in. Read-only, on this iPhone; you tick what to add.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail and AOL Mail connect with an app password, Outlook and Hotmail with Microsoft's own sign-in. Read-only, on this iPad; you tick what to add."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail and AOL Mail connect with an app password, Outlook and Hotmail with Microsoft's own sign-in. Read-only, on this iPhone; you tick what to add."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يتصل Gmail وiCloud Mail وYahoo Mail وAOL Mail بكلمة سر للتطبيق، ويتصل Outlook وHotmail عبر تسجيل الدخول الخاص بـ Microsoft. للقراءة فقط، على هذا الـ iPad، وتختار بنفسك ما يُضاف."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يتصل Gmail وiCloud Mail وYahoo Mail وAOL Mail بكلمة سر للتطبيق، ويتصل Outlook وHotmail عبر تسجيل الدخول الخاص بـ Microsoft. للقراءة فقط، على هذا الـ iPhone، وتختار بنفسك ما يُضاف."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail und AOL Mail verbinden sich mit einem App-Passwort, Outlook und Hotmail mit der Anmeldung von Microsoft. Nur lesend, auf diesem iPad; Sie wählen aus, was hinzugefügt wird."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail und AOL Mail verbinden sich mit einem App-Passwort, Outlook und Hotmail mit der Anmeldung von Microsoft. Nur lesend, auf diesem iPhone; Sie wählen aus, was hinzugefügt wird."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail y AOL Mail se conectan con una contraseña de app; Outlook y Hotmail, con el inicio de sesión de Microsoft. Solo lectura, en este iPad; tú marcas qué añadir."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail y AOL Mail se conectan con una contraseña de app; Outlook y Hotmail, con el inicio de sesión de Microsoft. Solo lectura, en este iPhone; tú marcas qué añadir."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail et AOL Mail se connectent avec un mot de passe d'app, Outlook et Hotmail avec la connexion Microsoft. En lecture seule, sur cet iPad ; vous cochez ce qui est ajouté."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail, iCloud Mail, Yahoo Mail et AOL Mail se connectent avec un mot de passe d'app, Outlook et Hotmail avec la connexion Microsoft. En lecture seule, sur cet iPhone ; vous cochez ce qui est ajouté."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail、iCloud Mail、Yahoo Mail、AOL Mailはアプリパスワードで、OutlookとHotmailはMicrosoft自身のサインインで接続します。読み取り専用でこのiPad内で処理し、追加するものは自分で選べます。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Gmail、iCloud Mail、Yahoo Mail、AOL Mailはアプリパスワードで、OutlookとHotmailはMicrosoft自身のサインインで接続します。読み取り専用でこのiPhone内で処理し、追加するものは自分で選べます。"
+                }
+              }
+            }
           }
         }
       }

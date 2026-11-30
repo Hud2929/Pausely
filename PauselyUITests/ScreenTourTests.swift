@@ -238,9 +238,15 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-tab=2"], "06_analysis"),
             (["--demo-browser"], "07_catalog"),
             (["--demo-wrapped=list"], "08_wrapped"),
+            // The set planned next (captions.json "next"): the page after the setup questions, the
+            // screenshot importer's review, and email import (its inboxes, or what a search found).
+            (["--demo-import-invite"], "imports"),
+            (["--demo-screenshot-import=results"], "screenshots"),
+            (["--demo-inbox", "--reset-inbox"], "email"),
+            (["--demo-gmail-results"], "email_results"),
         ]
-        // `PAUSELY_STORE_LOCALE=fr_FR` takes the eight in that language and that country's money
-        // and dates, one run for each of the listing's locales (`scripts/store_capture.sh`).
+        // `PAUSELY_STORE_LOCALE=fr_FR` takes them in that language and that country's money and dates,
+        // one run for each of the listing's locales, the set's own (`scripts/store_capture.sh`, `PAUSELY_TOUR_ONLY`).
         let locale = ProcessInfo.processInfo.environment["PAUSELY_STORE_LOCALE"] ?? "en_CA"
         let language = String(locale.prefix { $0 != "_" })
         for screen in screens where wanted(screen.file) {

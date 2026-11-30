@@ -2,6 +2,11 @@
 //
 //   swiftc -O scripts/store_frames.swift -o /tmp/PauselyBuild/store_frames
 //   /tmp/PauselyBuild/store_frames . [locale …]        (no locale: every one in captions.json)
+//   /tmp/PauselyBuild/store_frames . --next --captures <dir> --out <dir> en-US
+//       --next          the set planned next in captions.json ("next"), not the listing's ("frames")
+//       --captions <f>  another captions file, e.g. a copy that tries a different capture in a place
+//       --captures <d>  read captures from <d>/<capture>/<device>/ instead of AppStoreScreenshots/captures
+//       --out <d>       write to <d>/<locale>/<device>/ instead of AppStoreScreenshots/store (a dry run)
 //
 // Reads  AppStoreScreenshots/captions.json                       the locales, the frames, the words
 //        AppStoreScreenshots/captures/<capture>/<device>/*.png   from scripts/store_capture.sh
@@ -24,21 +29,44 @@ func fail(_ message: String) -> Never {
 
 struct Spec: Decodable {
     struct Place: Decodable { let capture: String; let language: String }
-    struct Frame: Decodable { let file: String; let theme: String }
+    /// `capture` names the capture a picture is made from, and its caption, where that is not `file`.
+    struct Frame: Decodable { let file: String; let theme: String; let capture: String?
+        var source: String { capture ?? file } }
     struct Caption: Decodable { let eyebrow: String; let headline: String }
     let locales: [String: Place]
     let frames: [Frame]
+    let next: [Frame]?
     let captions: [String: [String: Caption]]
 }
 
-let arguments = CommandLine.arguments
-guard arguments.count >= 2 else { fail("usage: store_frames <repository root> [locale …]") }
-let shots = URL(fileURLWithPath: arguments[1]).appendingPathComponent("AppStoreScreenshots")
+var arguments = Array(CommandLine.arguments.dropFirst())
+guard !arguments.isEmpty else { fail("usage: store_frames <repository root> [--next] [--captions f] [--captures d] [--out d] [locale …]") }
+let shots = URL(fileURLWithPath: arguments.removeFirst()).appendingPathComponent("AppStoreScreenshots")
+var useNext = false
+var captionsFile = shots.appendingPathComponent("captions.json")
+var capturesRoot = shots.appendingPathComponent("captures")
+var storeRoot = shots.appendingPathComponent("store")
+var locales: [String] = []
+while !arguments.isEmpty {
+    let argument = arguments.removeFirst()
+    func value() -> URL {
+        guard !arguments.isEmpty else { fail("\(argument) needs a path") }
+        return URL(fileURLWithPath: arguments.removeFirst())
+    }
+    switch argument {
+    case "--next": useNext = true
+    case "--captions": captionsFile = value()
+    case "--captures": capturesRoot = value()
+    case "--out": storeRoot = value()
+    default: locales.append(argument)
+    }
+}
 let spec: Spec
 do {
-    spec = try JSONDecoder().decode(Spec.self, from: Data(contentsOf: shots.appendingPathComponent("captions.json")))
-} catch { fail("captions.json: \(error)") }
-let wanted = arguments.count > 2 ? Array(arguments[2...]) : spec.locales.keys.sorted()
+    spec = try JSONDecoder().decode(Spec.self, from: Data(contentsOf: captionsFile))
+} catch { fail("\(captionsFile.lastPathComponent): \(error)") }
+guard let frames = useNext ? spec.next : spec.frames else { fail("no \"next\" set in \(captionsFile.lastPathComponent)") }
+let wanted = locales.isEmpty ? spec.locales.keys.sorted() : locales
 
 // MARK: - Colour (the app's own, Shared/Palette.swift)
 
@@ -266,16 +294,16 @@ for locale in wanted {
     guard let words = spec.captions[place.language] else { fail("captions.json has no captions in \(place.language)") }
     let faces = faces(for: place.language)
     for layout in layouts {
-        let from = shots.appendingPathComponent("captures/\(place.capture)/\(layout.name)")
-        let to = shots.appendingPathComponent("store/\(locale)/\(layout.name)")
-        // Every headline of a set is the size of the one with the least room, so the eight read as one.
-        let size = spec.frames.compactMap { words[$0.file] }.map { headlineSize($0, layout: layout, faces: faces) }.min() ?? layout.headlineSize
-        for frame in spec.frames {
-            guard let capture = load(from.appendingPathComponent(frame.file + ".png")) else { continue }
+        let from = capturesRoot.appendingPathComponent("\(place.capture)/\(layout.name)")
+        let to = storeRoot.appendingPathComponent("\(locale)/\(layout.name)")
+        // Every headline of a set is the size of the one with the least room, so the set reads as one.
+        let size = frames.compactMap { words[$0.source] }.map { headlineSize($0, layout: layout, faces: faces) }.min() ?? layout.headlineSize
+        for frame in frames {
+            guard let capture = load(from.appendingPathComponent(frame.source + ".png")) else { continue }
             guard capture.width == Int(layout.size.width), capture.height == Int(layout.size.height) else {
-                fail("\(place.capture)/\(layout.name)/\(frame.file).png is \(capture.width) by \(capture.height)")
+                fail("\(place.capture)/\(layout.name)/\(frame.source).png is \(capture.width) by \(capture.height)")
             }
-            guard let caption = words[frame.file], let theme = themes[frame.theme] else { fail("no caption or theme for \(frame.file) in \(place.language)") }
+            guard let caption = words[frame.source], let theme = themes[frame.theme] else { fail("no caption or theme for \(frame.source) in \(place.language)") }
             let image = picture(capture, caption: caption, layout: layout, theme: theme, faces: faces, size: size)
             try? FileManager.default.createDirectory(at: to, withIntermediateDirectories: true)
             let file = to.appendingPathComponent(frame.file + ".png")

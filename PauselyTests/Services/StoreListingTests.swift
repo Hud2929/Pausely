@@ -127,19 +127,90 @@ final class StoreListingTests: XCTestCase {
         XCTAssertTrue(readme.contains("Pausely Pro: unlimited subscriptions, Pause Plan, 12-month forecast & cut simulator, batch screenshot\nimport, and cancellation & refund email drafts."))
     }
 
+    /// What a release build switches on (`FeatureFlags`), read from its source: a debug test run has every
+    /// switch on, so the values in memory say nothing about release.
+    private func shipsInRelease(_ flag: String) throws -> Bool {
+        let flags = try String(contentsOf: root.appendingPathComponent("Pausely/Core/FeatureFlags.swift"), encoding: .utf8)
+        return flags.contains("static let \(flag) = true")
+    }
+
     func testNothingTheAppCannotKeepIsOffered() throws {
-        // Reading receipts in email is switched off in release builds; the rest never existed or is gone.
-        let neverSaid = ["inbox", "gmail", "receipts from", "scan", "wrapped", "renewal verdict", "dashboard", "weekly",
-                         "plans and prices", "savings analysis", "cheaper", "alternative", "in one tap", "automatically cancel",
-                         "ai-powered", "bank", "face id"]
+        // Never in the app, or gone from it. "bank" and "scan" promise a reading the importer can't vouch for.
+        var neverSaid = ["receipts from", "scan", "wrapped", "renewal verdict", "dashboard", "weekly",
+                         "plans and prices", "savings analysis", "cheaper", "alternative", "in one tap", "one tap",
+                         "automatically cancel", "ai-powered", "bank", "face id", "instant"]
+        // Email import is named only while a release build has it: by app password (Gmail, iCloud, Yahoo,
+        // AOL, any IMAP inbox) and with Microsoft's own sign-in (Outlook, Hotmail).
+        if try !shipsInRelease("imapImportEnabled") { neverSaid += ["inbox", "gmail", "icloud mail", "yahoo", "aol", "imap", "app password"] }
+        if try !shipsInRelease("microsoftImportEnabled") { neverSaid += ["outlook", "hotmail", "microsoft"] }
         for listing in try listings() where listing.language == "en" {
             let said = [listing.description, listing.whatsNew, listing.promo, listing.subtitle].joined(separator: "\n").lowercased()
             XCTAssertEqual(neverSaid.filter { said.contains($0) }, [], listing.locale)
+            // An import is never said to happen by itself: the person picks, checks and ticks.
+            for line in said.components(separatedBy: "\n") where line.contains("import") {
+                XCTAssertFalse(line.contains("automatic"), "\(listing.locale): \(line)")
+            }
+        }
+        // "bank" and "scan" in every language of the listing.
+        let alsoNever: [String: [String]] = ["de": ["bank", "scann"], "es": ["banco", "bancari", "escane"],
+                                             "fr": ["banque", "bancaire", "scann"], "ja": ["銀行", "スキャン"], "ar": ["بنك", "مصرف", "مسح ضوئي"]]
+        for listing in try listings() {
+            let said = [listing.description, listing.whatsNew, listing.promo].joined(separator: "\n").lowercased()
+            XCTAssertEqual((alsoNever[listing.language] ?? []).filter { said.contains($0) }, [], listing.locale)
         }
         // A search term the app cannot answer is a promise too: "find", "hidden", "cheaper" in six languages.
         let neverSearched: Set = ["find", "hidden", "cheaper", "alternative", "cache", "trouver", "versteckt", "خفية", "escondido", "oculto"]
         for listing in try listings() {
             XCTAssertEqual(listing.keywords.components(separatedBy: ",").filter { neverSearched.contains($0) }, [], listing.locale)
+        }
+    }
+
+    /// Where the listing names an inbox, it says how that inbox connects, as the release build does: Gmail
+    /// and the others by an app password made in the account's own settings, Outlook and Hotmail with
+    /// Microsoft's own sign-in.
+    func testEmailImportIsDescribedAsItShips() throws {
+        for listing in try listings() where listing.language == "en" {
+            for text in [listing.description, listing.whatsNew] {
+                let said = text.lowercased()
+                if said.contains("gmail") {
+                    XCTAssertTrue(try shipsInRelease("imapImportEnabled"), listing.locale)
+                    XCTAssertTrue(said.contains("app password"), "\(listing.locale): Gmail without how it connects")
+                }
+                if said.contains("outlook") || said.contains("hotmail") {
+                    XCTAssertTrue(try shipsInRelease("microsoftImportEnabled"), listing.locale)
+                    XCTAssertTrue(said.contains("microsoft's own sign-in"), "\(listing.locale): Outlook without how it connects")
+                }
+            }
+        }
+        XCTAssertTrue(try english().description.contains("Import from email:"), "the listing describes email import")
+        XCTAssertTrue(try english().description.contains("Import from screenshots:"), "and screenshot import")
+    }
+
+    /// Google's own sign-in waits for Google's approval: while a release build hasn't it, no language of
+    /// the listing says it, in the app's own words for it.
+    func testTheListingNeverOffersGoogleSignInWhileItIsOff() throws {
+        let flags = try String(contentsOf: root.appendingPathComponent("Pausely/Core/FeatureFlags.swift"), encoding: .utf8)
+        try XCTSkipIf(!flags.contains("static let gmailImportEnabled = onInDebugBuilds"), "Google's sign-in ships: this no longer applies")
+        let catalog = try XCTUnwrap(JSONSerialization.jsonObject(
+            with: Data(contentsOf: root.appendingPathComponent("Pausely/Localizable.xcstrings"))) as? [String: Any])
+        let strings = try XCTUnwrap(catalog["strings"] as? [String: [String: Any]])
+        let entry = try XCTUnwrap(strings["Sign in with Google"]?["localizations"] as? [String: Any])
+        for listing in try listings() {
+            var words = ["sign in with google", "google sign-in", "google's sign-in"]
+            if let unit = (entry[listing.language] as? [String: Any])?["stringUnit"] as? [String: Any], let value = unit["value"] as? String {
+                words.append(value.lowercased())
+            }
+            let said = [listing.description, listing.whatsNew, listing.promo, listing.subtitle].joined(separator: "\n").lowercased()
+            XCTAssertEqual(words.filter { said.contains($0) }, [], listing.locale)
+        }
+    }
+
+    /// Apple's guideline 2.3.7: no other company's name in the keywords.
+    func testKeywordsNameNoOtherCompany() throws {
+        let names = ["gmail", "google", "outlook", "hotmail", "microsoft", "yahoo", "icloud", "aol", "apple", "netflix", "spotify"]
+        for listing in try listings() {
+            let keywords = listing.keywords.lowercased().components(separatedBy: ",")
+            XCTAssertEqual(keywords.filter { word in names.contains { word.contains($0) } }, [], listing.locale)
         }
     }
 
@@ -197,7 +268,7 @@ final class StoreListingTests: XCTestCase {
         XCTAssertTrue(flags.contains("static let imapImportEnabled = true"), "email by app password ships")
         let tour = try String(contentsOf: root.appendingPathComponent("PauselyUITests/ScreenTourTests.swift"), encoding: .utf8)
         let capture = try XCTUnwrap(tour.range(of: "func testStoreScreenshots() throws {"))
-        let body = String(tour[capture.upperBound...].prefix(1400))
+        let body = String(tour[capture.upperBound...].prefix(2200))
         XCTAssertTrue(body.contains("[\"--uitesting\", \"--demo-mode\", \"--screenshots\", \"--varied-demo-data\"] + screen.flags"))
         // And the pictures are the eight the listing has places for, on both devices, in every
         // locale of the listing.
@@ -205,6 +276,11 @@ final class StoreListingTests: XCTestCase {
         for name in names { XCTAssertTrue(body.contains("\"\(name)\""), name) }
         let plan = try captionPlan()
         XCTAssertEqual(plan.frames.map(\.file), names)
+        // The set planned next: no more than the store's ten, each made from a capture the test takes.
+        let next = try XCTUnwrap(plan.next)
+        XCTAssertLessThanOrEqual(next.count, 10)
+        XCTAssertEqual(Set(next.map(\.file)).count, next.count)
+        for frame in next { XCTAssertTrue(body.contains("\"\(frame.source)\""), frame.source) }
         for listing in try listings() {
             XCTAssertNotNil(plan.locales[listing.locale], "captions.json has no \(listing.locale)")
             for device in ["iphone-6.9", "ipad-13"] {
@@ -220,10 +296,12 @@ final class StoreListingTests: XCTestCase {
 
     private struct CaptionPlan: Decodable {
         struct Place: Decodable { let capture: String; let language: String }
-        struct Frame: Decodable { let file: String; let theme: String }
+        struct Frame: Decodable { let file: String; let theme: String; let capture: String?
+            var source: String { capture ?? file } }
         struct Caption: Decodable { let eyebrow: String; let headline: String }
         let locales: [String: Place]
         let frames: [Frame]
+        let next: [Frame]?
         let captions: [String: [String: Caption]]
     }
 
@@ -251,7 +329,12 @@ final class StoreListingTests: XCTestCase {
         XCTAssertTrue(ProFeature.allCases.contains(.pausePlan), "Pause Plan's picture says it needs Pro")
         for language in Set(plan.locales.values.map(\.language)).sorted() {
             let captions = try XCTUnwrap(plan.captions[language], language)
-            XCTAssertEqual(captions.keys.sorted(), plan.frames.map(\.file).sorted(), language)
+            XCTAssertEqual(Set(captions.keys), Set((plan.frames + (plan.next ?? [])).map(\.source)), language)
+            // The two imports are called what the app calls them.
+            for (file, key) in [("screenshots", "Import from screenshots"), ("email", "Import from email")] {
+                let appsName = try XCTUnwrap(name(key, in: language), "\(key) in \(language)")
+                XCTAssertEqual(captions[file]?.eyebrow, appsName, "\(language) over \(file)")
+            }
             for (file, key) in [("03_receipt", "Savings Receipt"), ("04_pauseplan", "Pause Plan"),
                                 ("06_analysis", "Insights"), ("08_wrapped", "Your year in subscriptions")] {
                 let appsName = try XCTUnwrap(name(key, in: language), "\(key) in \(language)")
@@ -260,6 +343,13 @@ final class StoreListingTests: XCTestCase {
             }
             XCTAssertEqual(captions["04_pauseplan"]?.eyebrow.contains("Pausely Pro"), true, language)
             let services = try number(#"\d+"#, in: try XCTUnwrap(captions["07_catalog"]?.eyebrow))
+            if language == "en" {
+                // Held as the listing is: nothing the importers can't vouch for, nothing the release build lacks.
+                let said = captions.values.map { ($0.eyebrow + " " + $0.headline).lowercased() }.joined(separator: "\n")
+                for word in ["scan", "bank", "automatic", "instant", "one tap", "sign in with google", "gmail"] {
+                    XCTAssertFalse(said.contains(word), "a caption says \(word)")
+                }
+            }
             XCTAssertLessThanOrEqual(services, CatalogData.entries.count, language)
             XCTAssertGreaterThan(services + 100, CatalogData.entries.count, language)
         }

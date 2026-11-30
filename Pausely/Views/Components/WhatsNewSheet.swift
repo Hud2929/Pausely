@@ -21,13 +21,10 @@ struct WhatsNewSheet: View {
 
                 // Only what this build really does.
                 VStack(alignment: .leading, spacing: 0) {
-                    item("Monthly check-in", "On the 1st: what you paid last month, what changed and what renews next, on one slip.")
+                    // The screenshot importer's own line joins these after its next round lands.
+                    item("Import right after setup", "After the setup questions, Pausely offers to bring in your subscriptions from screenshots or your email, or to add one by hand.")
                     Hairline()
-                    item("Decide later asks when", "Pick tomorrow, the weekend or the day before it renews, and Pausely asks again then.")
-                    Hairline()
-                    item("Reminders with the amount and the day", "Every renewal reminder now says what will be charged and when.")
-                    Hairline()
-                    item("Correct any imported row", "Screenshot import lets you fix a row's name, price, currency or date before adding it.")
+                    item("Import from email", "Gmail, iCloud Mail, Yahoo Mail and AOL Mail connect with an app password, Outlook and Hotmail with Microsoft's own sign-in. Read-only, on this iPhone; you tick what to add.")
                 }
                 .padding(.top, 20)
             }
@@ -77,7 +74,7 @@ struct WhatsNewSheetModifier: ViewModifier {
     @State private var showSheet = false
 
     /// Identifies the current What's New content. Bump it only when the sheet's content changes.
-    private let currentVersion = "1.13"
+    private let currentVersion = "1.14"
 
     func body(content: Content) -> some View {
         content

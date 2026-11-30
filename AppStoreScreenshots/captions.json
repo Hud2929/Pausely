@@ -22,6 +22,18 @@
     { "file": "07_catalog", "theme": "paper" },
     { "file": "08_wrapped", "theme": "ink" }
   ],
+  "next": [
+    { "file": "01_verdict", "theme": "paper" },
+    { "file": "02_imports", "capture": "imports", "theme": "ink" },
+    { "file": "03_screenshots", "capture": "screenshots", "theme": "paper" },
+    { "file": "04_email", "capture": "email", "theme": "ink" },
+    { "file": "05_dashboard", "capture": "02_dashboard", "theme": "paper" },
+    { "file": "06_receipt", "capture": "03_receipt", "theme": "ink" },
+    { "file": "07_pauseplan", "capture": "04_pauseplan", "theme": "paper" },
+    { "file": "08_subscription", "capture": "05_subscription", "theme": "ink" },
+    { "file": "09_analysis", "capture": "06_analysis", "theme": "paper" },
+    { "file": "10_catalog", "capture": "07_catalog", "theme": "ink" }
+  ],
   "captions": {
     "en": {
       "01_verdict": { "eyebrow": "Before every renewal", "headline": "Keep it or cancel it?\n*Decide before you pay.*" },
@@ -31,7 +43,10 @@
       "05_subscription": { "eyebrow": "The real cost", "headline": "What it costs a year,\n*and when to cancel.*" },
       "06_analysis": { "eyebrow": "Insights", "headline": "Spot the overlaps.\n*See what an hour costs.*" },
       "07_catalog": { "eyebrow": "800+ services", "headline": "Add a subscription\n*in seconds.*" },
-      "08_wrapped": { "eyebrow": "Your year in subscriptions", "headline": "Your whole year,\n*on one slip.*" }
+      "08_wrapped": { "eyebrow": "Your year in subscriptions", "headline": "Your whole year,\n*on one slip.*" },
+      "imports": { "eyebrow": "Right after setup", "headline": "Bring in the rest\n*from screenshots or email.*" },
+      "screenshots": { "eyebrow": "Import from screenshots", "headline": "Read on your iPhone.\n*You check every row.*" },
+      "email": { "eyebrow": "Import from email", "headline": "Read-only, on your iPhone.\n*You tick what to add.*" }
     },
     "fr": {
       "01_verdict": { "eyebrow": "Avant chaque renouvellement", "headline": "Garder ou résilier ?\n*Décidez avant de payer.*" },
@@ -41,7 +56,10 @@
       "05_subscription": { "eyebrow": "Le vrai coût", "headline": "Ce qu'il coûte par an,\n*et quand résilier.*" },
       "06_analysis": { "eyebrow": "Analyses", "headline": "Repérez les doublons.\n*Et le coût de chaque heure.*" },
       "07_catalog": { "eyebrow": "Plus de 800 services", "headline": "Ajoutez un abonnement\n*en quelques secondes.*" },
-      "08_wrapped": { "eyebrow": "Votre année en abonnements", "headline": "Toute votre année,\n*sur un seul reçu.*" }
+      "08_wrapped": { "eyebrow": "Votre année en abonnements", "headline": "Toute votre année,\n*sur un seul reçu.*" },
+      "imports": { "eyebrow": "Juste après la configuration", "headline": "Ajoutez le reste\n*depuis captures ou e-mails.*" },
+      "screenshots": { "eyebrow": "Importer depuis des captures", "headline": "Lu sur votre iPhone.\n*Vous vérifiez chaque ligne.*" },
+      "email": { "eyebrow": "Importer depuis les e-mails", "headline": "En lecture seule, sur votre iPhone.\n*Vous cochez ce qui est ajouté.*" }
     },
     "es": {
       "01_verdict": { "eyebrow": "Antes de cada renovación", "headline": "¿Mantener o cancelar?\n*Decide antes de pagar.*" },
@@ -51,7 +69,10 @@
       "05_subscription": { "eyebrow": "Lo que cuesta de verdad", "headline": "Lo que cuesta al año,\n*y cuándo cancelar.*" },
       "06_analysis": { "eyebrow": "Análisis", "headline": "Servicios solapados,\n*y el precio de cada hora.*" },
       "07_catalog": { "eyebrow": "Más de 800 servicios", "headline": "Añade una suscripción\n*en segundos.*" },
-      "08_wrapped": { "eyebrow": "Tu año en suscripciones", "headline": "Todo tu año,\n*en un solo recibo.*" }
+      "08_wrapped": { "eyebrow": "Tu año en suscripciones", "headline": "Todo tu año,\n*en un solo recibo.*" },
+      "imports": { "eyebrow": "Justo después de configurar", "headline": "Trae el resto\n*desde capturas o correo.*" },
+      "screenshots": { "eyebrow": "Importar desde capturas", "headline": "Se lee en tu iPhone.\n*Tú revisas cada fila.*" },
+      "email": { "eyebrow": "Importar desde el correo", "headline": "Solo lectura, en tu iPhone.\n*Tú marcas qué añadir.*" }
     },
     "de": {
       "01_verdict": { "eyebrow": "Vor jeder Verlängerung", "headline": "Behalten oder kündigen?\n*Sie entscheiden vorher.*" },
@@ -61,7 +82,10 @@
       "05_subscription": { "eyebrow": "Die wahren Kosten", "headline": "Was es im Jahr kostet\n*und wann Sie kündigen.*" },
       "06_analysis": { "eyebrow": "Einblicke", "headline": "Überschneidungen erkennen.\n*Und was eine Stunde kostet.*" },
       "07_catalog": { "eyebrow": "Über 800 Dienste", "headline": "Ein Abo hinzufügen\n*in Sekunden.*" },
-      "08_wrapped": { "eyebrow": "Ihr Jahr in Abos", "headline": "Ihr ganzes Jahr\n*auf einem Beleg.*" }
+      "08_wrapped": { "eyebrow": "Ihr Jahr in Abos", "headline": "Ihr ganzes Jahr\n*auf einem Beleg.*" },
+      "imports": { "eyebrow": "Direkt nach der Einrichtung", "headline": "Holen Sie den Rest dazu,\n*aus Screenshots oder E-Mails.*" },
+      "screenshots": { "eyebrow": "Aus Screenshots importieren", "headline": "Auf Ihrem iPhone gelesen.\n*Sie prüfen jede Zeile.*" },
+      "email": { "eyebrow": "Aus E-Mails importieren", "headline": "Nur lesend, auf Ihrem iPhone.\n*Sie wählen, was dazukommt.*" }
     },
     "ja": {
       "01_verdict": { "eyebrow": "更新のたびに", "headline": "継続か、解約か。\n*請求の前に決められる。*" },
@@ -71,7 +95,10 @@
       "05_subscription": { "eyebrow": "本当のコスト", "headline": "年間いくらかかるか、\n*いつ解約すべきか。*" },
       "06_analysis": { "eyebrow": "インサイト", "headline": "重なっているサービスも、\n*1時間あたりのコストも。*" },
       "07_catalog": { "eyebrow": "800以上のサービス", "headline": "サブスクの追加は\n*数秒で完了。*" },
-      "08_wrapped": { "eyebrow": "あなたの1年のサブスク", "headline": "1年分のサブスクを\n*1枚のレシートに。*" }
+      "08_wrapped": { "eyebrow": "あなたの1年のサブスク", "headline": "1年分のサブスクを\n*1枚のレシートに。*" },
+      "imports": { "eyebrow": "初期設定のすぐあとに", "headline": "残りのサブスクを\n*スクショやメールから。*" },
+      "screenshots": { "eyebrow": "スクリーンショットから読み込む", "headline": "iPhoneの中で読み取り。\n*すべての行を確認できます。*" },
+      "email": { "eyebrow": "メールから読み込む", "headline": "読み取り専用、iPhoneの中で。\n*追加するものは自分で選択。*" }
     },
     "ar": {
       "01_verdict": { "eyebrow": "قبل كل تجديد", "headline": "أتبقيه أم تلغيه؟\n*قرّر قبل أن تدفع.*" },
@@ -81,7 +108,10 @@
       "05_subscription": { "eyebrow": "التكلفة الحقيقية", "headline": "كم يكلّفك في السنة،\n*ومتى تلغيه.*" },
       "06_analysis": { "eyebrow": "تحليلات", "headline": "اكتشف الخدمات المتداخلة،\n*وكم تكلّف ساعة الاستخدام.*" },
       "07_catalog": { "eyebrow": "أكثر من 800 خدمة", "headline": "أضف اشتراكًا\n*في ثوانٍ.*" },
-      "08_wrapped": { "eyebrow": "سنتك في الاشتراكات", "headline": "سنتك كاملةً\n*في إيصال واحد.*" }
+      "08_wrapped": { "eyebrow": "سنتك في الاشتراكات", "headline": "سنتك كاملةً\n*في إيصال واحد.*" },
+      "imports": { "eyebrow": "مباشرةً بعد الإعداد", "headline": "أضف بقية اشتراكاتك\n*من لقطات الشاشة أو البريد.*" },
+      "screenshots": { "eyebrow": "استيراد من لقطات الشاشة", "headline": "تُقرأ على جهاز iPhone.\n*وتراجع كل سطر بنفسك.*" },
+      "email": { "eyebrow": "استيراد من البريد الإلكتروني", "headline": "للقراءة فقط، على جهاز iPhone.\n*وتختار ما يُضاف.*" }
     }
   }
 }
