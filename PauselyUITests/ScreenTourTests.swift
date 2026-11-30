@@ -369,6 +369,7 @@ final class ScreenTourTests: XCTestCase {
             // and Gmail's page for one; the privacy page, which then names it.
             (["--demo-inbox", "--reset-inbox", "--release-flags"], "inbox-release"),
             (["--demo-imap-connect=gmail-imap", "--release-flags"], "inbox-connect-gmail"),
+            (["--demo-imap-connect=jane@outlook.com", "--release-flags"], "inbox-connect-outlook"),
             (["--demo-settings=privacy", "--release-flags"], "privacy-release"),
             (["--demo-screenshot-import=ready"], "import-ready"),
             (["--empty-demo-data", "--demo-screenshot-import=results"], "import-results"),

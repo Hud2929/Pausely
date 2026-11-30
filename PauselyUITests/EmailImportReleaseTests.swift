@@ -47,4 +47,41 @@ final class EmailImportReleaseTests: XCTestCase {
         XCTAssertTrue(promise.label.contains("Nothing from your mailbox is sent to Pausely."))
         XCTAssertTrue(promise.label.contains("kept in this iPhone's Keychain"))
     }
+
+    /// Microsoft takes no password from other apps for Outlook, Hotmail, Live or MSN mail, and its own
+    /// sign-in is not in a release build: such an address is answered as it is typed, before any password
+    /// is asked for, with the other ways in. Someone else's domain is asked for its password as before.
+    func testAnOutlookAddressIsAnsweredBeforeAnyPassword() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "--release-flags", "--demo-inbox", "--reset-inbox", "--empty-demo-data",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let other = app.buttons["connect-other"]
+        XCTAssertTrue(other.waitForExistence(timeout: 20))
+        for _ in 0..<3 where other.frame.maxY > app.windows.firstMatch.frame.maxY - 80 { app.swipeUp() }
+        let address = app.textFields["imapAddress"]
+        XCTAssertTrue(other.tap(until: address.exists, within: 8), "Other email opens the page for any server")
+
+        let note = element(app, "microsoftNote")
+        let password = app.secureTextFields["imapPassword"]
+        // Someone's own domain is not Microsoft's: its password is asked for.
+        address.tap()
+        address.typeText("Jane.Doe@example.org")
+        XCTAssertTrue(password.exists, "jane@example.org is asked for its password")
+        XCTAssertFalse(note.exists)
+
+        address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "example.org".count) + "Hotmail.co.uk")
+        XCTAssertEqual(address.value as? String, "Jane.Doe@Hotmail.co.uk")
+        XCTAssertTrue(note.waitForExistence(timeout: 5), "a Hotmail address is answered as it is typed")
+        XCTAssertFalse(password.exists, "no password is asked for")
+        XCTAssertFalse(app.buttons["imapConnect"].exists, "nothing to connect")
+        XCTAssertFalse(app.textFields["imapHost"].exists)
+        let yet = "Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password, so Pausely can't connect this inbox yet."
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", yet)).firstMatch.exists, "said plainly, with no date")
+        XCTAssertTrue(app.buttons["microsoftByHandButton"].exists, "adding by hand is offered")
+        let screenshots = app.buttons["microsoftScreenshotsButton"]
+        XCTAssertTrue(screenshots.tap(until: app.buttons["chooseScreenshotsButton"].exists, within: 8), "and importing from screenshots opens")
+        XCTAssertTrue(app.buttons["screenshotImportClose"].tap(until: !app.buttons["chooseScreenshotsButton"].exists, within: 8))
+        XCTAssertTrue(note.waitForExistence(timeout: 5), "and closes back to the answer")
+    }
 }

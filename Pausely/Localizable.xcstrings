@@ -54455,6 +54455,142 @@
           }
         }
       }
+    },
+    "Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password. Choose Outlook on the list of inboxes to sign in with Microsoft.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تعد Microsoft تسمح للتطبيقات الأخرى بتسجيل الدخول إلى بريد Outlook أو Hotmail أو Live أو MSN بكلمة سر. اختر Outlook من قائمة صناديق البريد لتسجيل الدخول عبر Microsoft."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft lässt andere Apps nicht mehr mit einem Passwort bei Outlook-, Hotmail-, Live- oder MSN-Mail anmelden. Wählen Sie Outlook in der Liste der Postfächer, um sich mit Microsoft anzumelden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft ya no deja que otras apps inicien sesión en el correo de Outlook, Hotmail, Live o MSN con una contraseña. Elige Outlook en la lista de buzones para iniciar sesión con Microsoft."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft ne permet plus aux autres apps de se connecter à Outlook, Hotmail, Live ou MSN avec un mot de passe. Choisissez Outlook dans la liste des boîtes mail pour vous connecter avec Microsoft."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoftは、Outlook、Hotmail、Live、MSNのメールに他のアプリがパスワードでサインインすることを認めなくなりました。受信箱の一覧でOutlookを選び、Microsoftでサインインしてください。"
+          }
+        }
+      }
+    },
+    "Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password, so Pausely can't connect this inbox yet.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تعد Microsoft تسمح للتطبيقات الأخرى بتسجيل الدخول إلى بريد Outlook أو Hotmail أو Live أو MSN بكلمة سر، لذا لا يستطيع P⁠a⁠u⁠s⁠e⁠l⁠y ربط صندوق البريد هذا بعد."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft lässt andere Apps nicht mehr mit einem Passwort bei Outlook-, Hotmail-, Live- oder MSN-Mail anmelden, daher kann P⁠a⁠u⁠s⁠e⁠l⁠y dieses Postfach noch nicht verbinden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft ya no deja que otras apps inicien sesión en el correo de Outlook, Hotmail, Live o MSN con una contraseña, así que P⁠a⁠u⁠s⁠e⁠l⁠y aún no puede conectar este buzón."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft ne permet plus aux autres apps de se connecter à Outlook, Hotmail, Live ou MSN avec un mot de passe : P⁠a⁠u⁠s⁠e⁠l⁠y ne peut donc pas encore connecter cette boîte mail."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoftは、Outlook、Hotmail、Live、MSNのメールに他のアプリがパスワードでサインインすることを認めなくなったため、P⁠a⁠u⁠s⁠e⁠l⁠yはまだこの受信箱に接続できません。"
+          }
+        }
+      }
+    },
+    "You can import your subscriptions from screenshots or add them by hand instead.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك بدلًا من ذلك استيراد اشتراكاتك من لقطات الشاشة أو إضافتها يدويًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie können Ihre Abos stattdessen aus Screenshots importieren oder von Hand hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En su lugar, puedes importar tus suscripciones desde capturas o añadirlas a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez plutôt importer vos abonnements depuis des captures ou les ajouter à la main."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代わりに、スクリーンショットからサブスクを読み込むか、手動で追加できます。"
+          }
+        }
+      }
+    },
+    "Add one by hand": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف واحدًا يدويًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eines von Hand hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir una a mano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ajouter un à la main"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動で追加する"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

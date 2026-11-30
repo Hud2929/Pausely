@@ -97,7 +97,12 @@ enum DebugLaunchRouter {
             InboxImportView()
                 .onAppear { InboxScanner.shared.loadDemoConnected(state) }
         case .imapPreset(let presetID):
-            IMAPConnectView(preset: IMAPPreset.find(presetID))
+            // `--demo-imap-connect=jane@outlook.com`: "Other email" with that address typed in.
+            if presetID.contains("@") {
+                IMAPConnectView(preset: nil, startAddress: presetID)
+            } else {
+                IMAPConnectView(preset: IMAPPreset.find(presetID))
+            }
         case .auth(let screen):
             switch screen {
             case "verify": EmailConfirmationView(email: "jane@example.com")

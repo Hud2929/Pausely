@@ -31,6 +31,20 @@ struct IMAPConnectView: View {
 
     private enum Field { case address, password, host, port }
 
+    /// The other ways in, offered when this inbox cannot be connected.
+    private enum OtherWay: String, Identifiable {
+        case screenshots, byHand
+        var id: String { rawValue }
+    }
+    @State private var otherWay: OtherWay?
+
+    /// An Outlook, Hotmail, Live or MSN address, or a Microsoft mail server: Microsoft takes no password
+    /// from other apps for them, so none is asked for (`MicrosoftMail`).
+    private var isMicrosoftInbox: Bool {
+        MicrosoftMail.isMicrosoft(address: address)
+            || (needsServer && MicrosoftMail.isMicrosoft(host: customHost))
+    }
+
     /// The preset that applies: the one chosen, or the one matching the address's domain.
     private var effectivePreset: IMAPPreset? {
         preset ?? IMAPPreset.forAddress(address)
@@ -65,7 +79,7 @@ struct IMAPConnectView: View {
     }
 
     private var canConnect: Bool {
-        missing == nil && !connecting
+        missing == nil && !connecting && !isMicrosoftInbox
     }
 
     private var passwordLabel: LocalizedStringKey {
@@ -93,36 +107,40 @@ struct IMAPConnectView: View {
                     header
                     if let preset = effectivePreset { steps(preset) }
                     fields
-                    VStack(alignment: .leading, spacing: 12) {
-                        if let error {
-                            ProblemLine(message: error, identifier: "imapError")
-                        }
-                        Button(action: connect) {
-                            if connecting { Busy(Text("Connecting…")) } else { Text("Connect and search") }
-                        }
-                        .buttonStyle(.ink)
-                        .disabled(!canConnect)
-                        .accessibilityIdentifier("imapConnect")
-                        .accessibilityHint(Text(verbatim: missing ?? ""))
-                        // A switched-off button says what it waits for (the rating of 2026-11-22).
-                        if let missing, !connecting {
-                            Text(verbatim: missing)
-                                .font(.footnote)
-                                .foregroundStyle(Color.inkTextMuted)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityHidden(true)
-                        }
-                        // What Pausely does with the mailbox and the password, each held by `InboxPrivacyTests`.
-                        Group {
-                            if effectivePreset?.takesMainPassword == true {
-                                Text("Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The password is kept in this iPhone's Keychain and goes only to your email provider.")
-                            } else {
-                                Text("Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPhone's Keychain and goes only to your email provider; you can remove it there whenever you like.")
+                    if isMicrosoftInbox {
+                        microsoftNote
+                    } else {
+                        VStack(alignment: .leading, spacing: 12) {
+                            if let error {
+                                ProblemLine(message: error, identifier: "imapError")
                             }
+                            Button(action: connect) {
+                                if connecting { Busy(Text("Connecting…")) } else { Text("Connect and search") }
+                            }
+                            .buttonStyle(.ink)
+                            .disabled(!canConnect)
+                            .accessibilityIdentifier("imapConnect")
+                            .accessibilityHint(Text(verbatim: missing ?? ""))
+                            // A switched-off button says what it waits for (the rating of 2026-11-22).
+                            if let missing, !connecting {
+                                Text(verbatim: missing)
+                                    .font(.footnote)
+                                    .foregroundStyle(Color.inkTextMuted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityHidden(true)
+                            }
+                            // What Pausely does with the mailbox and the password, each held by `InboxPrivacyTests`.
+                            Group {
+                                if effectivePreset?.takesMainPassword == true {
+                                    Text("Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The password is kept in this iPhone's Keychain and goes only to your email provider.")
+                                } else {
+                                    Text("Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPhone's Keychain and goes only to your email provider; you can remove it there whenever you like.")
+                                }
+                            }
+                                .font(.footnote)
+                                .foregroundStyle(Color.inkTextFaint)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
-                            .font(.footnote)
-                            .foregroundStyle(Color.inkTextFaint)
-                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(.horizontal, Layout.margin)
@@ -151,6 +169,12 @@ struct IMAPConnectView: View {
             .onDisappear {
                 connectTask?.cancel()
                 connectTask = nil
+            }
+            .sheet(item: $otherWay) { way in
+                switch way {
+                case .screenshots: ScreenshotImportView()
+                case .byHand: SubscriptionBrowserView()
+                }
             }
             .onAppear {
                 if address.isEmpty, !startAddress.isEmpty { address = startAddress }
@@ -229,10 +253,11 @@ struct IMAPConnectView: View {
                     .autocorrectionDisabled()
                     .focused($focused, equals: .address)
                     .submitLabel(.next)
-                    .onSubmit { focused = .password }
+                    .onSubmit { focused = isMicrosoftInbox ? nil : .password }
                     .accessibilityLabel(Text("Email address"))
                     .accessibilityIdentifier("imapAddress")
             }
+            if !isMicrosoftInbox {
             LabelledField(label: passwordLabel) {
                 HStack(spacing: 10) {
                     InkTextField(placeholder: "", text: $password, isSecure: true, autocapitalization: .never, leftToRight: true)
@@ -254,7 +279,10 @@ struct IMAPConnectView: View {
                     .accessibilityIdentifier("imapPastePassword")
                 }
             }
-            if needsServer {
+            }
+            // Not for an Outlook-family address (nothing to connect), but kept while a server of theirs is
+            // typed for someone's own domain, so the field being typed in stays.
+            if needsServer, !MicrosoftMail.isMicrosoft(address: address) {
                 // Side by side, or one above the other at accessibility text sizes, where "Port" no
                 // longer fits above a box that narrow.
                 let stacked = typeSize.isAccessibilitySize
@@ -287,6 +315,36 @@ struct IMAPConnectView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    /// Said as soon as the address is theirs, before a password is asked for: Microsoft takes none from
+    /// other apps for these inboxes, so typing one could only end in a refusal. No date is promised.
+    private var microsoftNote: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if MicrosoftMail.signInAvailable {
+                Text("Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password. Choose Outlook on the list of inboxes to sign in with Microsoft.")
+                    .font(.body)
+                    .foregroundStyle(Color.inkText)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password, so Pausely can't connect this inbox yet.")
+                    .font(.body)
+                    .foregroundStyle(Color.inkText)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("You can import your subscriptions from screenshots or add them by hand instead.")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.inkTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button { otherWay = .screenshots } label: { Text("Import from screenshots") }
+                    .buttonStyle(.ink(.quiet))
+                    .accessibilityIdentifier("microsoftScreenshotsButton")
+                Button { otherWay = .byHand } label: { Text("Add one by hand") }
+                    .buttonStyle(.ink(.quiet))
+                    .accessibilityIdentifier("microsoftByHandButton")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("microsoftNote")
     }
 
     private func connect() {
