@@ -292,6 +292,8 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-age-gate=underage"], "age-underage"),
             (["--demo-age-gate=locked"], "age-locked"),
             (varied + ["--demo-verdict=Netflix"], "verdict-usage"),
+            // Put off nine weeks ago and renewed twice since: what waiting has cost.
+            (["--demo-verdict=Netflix", "--demo-decide-later"], "verdict-waited"),
             (varied + ["--demo-verdict=Adobe Creative Cloud"], "verdict-undated"),
             (varied + ["--demo-verdict=Hulu"], "verdict-cancelled"),
             (["--fresh-demo-data", "--demo-savings", "--demo-verdict=Pausely Pro"], "verdict-own"),
@@ -326,6 +328,8 @@ final class ScreenTourTests: XCTestCase {
             (large + ["--demo-cancel=Coworking space"], "cancel-large"),
             (["--demo-paywall", "--demo-store-offline"], "paywall-offline"),
             (["--demo-paywall", "--demo-no-trial"], "paywall-notrial"),
+            // Money already kept (the sample cancellations): the value line says so, beside Pro's yearly price.
+            (["--demo-paywall", "--demo-savings"], "paywall-kept"),
             (["--demo-auth=signup", "--demo-form-problem"], "signup-problem"),
             (["--demo-auth=signin", "--demo-form-problem"], "signin-problem"),
             (["--demo-auth=verify", "--demo-form-problem"], "emailcode-problem"),
@@ -339,6 +343,15 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-settings=notifications", "--demo-reminders=on"], "notifications-on"),
             (["--demo-settings=notifications", "--demo-reminders=hidden"], "notifications-hidden"),
             (["--demo-settings=notifications", "--demo-reminders=late"], "notifications-late"),
+            // The monthly check-in: the slip, its row on Home (in the first week of a month) and in Profile.
+            (["--demo-checkin"], "checkin"),
+            (["--demo-tab=0", "--demo-checkin=home"], "home-checkin"),
+            (["--demo-tab=3", "--demo-checkin=home"], "profile-checkin"),
+            // The setup questions after a first sign-up: the goal, and the reminder-lead question when iOS has never
+            // asked for notifications (its caption says the prompt follows) and when reminders are already on.
+            (["--demo-first-run-plan"], "plan-goal"),
+            (["--demo-first-run-plan=lead", "--demo-reminders=ask"], "plan-lead-ask"),
+            (["--demo-first-run-plan=lead", "--demo-reminders=on"], "plan-lead-on"),
             (["--empty-demo-data", "--demo-tab=0", "--demo-loading"], "home-loading"),
             (["--empty-demo-data", "--demo-tab=1", "--demo-loading"], "list-loading"),
             (["--empty-demo-data", "--demo-tab=2", "--demo-loading"], "insights-loading"),
@@ -443,6 +456,12 @@ final class ScreenTourTests: XCTestCase {
         }
         state("verdict-kept", varied + ["--demo-verdict=Apple One"]) { app in self.tap(app, "verdictKeepButton") }
         state("verdict-adddate", varied + ["--demo-verdict=Adobe Creative Cloud"]) { app in self.tap(app, "verdictAddDateButton") }
+        // "Decide later" asks when (Netflix renews in five days), and a time chosen.
+        state("verdict-later", ["--demo-verdict=Netflix", "--demo-reminders=on"]) { app in self.tap(app, "verdictLaterButton") }
+        state("verdict-later-set", ["--demo-verdict=Netflix", "--demo-reminders=on"]) { app in
+            self.tap(app, "verdictLaterButton")
+            self.tap(app, "decideLater_tomorrow")
+        }
         state("cancel-done", ["--demo-cancel"]) { app in self.tap(app, "iCancelledItButton") }
         state("receipt-share", ["--demo-receipt"], still: true) { app in self.tap(app, "receiptShare") }
         state("pauseplan-end", varied + ["--demo-pause-plan", "--demo-plan-active"], still: true) { app in self.tap(app, "endPausePlanButton") }

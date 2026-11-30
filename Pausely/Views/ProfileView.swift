@@ -26,7 +26,7 @@ struct ProfileView: View {
     @State private var eligibleWinBack: StoreKitManager.FreeExtensionOffer?
 
     private enum Sheet: String, Identifiable {
-        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language
+        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language, checkIn
         var id: String { rawValue }
     }
 
@@ -40,6 +40,9 @@ struct ProfileView: View {
                 group(nil) {
                     row("doc.text", L10n.string("Savings Receipt"), id: "savingsReceiptButton") { sheet = .receipt }
                     row("calendar", L10n.string("Your year in subscriptions"), id: "wrappedButton") { sheet = .wrapped }
+                    if CheckInCenter.lastMonth() != nil {
+                        row("doc.text.magnifyingglass", L10n.string("Monthly check-in"), id: "checkInButton") { sheet = .checkIn }
+                    }
                     if FeatureFlags.inboxImportEnabled {
                         let inboxes = scanner.accounts
                         row("envelope",
@@ -134,6 +137,7 @@ struct ProfileView: View {
             case .inbox: InboxImportView()
             case .screenshots: ScreenshotImportView()
             case .language: LanguageSettingsView()
+            case .checkIn: MonthlyCheckInView()
             }
         }
         .sheet(item: $legalPage) { $0.view }

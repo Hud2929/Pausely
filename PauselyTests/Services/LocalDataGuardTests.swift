@@ -18,6 +18,7 @@ final class LocalDataGuardTests: XCTestCase {
         "renewalAlerts": "a reminder switch of this iPhone",
         "trialEndingAlerts": "a reminder switch of this iPhone",
         "savingsMilestoneAlerts": "a reminder switch of this iPhone",
+        "monthlyCheckInAlerts": "a reminder switch of this iPhone",
         "hasCompletedOnboarding": "the first-run screens were seen on this iPhone",
         "hasSeenFirstRunPaywall": "the optional day-zero Pro offer after first run was shown at most once on this iPhone",
         "pendingFirstRunPlan": "first run just finished and should present curation + plan once on arrival",

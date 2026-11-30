@@ -42,6 +42,7 @@ enum DebugLaunchRouter {
         case receipt
         case browser
         case screenshotImport(String)
+        case checkIn
     }
 
     private static func currentDestination() -> Destination? {
@@ -78,6 +79,8 @@ enum DebugLaunchRouter {
         // `ready`, `results` (rows as Apple Subscriptions gives them), `bank` (what the parser reads from a
         // bank's feed) or `nothing` (the page for a screenshot with nothing found).
         if let mode = LaunchFlag.value(of: "--demo-screenshot-import") { return .screenshotImport(mode) }
+        // `--demo-checkin` opens the check-in itself; `=home` only puts in its history (Home's row, Profile's).
+        if LaunchFlag.value(of: "--demo-checkin") == "" { return .checkIn }
         return nil
     }
 
@@ -176,6 +179,8 @@ enum DebugLaunchRouter {
             SubscriptionBrowserView()
         case .screenshotImport(let mode):
             ScreenshotImportView(demoState: mode)
+        case .checkIn:
+            MonthlyCheckInView()
         }
     }
 
@@ -208,6 +213,8 @@ enum DebugLaunchRouter {
             }
         }
         if LaunchFlag.isSet("--demo-waiting") { TallyImporter.keepWaitingForDemo() }
+        if LaunchFlag.isSet("--demo-decide-later") { DemoHistory.seedPutOff() }
+        if LaunchFlag.value(of: "--demo-checkin") != nil { DemoHistory.seedCheckIn() }
         if LaunchFlag.isSet("--demo-notice") {
             Task {
                 try? await Task.sleep(for: .seconds(2))

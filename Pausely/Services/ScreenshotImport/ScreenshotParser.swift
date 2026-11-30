@@ -439,7 +439,7 @@ enum ScreenshotParser {
                 }
                 continue
             }
-            // R17: right under an account's number, its holder and its balance ("Uli Petersen  -1.356,25 €"): never a row.
+            // R17: right under an account's number, its holder and its balance ("Jan Hofer  -1.356,25 €"): never a row.
             if !context.isApple, isAccountNumber(text) {
                 flushCurrent()
                 accountLine = index

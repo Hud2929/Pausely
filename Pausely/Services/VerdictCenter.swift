@@ -18,6 +18,8 @@ final class VerdictCenter: ObservableObject {
     @Published var showingPausePlan = false
     /// Set by a Savings Receipt widget or avoided-charge milestone tap.
     @Published var showingSavingsReceipt = false
+    /// Set by the monthly check-in's notification, its row on Home and `pausely://checkin`.
+    @Published var showingCheckIn = false
     /// The subscription the main screen should open: a tap on a widget, a Spotlight result, a link,
     /// or a reminder with nothing to decide. Held here until the main screen exists to show it, so a
     /// tap that starts the app is not lost.
@@ -55,6 +57,11 @@ final class VerdictCenter: ObservableObject {
         showingSavingsReceipt = true
     }
 
+    func openCheckIn() {
+        guard isSignedIn() else { return }
+        showingCheckIn = true
+    }
+
     func open(subscriptionId: UUID) {
         guard isSignedIn() else { return }
         presented = Request(subscriptionId: subscriptionId)
@@ -65,6 +72,7 @@ final class VerdictCenter: ObservableObject {
         presented = nil
         showingPausePlan = false
         showingSavingsReceipt = false
+        showingCheckIn = false
         subscriptionToShow = nil
     }
 

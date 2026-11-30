@@ -86,6 +86,12 @@ struct OnboardingProfile: Codable, Equatable, Sendable {
         }
     }
 
+    /// The goal the person chose, in setup or in Settings; nil when they never chose one. A profile
+    /// that was never saved has the default goal, which nobody picked.
+    static func chosenGoal(defaults: UserDefaults = .standard) -> Goal? {
+        defaults.data(forKey: storageKey) == nil ? nil : load(defaults: defaults).goal
+    }
+
     /// Clamps any stored value to the real supported lead times (1, 3, or 7 days).
     var validReminderDays: Int {
         [1, 3, 7].contains(reminderDays) ? reminderDays : 3

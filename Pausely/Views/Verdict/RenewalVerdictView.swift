@@ -13,6 +13,7 @@ struct RenewalVerdictView: View {
     @ObservedObject private var screenTime = UsageLog.shared
     @ObservedObject private var difficulty = CancelDifficultyService.shared
     @ObservedObject private var authManager = AuthManager.shared
+    @ObservedObject private var decideLater = DecideLaterLog.shared
 
     @State private var showCancelFlow = false
     @State private var showRetention = false
@@ -21,6 +22,8 @@ struct RenewalVerdictView: View {
     @State private var enteringUsage = false
     @State private var addingDate = false
     @State private var outcome: Outcome?
+    /// "Decide later" tapped with times to offer: they take the answers' place.
+    @State private var laterChoices: [DecideLater.Choice]?
 
     private enum Outcome: Equatable {
         case kept(askAgain: Date?)
@@ -135,10 +138,16 @@ struct RenewalVerdictView: View {
             .padding(.horizontal, Layout.margin)
             .padding(.bottom, 16)
         } actions: {
-            decisionButtons(sub, hasCharge: charge != nil)
-                .padding(.horizontal, Layout.margin)
-                .padding(.top, 12)
-                .padding(.bottom, 8)
+            Group {
+                if let laterChoices, let charge {
+                    DecideLaterPanel(subscription: sub, renewal: charge.date, choices: laterChoices) { dismiss() }
+                } else {
+                    decisionButtons(sub, hasCharge: charge != nil)
+                }
+            }
+            .padding(.horizontal, Layout.margin)
+            .padding(.top, 12)
+            .padding(.bottom, 8)
         }
     }
 
@@ -206,10 +215,15 @@ struct RenewalVerdictView: View {
                          color: up ? .paperDue : .paperInk)
             }
 
-            if let renewed = VerdictFacts.renewedSoFar(for: sub, events: eventLog.events) {
+            let waiting = DecideLater.waitingLine(for: sub, deferrals: decideLater.entries, events: eventLog.events,
+                                                  rates: currencyManager.rates, now: Date())
+            // When every renewal so far came after it was first put off, the line about waiting says it.
+            if let renewed = VerdictFacts.renewedSoFar(for: sub, events: eventLog.events),
+               !DecideLaterPanel.covers(waiting, renewedTotal: renewed.total, currency: sub.currency) {
                 let since = DayText.monthYear(renewed.since, locale: L10n.locale)
                 factLine(L10n.string("Renewals since \(since): \(MoneyFormat.string(renewed.total, sub.currency, locale: L10n.locale))"))
             }
+            if let waiting { factLine(DecideLaterPanel.text(waiting)) }
 
             if let usage = usageText(sub) { factLine(usage) }
 
@@ -321,7 +335,14 @@ struct RenewalVerdictView: View {
             .buttonStyle(.ink(.quiet))
             .accessibilityIdentifier("verdictCancelButton")
 
-            Button { dismiss() } label: {
+            Button {
+                // Times to be asked again, when one can be kept; otherwise it closes, as it always did.
+                let choices = DecideLaterPanel.choices(for: sub, renewal: RenewalDecisions.upcomingCharge(for: sub, now: Date()),
+                                                       kept: RenewalDecisions.keptKeys(in: eventLog.events))
+                if choices.isEmpty { dismiss() } else {
+                    withAnimation(Motion.unlessReduced(Motion.arrive)) { laterChoices = choices }
+                }
+            } label: {
                 Text("Decide later")
                     .font(.subheadline)
                     .foregroundStyle(Color.inkTextMuted)
@@ -329,6 +350,7 @@ struct RenewalVerdictView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("verdictLaterButton")
         }
     }
 

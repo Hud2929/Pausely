@@ -68,7 +68,11 @@ user; nothing reaches the server). `--reset-state` (UI tests) starts signed out 
 `--demo-currency=IDR` for nine-digit totals). States with no screen of their own: `--demo-splash`,
 `--demo-loading`, `--demo-load-failed`, `--demo-reminders=ask|denied|on|hidden|late`, `--demo-form-problem`,
 `--demo-reset-code`, `--demo-store-offline`, `--demo-no-trial`, `--demo-pro[=trial|ending|problem]`, `--demo-account[=named]`,
-`--demo-dates`, `--demo-waiting`, `--demo-guess=N`. `PauselyUITests/ScreenTourTests` captures every screen
+`--demo-dates`, `--demo-waiting`, `--demo-guess=N`, `--demo-first-run-plan[=lead]` (the three setup questions over
+Home; `--demo-permission-answer=deny` makes the stand-in notification prompt refuse), `--demo-decide-later`,
+`--demo-checkin[=home]` (the monthly check-in, or Home with its row),
+`--demo-screenshot-import=<ready|results|bank|bank-others|others-only|bank-editing|bank-edited|nothing|reading|unreadable>`.
+`PauselyUITests/ScreenTourTests` captures every screen
 and state when `TEST_RUNNER_PAUSELY_TOUR_DIR` is set (`TEST_RUNNER_PAUSELY_TOUR_VARIANT=ar|de|es|fr|ja|big|xxxl`,
 `TEST_RUNNER_PAUSELY_TOUR_AUDIT=1` for Apple's accessibility audit, `TEST_RUNNER_PAUSELY_TOUR_ONLY=a,b` for a few,
 `TEST_RUNNER_PAUSELY_TOUR_ORIENTATION=landscape` for an iPad on its side). For Bold Text, switch the simulator's own

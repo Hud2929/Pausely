@@ -45,6 +45,8 @@ final class ReminderScheduler {
         let pending = await center.pendingNotificationRequests()
         let ours = pending.map(\.identifier).filter(Self.isPauselyReminder)
         center.removePendingNotificationRequests(withIdentifiers: ours)
+        // A keep, a cancel or a removal since clears what was put off before it.
+        DecideLaterLog.shared.prune(events: LifecycleEventLog.shared.events)
 
         let settings = await center.notificationSettings()
         let allowed: Set<UNAuthorizationStatus> = [.authorized, .provisional, .ephemeral]
@@ -54,25 +56,46 @@ final class ReminderScheduler {
         let kept = RenewalDecisions.keptKeys(in: LifecycleEventLog.shared.events)
         let pausePlan = PaymentManager.shared.isUnlocked(.pausePlan) ? PausePlanStore.shared.activePlan : nil
         let avoided = Self.upcomingAvoidedCharges(subscriptions: subscriptions, now: now)
+        let goal = OnboardingProfile.chosenGoal()
+        let asks = DecideLater.asks(DecideLaterLog.shared.entries, events: LifecycleEventLog.shared.events, now: now)
         for reminder in ReminderPlanner.plan(for: subscriptions, now: now, preferences: Self.preferences, kept: kept,
-                                             pausePlan: pausePlan, avoidedCharges: avoided) {
+                                             pausePlan: pausePlan, avoidedCharges: avoided, asks: asks) {
             guard let sub = byId[reminder.subscriptionId] else { continue }
             await add(UNNotificationRequest(
                 identifier: reminder.identifier,
-                content: Self.content(for: reminder, subscription: sub),
+                content: Self.content(for: reminder, subscription: sub, goal: goal),
                 trigger: UNCalendarNotificationTrigger(dateMatching: Self.triggerDate(for: reminder.fireDate), repeats: false)
             ))
         }
         // Reminders are planned a couple of renewals ahead. If the app isn't opened in all that time,
         // the last thing it sends says so, instead of going quiet.
         if let refill = ReminderPlanner.refillDate(for: subscriptions, now: now, preferences: Self.preferences, kept: kept,
-                                                   pausePlan: pausePlan, avoidedCharges: avoided) {
+                                                   pausePlan: pausePlan, avoidedCharges: avoided, asks: asks) {
             await add(UNNotificationRequest(
                 identifier: ReminderPlanner.refillIdentifier,
                 content: Self.refillContent(),
                 trigger: UNCalendarNotificationTrigger(dateMatching: Self.triggerDate(for: refill), repeats: false)
             ))
         }
+        // The monthly check-in on the 1st, written from what is known now; planned again every time
+        // reminders are, so it says what the month really held as it goes.
+        if UserDefaults.standard.object(forKey: Self.monthlyCheckInKey) as? Bool ?? true,
+           let notice = CheckInCenter.notice(now: now) {
+            await add(UNNotificationRequest(
+                identifier: CheckInCenter.notificationIdentifier,
+                content: Self.checkInContent(notice.report),
+                trigger: UNCalendarNotificationTrigger(dateMatching: Self.triggerDate(for: notice.fireAt), repeats: false)
+            ))
+        }
+    }
+
+    static func checkInContent(_ report: MonthlyCheckIn.Report) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = CheckInWords.noticeTitle(report)
+        content.body = CheckInWords.noticeBody(report)
+        content.sound = .default
+        content.userInfo = ["type": "monthly_checkin"]
+        return content
     }
 
     /// A reminder iOS refuses is one the person won't get: it leaves a trace in the log.
@@ -106,6 +129,7 @@ final class ReminderScheduler {
     static let renewalRemindersKey = "renewalAlerts"
     static let trialRemindersKey = "trialEndingAlerts"
     static let savingsMilestonesKey = "savingsMilestoneAlerts"
+    static let monthlyCheckInKey = "monthlyCheckInAlerts"
 
     static var preferences: ReminderPlanner.Preferences {
         let defaults = UserDefaults.standard
@@ -140,20 +164,25 @@ final class ReminderScheduler {
         identifier.hasPrefix(ReminderPlanner.identifierPrefix) || legacyPrefixes.contains { identifier.hasPrefix($0) }
     }
 
-    static func content(for reminder: ReminderPlanner.Reminder, subscription sub: Subscription) -> UNMutableNotificationContent {
+    /// A reminder's words. A renewal reminder ends with the question the person's own goal asks
+    /// (`ReminderWording`); nil goal is the wording for someone who never chose one.
+    static func content(for reminder: ReminderPlanner.Reminder, subscription sub: Subscription,
+                        goal: OnboardingProfile.Goal? = nil) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         let amount = sub.displayAmount
         let day = DayText.date(reminder.eventDate, locale: L10n.locale, now: reminder.fireDate)
+        let closing = ReminderWording.closing(goal: goal, frequency: sub.billingFrequency,
+                                              rotates: PausePlanSchedule.isEligible(sub))
         switch reminder.kind {
         case .renewalHeadsUp:
             content.title = L10n.string("\(sub.name) renews \(L10n.relativeDay(reminder.daysBefore))")
-            content.body = L10n.string("\(amount) on \(day). Keep it or cancel it?")
+            content.body = ReminderWording.renewalBody(.renewalHeadsUp, amount: amount, day: day, closing: closing) ?? ""
         case .renewalTomorrow:
             content.title = L10n.string("\(sub.name) charges tomorrow")
-            content.body = L10n.string("\(amount) tomorrow. Cancel today if you don't want it to renew.")
+            content.body = ReminderWording.renewalBody(.renewalTomorrow, amount: amount, day: day, closing: closing) ?? ""
         case .renewalToday:
             content.title = L10n.string("\(sub.name) renews today")
-            content.body = L10n.string("\(amount) is due today.")
+            content.body = ReminderWording.renewalBody(.renewalToday, amount: amount, day: day, closing: closing) ?? ""
         case .trialHeadsUp:
             content.title = L10n.string("\(sub.name) trial ends in 2 days")
             content.body = L10n.string("Cancel by tomorrow so you aren't charged \(amount). Keep it or cancel it?")
@@ -175,6 +204,11 @@ final class ReminderScheduler {
         case .planStart:
             content.title = L10n.string("Pause Plan: \(sub.name) is on")
             content.body = L10n.string("Its month starts today. Start it again whenever you're ready to watch.")
+        case .decideLater:
+            content.title = L10n.string("Keep \(sub.name)?")
+            content.body = sub.status == .trial
+                ? L10n.string("You asked to decide on \(sub.name) today. Its free trial ends \(day), then it costs \(amount).")
+                : L10n.string("You asked to decide on \(sub.name) today. It renews \(day): \(amount).")
         case .savingsAvoided:
             let keptAmount = reminder.amountText ?? amount
             content.title = L10n.string("You just kept \(keptAmount)")
@@ -208,6 +242,7 @@ extension ReminderPlanner.Kind {
         case .planCancel: return "pause_plan_cancel"
         case .planStart: return "pause_plan_start"
         case .savingsAvoided: return "savings_avoided"
+        case .decideLater: return "decide_later"
         }
     }
 }

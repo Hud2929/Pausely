@@ -16,6 +16,8 @@ sim="${PAUSELY_SIM:-$(xcrun simctl list devices available | grep -m1 -oE 'iPhone
 [ -n "$sim" ] || { echo "no iPhone simulator found: set PAUSELY_SIM"; exit 2; }
 build="${PAUSELY_BUILD_DIR:-/tmp/PauselyBuild}"
 mkdir -p "$build"
+# The checks read the string list of the build this proof makes, not of another build on this Mac.
+export PAUSELY_DERIVED="${PAUSELY_DERIVED:-$build}"
 
 said() {  # the line of a log that says how it went; a function rig's checks are counted
   local checks; checks=$(grep -acE '^ +pass  ' "$1")

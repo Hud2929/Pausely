@@ -85,6 +85,7 @@ class SubscriptionStore: ObservableObject {
         if demoLists.contains(where: LaunchFlag.isSet) {
             LifecycleEventLog.shared.removeAll()
             UsageLog.shared.forgetAll()
+            DemoHistory.startFresh()
         }
         if LaunchFlag.isSet("--varied-demo-data") {
             // One of everything a list can hold, with its history (see `DemoSubscriptions.varied`).
