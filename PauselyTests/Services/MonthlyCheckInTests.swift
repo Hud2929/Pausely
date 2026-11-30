@@ -209,6 +209,23 @@ final class MonthlyCheckInTests: XCTestCase {
         XCTAssertEqual(CheckInWords.noticeBody(report), "See what renews in \(CheckInWords.month(report.nextMonth)).")
     }
 
+    /// A check-in's months are the billing calendar's: Gregorian, in the reader's language, whatever
+    /// calendar the iPhone shows (a Saudi iPhone shows the Hijri one).
+    func testMonthsAreNamedInTheBillingCalendar() {
+        let november = Calendar.billing.date(from: DateComponents(year: 2026, month: 11, day: 1, hour: 12))!
+        XCTAssertEqual(CheckInWords.month(november, locale: Locale(identifier: "en_US")), "November")
+        XCTAssertEqual(CheckInWords.month(november, locale: Locale(identifier: "de_DE")), "November")
+        let saudi = Locale(identifier: "ar_SA@calendar=islamic-umalqura")
+        XCTAssertEqual(CheckInWords.month(november, locale: saudi),
+                       november.formatted(Date.FormatStyle(locale: Locale(identifier: "ar"), calendar: Calendar(identifier: .gregorian),
+                                                           timeZone: Calendar.billing.timeZone).month(.wide)))
+        // What a Saudi iPhone's own calendar calls the month 1 November falls in.
+        let hijri = november.formatted(Date.FormatStyle(locale: saudi, calendar: Calendar(identifier: .islamicUmmAlQura),
+                                                        timeZone: Calendar.billing.timeZone).month(.wide))
+        XCTAssertNotEqual(CheckInWords.month(november, locale: saudi), hijri, "not the Hijri month")
+        XCTAssertEqual(CheckInWords.monthYear(november, locale: Locale(identifier: "en_US")), "Nov 2026")
+    }
+
     // MARK: - When it is asked for
 
     func testTheNoticeIsOnTheFirstAtHalfPastNine() {

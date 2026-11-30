@@ -4,9 +4,20 @@ import Foundation
 /// from `MonthlyCheckIn.Report`, formatted by `MoneyFormat`; nothing is said that the report does not hold.
 enum CheckInWords {
 
-    /// "November", in the app's language.
+    /// "November", in the app's language. A check-in's months are billing months, Gregorian whatever
+    /// calendar the iPhone shows: an iPhone set to the Hijri calendar named 1 to 30 November after the
+    /// Hijri month 1 November falls in, which holds half of it.
     static func month(_ date: Date, locale: Locale = L10n.locale) -> String {
-        date.formatted(.dateTime.month(.wide).locale(locale))
+        date.formatted(billingMonths(locale).month(.wide))
+    }
+
+    /// "Nov 2026", in billing months as above.
+    static func monthYear(_ date: Date, locale: Locale = L10n.locale) -> String {
+        date.formatted(billingMonths(locale).month(.abbreviated).year())
+    }
+
+    private static func billingMonths(_ locale: Locale) -> Date.FormatStyle {
+        Date.FormatStyle(locale: locale, calendar: .billing, timeZone: Calendar.billing.timeZone)
     }
 
     static func money(_ total: MonthlyCheckIn.Total) -> String {
@@ -102,7 +113,7 @@ enum CheckInWords {
 
     /// "14 decisions since Mar 2026: kept 9, cancelled 5"
     static func running(_ running: MonthlyCheckIn.Running) -> String {
-        let since = DayText.monthYear(running.since, locale: L10n.locale)
+        let since = monthYear(running.since)
         return running.decisions == 1
             ? L10n.string("1 decision since \(since): kept \(running.kept), cancelled \(running.cancelled)")
             : L10n.string("\(running.decisions) decisions since \(since): kept \(running.kept), cancelled \(running.cancelled)")
