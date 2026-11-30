@@ -54805,6 +54805,40 @@
           }
         }
       }
+    },
+    "Enter your email address, then sign in with Microsoft.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل عنوان بريدك الإلكتروني، ثم سجّل الدخول عبر Microsoft."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie Ihre E-Mail-Adresse ein und melden Sie sich dann mit Microsoft an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe tu dirección de correo y luego inicia sesión con Microsoft."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez votre adresse e-mail, puis connectez-vous avec Microsoft."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールアドレスを入力してから、Microsoftでサインインしてください。"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

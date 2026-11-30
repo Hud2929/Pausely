@@ -185,6 +185,9 @@ struct IMAPConnectView: View {
             Group {
                 if let preset = effectivePreset, preset.takesMainPassword {
                     Text("Sign in with your \(preset.name) password, or an app password if you use two-factor sign-in.")
+                } else if isMicrosoftInbox {
+                    // Switched to Microsoft's sign-in: no app password and no server are asked for.
+                    Text("Enter your email address, then sign in with Microsoft.")
                 } else if effectivePreset == nil {
                     Text("Enter your email address, an app password and your provider's IMAP server.")
                 } else {
@@ -354,8 +357,11 @@ struct IMAPConnectView: View {
             connecting = false
             if scanner.accounts.contains(where: { !before.contains($0.id) }) {
                 dismiss()
-            } else {
-                microsoftProblem = scanner.error
+            } else if let problem = scanner.error {
+                // Said here, where the person is, and only here: the list underneath doesn't repeat it.
+                microsoftProblem = problem
+                scanner.error = nil
+                Task { try? await Task.sleep(for: .milliseconds(600)); AccessibilityNotification.Announcement(problem).post() }
             }
         }
     }

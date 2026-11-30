@@ -93,6 +93,9 @@ final class EmailImportReleaseTests: XCTestCase {
         type(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "example.org".count) + "Hotmail.co.uk",
              into: address, until: "Jane.Doe@Hotmail.co.uk")
         XCTAssertTrue(note.waitForExistence(timeout: 5), "a Hotmail address is led to Microsoft as it is typed")
+        XCTAssertTrue(app.staticTexts["Enter your email address, then sign in with Microsoft."].exists, "the page's own line changes with it")
+        XCTAssertFalse(app.staticTexts["Enter your email address, an app password and your provider's IMAP server."].exists,
+                       "no app password or server is asked for")
         XCTAssertFalse(password.exists, "no password is asked for")
         XCTAssertFalse(app.buttons["imapConnect"].exists)
         XCTAssertFalse(app.textFields["imapHost"].exists)
@@ -119,6 +122,7 @@ final class EmailImportReleaseTests: XCTestCase {
         XCTAssertTrue(app.buttons["Cancel"].tap(until: !address.exists, within: 8))
         XCTAssertTrue(other.waitForExistence(timeout: 5), "the inboxes to choose from, as before")
         XCTAssertFalse(app.staticTexts["Your inboxes"].exists, "no inbox connected")
+        XCTAssertFalse(element(app, "inboxProblem").exists, "said once, where the person was: not again on the list")
     }
 
     /// Outlook from the list: a sign-in closed on Microsoft's page is a quiet stop; one left without
@@ -140,6 +144,11 @@ final class EmailImportReleaseTests: XCTestCase {
         let refused = element(app, "inboxProblem")
         XCTAssertTrue(outlook.tap(until: refused.exists, within: 8), "left without access: said")
         XCTAssertEqual(refused.label, "Microsoft didn't give Pausely access to this mailbox, so nothing was connected. A work or school account may need its organization's approval first: its IT administrator can give it. Until then, you can import from screenshots or add subscriptions by hand.")
+        // On screen on the way back, above the inboxes, without scrolling (it was two screens below, 2026-11-30).
+        let screen = app.windows.firstMatch.frame
+        let inView = expectation(for: NSPredicate { _, _ in screen.contains(refused.frame) }, evaluatedWith: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [inView], timeout: 5), .completed, "on screen: \(refused.frame) in \(screen)")
+        XCTAssertLessThan(refused.frame.minY, outlook.frame.minY, "above the inboxes")
         XCTAssertTrue(app.buttons["notApprovedScreenshotsButton"].exists)
         XCTAssertTrue(app.buttons["notApprovedByHandButton"].exists)
         XCTAssertFalse(app.staticTexts["Your inboxes"].exists, "no inbox connected")

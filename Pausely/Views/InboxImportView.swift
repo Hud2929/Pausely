@@ -104,7 +104,7 @@ struct InboxImportView: View {
                 guard let target else { return }
                 // An opened "why" moves only as far as it must to be seen: aligned to the bottom, a row that fitted
                 // jumped 203 points under the finger (the rating of 2026-11-23).
-                let top = target == "top" || target.hasPrefix("row-")
+                let top = target == "top" || target.hasPrefix("row-") || target == "signInProblem"
                 withAnimation(Motion.unlessReduced(Motion.arrive)) { page.scrollTo(target, anchor: top ? .top : nil) }
                 scrollTarget = nil
             }
@@ -167,6 +167,11 @@ struct InboxImportView: View {
             outcome = nil
             Task { await scanner.scanAll() }
         }
+        // A sign-in started from the list comes back to it: what went wrong is scrolled to and read out.
+        .onChange(of: scanner.error) { _, error in
+            guard let error, !scanner.hasAccounts, imapRequest == nil else { return }
+            scrollTarget = "signInProblem"; Task { try? await Task.sleep(for: .milliseconds(600)); AccessibilityNotification.Announcement(error).post() }
+        }
         .onChange(of: scanner.isScanning) { _, scanning in
             if scanning { didPreselect = false; selected = []; expanded = []; hidden = nil; listingBefore = nil; disconnected = nil }
             // A search that couldn't reach an inbox is said aloud as well as shown (VoiceOver users heard nothing).
@@ -201,9 +206,6 @@ struct InboxImportView: View {
                 InboxPrivacyNote().padding(.top, 24)
                 providerButtons.padding(.top, 16)
             }
-
-            // Microsoft's "no access" comes with the other ways in (`InboxSignInProblem`).
-            if let error = scanner.error { InboxSignInProblem(message: error).padding(.top, 12) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -213,7 +215,11 @@ struct InboxImportView: View {
     /// is for money decided or proven, and a promise is neither.
     /// Which inbox: the same list here and in "Add an inbox".
     private var providerButtons: some View {
-        InboxProviderList(onChoose: { showingProviders = false }, onAppPassword: openIMAP)
+        VStack(alignment: .leading, spacing: 16) {
+            // Above the inboxes, where a sign-in started from them comes back: it was two screens below (2026-11-30).
+            if let error = scanner.error { InboxSignInProblem(message: error).id("signInProblem") }
+            InboxProviderList(onChoose: { showingProviders = false }, onAppPassword: openIMAP)
+        }
     }
 
     private func openIMAP(_ preset: IMAPPreset?) {
