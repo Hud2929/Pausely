@@ -168,6 +168,9 @@ extension ScreenshotParser {
         "einnahmen", "compte", "comptes", "solde", "épargne", "livret", "prêt", "dépenses", "revenus", "cuenta", "cuentas",
         "saldo", "ahorro", "préstamo", "gastos", "ingresos", "fondos", "pensiones", "残高", "口座", "収入", "支出", "収支", "食費",
         "住宅", "日用品", "ポイント", "رصيد", "حساب", "دخل", "مصروفات",
+        // R20: a credit product or a loan, its limit or its balance ("Línea de crédito", "Personal Finance"): never a payee.
+        "finance", "financing", "loan", "loans", "credit", "line", "overdraft", "mortgage", "darlehen", "kredit", "dispo",
+        "dispokredit", "prêt", "crédit", "découvert", "préstamo", "crédito", "línea", "hipoteca", "ローン", "融資", "قرض", "تمويل",
         // R19: a budget's line for bills ("Bills  -$1,385"): the kind of a list, never a payee.
         "bills", "bill", "utilities", "rechnungen", "factures", "facturas",
         // R17: a spending category, as a budget or a month's breakdown names its total ("Achats & shopping", "Food / Drink").
@@ -239,6 +242,8 @@ extension ScreenshotParser {
         }
         let range = NSRange(location: 0, length: (trimmed as NSString).length)
         if !payments, personByTitle?.firstMatch(in: trimmed, range: range) != nil { return false }
+        // R20 (a): what a row says about itself ("Last paid on 01 Jan", "Scheduled payment") is its detail, never its name.
+        if isRowDetail(trimmed) { return false }
         // R19 (c): a phrase that says how often or how much ("Par mois", "Planned Spend", "Overspent", "Monatlich"), and a
         // caption broken across lines, its name ending in an article or a preposition ("Évolution depuis le").
         if words.allSatisfy({ howOftenOrMuch.contains($0) || notNames.contains($0) || isMonthName($0) }) { return false }
@@ -350,7 +355,7 @@ extension ScreenshotParser {
     /// A span of days ("（8月1日～8月31日）", "2-8 Mar 2026", "Nov 1 – Nov 30"): the period a summary covers, never a day over
     /// rows.
     private static let dateRange = try? NSRegularExpression(pattern:
-        #"\d\s*日?\s*[～〜~]\s*\d|\d{1,2}\s*[-–—]\s*\d{1,2}\s+\p{L}{3,}|\p{L}{3,}\.?\s+\d{1,2}\s*[-–—]\s*(?:\p{L}{3,}\.?\s+)?\d{1,2}(?![\d/.]|,\d)|"#
+        #"\d\s*日?\s*[～〜~]\s*\d|\d{1,2}\s*[-–—]\s*\d{1,2}\s+\p{L}{3,}|\d{1,2}[./]\d{1,2}\.?\s*[-–—]\s*\d{1,2}[./]\d{1,2}|\p{L}{3,}\.?\s+\d{1,2}\s*[-–—]\s*(?:\p{L}{3,}\.?\s+)?\d{1,2}(?![\d/.]|,\d)|"#
         + #"\d{1,2}\s+\p{L}{3,}\.?\s*[-–—]\s*\d{1,2}\s+\p{L}{3,}"#)
 
     static func isDateRange(_ text: String) -> Bool {

@@ -57,6 +57,14 @@ extension ScreenshotParser {
                     && name.text.count >= 3 && name.text.lowercased().filter(\.isLetter) == text.lowercased().filter(\.isLetter)
                     && text.filter(\.isLetter).count >= 3
             }) { return false }
+            // R20: or the start of it, drawn smaller just left of it ("Corner" in the logo beside "Corner Gym Plus").
+            if observations.contains(where: { name in
+                mark.boundingBox.height <= name.boundingBox.height * 0.8 && mark.boundingBox.maxX <= name.boundingBox.minX
+                    && name.boundingBox.minX - mark.boundingBox.maxX < 0.08
+                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < name.boundingBox.height && name != mark
+                    && text.filter(\.isLetter).count >= 4
+                    && name.text.lowercased().filter(\.isLetter).hasPrefix(text.lowercased().filter(\.isLetter))
+            }) { return false }
             // R16: an icon Vision read as a character or two ("41" for a knife and fork), drawn taller than the name just right
             // of it, wherever the row starts.
             if text.count <= 2, observations.contains(where: { name in
@@ -65,6 +73,12 @@ extension ScreenshotParser {
                     && name.boundingBox.minX - mark.boundingBox.maxX >= 0.02 && name.boundingBox.minX - mark.boundingBox.maxX < 0.12
                     && mark.boundingBox.height >= name.boundingBox.height * 1.3
                     && name != mark && name.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: name.text).isEmpty
+            }) { return false }
+            // R20: a single letter just left of a name it begins ("a" beside "Amazon"), wherever the row starts: the logo's.
+            if text.count == 1, let initial = text.lowercased().first, initial.isLetter, observations.contains(where: { name in
+                name.boundingBox.minX - mark.boundingBox.maxX >= 0.02 && name.boundingBox.minX - mark.boundingBox.maxX < 0.12
+                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < max(mark.boundingBox.height, name.boundingBox.height) / 2
+                    && name != mark && name.text.count >= 3 && name.text.lowercased().first == initial
             }) { return false }
             // One or two characters, or three with a "+" or "&" ("M&S"): "All" before "Money in" is a word, never a mark.
             let short = text.count <= 2 || text.count == 3 && text.contains(where: { "+&".contains($0) })
@@ -237,10 +251,12 @@ extension ScreenshotParser {
         guard (2...3).contains(line.parts.count) else { return nil }
         let parts = line.parts.sorted { $0.boundingBox.minX < $1.boundingBox.minX }
         guard let first = parts.first, let last = parts.last else { return nil }
+        // Words only: a chevron read as "•" or "›" beside "See all" is part of the link (R20).
         func isLink(_ part: TextObservation) -> Bool {
-            part.text.count <= 16 && part.text.split(separator: " ").count <= 2 && !part.text.contains(where: \.isNumber)
+            part.text.count <= 16 && part.text.split(separator: " ").filter { $0.contains(where: \.isLetter) }.count <= 2
+                && !part.text.contains(where: \.isNumber)
         }
-        if listHeading(first.text) == .list, parts[1].boundingBox.minX - first.boundingBox.maxX >= 0.2, parts.dropFirst().allSatisfy(isLink) {
+        if listHeading(first.text) == .list, parts[1].boundingBox.minX - first.boundingBox.maxX >= 0.15, parts.dropFirst().allSatisfy(isLink) {
             return .list
         }
         // G11b: right to left, the heading at the right and its link well to its left ("عرض الكل    العمليات").

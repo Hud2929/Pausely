@@ -12,7 +12,8 @@ enum ScreenshotImportDemo {
         let inFourteen = cal.date(byAdding: .day, value: 14, to: now)
         let inFive = cal.date(byAdding: .day, value: 5, to: now)
         let inNine = cal.date(byAdding: .day, value: 9, to: now)
-        return [
+        // Services the catalog knows, as the parser marks them (R20): they start ticked.
+        let rows: [ScreenshotParser.DetectedItem] = [
             ScreenshotParser.DetectedItem(id: "paramount+", name: "Paramount+", category: "Entertainment",
                                           amount: Decimal(string: "12.99"), currency: currency,
                                           frequency: .monthly, renewalDate: inFourteen, trialEndsAt: nil, isCancelled: false,
@@ -30,6 +31,43 @@ enum ScreenshotImportDemo {
                                           frequency: .monthly, renewalDate: nil, trialEndsAt: nil, isCancelled: true,
                                           paymentMethod: "Apple"),
         ]
+        return rows.map { row in
+            var known = row
+            known.knownService = true
+            return known
+        }
+    }
+
+    /// What the parser reads from a bank's list of recurring payments (`recurring`): two services the catalog knows,
+    /// ticked; a gym and a cloud drive it does not, listed unticked for the person to choose; and a water bill.
+    static func recurring(currency: String, rates: CurrencyRates, now: Date = Date()) -> [ScreenshotParser.DetectedItem] {
+        let cal = Calendar.billing
+        let day = DateFormatter()
+        day.locale = Locale(identifier: "en_US_POSIX")
+        day.calendar = cal
+        day.timeZone = cal.timeZone
+        day.dateFormat = "d MMM"
+        func next(_ count: Int) -> String { day.string(from: cal.date(byAdding: .day, value: count, to: now) ?? now) }
+        func dollars(_ amount: String) -> String {
+            "-" + MoneyFormat.string(Decimal(string: amount) ?? 0, "USD", locale: Locale(identifier: "en_US"))
+        }
+        let rows: [(name: String, amount: String, detail: String)] = [
+            ("Netflix", "15.49", "Monthly · next \(next(4))"),
+            ("Spotify", "11.99", "Monthly · next \(next(9))"),
+            ("Lumen Fitness", "39.00", "Monthly · next \(next(15))"),
+            ("Brightline Cloud", "2.99", "Monthly · next \(next(20))"),
+            ("Northside Water", "48.20", "Monthly · next \(next(24))"),
+        ]
+        var y: CGFloat = 0.9
+        var out: [ScreenshotParser.TextObservation] = [.init(text: "Recurring payments", boundingBox: CGRect(x: 0.05, y: y, width: 0.5, height: 0.02))]
+        y -= 0.07
+        for row in rows {
+            out.append(.init(text: row.name, boundingBox: CGRect(x: 0.05, y: y, width: 0.45, height: 0.016)))
+            out.append(.init(text: dollars(row.amount), boundingBox: CGRect(x: 0.75, y: y, width: 0.2, height: 0.016)))
+            out.append(.init(text: row.detail, boundingBox: CGRect(x: 0.05, y: y - 0.024, width: 0.45, height: 0.013)))
+            y -= 0.07
+        }
+        return ScreenshotParser.parse(pages: [out], defaultCurrency: currency, now: now, rates: rates)
     }
 
     /// What the parser reads from a US bank's feed (`bank`): the balance, dates over groups of rows, two known

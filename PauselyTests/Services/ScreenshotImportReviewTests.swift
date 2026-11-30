@@ -21,12 +21,15 @@ final class ScreenshotImportReviewTests: XCTestCase {
 
     private typealias Item = ScreenshotParser.DetectedItem
 
+    /// A row as the parser hands it over; `known` is a service the catalog knows (all the names here are, but the gym's).
     private func row(_ name: String, _ amount: String, currency: String = "USD", frequency: BillingFrequency = .monthly,
                      doubt: ScreenshotParser.Doubt? = nil, periodAssumed: Bool = false, currencyAssumed: Bool = false,
-                     seenOn: [Date] = [], renewal: Date? = nil) -> Item {
-        Item(id: name.lowercased(), name: name, category: "Other", amount: Decimal(string: amount), currency: currency,
-             frequency: frequency, renewalDate: renewal ?? seenOn.max(), trialEndsAt: nil, isCancelled: false, doubt: doubt,
-             periodAssumed: periodAssumed, currencyAssumed: currencyAssumed, seenOn: seenOn)
+                     seenOn: [Date] = [], renewal: Date? = nil, known: Bool = true) -> Item {
+        var item = Item(id: name.lowercased(), name: name, category: "Other", amount: Decimal(string: amount), currency: currency,
+                        frequency: frequency, renewalDate: renewal ?? seenOn.max(), trialEndsAt: nil, isCancelled: false, doubt: doubt,
+                        periodAssumed: periodAssumed, currencyAssumed: currencyAssumed, seenOn: seenOn)
+        item.knownService = known
+        return item
     }
 
     /// A day this many days from today, at noon.
@@ -59,6 +62,25 @@ final class ScreenshotImportReviewTests: XCTestCase {
         XCTAssertEqual(ScreenshotImportSupport.reviewTitle(likelyCount: 3), "Found 3 subscriptions")
         XCTAssertEqual(ScreenshotImportSupport.reviewTitle(likelyCount: 1), "Found 1 subscription")
         XCTAssertEqual(ScreenshotImportSupport.reviewTitle(likelyCount: 0), "No active subscriptions found")
+        // R20: some of them left for the person to choose: the title says how many were read and asks.
+        XCTAssertEqual(ScreenshotImportSupport.reviewTitle(likelyCount: 3, tickedCount: 3), "Found 3 subscriptions")
+        XCTAssertEqual(ScreenshotImportSupport.reviewTitle(likelyCount: 4, tickedCount: 2), "Found 4. Select the ones that are yours.")
+        XCTAssertEqual(ScreenshotImportSupport.reviewTitle(likelyCount: 1, tickedCount: 0), "Found 1. Select it if it is yours.")
+    }
+
+    /// R20: a row starts ticked only when the catalog knows its name and it has a price. A name it does not know stays on
+    /// the first slip, unticked, even on a list of recurring payments.
+    func testOnlyAServiceTheCatalogKnowsStartsTicked() {
+        let gym = row("Lumen Fitness", "39.00", known: false)
+        XCTAssertTrue(ScreenshotImportSupport.isLikely(gym), "on the first slip")
+        XCTAssertFalse(ScreenshotImportSupport.readyToTick(gym))
+        XCTAssertFalse(ScreenshotImportSupport.startsTicked(gym, existing: nil, keptForLater: false))
+        XCTAssertTrue(ScreenshotImportSupport.startsTicked(row("Netflix", "15.49"), existing: nil, keptForLater: false))
+        let items = ScreenshotImportDemo.recurring(currency: "USD", rates: .fallback)
+        XCTAssertEqual(Set(items.filter(ScreenshotImportSupport.readyToTick).map(\.name)), ["Netflix", "Spotify"], "\(items.map(\.name))")
+        XCTAssertEqual(Set(items.filter { ScreenshotImportSupport.isLikely($0) && !ScreenshotImportSupport.readyToTick($0) }.map(\.name)),
+                       ["Lumen Fitness", "Brightline Cloud"], "\(items.map(\.name))")
+        XCTAssertEqual(items.first { $0.name == "Northside Water" }?.doubt, .aBill)
     }
 
     // MARK: - S2 The evidence
@@ -169,7 +191,9 @@ final class ScreenshotImportReviewTests: XCTestCase {
         XCTAssertEqual(items.first { $0.name == "Hydro One" }?.doubt, .aBill)
         let charges: Set<Decimal> = Set(["15.49", "5.25", "11.99", "48.20", "40.00", "96.20", "32.17"].compactMap { Decimal(string: $0) })
         XCTAssertTrue(items.allSatisfy { $0.amount.map(charges.contains) == true }, "no balance, no salary: \(items.map(\.amount))")
-        XCTAssertEqual(items.filter { ScreenshotImportSupport.startsTicked($0, existing: nil, keptForLater: false) }.count, 3)
+        // R20: the gym's name is not in the catalog: it is on the first slip, left for the person to tick.
+        XCTAssertEqual(items.filter { ScreenshotImportSupport.startsTicked($0, existing: nil, keptForLater: false) }.map(\.name).sorted(),
+                       ["Netflix", "Spotify"])
     }
 
     // MARK: - U3 A screenshot that adds nothing says so

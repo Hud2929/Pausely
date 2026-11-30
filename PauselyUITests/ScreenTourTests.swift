@@ -371,6 +371,7 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-screenshot-import=ready"], "import-ready"),
             (["--empty-demo-data", "--demo-screenshot-import=results"], "import-results"),
             (["--empty-demo-data", "--demo-screenshot-import=bank"], "import-bank"),
+            (["--empty-demo-data", "--demo-screenshot-import=recurring"], "import-recurring"),
             (["--demo-screenshot-import=nothing"], "import-nothing"),
             // Reading, an image that could not be read (alone, and beside a read one), and a feed whose rows are partly
             // on the list already (one at another price, one the same).
@@ -494,7 +495,7 @@ final class ScreenTourTests: XCTestCase {
         }
         state("reveal-price", ["--demo-first-run=reveal"], still: true) { app in self.tap(app, "revealLine") }
         state("inbox-why", ["--demo-gmail-results"]) { app in self.tap(app, "foundRowWhy") }
-        // What a bank's feed adds to an empty list: the outcome page after "Add 3 to my list".
+        // What a bank's feed adds to an empty list: the outcome page after "Add 2 to my list".
         state("import-added", ["--empty-demo-data", "--demo-screenshot-import=bank"]) { app in
             self.tap(app, "confirmScreenshotImportButton")
         }
@@ -503,6 +504,7 @@ final class ScreenTourTests: XCTestCase {
         }
         // Every row ticked on the free plan: seven for five places, so the choice of which opens; then Spotify swapped in.
         let tickEveryRow = { (app: XCUIApplication) in
+            self.tick(app, "screenshotRow_Corner Gym")   // a name the catalog does not know starts unticked (R20)
             self.tap(app, "otherChargesToggle")
             for name in ["Hydro One", "Shell Oil", "Target", "Starbucks Store"] { self.tick(app, "screenshotRow_\(name)") }
             self.tap(app, "confirmScreenshotImportButton")

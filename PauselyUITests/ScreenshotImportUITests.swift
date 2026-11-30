@@ -40,8 +40,9 @@ final class ScreenshotImportUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Added to your list"].exists)
     }
 
-    /// A bank's feed as the parser reads it: the title counts the three rows that look like subscriptions, the shop
-    /// purchases and the bill wait unticked under "Other charges", and ticking one adds it too.
+    /// A bank's feed as the parser reads it: the title counts the three rows that look like subscriptions and asks the
+    /// person to choose, because the gym's name is not in the catalog and starts unticked (R20); the shop purchases and
+    /// the bill wait unticked under "Other charges", and ticking one adds it too.
     func testABankScreenshotCountsOnlyLikelySubscriptionsAndOffersTheRest() {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting", "--demo-mode", "--empty-demo-data", "--demo-screenshot-import=bank",
@@ -50,8 +51,9 @@ final class ScreenshotImportUITests: XCTestCase {
 
         let confirm = app.buttons["confirmScreenshotImportButton"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["Found 3 subscriptions"].exists, "not the seven rows")
-        XCTAssertEqual(confirm.label, "Add 3 to my list")
+        XCTAssertTrue(app.staticTexts["Found 3. Select the ones that are yours."].exists, "not the seven rows")
+        XCTAssertEqual(confirm.label, "Add 2 to my list")
+        XCTAssertFalse(app.buttons["screenshotRow_Corner Gym"].isSelected, "a name the catalog does not know starts unticked")
 
         // The other charges start closed: one line says how many, and opens them in place.
         let others = app.buttons["otherChargesToggle"]
@@ -66,14 +68,14 @@ final class ScreenshotImportUITests: XCTestCase {
         XCTAssertTrue(coffee.waitForExistence(timeout: 5))
         XCTAssertFalse(coffee.isSelected, "a shop purchase starts unticked")
         for _ in 0..<4 where !coffee.isHittable { app.swipeUp() }
-        XCTAssertTrue(coffee.tap(until: confirm.label == "Add 4 to my list"))
+        XCTAssertTrue(coffee.tap(until: confirm.label == "Add 3 to my list"))
         XCTAssertTrue(coffee.isSelected)
 
         let done = app.buttons["screenshotDoneButton"]
         XCTAssertTrue(confirm.tap(until: done.exists))
         XCTAssertTrue(app.staticTexts["Added to your list"].exists)
-        let added = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Added' AND label CONTAINS '4'"))
-        XCTAssertTrue(added.firstMatch.exists, "four added")
+        let added = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Added' AND label CONTAINS '3'"))
+        XCTAssertTrue(added.firstMatch.exists, "three added")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Starbucks Store'")).firstMatch.exists)
     }
 
@@ -107,6 +109,7 @@ final class ScreenshotImportUITests: XCTestCase {
         let app = launchImport("bank")
         let confirm = app.buttons["confirmScreenshotImportButton"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        tick("Corner Gym", in: app, until: confirm.label == "Add 3 to my list")
         openOtherCharges(in: app)
         tick("Hydro One", in: app, until: confirm.label == "Add 4 to my list")
         tick("Shell Oil", in: app, until: confirm.label == "Add 5 to my list")
@@ -141,7 +144,8 @@ final class ScreenshotImportUITests: XCTestCase {
         let app = launchImport("bank-listed")
         let confirm = app.buttons["confirmScreenshotImportButton"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
-        XCTAssertEqual(confirm.label, "Add 1 & update 1")
+        XCTAssertEqual(confirm.label, "Update 1 price", "the gym starts unticked (R20)")
+        tick("Corner Gym", in: app, until: confirm.label == "Add 1 & update 1")
         let netflix = app.buttons["screenshotRow_Netflix"]
         XCTAssertTrue(netflix.label.contains("Price changed"), netflix.label)
         XCTAssertTrue(netflix.isSelected)
@@ -164,7 +168,9 @@ final class ScreenshotImportUITests: XCTestCase {
         let app = launchImport("bank")
         let confirm = app.buttons["confirmScreenshotImportButton"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
-        XCTAssertEqual(confirm.label, "Add 3 to my list")
+        XCTAssertEqual(confirm.label, "Add 2 to my list")
+        // The person ticks the gym (a name the catalog does not know starts unticked, R20), then corrects it.
+        tick("Corner Gym", in: app, until: confirm.label == "Add 3 to my list")
         let pencil = app.buttons["screenshotRowEdit_Corner Gym"]
         XCTAssertTrue(pencil.waitForExistence(timeout: 5))
         for _ in 0..<6 where !pencil.isHittable { app.swipeUp() }
@@ -233,6 +239,6 @@ final class ScreenshotImportUITests: XCTestCase {
         app.terminate()
         app = launchImport("bank-unreadable")
         XCTAssertTrue(app.staticTexts["1 image couldn't be read and was skipped."].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["Found 3 subscriptions"].exists)
+        XCTAssertTrue(app.staticTexts["Found 3. Select the ones that are yours."].exists)
     }
 }

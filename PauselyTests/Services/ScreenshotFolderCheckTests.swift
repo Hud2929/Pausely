@@ -61,7 +61,10 @@ final class ScreenshotFolderCheckTests: XCTestCase {
                 print("IMPORTCHECK   time: read \(Self.seconds(readTime)) s, parse \(Self.seconds(parseTime)) s, memory \(Self.footprintMB()) MB")
             }
             for item in items {
-                let state = item.isCancelled ? "ended" : (ScreenshotImportSupport.isLikely(item) ? "likely" : "other charge")
+                // R20: "likely" starts ticked; "listed" is on the first slip but left for the person to tick.
+                let state = item.isCancelled ? "ended"
+                    : ScreenshotImportSupport.readyToTick(item) ? "likely"
+                    : ScreenshotImportSupport.isLikely(item) ? "listed" : "other charge"
                 print("IMPORTCHECK   [\(state)] \(StatementCorpus.describe([item], calendar: .billing))")
             }
             if showsRawText {

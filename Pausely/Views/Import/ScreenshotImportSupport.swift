@@ -17,12 +17,24 @@ enum ScreenshotImportSupport {
         }
     }
 
-    /// The review's title counts the rows that look like subscriptions, never the shop purchases beside them.
-    static func reviewTitle(likelyCount: Int) -> String {
+    /// R20: a row on the first slip that starts ticked: a service the catalog knows, with a price. A name the catalog
+    /// does not know is never ticked for the person, even on a list of recurring payments: they tick what is theirs.
+    static func readyToTick(_ item: Item) -> Bool {
+        isLikely(item) && item.knownService && (item.amount ?? 0) > 0
+    }
+
+    /// The review's title counts the rows that look like subscriptions, never the shop purchases beside them. When some
+    /// of them are not ticked for the person (names the catalog does not know), it says how many were read and asks
+    /// them to choose: a count of subscriptions would claim what nobody has decided.
+    static func reviewTitle(likelyCount: Int, tickedCount: Int? = nil) -> String {
+        if likelyCount > 0, let tickedCount, tickedCount < likelyCount {
+            return likelyCount == 1 ? L10n.string("Found 1. Select it if it is yours.")
+                : L10n.string("Found \(likelyCount). Select the ones that are yours.")
+        }
         switch likelyCount {
-        case 0: L10n.string("No active subscriptions found")
-        case 1: L10n.string("Found 1 subscription")
-        default: L10n.string("Found \(likelyCount) subscriptions")
+        case 0: return L10n.string("No active subscriptions found")
+        case 1: return L10n.string("Found 1 subscription")
+        default: return L10n.string("Found \(likelyCount) subscriptions")
         }
     }
 
@@ -67,12 +79,12 @@ enum ScreenshotImportSupport {
         return convertedAnnual > existing.annualCost
     }
 
-    /// Whether a row starts ticked. Never a cancelled row, a row with no price, a charge with nothing saying it
-    /// repeats, a bill, or one kept for later. A row already on the list only when it adds something; a new price
+    /// Whether a row starts ticked. Never a cancelled row, a row with no price, a name the catalog does not know (R20),
+    /// a charge with nothing saying it repeats, a bill, or one kept for later. A row already on the list only when it adds something; a new price
     /// only when its currency was read from the screenshot or is the listed one's (a bare "$" taken as the reader's
     /// own may be another dollar). `existing` is nil when the rows go to the first-run slip.
     static func startsTicked(_ item: Item, existing: Subscription?, keptForLater: Bool) -> Bool {
-        guard !item.isCancelled, let amount = item.amount, amount > 0, isLikely(item), !keptForLater else { return false }
+        guard !item.isCancelled, let amount = item.amount, amount > 0, readyToTick(item), !keptForLater else { return false }
         guard let existing else { return true }
         let updatesPrice = canUpdatePrice(existing: existing, item: item)
         guard canFillDate(existing: existing, item: item) || updatesPrice else { return false }

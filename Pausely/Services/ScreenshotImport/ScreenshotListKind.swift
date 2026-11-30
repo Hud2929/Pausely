@@ -14,8 +14,10 @@ extension ScreenshotParser {
         }
         let hasGooglePlay = lowered.contains { $0.contains("google play") || $0.contains("play store") }
         let hasExplicitApple = lowered.contains { appleExplicitMarkers.contains($0) }
-        let hasSubHeader = lowered.contains {
-            ["subscriptions", "abos", "abonnements", "suscripciones", "サブスクリプション", "الاشتراكات"].contains($0)
+        // R20: never the end of a headline carried over from the line above ("Track bills & / subscriptions").
+        let hasSubHeader = lowered.indices.contains { index in
+            ["subscriptions", "abos", "abonnements", "suscripciones", "サブスクリプション", "الاشتراكات"].contains(lowered[index])
+                && !(index > 0 && ["&", "and", "und", "et", "y", "e", "و", ","].contains { lowered[index - 1].hasSuffix($0) })
         }
         let hasActiveOrInactive = lowered.contains { isActiveHeader($0) || isInactiveHeader($0) }
         let isApple = !hasNonApple && (hasExplicitApple || (hasSubHeader && hasActiveOrInactive) || hasSubHeader)
@@ -56,6 +58,13 @@ extension ScreenshotParser {
         return days.count >= 2
     }
 
+    /// R20: a heading that names a list of recurring payments ("Standing orders", "Direct Debits", "Subscriptions"): it ends
+    /// a section of one-time payments.
+    static func namesRecurringList(_ text: String) -> Bool {
+        guard !text.contains(where: \.isNumber), text.split(separator: " ").count <= 4 else { return false }
+        return recurringWords?.firstMatch(in: text, range: NSRange(location: 0, length: (text as NSString).length)) != nil
+    }
+
     private static func headingIndex(of pattern: NSRegularExpression?, in lines: [VisualLine]) -> Int? {
         // The heading: a run of five words or fewer with no figure, the rest of its line only controls ("+", "‹"), never a
         // button among others ("Geld senden  Kontodetails  Daueraufträge"), a label beside a figure ("Bills  £120.00"), the
@@ -65,13 +74,19 @@ extension ScreenshotParser {
             let says = line.parts.contains { run in
                 guard !run.text.contains(where: \.isNumber) else { return false }
                 let words = run.text.split(whereSeparator: \.isWhitespace)
-                guard words.count <= 5, !isRowLabel(run.text.lowercased()),
+                // A row's kind with its reference ("Direct Debit · Ref NETFLIX.COM") is no heading; "Direct Debits" alone is.
+                guard words.count <= 5, !(isRowLabel(run.text.lowercased()) && run.text.contains { "·•|".contains($0) || $0.isNumber }),
                       pattern?.firstMatch(in: run.text, range: NSRange(location: 0, length: (run.text as NSString).length)) != nil
                 else { return false }
+                // Or the title of a navigation bar ("<  Subscriptions  Add"): it names the page as well (R20).
                 return line.parts.allSatisfy { $0 == run || $0.text.filter(\.isLetter).count <= 1 && !$0.text.contains(where: \.isNumber) }
+                    || isNavigationBar(line)
             }
             guard says, index > 0 else { return says }
-            return statementMoneyFigures(in: lines[index - 1].text).isEmpty || lines[index - 1].minY - line.maxY > 0.085
+            // Never a line tight under a priced row: that is the row's own kind ("Card subscription"). A section's heading
+            // sits apart from the row above it.
+            let above = lines[index - 1]
+            return statementMoneyFigures(in: above.text).isEmpty || above.minY - line.maxY > max(above.height, line.height) * 0.6
         }
     }
 
