@@ -58,7 +58,7 @@ touches the live database from tests.
 DEBUG launch arguments open single screens with demo data (see `RootView` in `ContentView.swift`):
 `--demo-mode`, `--demo-tab=N`, `--demo-verdict`, `--demo-receipt`, `--demo-savings`,
 `--demo-pause-plan` (`--demo-plan-active`), `--demo-subscription`, `--demo-subscription-edit`,
-`--demo-paywall`, `--demo-browser`, `--demo-gmail-results`, `--demo-inbox` (`=connected`, `=nothing`, `=failed`), `--demo-imap-connect` (`=yahoo`, `=aol`, `=other`…),
+`--demo-paywall`, `--demo-browser`, `--demo-gmail-results`, `--demo-inbox` (`=connected`, `=nothing`, `=failed`), `--demo-imap-connect` (`=yahoo`, `=aol`, `=other`…, or an address such as `=jane@outlook.com` typed into "Other email"),
 `--demo-wrapped`, `--demo-auth` (`=signup`, `=signin`, `=verify`, `=reset`, `=newpassword`), `--demo-age-gate`,
 `--demo-settings=notifications|privacy|help|currency|export|language`, `--demo-whats-new`, and `--screenshots`
 for App Store captures. Debug builds show "Test without an account" on the welcome screen (a local test
@@ -71,6 +71,9 @@ user; nothing reaches the server). `--reset-state` (UI tests) starts signed out 
 `--demo-dates`, `--demo-waiting`, `--demo-guess=N`, `--demo-first-run-plan[=lead]` (the three setup questions over
 Home; `--demo-permission-answer=deny` makes the stand-in notification prompt refuse), `--demo-decide-later`,
 `--demo-checkin[=home]` (the monthly check-in, or Home with its row),
+`--demo-import-invite[=added]` (the import page after the setup questions; `=added` as it is after three were
+imported), `--demo-signin=cancel|refused` (a mail sign-in that comes back without access), `--release-flags`
+(a debug build with the release build's feature flags),
 `--demo-screenshot-import=<ready|results|bank|recurring|bank-others|others-only|bank-editing|bank-edited|nothing|reading|unreadable>`.
 `PauselyUITests/ScreenTourTests` captures every screen
 and state when `TEST_RUNNER_PAUSELY_TOUR_DIR` is set (`TEST_RUNNER_PAUSELY_TOUR_VARIANT=ar|de|es|fr|ja|big|xxxl`,
@@ -143,7 +146,9 @@ One engine, one adapter per kind of inbox, all read-only and on-device:
 - `InboxScanner` runs it all for every connected inbox and publishes `FoundSubscription`s;
   `Views/InboxImportView` and `Views/Inbox/` are the screens. Findings join the list through
   `TallyImporter.add` (Core/FirstRun), the one importer: free limit in the open, the last real charge
-  date as the anchor. Each provider is gated in `FeatureFlags` (on in DEBUG, off in release).
+  date as the anchor. Each provider is gated in `FeatureFlags`: IMAP by app password
+  (Gmail, iCloud, Yahoo, AOL, other) and Microsoft's own sign-in (Outlook, Hotmail, Live, MSN) are on in
+  release; Google's sign-in is on only in DEBUG until Google verifies the app.
 - The privacy sentences on the screen are held by `InboxPrivacyTests`; change the wording and the
   tests together.
 - Tests: `PauselyTests/Services/Mailbox/` and `RealWorldReceiptShapesTests` (shapes from real inboxes,
@@ -211,7 +216,7 @@ Listing text in `metadata/` (push with `asc metadata push`), products and review
 `appstore_products.json`, `scripts/asc_apply.sh` for pricing and subscription text. Never submit for
 review without the owner's explicit go-ahead.
 
-The pictures on the listing are in `AppStoreScreenshots/store/<locale>/<iphone-6.9|ipad-13>/`: eight
+The pictures on the listing are in `AppStoreScreenshots/store/<locale>/<iphone-6.9|ipad-13>/`: ten
 for each of the listing's eleven locales, each a capture in a drawn device under a caption. They are
 made in two steps, and never edited by hand:
 1. `scripts/store_capture.sh <iphone-6.9|ipad-13> <simulator id> [locale …]` runs
