@@ -103,7 +103,7 @@ struct TallyStep: View {
                         .foregroundStyle(Color.inkText)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Scan a screenshot")
+                        Text("Import from screenshots")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color.inkText)
                             .multilineTextAlignment(.leading)

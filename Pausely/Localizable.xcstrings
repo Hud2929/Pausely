@@ -40340,40 +40340,6 @@
         }
       }
     },
-    "Scan a screenshot": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "امسح لقطة شاشة"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Screenshot scannen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escanear una captura"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scanner une capture"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スクリーンショットを読み取る"
-          }
-        }
-      }
-    },
     "Share savings": {
       "localizations": {
         "ar": {
@@ -42182,40 +42148,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "節約のマイルストーン"
-          }
-        }
-      }
-    },
-    "Scan a screenshot to fill renewal dates in seconds so every trial alert fires on time.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "امسح لقطة شاشة لإضافة تواريخ التجديد في ثوانٍ حتى يصلك كل تنبيه في وقته."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scannen Sie einen Screenshot, um Verlängerungsdaten in Sekunden zu ergänzen, damit jede Erinnerung pünktlich kommt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escanea una captura para rellenar fechas en segundos y recibir cada aviso a tiempo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scannez une capture pour remplir les dates en quelques secondes afin que chaque rappel arrive à temps."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スクリーンショットから更新日を数秒で入力でき、無料トライアル通知を確実に受け取れます。"
           }
         }
       }
@@ -46814,46 +46746,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "サブスクを追加すれば、無制限管理・一時停止プラン・12か月予測と解約シミュレーター・スクリーンショット一括取り込み・メール下書きがいつでも使えます。"
-          }
-        }
-      }
-    },
-    "Check your 12-month renewal forecast and scan screenshots anytime to spot price increases.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check your 12-month renewal forecast and scan screenshots anytime to spot price increases."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "راجع توقّعات التجديد لاثني عشر شهرًا وامسح لقطات الشاشة في أي وقت لاكتشاف زيادات الأسعار."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prüfen Sie Ihre 12-Monats-Prognose und scannen Sie jederzeit Screenshots, um Preiserhöhungen zu entdecken."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisa tu previsión de renovaciones a 12 meses y escanea capturas cuando quieras para detectar subidas de precio."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultez vos prévisions de renouvellement sur 12 mois et scannez des captures à tout moment pour repérer les hausses."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "12か月の更新予測を確認し、いつでもスクリーンショットから値上げを検出できます。"
           }
         }
       }
@@ -54916,6 +54808,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "P⁠a⁠u⁠s⁠e⁠l⁠yが認識したサービスだけに最初からチェックが入り、サブスク一覧のそれ以外の項目は選べるように表示されます。"
+          }
+        }
+      }
+    },
+    "Import a screenshot to fill renewal dates in seconds so every trial alert fires on time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استورد لقطة شاشة لإضافة تواريخ التجديد في ثوانٍ حتى يصلك كل تنبيه في وقته."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren Sie einen Screenshot, um Verlängerungsdaten in Sekunden zu ergänzen, damit jede Erinnerung pünktlich kommt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa una captura para rellenar fechas en segundos y recibir cada aviso a tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importez une capture pour remplir les dates en quelques secondes afin que chaque rappel arrive à temps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットを読み込めば更新日を数秒で入力でき、無料トライアル通知を確実に受け取れます。"
+          }
+        }
+      }
+    },
+    "Check your 12-month renewal forecast and import screenshots anytime to spot price increases.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "راجع توقّعات التجديد لاثني عشر شهرًا واستورد لقطات الشاشة في أي وقت لاكتشاف زيادات الأسعار."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfen Sie Ihre 12-Monats-Prognose und importieren Sie jederzeit Screenshots, um Preiserhöhungen zu entdecken."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tu previsión de renovaciones a 12 meses e importa capturas cuando quieras para detectar subidas de precio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez vos prévisions de renouvellement sur 12 mois et importez des captures à tout moment pour repérer les hausses."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12か月の更新予測を確認し、いつでもスクリーンショットを読み込んで値上げを見つけられます。"
           }
         }
       }

@@ -158,10 +158,10 @@ struct OnboardingProfile: Codable, Equatable, Sendable {
             }
         case .watchAnnualAndHikes:
             day3Title = L10n.string("Catch annual bills and hikes")
-            day3Detail = L10n.string("Check your 12-month renewal forecast and scan screenshots anytime to spot price increases.")
+            day3Detail = L10n.string("Check your 12-month renewal forecast and import screenshots anytime to spot price increases.")
         case .catchTrials:
             day3Title = L10n.string("Lock in your dates and trials")
-            day3Detail = L10n.string("Scan a screenshot to fill renewal dates in seconds so every trial alert fires on time.")
+            day3Detail = L10n.string("Import a screenshot to fill renewal dates in seconds so every trial alert fires on time.")
         case .cutUnused:
             day3Title = L10n.string("Spot what isn't earning its keep")
             day3Detail = L10n.string("Review overlapping services in Insights and send pre-filled cancel emails in one tap.")
