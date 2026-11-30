@@ -14,14 +14,20 @@ extension ScreenshotParser {
     /// how often it comes), in its group (`groups`: a list's heading or a day's header over two priced rows or more), on a
     /// statement, or on a page that is nothing but rows. An account's overview, a budget, a chart, savings goals or a
     /// marketing page gives none of these: there only a service the catalog knows, with its own price, is a row.
-    static func withEvidence(_ items: [DetectedItem], lines: [VisualLine], subscriptions: Bool, statement: Bool, own: Set<String>,
-                             groups: [[String]], catalog: MerchantCatalog) -> [DetectedItem] {
+    /// R17: on a list of bills or recurring charges (`isBillsList`) every priced row is kept, and a row with no price is kept
+    /// when it has its own day and a name with no figure in it (or a known service's).
+    static func withEvidence(_ items: [DetectedItem], lines: [VisualLine], subscriptions: Bool, bills: Bool = false, statement: Bool,
+                             own: Set<String>, groups: [[String]], catalog: MerchantCatalog) -> [DetectedItem] {
         let listOfSubscriptions = subscriptions || lines.contains { namesARenewal($0.text) }
         let grouped = Set(groups.filter { $0.count >= 2 }.joined())
         let crop = !statement && isCropOfRows(lines)
         return items.filter { item in
-            guard item.amount != nil else { return listOfSubscriptions }
-            if statement || crop || own.contains(item.id) || grouped.contains(item.id) { return true }
+            guard item.amount != nil else {
+                if listOfSubscriptions { return true }
+                guard bills, own.contains(item.id) else { return false }
+                return !item.name.contains(where: \.isNumber) || resolveService(item.name, catalog: catalog).isKnown
+            }
+            if statement || crop || bills || own.contains(item.id) || grouped.contains(item.id) { return true }
             let known = resolveService(item.name, catalog: catalog)
             return known.isKnown && known.isSubscription
         }
@@ -157,7 +163,30 @@ extension ScreenshotParser {
         "einnahmen", "compte", "comptes", "solde", "épargne", "livret", "prêt", "dépenses", "revenus", "cuenta", "cuentas",
         "saldo", "ahorro", "préstamo", "gastos", "ingresos", "fondos", "pensiones", "残高", "口座", "収入", "支出", "収支", "食費",
         "住宅", "日用品", "ポイント", "رصيد", "حساب", "دخل", "مصروفات",
+        // R17: a spending category, as a budget or a month's breakdown names its total ("Achats & shopping", "Food / Drink").
+        "shopping", "food", "drink", "drinks", "restaurants", "transport", "transportation", "travel", "entertainment", "health",
+        "personal", "care", "education", "miscellaneous", "achats", "courses", "alimentation", "restauration", "loisirs", "santé",
+        "logement", "transports", "einkäufe", "lebensmittel", "freizeit", "gesundheit", "wohnen", "verkehr", "compras",
+        "alimentación", "comida", "restaurantes", "ocio", "salud", "vivienda", "transporte", "交通費", "娯楽", "医療", "衣服", "美容",
+        "趣味", "تسوق", "طعام", "مطاعم", "مواصلات", "ترفيه", "صحة",
     ]
+
+    /// A count of shares or units: a holding, never a charge.
+    private static let holding = try? NSRegularExpression(pattern:
+        #"\d[\d.,]*\s*(?:shares?|units?|anteile|stück|actions|parts|acciones|participaciones|株|口|أسهم|سهم)(?!\p{L})"#,
+        options: [.caseInsensitive])
+
+    /// The last word of a card's own name ("Wells Fargo Card", "Visa Kreditkarte"): a bill to pay it is money moved.
+    private static let ownCard: Set<String> = ["card", "cards", "karte", "kreditkarte", "carte", "tarjeta", "カード", "بطاقة"]
+
+    static func isOwnCard(_ name: String) -> Bool {
+        name.lowercased().split { !$0.isLetter }.last.map { ownCard.contains(String($0)) } ?? false
+    }
+
+    private static func isDayWord(_ word: String) -> Bool {
+        ["mon", "tue", "tues", "wed", "thu", "thur", "thurs", "fri", "sat", "sun", "monday", "tuesday", "wednesday", "thursday",
+         "friday", "saturday", "sunday", "am", "pm"].contains(word)
+    }
 
     /// A person addressed by a title ("M. Paul Durand", "Mrs J Smith", "Frau Weber"): a card's holder or someone paid, never a
     /// merchant.
@@ -183,6 +212,9 @@ extension ScreenshotParser {
         }
         let range = NSRange(location: 0, length: (trimmed as NSString).length)
         if !payments, personByTitle?.firstMatch(in: trimmed, range: range) != nil { return false }
+        // R17: a holding ("23.796 shares", "12 Anteile"), a day of the week alone ("MON").
+        if trimmed.contains(where: \.isNumber), holding?.firstMatch(in: trimmed, range: range) != nil { return false }
+        if words.allSatisfy({ isDayWord($0) }) { return false }
         // A count of rows ("3 upcoming payments", "2 transactions"): a summary of a list, not one of its rows.
         if countOfRows?.firstMatch(in: trimmed, range: range) != nil { return false }
         // A script no other run on the page is written in: letters Vision made out of a logo or a picture.
@@ -267,7 +299,8 @@ extension ScreenshotParser {
     static func isButtonRow(_ line: VisualLine) -> Bool {
         let runs = line.parts.sorted { $0.boundingBox.minX < $1.boundingBox.minX }
         guard runs.count >= 3, runs.allSatisfy({ run in
-            run.text.count <= 16 && run.text.split(separator: " ").count <= 2 && !run.text.contains(where: \.isNumber)
+            run.text.count <= 16 && run.text.split(separator: " ").filter { $0.contains(where: \.isLetter) }.count <= 2
+                && !run.text.contains(where: \.isNumber)
                 && run.text.contains(where: \.isLetter)
         }) else { return false }
         let gaps = zip(runs, runs.dropFirst()).map { $1.boundingBox.minX - $0.boundingBox.maxX }
@@ -285,7 +318,7 @@ extension ScreenshotParser {
     /// A span of days ("（8月1日～8月31日）", "2-8 Mar 2026", "Nov 1 – Nov 30"): the period a summary covers, never a day over
     /// rows.
     private static let dateRange = try? NSRegularExpression(pattern:
-        #"\d\s*日?\s*[～〜~]\s*\d|\d{1,2}\s*[-–—]\s*\d{1,2}\s+\p{L}{3,}|\p{L}{3,}\.?\s+\d{1,2}\s*[-–—]\s*(?:\p{L}{3,}\.?\s+)?\d{1,2}(?![\d/.,])|"#
+        #"\d\s*日?\s*[～〜~]\s*\d|\d{1,2}\s*[-–—]\s*\d{1,2}\s+\p{L}{3,}|\p{L}{3,}\.?\s+\d{1,2}\s*[-–—]\s*(?:\p{L}{3,}\.?\s+)?\d{1,2}(?![\d/.]|,\d)|"#
         + #"\d{1,2}\s+\p{L}{3,}\.?\s*[-–—]\s*\d{1,2}\s+\p{L}{3,}"#)
 
     static func isDateRange(_ text: String) -> Bool {

@@ -283,6 +283,8 @@ extension ScreenshotParser {
     static func statementMoneyFigures(in text: String) -> [(money: ReceiptTextAnalyzer.Money, range: NSRange)] {
         let ns = text as NSString
         let figures: [(money: ReceiptTextAnalyzer.Money, range: NSRange)] = ReceiptTextAnalyzer.moneyFigures(in: text).compactMap { figure in
+            // A figure followed by "%" is a share or a change, never money (R17; "11 %" in French).
+            if ns.substring(from: figure.range.location + figure.range.length).trimmingCharacters(in: .whitespaces).hasPrefix("%") { return nil }
             let body = ns.substring(with: figure.range)
             guard let firstDigit = body.firstIndex(where: \.isNumber) else { return figure }
             let digitsStart = figure.range.location + body.distance(from: body.startIndex, to: firstDigit)

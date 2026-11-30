@@ -48,7 +48,8 @@ extension ScreenshotParser {
         var isHeader = [Bool](repeating: false, count: list.count)
         var dayWithFigure = Set<Int>()
         for (index, line) in list.enumerated() {
-            if listHeading(line) != nil || isSummaryLine(line.text) || isButtonRow(line) {
+            // An account's number heads the account's own lines (R17): no row's band runs across it.
+            if listHeading(line) != nil || isSummaryLine(line.text) || isButtonRow(line) || isAccountNumber(line.text) {
                 isHeader[index] = true
                 continue
             }
@@ -139,6 +140,11 @@ extension ScreenshotParser {
         let tight: (Int, Int) -> Bool = { upper, lower in
             list[upper].minY - list[lower].maxY <= max(list[upper].height, list[lower].height) * 0.6
         }
+        /// On a list of bills, a name a little apart above the amount's own line (within two and a half lines): a bill's
+        /// name over its "Due 01/10/26  $59.98" (R17).
+        let near: (Int, Int) -> Bool = { upper, lower in
+            list[upper].minY - list[lower].maxY <= max(list[upper].height, list[lower].height) * 2.5
+        }
         var nameLines: [Int] = []
         /// A descriptor in capitals that wraps onto the lines tight under its name's line ("CHECKCARD 1120 TRADER" over "JOE S
         /// #552 AUSTIN TX"), wherever its amount sits: those lines are the rest of the name, not sublines. Never a day, the
@@ -158,7 +164,11 @@ extension ScreenshotParser {
             if hasWords(anchor.line) {
                 // Up the lines tight above, to the line that names the row (R16): a line of a name as tall as the amount
                 // stops the climb; a row's day, time, place, state or kind under its name does not.
-                while !namesTheRow(name, anchor.run.boundingBox.height), free(name - 1), tight(name - 1, name) { name -= 1 }
+                while !namesTheRow(name, anchor.run.boundingBox.height), free(name - 1),
+                      tight(name - 1, name) || page.billsList && name == anchor.line && near(name - 1, name)
+                        && namesTheRow(name - 1, anchor.run.boundingBox.height) {
+                    name -= 1
+                }
             } else {
                 let neighbours = [anchor.line - 1, anchor.line + 1].filter { free($0) && tight(min($0, anchor.line), max($0, anchor.line)) }
                 if let best = neighbours.max(by: { wordHeight($0) < wordHeight($1) }) { name = best }

@@ -263,6 +263,8 @@ extension ScreenshotParser {
         var name = raw.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "(")))
         // A word the screen cut off ("BELL MOBILITY  PRE-AU…") is not a word of the name.
         name = removing(nameTrims.cutOff, from: name)
+        // The mark of an estimate before an amount ("Arcadia  ~$59.03") is the amount's, never the name's (R17).
+        name = name.replacingOccurrences(of: #"\s*[~≈]\s*$"#, with: "", options: .regularExpression)
         var paymentMethod: String?
 
         let upper = name.uppercased()

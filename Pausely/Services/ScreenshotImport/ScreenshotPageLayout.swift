@@ -49,7 +49,8 @@ extension ScreenshotParser {
             // of it, wherever the row starts.
             if text.count <= 2, observations.contains(where: { name in
                 name != mark && name.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: name.text).isEmpty
-                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < mark.boundingBox.height / 2
+                    // Centred on the row's name and its subline, a logo sits a little under the name (R17, "R" beside "Rent").
+                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < mark.boundingBox.height * 0.75
                     && name.boundingBox.minX - mark.boundingBox.maxX >= 0.02 && name.boundingBox.minX - mark.boundingBox.maxX < 0.12
                     && mark.boundingBox.height >= name.boundingBox.height * 1.3
             }) { return false }
@@ -130,13 +131,13 @@ extension ScreenshotParser {
     /// A bank's page read for its rows, in one pass: where its list starts (G9, `PageReading.listTop`), the money marks of
     /// the runs on lines that can be rows (from the list's start, never the account's labelled figures, a day's total or a
     /// figure drawn half again as tall as the rows', the balance), and the rows' usual amount height.
-    static func pageRows(_ lines: [VisualLine], now: Date, calendar: Calendar)
+    static func pageRows(_ lines: [VisualLine], now: Date, calendar: Calendar, billsList: Bool = false)
         -> (marks: [MoneyMark?], height: CGFloat?, listTop: CGFloat?, towns: Set<String>) {
         let marked = lines.map { $0.parts.map { (run: $0, mark: moneyMark(of: $0.text)) } }
         let words = marked.map { runs in runs.filter { $0.mark == nil }.map(\.run.text).joined(separator: " ") }
         let isDay = words.map { !$0.isEmpty && dayOnlyLine($0, now: now, calendar: calendar) != nil }
         let towns = pageTowns(words)
-        let start = listStart(lines, marked: marked, isDay: isDay)
+        let start = listStart(lines, marked: marked, isDay: isDay, billsList: billsList)
         var runs: [(run: TextObservation, mark: MoneyMark?)] = []
         for index in (start ?? 0)..<lines.count where !isDay[index] && !isSummaryLine(lines[index].text) {
             // A running balance under a row's signed amount is no row's mark.
@@ -157,7 +158,9 @@ extension ScreenshotParser {
     /// figure half again as tall as the page's amounts, rule 2); with none, the lines above the first day are rows of a day
     /// scrolled off the screen, and nothing starts. A day under a priced row, nearer to it than to the line below, is that
     /// row's own ("Nov 15" under a payment); a day with its total beside it always heads rows. Nil: every line is kept.
-    private static func listStart(_ lines: [VisualLine], marked: [[(run: TextObservation, mark: MoneyMark?)]], isDay: [Bool]) -> Int? {
+    /// On a list of bills (R17) a day right under a name with no price ("DirecTV" over "August 3") is that row's own too.
+    private static func listStart(_ lines: [VisualLine], marked: [[(run: TextObservation, mark: MoneyMark?)]], isDay: [Bool],
+                                  billsList: Bool) -> Int? {
         let heights = marked.joined().filter { $0.mark != nil }.map(\.run.boundingBox.height).sorted()
         let usual = heights.isEmpty ? nil : heights[heights.count / 2]
         var furniture = false
@@ -167,8 +170,8 @@ extension ScreenshotParser {
         for (index, line) in lines.enumerated() {
             let priced = marked[index].contains { $0.mark != nil }
             if let heading = listHeading(line) {
-                if heading == .list || priced || !isUnderARow(index, in: lines) { return index }
-            } else if isDay[index], priced || !isUnderARow(index, in: lines) {
+                if heading == .list || priced || !isUnderARow(index, in: lines, unpriced: billsList) { return index }
+            } else if isDay[index], priced || !isUnderARow(index, in: lines, unpriced: billsList) {
                 // R15: with no row above the first day (only a balance, a title, buttons), the list starts at the day.
                 return furniture || !rowAbove ? index : nil
             }
@@ -239,7 +242,7 @@ extension ScreenshotParser {
 
     /// A day or a state alone under a priced row, nearer to it than to the line below ("Nov 15" under "Last payment
     /// $300.00", "Yesterday" under a row's town): that row's own, not where a list starts.
-    private static func isUnderARow(_ index: Int, in lines: [VisualLine]) -> Bool {
+    private static func isUnderARow(_ index: Int, in lines: [VisualLine], unpriced: Bool = false) -> Bool {
         let line = lines[index]
         let below = index + 1 < lines.count ? line.minY - lines[index + 1].maxY : .greatestFiniteMagnitude
         var upper = line
@@ -247,10 +250,26 @@ extension ScreenshotParser {
             let gap = above.minY - upper.maxY
             guard gap <= 0.085, !(below + 0.006 < gap) else { return false }
             // A row: a priced line with a name, not the account's figures side by side.
-            if !statementMoneyFigures(in: above.text).isEmpty,
+            if !statementMoneyFigures(in: above.text).isEmpty || unpriced && upper == line,
                above.parts.contains(where: { $0.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: $0.text).isEmpty }) { return true }
             upper = above
         }
         return false
     }
+
+    /// Convenience helper for parsing plain top-to-bottom OCR lines (useful in tests and fallback paths).
+    static func parse(lines: [String],
+                      defaultCurrency: String,
+                      now: Date = Date(),
+                      calendar: Calendar = .billing,
+                      rates: CurrencyRates = .fallback) -> [DetectedItem] {
+        let count = max(lines.count, 1)
+        let step = min(0.042, 0.85 / CGFloat(count))
+        let observations = lines.enumerated().map { idx, text in
+            let y = 0.92 - CGFloat(idx) * step
+            return TextObservation(text: text, boundingBox: CGRect(x: 0.08, y: max(0.02, y), width: 0.84, height: min(0.024, step * 0.65)))
+        }
+        return parse(pages: [observations], defaultCurrency: defaultCurrency, now: now, calendar: calendar, rates: rates)
+    }
+
 }

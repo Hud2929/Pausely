@@ -161,7 +161,10 @@ extension ScreenshotParser {
             let marked = (1...4).contains { $0 != 2 && match.range(at: $0).location != NSNotFound }
             // On a page that marks money in with "+" and leaves money out unmarked, an unmarked amount ending the row is
             // money out (R15, `PageReading.plusMarksMoneyIn`).
-            let endsRow = ns.substring(from: match.range.location + match.range.length).trimmingCharacters(in: .whitespaces).isEmpty
+            let rest = ns.substring(from: match.range.location + match.range.length).trimmingCharacters(in: .whitespaces)
+            // A figure followed by "%" is a share or a change, never a price ("(-92.94%)", R17).
+            if rest.hasPrefix("%") { continue }
+            let endsRow = rest.isEmpty
             guard marked || page.plusMarksMoneyIn && endsRow && !ns.substring(to: match.range.location).hasSuffix("+"),
                   let parsed = ReceiptTextAnalyzer.parseAmount(ns.substring(with: match.range(at: 2)), currency: reader),
                   parsed.value > 0, parsed.value < largestCharge(in: reader) else { continue }

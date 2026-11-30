@@ -36,6 +36,8 @@ extension ScreenshotParser {
         /// R15: the page marks money in with "+" and leaves money out unmarked, with no "-" anywhere: an unmarked bare amount
         /// ending a row is a charge (`markedBareAmount`).
         var plusMarksMoneyIn = false
+        /// R17: the page lists bills or recurring charges (`isBillsList`): its rows repeat, with or without a price.
+        var billsList = false
         /// R15 E4: how many of the page's runs are written in each script (`looksLikeAName`).
         var scripts: [Script: Int] = [:]
     }
