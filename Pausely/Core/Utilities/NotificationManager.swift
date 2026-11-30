@@ -179,6 +179,8 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, Se
             await VerdictCenter.shared.openPausePlan()
         case _ where (info["type"] as? String) == "savings_avoided":
             await VerdictCenter.shared.openSavingsReceipt()
+        case _ where (info["type"] as? String) == "monthly_checkin":
+            await VerdictCenter.shared.openCheckIn()
         default:
             // A tap on the reminder, or "Review": open the decision for that subscription.
             if let subscriptionId { await VerdictCenter.shared.open(subscriptionId: subscriptionId) }

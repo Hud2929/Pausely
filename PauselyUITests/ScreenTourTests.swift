@@ -343,6 +343,10 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-settings=notifications", "--demo-reminders=on"], "notifications-on"),
             (["--demo-settings=notifications", "--demo-reminders=hidden"], "notifications-hidden"),
             (["--demo-settings=notifications", "--demo-reminders=late"], "notifications-late"),
+            // The monthly check-in: the slip, its row on Home (in the first week of a month) and in Profile.
+            (["--demo-checkin"], "checkin"),
+            (["--demo-tab=0", "--demo-checkin=home"], "home-checkin"),
+            (["--demo-tab=3", "--demo-checkin=home"], "profile-checkin"),
             // The setup questions after a first sign-up: the goal, and the reminder-lead question when iOS has never
             // asked for notifications (its caption says the prompt follows) and when reminders are already on.
             (["--demo-first-run-plan"], "plan-goal"),

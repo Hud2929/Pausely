@@ -41,6 +41,8 @@ struct DashboardView: View {
     @State private var profile = OnboardingProfile.load()
     @State private var eligibleWinBack: StoreKitManager.FreeExtensionOffer?
     @AppStorage(TallyImporter.waitingVersionKey) private var waitingVersion = 0
+    /// Read so the check-in's row goes as soon as the check-in is opened.
+    @AppStorage(CheckInCenter.openedKey) private var checkInOpened = ""
     @State private var showsYear = false
     @ScaledMetric(relativeTo: .largeTitle) private var numberSize: CGFloat = 52
     @ScaledMetric(relativeTo: .title3) private var addButtonSize: CGFloat = Layout.tapTarget
@@ -340,6 +342,18 @@ struct DashboardView: View {
 
             if showReminderAsk {
                 ReminderAskRow(nextCharge: charges.first)
+                Hairline()
+            }
+
+            // Last month, in the first week of this one, until it has been read.
+            if let checkIn = CheckInCenter.forHome(opened: checkInOpened) {
+                AttentionRow(state: nil, symbol: "doc.text",
+                             title: L10n.string("Your \(CheckInWords.month(checkIn.month)) check-in"),
+                             detail: CheckInWords.paidAcross(checkIn),
+                             action: L10n.string("Open")) {
+                    VerdictCenter.shared.openCheckIn()
+                }
+                .accessibilityIdentifier("checkInRow")
                 Hairline()
             }
 

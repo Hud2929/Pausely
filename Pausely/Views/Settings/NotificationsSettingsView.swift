@@ -8,6 +8,7 @@ struct NotificationsSettingsView: View {
     @AppStorage(ReminderScheduler.renewalRemindersKey) private var renewalAlerts = true
     @AppStorage(ReminderScheduler.trialRemindersKey) private var trialEndingAlerts = true
     @AppStorage(ReminderScheduler.savingsMilestonesKey) private var savingsMilestoneAlerts = true
+    @AppStorage(ReminderScheduler.monthlyCheckInKey) private var monthlyCheckIn = true
 
     private var notifications = NotificationManager.shared
     @State private var isAsking = false
@@ -34,6 +35,12 @@ struct NotificationsSettingsView: View {
                             detail: L10n.string("When a cancelled subscription's charge day passes without billing you")) {
                     Toggle(isOn: $savingsMilestoneAlerts) { EmptyView() }.labelsHidden().tint(Color.inkTextMuted)
                         .accessibilityIdentifier("savingsMilestonesToggle")
+                }
+                .accessibilityElement(children: .combine)
+                SettingsRow(title: L10n.string("Monthly check-in"),
+                            detail: L10n.string("On the first of each month: what last month cost and what renews next")) {
+                    Toggle(isOn: $monthlyCheckIn) { EmptyView() }.labelsHidden().tint(Color.inkTextMuted)
+                        .accessibilityIdentifier("monthlyCheckInToggle")
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -75,6 +82,7 @@ struct NotificationsSettingsView: View {
         .onChange(of: renewalAlerts) { _, _ in reschedule() }
         .onChange(of: trialEndingAlerts) { _, _ in reschedule() }
         .onChange(of: savingsMilestoneAlerts) { _, _ in reschedule() }
+        .onChange(of: monthlyCheckIn) { _, _ in reschedule() }
     }
 
     private func reschedule() {

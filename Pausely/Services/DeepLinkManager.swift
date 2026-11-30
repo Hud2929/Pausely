@@ -15,6 +15,7 @@ enum DeepLinkRoute {
     case subscriptionVerdict(id: UUID)
     case savingsReceipt
     case pausePlan
+    case checkIn
     case unknown
 }
 
@@ -56,6 +57,8 @@ final class DeepLinkManager {
             return .savingsReceipt
         case "pause-plan":
             return .pausePlan
+        case "checkin":
+            return .checkIn
         default:
             return .unknown
         }
@@ -87,6 +90,9 @@ final class DeepLinkManager {
 
         case .pausePlan:
             VerdictCenter.shared.openPausePlan()
+
+        case .checkIn:
+            VerdictCenter.shared.openCheckIn()
 
         case .unknown:
             os_log("A link the app has no screen for was opened (scheme %{public}@)", log: .default, type: .info, url.scheme ?? "none")

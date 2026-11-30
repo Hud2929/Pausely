@@ -77,6 +77,25 @@ final class ReminderScheduler {
                 trigger: UNCalendarNotificationTrigger(dateMatching: Self.triggerDate(for: refill), repeats: false)
             ))
         }
+        // The monthly check-in on the 1st, written from what is known now; planned again every time
+        // reminders are, so it says what the month really held as it goes.
+        if UserDefaults.standard.object(forKey: Self.monthlyCheckInKey) as? Bool ?? true,
+           let notice = CheckInCenter.notice(now: now) {
+            await add(UNNotificationRequest(
+                identifier: CheckInCenter.notificationIdentifier,
+                content: Self.checkInContent(notice.report),
+                trigger: UNCalendarNotificationTrigger(dateMatching: Self.triggerDate(for: notice.fireAt), repeats: false)
+            ))
+        }
+    }
+
+    static func checkInContent(_ report: MonthlyCheckIn.Report) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = CheckInWords.noticeTitle(report)
+        content.body = CheckInWords.noticeBody(report)
+        content.sound = .default
+        content.userInfo = ["type": "monthly_checkin"]
+        return content
     }
 
     /// A reminder iOS refuses is one the person won't get: it leaves a trace in the log.
@@ -110,6 +129,7 @@ final class ReminderScheduler {
     static let renewalRemindersKey = "renewalAlerts"
     static let trialRemindersKey = "trialEndingAlerts"
     static let savingsMilestonesKey = "savingsMilestoneAlerts"
+    static let monthlyCheckInKey = "monthlyCheckInAlerts"
 
     static var preferences: ReminderPlanner.Preferences {
         let defaults = UserDefaults.standard

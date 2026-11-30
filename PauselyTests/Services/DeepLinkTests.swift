@@ -72,6 +72,11 @@ final class DeepLinkTests: XCTestCase {
         }
     }
 
+    /// `pausely://checkin` opens the monthly check-in.
+    func testCheckInLink() {
+        guard case .checkIn = route("pausely://checkin") else { return XCTFail("checkin") }
+    }
+
     func testUnknownLinks() {
         guard case .unknown = route("pausely://somewhere/else") else { return XCTFail("unknown path") }
         guard case .unknown = route("https://example.com/r/ABCD1234") else { return XCTFail("other domain") }

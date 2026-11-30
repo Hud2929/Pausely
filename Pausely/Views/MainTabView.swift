@@ -126,6 +126,9 @@ struct MainTabView: View {
         .sheet(isPresented: $verdictCenter.showingSavingsReceipt) {
             SavingsReceiptView()
         }
+        .sheet(isPresented: $verdictCenter.showingCheckIn) {
+            MonthlyCheckInView()
+        }
         .sheet(isPresented: $showingFirstRunPaywall) {
             FirstRunPlanFlow(startStep: Self.demoPlanStep ?? 0)
         }

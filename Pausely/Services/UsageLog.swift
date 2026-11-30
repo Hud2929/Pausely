@@ -61,6 +61,16 @@ final class UsageLog: ObservableObject {
         return (subscription.monthlyCost * Decimal(60)) / Decimal(minutes)
     }
 
+    /// The minutes typed in for the month `month` falls in, by subscription: only those with an entry
+    /// for that month (an entry counts for the month it was made in).
+    func minutesLogged(for subscriptions: [Subscription], inMonthOf month: Date) -> [UUID: Int] {
+        var logged: [UUID: Int] = [:]
+        for sub in subscriptions where defaults.string(forKey: idMonthKey(sub.id)) == self.month(of: month) {
+            logged[sub.id] = defaults.integer(forKey: idMinutesKey(sub.id))
+        }
+        return logged
+    }
+
     /// Moves local guest usage entries to their matched server UUID on first-sync dedup.
     func remapSubscriptionIDs(_ map: [UUID: UUID]) {
         guard !map.isEmpty else { return }
