@@ -267,6 +267,18 @@ final class InboxPrivacyTests: XCTestCase {
         XCTAssertTrue(page.contains("Microsoft's sign-in lets Pausely read your mail and see your address, nothing else: it can't send, change or delete anything. The sign-in is kept in this iPhone's Keychain, and nothing from your mailbox is sent to Pausely."))
     }
 
+    /// Choosing an inbox asks nothing of any mail provider's site: the rows and the connect pages draw their
+    /// own marks (`ProviderMark`), never a logo fetched from the provider (`ServiceLogoView`, `LogoStore`).
+    /// Logos of the subscriptions found are another matter: they come after an inbox was chosen.
+    func testChoosingAnInboxAsksNothingOfAnyMailSite() throws {
+        for file in ["InboxProviderList.swift", "IMAPConnectView.swift", "OtherWaysIn.swift"] {
+            let source = try String(contentsOf: Self.root.appendingPathComponent("Pausely/Views/Inbox/" + file), encoding: .utf8)
+            XCTAssertFalse(source.contains("ServiceLogoView") || source.contains("LogoStore"), file)
+        }
+        let list = try String(contentsOf: Self.root.appendingPathComponent("Pausely/Views/Inbox/InboxProviderList.swift"), encoding: .utf8)
+        XCTAssertTrue(list.contains("ProviderMark(name: icon, size: 36)"), "every row's mark is drawn by the app")
+    }
+
     // MARK: Disconnecting
 
     func testDisconnectingForgetsTheInbox() {

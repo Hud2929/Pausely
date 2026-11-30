@@ -241,12 +241,12 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-tab=2"], "06_analysis"),
             (["--demo-browser"], "07_catalog"),
             (["--demo-wrapped=list"], "08_wrapped"),
-            // The set planned next (captions.json "next"): the page after the setup questions, the
-            // screenshot importer's review, and email import (its inboxes, or what a search found).
-            (["--demo-import-invite"], "imports"),
+            // The set planned next (captions.json "next"): the screenshot importer's review, what an email
+            // search found (with room on the list, `--demo-pro`, so its button adds), and the inboxes under
+            // the privacy promise.
             (["--demo-screenshot-import=results"], "screenshots"),
+            (["--demo-gmail-results", "--demo-pro"], "email_results"),
             (["--demo-inbox", "--reset-inbox"], "email"),
-            (["--demo-gmail-results"], "email_results"),
         ]
         // `PAUSELY_STORE_LOCALE=fr_FR` takes them in that language and that country's money and dates,
         // one run for each of the listing's locales, the set's own (`scripts/store_capture.sh`, `PAUSELY_TOUR_ONLY`).
@@ -260,9 +260,27 @@ final class ScreenTourTests: XCTestCase {
                 + ["-selected_currency", "", "-app_language", "system"]
             app.launch()
             sleep(4)
+            // The inboxes with the privacy promise at the top, so it and every row are in the picture.
+            if screen.file == "email" { bringToTop(app, "inboxPrivacyNote") }
             let png = XCUIScreen.main.screenshot().pngRepresentation
             try png.write(to: outputDir.appendingPathComponent(screen.file + ".png"))
         }
+    }
+
+    /// Scrolls until the element's top is just under the navigation bar: dragged, and held at the end so the
+    /// page does not glide on past it.
+    private func bringToTop(_ app: XCUIApplication, _ identifier: String) {
+        let element = app.descendants(matching: .any)[identifier].firstMatch
+        guard element.waitForExistence(timeout: 5) else { return missed("\(identifier): not on the page") }
+        let window = app.windows.firstMatch.frame
+        let bar = app.navigationBars.firstMatch
+        let top = bar.exists ? bar.frame.maxY + 12 : window.minY + 120
+        let distance = element.frame.minY - top
+        guard distance > 4 else { return }
+        let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.width * 0.12, dy: window.height * 0.75))
+        from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -distance)),
+                   withVelocity: .slow, thenHoldForDuration: 0.5)
+        sleep(1)
     }
 
     /// States no launch argument opens by itself: rows that depend on what is in the list, dialogs, a

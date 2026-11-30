@@ -9,6 +9,10 @@ extension InboxScanner {
         let now = Date()
         var signals: [ReceiptSignal] = []
         var counter = 0
+        // In the person's own money, at that money's level (`DemoSubscriptions.priceLevel`): a picture for the
+        // App Store in Japan showed Canadian dollars converted to yen.
+        let currency = CurrencyManager.shared.selectedCurrency
+        let level = DemoSubscriptions.priceLevel(in: currency)
 
         func date(monthsAgo: Int, daysAgo: Int) -> Date {
             let base = calendar.date(byAdding: .month, value: -monthsAgo, to: now) ?? now
@@ -21,7 +25,7 @@ extension InboxScanner {
             counter += 1
             signals.append(ReceiptSignal(
                 id: "demo-\(counter)", date: date(monthsAgo: monthsAgo, daysAgo: daysAgo), senderDomain: domain, senderName: name,
-                merchantHint: hint, platform: platform, kind: kind, amount: amount, currency: "CAD", cadenceHint: cadence,
+                merchantHint: hint, platform: platform, kind: kind, amount: amount.map { $0 * level }, currency: currency, cadenceHint: cadence,
                 trialDays: trialDays, renewalLanguage: renewal, oneTimeLanguage: oneTime, promotional: false))
         }
 
@@ -51,7 +55,7 @@ extension InboxScanner {
         }
         add("frontgatetickets.com", "Frontgate Tickets", monthsAgo: 4, daysAgo: 1, amount: 394.99, renewal: false, oneTime: true)
 
-        let analysis = SubscriptionIntelligenceEngine().analyze(signals: signals, now: now, defaultCurrency: "CAD")
+        let analysis = SubscriptionIntelligenceEngine().analyze(signals: signals, now: now, defaultCurrency: currency)
         presentDemo(analysis, account: MailboxAccount(id: "demo", kind: .imap, address: "demo@pausely.app",
                                                       presetID: "icloud", host: "imap.mail.me.com", addedAt: now),
                     checked: 312, read: 87)

@@ -101,15 +101,7 @@ struct InboxProviderList: View {
                     // the envelope, drawn at the text's size in a box 36 points wide, ran out of
                     // the row and into the words (seen 2026-11-17).
                     MarkedWords(alignment: .center, spacing: 12) {
-                        if icon.isEmpty {
-                            Image(systemName: "envelope")
-                                .font(.body)
-                                .foregroundStyle(Color.inkTextMuted)
-                                .frame(minWidth: 36, minHeight: 36)
-                                .accessibilityHidden(true)
-                        } else {
-                            ServiceLogoView(name: icon, category: nil, size: 36)
-                        }
+                        ProviderMark(name: icon, size: 36)
                     } words: {
                         VStack(alignment: .leading, spacing: 2) {
                             title
@@ -164,5 +156,36 @@ struct ProviderSheet: View {
             }
         }
         .presentationDetents([.large])
+    }
+}
+
+/// A provider's mark, drawn by the app: the first letter of its name on a quiet tile, or the envelope for
+/// any other inbox. No logo is fetched: opening "Import from email" asks nothing of any mail provider's
+/// site before the person picks one, and the tile is the same offline, online and on a first launch
+/// (`InboxPrivacyTests.testChoosingAnInboxAsksNothingOfAnyMailSite`).
+struct ProviderMark: View {
+    /// The provider's name; empty for any other inbox, which gets the envelope.
+    let name: String
+    let size: CGFloat
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+        ZStack {
+            shape.fill(Color.inkLifted)
+            if let letter = name.first {
+                Text(verbatim: String(letter).uppercased())
+                    .font(.total(size * 0.44, weight: .semibold))
+                    .foregroundStyle(Color.inkText)
+            } else {
+                Image(systemName: "envelope")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: size * 0.46)
+                    .foregroundStyle(Color.inkTextMuted)
+            }
+        }
+        .frame(width: size, height: size)
+        .overlay(shape.stroke(Color.line, lineWidth: 1))
+        .accessibilityHidden(true)
     }
 }

@@ -330,11 +330,14 @@ final class StoreListingTests: XCTestCase {
         for language in Set(plan.locales.values.map(\.language)).sorted() {
             let captions = try XCTUnwrap(plan.captions[language], language)
             XCTAssertEqual(Set(captions.keys), Set((plan.frames + (plan.next ?? [])).map(\.source)), language)
-            // The two imports are called what the app calls them.
-            for (file, key) in [("screenshots", "Import from screenshots"), ("email", "Import from email")] {
+            // The two imports are called what the app calls them; the privacy picture by the description's own heading.
+            for (file, key) in [("screenshots", "Import from screenshots"), ("email_results", "Import from email")] {
                 let appsName = try XCTUnwrap(name(key, in: language), "\(key) in \(language)")
                 XCTAssertEqual(captions[file]?.eyebrow, appsName, "\(language) over \(file)")
             }
+            let description = try XCTUnwrap(try listings().first { $0.language == language }).description.lowercased()
+            let privacy = try XCTUnwrap(captions["email"]?.eyebrow.lowercased(), language)
+            XCTAssertTrue(description.contains(privacy), "\(language): \"\(privacy)\" is not the description's heading")
             for (file, key) in [("03_receipt", "Savings Receipt"), ("04_pauseplan", "Pause Plan"),
                                 ("06_analysis", "Insights"), ("08_wrapped", "Your year in subscriptions")] {
                 let appsName = try XCTUnwrap(name(key, in: language), "\(key) in \(language)")

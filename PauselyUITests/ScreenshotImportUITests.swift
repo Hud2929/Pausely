@@ -219,7 +219,7 @@ final class ScreenshotImportUITests: XCTestCase {
         XCTAssertTrue(others.exists)
         XCTAssertEqual(others.label, "4 other charges read")
         XCTAssertFalse(app.buttons["screenshotRow_Shell Oil"].exists)
-        XCTAssertTrue(app.buttons["Scan another screenshot"].exists)
+        XCTAssertTrue(app.buttons["Read another screenshot"].exists)
         let confirm = app.buttons["confirmScreenshotImportButton"]
         XCTAssertFalse(confirm.exists, "nothing to add until a charge is ticked")
         openOtherCharges(in: app)

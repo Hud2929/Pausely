@@ -490,15 +490,17 @@ final class ScreenRulesTests: XCTestCase {
         XCTAssertTrue(stacked.contains("words"))
         XCTAssertFalse(stacked.contains(".frame(width: 28)"), "the mark is as wide as its glyph there")
 
-        // The kinds of inbox to connect: the same rule, and a symbol's box grows with its glyph.
-        // In a box held to 36 points the envelope at the largest text size was wider than its
-        // box, out of the row on one side and into "WEB.DE," on the other.
+        // The kinds of inbox to connect: the same rule. Their marks are tiles the app draws (`ProviderMark`),
+        // the envelope scaled to fit inside its tile: drawn at the text's size in a box held to 36 points, it
+        // was wider than its box at the largest text, out of the row and into "WEB.DE," (2026-11-17).
         let kinds = try String(contentsOf: sources.appendingPathComponent("Views/Inbox/InboxProviderList.swift"), encoding: .utf8)
         let kind = try XCTUnwrap(kinds.range(of: "private func row("))
         let kindRow = String(kinds[kind.upperBound...])
         XCTAssertTrue(kindRow.contains("MarkedWords(alignment: .center, spacing: 12) {"))
-        XCTAssertTrue(kindRow.contains(".frame(minWidth: 36, minHeight: 36)"))
-        XCTAssertFalse(kindRow.contains(".frame(width: 36, height: 36)"))
+        XCTAssertTrue(kindRow.contains("ProviderMark(name: icon, size: 36)"))
+        let mark = String(kinds[try XCTUnwrap(kinds.range(of: "struct ProviderMark: View {")).upperBound...])
+        XCTAssertTrue(mark.contains(".resizable()\n                    .scaledToFit()"), "the envelope fits its tile at every size")
+        XCTAssertFalse(mark.contains(".font(.body)"), "never drawn at the text's size")
     }
 
     /// Home never says "nothing is due in the next month" about a month it can't see: with no

@@ -21,7 +21,8 @@ struct WhatsNewSheet: View {
 
                 // Only what this build really does.
                 VStack(alignment: .leading, spacing: 0) {
-                    // The screenshot importer's own line joins these after its next round lands.
+                    item("Import from screenshots", "Only the services Pausely recognizes start ticked; anything else on a subscriptions list is shown for you to select.")
+                    Hairline()
                     item("Import right after setup", "After the setup questions, Pausely offers to bring in your subscriptions from screenshots or your email, or to add one by hand.")
                     Hairline()
                     item("Import from email", "Gmail, iCloud Mail, Yahoo Mail and AOL Mail connect with an app password, Outlook and Hotmail with Microsoft's own sign-in. Read-only, on this iPhone; you tick what to add.")

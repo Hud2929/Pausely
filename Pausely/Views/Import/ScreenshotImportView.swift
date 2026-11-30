@@ -308,7 +308,7 @@ struct ScreenshotImportView: View {
             case .reading:
                 EmptyView()
             case .review:
-                let scanTitle = canBatchImport ? L10n.string("Scan more screenshots") : L10n.string("Scan another screenshot")
+                let scanTitle = canBatchImport ? L10n.string("Read more screenshots") : L10n.string("Read another screenshot")
                 VStack(spacing: 10) {
                     // With no row that looks like a subscription, the add button waits until a charge is ticked.
                     if !activeDetected.isEmpty, !likelyDetected.isEmpty || !chosenItems.isEmpty {

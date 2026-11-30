@@ -101,7 +101,10 @@ final class WebsiteTruthTests: XCTestCase {
         XCTAssertTrue(privacy.contains("a CSV spreadsheet, or a JSON file with your list and its history; both from Profile → Export your list, which can also make a PDF to print"))
         XCTAssertTrue(privacy.contains("Profile → Privacy & security → Delete account"))
         XCTAssertTrue(try text(of: "delete.html").contains("Profile → Privacy & security → Delete account"))
-        XCTAssertTrue(privacy.contains("not yet switched on in the App Store version"), "Find in Email is off in release builds")
+        XCTAssertFalse(privacy.contains("not yet switched on in the App Store version"), "email import is in the release build")
+        XCTAssertTrue(privacy.contains("The app password is kept in this device's Keychain (this device only) and is sent only to your own email provider."))
+        XCTAssertTrue(privacy.contains("Microsoft's sign-in tokens are kept in this device's Keychain (this device only) and are sent only to Microsoft."))
+        XCTAssertTrue(privacy.contains("Sign in with Google is not yet in the App Store version of Pausely."), "Google's sign-in is off in release builds")
     }
 
     func testEveryPageGivesOneAddressAndOneAnswerTime() throws {

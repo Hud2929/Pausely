@@ -26770,7 +26770,7 @@
         }
       }
     },
-    "Scan another screenshot": {
+    "Read another screenshot": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -26804,7 +26804,7 @@
         }
       }
     },
-    "Scan more screenshots": {
+    "Read more screenshots": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -54882,6 +54882,40 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Only the services Pausely recognizes start ticked; anything else on a subscriptions list is shown for you to select.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكون الخدمات التي يتعرف عليها P⁠a⁠u⁠s⁠e⁠l⁠y فقط محددة مسبقًا؛ أما بقية ما في قائمة الاشتراكات فيُعرض لتختاره بنفسك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Dienste, die P⁠a⁠u⁠s⁠e⁠l⁠y erkennt, sind vorab angehakt; alles andere auf einer Abo-Liste wird Ihnen zur Auswahl angezeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo los servicios que P⁠a⁠u⁠s⁠e⁠l⁠y reconoce empiezan marcados; lo demás de una lista de suscripciones se muestra para que lo selecciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les services que P⁠a⁠u⁠s⁠e⁠l⁠y reconnaît sont cochés d’avance ; le reste d’une liste d’abonnements vous est présenté pour que vous le sélectionniez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yが認識したサービスだけに最初からチェックが入り、サブスク一覧のそれ以外の項目は選べるように表示されます。"
           }
         }
       }

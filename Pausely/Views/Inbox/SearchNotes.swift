@@ -213,6 +213,7 @@ struct InboxPrivacyNote: View {
                 // The words are read as one; the link is a stop of its own. Combined with them, the
                 // whole block was one 60-word button and "Privacy Policy" only an action (2026-11-22).
                 .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("inboxPrivacyNote")
                 if let policy = URL(string: AppConfig.privacyPolicyURL) {
                     // The tap area inside the link: outside it, the link was its words, 100 by 18 points (2026-11-23).
                     Link(destination: policy) { Text("Privacy Policy").tapArea(.leading) }

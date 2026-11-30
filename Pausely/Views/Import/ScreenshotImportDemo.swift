@@ -12,22 +12,24 @@ enum ScreenshotImportDemo {
         let inFourteen = cal.date(byAdding: .day, value: 14, to: now)
         let inFive = cal.date(byAdding: .day, value: 5, to: now)
         let inNine = cal.date(byAdding: .day, value: 9, to: now)
+        // At the money's own level (`DemoSubscriptions.priceLevel`): Paramount+ at ¥13 read as a mistake.
+        func price(_ figure: String) -> Decimal? { Decimal(string: figure).map { $0 * DemoSubscriptions.priceLevel(in: currency) } }
         // Services the catalog knows, as the parser marks them (R20): they start ticked.
         let rows: [ScreenshotParser.DetectedItem] = [
             ScreenshotParser.DetectedItem(id: "paramount+", name: "Paramount+", category: "Entertainment",
-                                          amount: Decimal(string: "12.99"), currency: currency,
+                                          amount: price("12.99"), currency: currency,
                                           frequency: .monthly, renewalDate: inFourteen, trialEndsAt: nil, isCancelled: false,
                                           paymentMethod: "Apple"),
             ScreenshotParser.DetectedItem(id: "headspace", name: "Headspace", category: "Health & Fitness",
-                                          amount: Decimal(string: "69.99"), currency: currency,
+                                          amount: price("69.99"), currency: currency,
                                           frequency: .yearly, renewalDate: inFive, trialEndsAt: inFive, isCancelled: false,
                                           paymentMethod: "Apple"),
             ScreenshotParser.DetectedItem(id: "dropbox", name: "Dropbox", category: "Cloud Storage",
-                                          amount: Decimal(string: "11.99"), currency: currency,
+                                          amount: price("11.99"), currency: currency,
                                           frequency: .monthly, renewalDate: inNine, trialEndsAt: nil, isCancelled: false,
                                           paymentMethod: "Apple"),
             ScreenshotParser.DetectedItem(id: "hulu", name: "Hulu", category: "Entertainment",
-                                          amount: Decimal(string: "18.99"), currency: currency,
+                                          amount: price("18.99"), currency: currency,
                                           frequency: .monthly, renewalDate: nil, trialEndsAt: nil, isCancelled: true,
                                           paymentMethod: "Apple"),
         ]
