@@ -97,23 +97,14 @@ struct PaywallPlanPicker: View {
                         .minimumScaleFactor(0.8)
                 }
 
-                Text(verbatim: plan.priced(price))
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Color.inkText)
-                    .monospacedDigit()
-                    .lineLimit(1)
+                // What is billed and what that is a month, as one text: drawn smaller to fit a narrow
+                // card, both shrink together, so the billed amount is always the larger (App Review 3.1.2).
+                Text(Self.prices(billed: plan.priced(price), perMonth: perMonth.map { BillingFrequency.monthly.priced($0) }))
+                    .lineLimit(perMonth == nil ? 1 : 2)
                     .minimumScaleFactor(0.65)
 
-                if let perMonth {
-                    Text(verbatim: BillingFrequency.monthly.priced(perMonth))
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(Color.inkTextMuted)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-
                 if let badge {
-                    badgeView(badge, highlighted: isOn)
+                    badgeView(badge)
                 }
             }
             .padding(.horizontal, 12)
@@ -163,7 +154,7 @@ struct PaywallPlanPicker: View {
                             .font(.footnote)
                             .foregroundStyle(Color.inkTextMuted)
                     }
-                    if let badge { badgeView(badge, highlighted: isOn) }
+                    if let badge { badgeView(badge) }
                 }
             }
             .padding(.horizontal, 16)
@@ -183,14 +174,27 @@ struct PaywallPlanPicker: View {
         .accessibilityIdentifier(plan == .annual ? "planAnnual" : "planMonthly")
     }
 
-    private func badgeView(_ text: String, highlighted: Bool) -> some View {
+    /// The billed amount on its line, its monthly equivalent under it in a smaller, quieter face.
+    nonisolated static func prices(billed: String, perMonth: String?) -> AttributedString {
+        var text = AttributedString(billed)
+        text.font = .headline.weight(.semibold).monospacedDigit()
+        text.foregroundColor = Color.inkText
+        guard let perMonth else { return text }
+        var detail = AttributedString("\n" + perMonth)
+        detail.font = .caption.monospacedDigit()
+        detail.foregroundColor = Color.inkTextMuted
+        return text + detail
+    }
+
+    /// The saving is a note beside the price, never a filled tag: filled, it was the brightest thing in
+    /// the card, and App Review asks for a saving to be subordinate to the amount billed.
+    private func badgeView(_ text: String) -> some View {
         Text(verbatim: text)
             .font(.caption2.weight(.semibold))
-            .foregroundStyle(highlighted ? Color.paperInk : Color.inkText)
+            .foregroundStyle(Color.inkTextMuted)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(highlighted ? Color.paper : Color.clear, in: Capsule())
-            .overlay(Capsule().stroke(highlighted ? Color.clear : Color.outline, lineWidth: 1))
+            .overlay(Capsule().stroke(Color.outline, lineWidth: 1))
             .lineLimit(1)
             .minimumScaleFactor(0.7)
     }

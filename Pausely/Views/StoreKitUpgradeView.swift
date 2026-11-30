@@ -282,6 +282,12 @@ struct StoreKitUpgradeView: View {
     }
 
     private var valueLine: String {
+        // Once Pausely has kept them money, that leads, whatever opened the paywall.
+        let kept = SavingsSummary.current()
+        if let delivered = DeliveredValue.paywallLine(savedSoFar: kept.savedSoFar, savedText: kept.savedSoFarText,
+                                                      yearlyPrice: storeManager.product(for: .proAnnual)?.displayPrice) {
+            return delivered
+        }
         let price = selectedPlan == .annual
             ? L10n.string("Pausely Pro is \(priceText(.proAnnual)) a year.")
             : L10n.string("Pausely Pro is \(priceText(.pro)) a month.")

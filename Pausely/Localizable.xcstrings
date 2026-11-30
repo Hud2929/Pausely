@@ -52669,6 +52669,40 @@
           }
         }
       }
+    },
+    "Pausely has kept you %@ so far. Pro is %@ a year.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وفّر لك P⁠a⁠u⁠s⁠e⁠l⁠y حتى الآن %1$@. سعر Pro هو %2$@ في السنة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y hat Ihnen bisher %1$@ erspart. Pro kostet %2$@ im Jahr."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y te ha ahorrado %1$@ hasta ahora. Pro cuesta %2$@ al año."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y vous a permis de garder %1$@ jusqu'ici. Pro coûte %2$@ par an."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yでこれまでに%1$@を節約できました。Proは年額%2$@です。"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

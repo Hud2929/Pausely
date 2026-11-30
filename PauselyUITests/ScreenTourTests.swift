@@ -328,6 +328,8 @@ final class ScreenTourTests: XCTestCase {
             (large + ["--demo-cancel=Coworking space"], "cancel-large"),
             (["--demo-paywall", "--demo-store-offline"], "paywall-offline"),
             (["--demo-paywall", "--demo-no-trial"], "paywall-notrial"),
+            // Money already kept (the sample cancellations): the value line says so, beside Pro's yearly price.
+            (["--demo-paywall", "--demo-savings"], "paywall-kept"),
             (["--demo-auth=signup", "--demo-form-problem"], "signup-problem"),
             (["--demo-auth=signin", "--demo-form-problem"], "signin-problem"),
             (["--demo-auth=verify", "--demo-form-problem"], "emailcode-problem"),
