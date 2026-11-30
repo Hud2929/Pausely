@@ -234,19 +234,18 @@ final class ScreenTourTests: XCTestCase {
     func testStoreScreenshots() throws {
         let screens: [(flags: [String], file: String)] = [
             (["--demo-verdict=Netflix"], "01_verdict"),
-            (["--demo-tab=0"], "02_dashboard"),
-            (["--demo-receipt=plain"], "03_receipt"),
-            (["--demo-pause-plan"], "04_pauseplan"),
-            (["--demo-subscription=Netflix"], "05_subscription"),
-            (["--demo-tab=2"], "06_analysis"),
-            (["--demo-browser"], "07_catalog"),
-            (["--demo-wrapped=list"], "08_wrapped"),
-            // The set planned next (captions.json "next"): the screenshot importer's review, what an email
-            // search found (with room on the list, `--demo-pro`, so its button adds), and the inboxes under
-            // the privacy promise.
-            (["--demo-screenshot-import=results"], "screenshots"),
-            (["--demo-gmail-results", "--demo-pro"], "email_results"),
-            (["--demo-inbox", "--reset-inbox"], "email"),
+            // The two imports, where search results show the first three pictures: the screenshot importer's
+            // review, what an email search found (with room on the list, `--demo-pro`, so its button adds),
+            // and the inboxes under the privacy promise.
+            (["--demo-screenshot-import=results"], "02_screenshots"),
+            (["--demo-gmail-results", "--demo-pro"], "03_email_results"),
+            (["--demo-inbox", "--reset-inbox"], "04_email"),
+            (["--demo-tab=0"], "05_dashboard"),
+            (["--demo-receipt=plain"], "06_receipt"),
+            (["--demo-pause-plan"], "07_pauseplan"),
+            (["--demo-subscription=Netflix"], "08_subscription"),
+            (["--demo-tab=2"], "09_analysis"),
+            (["--demo-browser"], "10_catalog"),
         ]
         // `PAUSELY_STORE_LOCALE=fr_FR` takes them in that language and that country's money and dates,
         // one run for each of the listing's locales, the set's own (`scripts/store_capture.sh`, `PAUSELY_TOUR_ONLY`).
@@ -261,7 +260,7 @@ final class ScreenTourTests: XCTestCase {
             app.launch()
             sleep(4)
             // The inboxes with the privacy promise at the top, so it and every row are in the picture.
-            if screen.file == "email" { bringToTop(app, "inboxPrivacyNote") }
+            if screen.file == "04_email" { bringToTop(app, "inboxPrivacyNote") }
             let png = XCUIScreen.main.screenshot().pngRepresentation
             try png.write(to: outputDir.appendingPathComponent(screen.file + ".png"))
         }

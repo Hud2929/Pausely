@@ -4,7 +4,6 @@
 # Writes AppStoreScreenshots/captures/<locale>/<device>/<capture>.png: one for each picture of the set
 # in AppStoreScreenshots/captions.json. The frames with captions are made from these by scripts/store_frames.swift.
 #
-#   PAUSELY_STORE_SET=next      the set planned next ("next"), not the listing's ("frames")
 #   PAUSELY_STORE_ONLY=a,b      these captures only (e.g. one more to choose between)
 #   PAUSELY_STORE_OUT=<folder>  write there instead of AppStoreScreenshots/captures (a dry run)
 #   PAUSELY_BUILD_DIR=<folder>  the build folder (default /tmp/PauselyBuild)
@@ -22,8 +21,7 @@ out_root="${PAUSELY_STORE_OUT:-$PWD/AppStoreScreenshots/captures}"
 only="${PAUSELY_STORE_ONLY:-$(python3 -c '
 import json, sys
 spec = json.load(open("AppStoreScreenshots/captions.json"))
-frames = spec["next"] if sys.argv[1] == "next" else spec["frames"]
-print(",".join(dict.fromkeys(f.get("capture", f["file"]) for f in frames)))' "${PAUSELY_STORE_SET:-frames}")}"
+print(",".join(dict.fromkeys(f.get("capture", f["file"]) for f in spec["frames"])))')}"
 count=$(echo "$only" | tr ',' '\n' | grep -c .)
 
 run() {  # locale, folder

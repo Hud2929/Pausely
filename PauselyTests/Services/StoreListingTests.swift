@@ -249,7 +249,7 @@ final class StoreListingTests: XCTestCase {
         }
     }
 
-    /// The eight pictures on the listing are captures of a debug build, which has what the
+    /// The ten pictures on the listing are captures of a debug build, which has what the
     /// release build has not: Google's own sign-in to an inbox. A capture run (`--screenshots`)
     /// switches it off, so no picture shows a way in that a customer will not find; email by app
     /// password and Microsoft's sign-in are in the release build, and so may be in a picture. The tour's
@@ -270,17 +270,13 @@ final class StoreListingTests: XCTestCase {
         let capture = try XCTUnwrap(tour.range(of: "func testStoreScreenshots() throws {"))
         let body = String(tour[capture.upperBound...].prefix(2200))
         XCTAssertTrue(body.contains("[\"--uitesting\", \"--demo-mode\", \"--screenshots\", \"--varied-demo-data\"] + screen.flags"))
-        // And the pictures are the eight the listing has places for, on both devices, in every
-        // locale of the listing.
-        let names = ["01_verdict", "02_dashboard", "03_receipt", "04_pauseplan", "05_subscription", "06_analysis", "07_catalog", "08_wrapped"]
+        // And the pictures are the ten the listing has places for, on both devices, in every locale of
+        // the listing. The first three are what search results show: they carry the two imports.
+        let names = ["01_verdict", "02_screenshots", "03_email_results", "04_email", "05_dashboard", "06_receipt",
+                     "07_pauseplan", "08_subscription", "09_analysis", "10_catalog"]
         for name in names { XCTAssertTrue(body.contains("\"\(name)\""), name) }
         let plan = try captionPlan()
         XCTAssertEqual(plan.frames.map(\.file), names)
-        // The set planned next: no more than the store's ten, each made from a capture the test takes.
-        let next = try XCTUnwrap(plan.next)
-        XCTAssertLessThanOrEqual(next.count, 10)
-        XCTAssertEqual(Set(next.map(\.file)).count, next.count)
-        for frame in next { XCTAssertTrue(body.contains("\"\(frame.source)\""), frame.source) }
         for listing in try listings() {
             XCTAssertNotNil(plan.locales[listing.locale], "captions.json has no \(listing.locale)")
             for device in ["iphone-6.9", "ipad-13"] {
@@ -296,12 +292,10 @@ final class StoreListingTests: XCTestCase {
 
     private struct CaptionPlan: Decodable {
         struct Place: Decodable { let capture: String; let language: String }
-        struct Frame: Decodable { let file: String; let theme: String; let capture: String?
-            var source: String { capture ?? file } }
+        struct Frame: Decodable { let file: String; let theme: String }
         struct Caption: Decodable { let eyebrow: String; let headline: String }
         let locales: [String: Place]
         let frames: [Frame]
-        let next: [Frame]?
         let captions: [String: [String: Caption]]
     }
 
@@ -329,23 +323,22 @@ final class StoreListingTests: XCTestCase {
         XCTAssertTrue(ProFeature.allCases.contains(.pausePlan), "Pause Plan's picture says it needs Pro")
         for language in Set(plan.locales.values.map(\.language)).sorted() {
             let captions = try XCTUnwrap(plan.captions[language], language)
-            XCTAssertEqual(Set(captions.keys), Set((plan.frames + (plan.next ?? [])).map(\.source)), language)
+            XCTAssertEqual(Set(captions.keys), Set(plan.frames.map(\.file)), language)
             // The two imports are called what the app calls them; the privacy picture by the description's own heading.
-            for (file, key) in [("screenshots", "Import from screenshots"), ("email_results", "Import from email")] {
+            for (file, key) in [("02_screenshots", "Import from screenshots"), ("03_email_results", "Import from email")] {
                 let appsName = try XCTUnwrap(name(key, in: language), "\(key) in \(language)")
                 XCTAssertEqual(captions[file]?.eyebrow, appsName, "\(language) over \(file)")
             }
             let description = try XCTUnwrap(try listings().first { $0.language == language }).description.lowercased()
-            let privacy = try XCTUnwrap(captions["email"]?.eyebrow.lowercased(), language)
+            let privacy = try XCTUnwrap(captions["04_email"]?.eyebrow.lowercased(), language)
             XCTAssertTrue(description.contains(privacy), "\(language): \"\(privacy)\" is not the description's heading")
-            for (file, key) in [("03_receipt", "Savings Receipt"), ("04_pauseplan", "Pause Plan"),
-                                ("06_analysis", "Insights"), ("08_wrapped", "Your year in subscriptions")] {
+            for (file, key) in [("06_receipt", "Savings Receipt"), ("07_pauseplan", "Pause Plan"), ("09_analysis", "Insights")] {
                 let appsName = try XCTUnwrap(name(key, in: language), "\(key) in \(language)")
                 XCTAssertNotNil(captions[file]?.eyebrow.range(of: appsName, options: .caseInsensitive),
                                 "\(language) doesn't call \(key) \"\(appsName)\" over \(file)")
             }
-            XCTAssertEqual(captions["04_pauseplan"]?.eyebrow.contains("Pausely Pro"), true, language)
-            let services = try number(#"\d+"#, in: try XCTUnwrap(captions["07_catalog"]?.eyebrow))
+            XCTAssertEqual(captions["07_pauseplan"]?.eyebrow.contains("Pausely Pro"), true, language)
+            let services = try number(#"\d+"#, in: try XCTUnwrap(captions["10_catalog"]?.eyebrow))
             if language == "en" {
                 // Held as the listing is: nothing the importers can't vouch for, nothing the release build lacks.
                 let said = captions.values.map { ($0.eyebrow + " " + $0.headline).lowercased() }.joined(separator: "\n")

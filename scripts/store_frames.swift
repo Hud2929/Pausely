@@ -2,8 +2,7 @@
 //
 //   swiftc -O scripts/store_frames.swift -o /tmp/PauselyBuild/store_frames
 //   /tmp/PauselyBuild/store_frames . [locale …]        (no locale: every one in captions.json)
-//   /tmp/PauselyBuild/store_frames . --next --captures <dir> --out <dir> en-US
-//       --next          the set planned next in captions.json ("next"), not the listing's ("frames")
+//   /tmp/PauselyBuild/store_frames . --captures <dir> --out <dir> en-US
 //       --captions <f>  another captions file, e.g. a copy that tries a different capture in a place
 //       --captures <d>  read captures from <d>/<capture>/<device>/ instead of AppStoreScreenshots/captures
 //       --out <d>       write to <d>/<locale>/<device>/ instead of AppStoreScreenshots/store (a dry run)
@@ -35,14 +34,12 @@ struct Spec: Decodable {
     struct Caption: Decodable { let eyebrow: String; let headline: String }
     let locales: [String: Place]
     let frames: [Frame]
-    let next: [Frame]?
     let captions: [String: [String: Caption]]
 }
 
 var arguments = Array(CommandLine.arguments.dropFirst())
-guard !arguments.isEmpty else { fail("usage: store_frames <repository root> [--next] [--captions f] [--captures d] [--out d] [locale …]") }
+guard !arguments.isEmpty else { fail("usage: store_frames <repository root> [--captions f] [--captures d] [--out d] [locale …]") }
 let shots = URL(fileURLWithPath: arguments.removeFirst()).appendingPathComponent("AppStoreScreenshots")
-var useNext = false
 var captionsFile = shots.appendingPathComponent("captions.json")
 var capturesRoot = shots.appendingPathComponent("captures")
 var storeRoot = shots.appendingPathComponent("store")
@@ -54,7 +51,6 @@ while !arguments.isEmpty {
         return URL(fileURLWithPath: arguments.removeFirst())
     }
     switch argument {
-    case "--next": useNext = true
     case "--captions": captionsFile = value()
     case "--captures": capturesRoot = value()
     case "--out": storeRoot = value()
@@ -65,7 +61,7 @@ let spec: Spec
 do {
     spec = try JSONDecoder().decode(Spec.self, from: Data(contentsOf: captionsFile))
 } catch { fail("\(captionsFile.lastPathComponent): \(error)") }
-guard let frames = useNext ? spec.next : spec.frames else { fail("no \"next\" set in \(captionsFile.lastPathComponent)") }
+let frames = spec.frames
 let wanted = locales.isEmpty ? spec.locales.keys.sorted() : locales
 
 // MARK: - Colour (the app's own, Shared/Palette.swift)
