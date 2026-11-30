@@ -71,7 +71,7 @@ user; nothing reaches the server). `--reset-state` (UI tests) starts signed out 
 `--demo-dates`, `--demo-waiting`, `--demo-guess=N`, `--demo-first-run-plan[=lead]` (the three setup questions over
 Home; `--demo-permission-answer=deny` makes the stand-in notification prompt refuse), `--demo-decide-later`,
 `--demo-checkin[=home]` (the monthly check-in, or Home with its row),
-`--demo-screenshot-import=<ready|results|bank|bank-others|others-only|bank-editing|bank-edited|nothing|reading|unreadable>`.
+`--demo-screenshot-import=<ready|results|bank|recurring|bank-others|others-only|bank-editing|bank-edited|nothing|reading|unreadable>`.
 `PauselyUITests/ScreenTourTests` captures every screen
 and state when `TEST_RUNNER_PAUSELY_TOUR_DIR` is set (`TEST_RUNNER_PAUSELY_TOUR_VARIANT=ar|de|es|fr|ja|big|xxxl`,
 `TEST_RUNNER_PAUSELY_TOUR_AUDIT=1` for Apple's accessibility audit, `TEST_RUNNER_PAUSELY_TOUR_ONLY=a,b` for a few,

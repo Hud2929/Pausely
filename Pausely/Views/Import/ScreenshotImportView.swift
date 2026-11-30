@@ -168,7 +168,8 @@ struct ScreenshotImportView: View {
 
     private var reviewContent: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(verbatim: ScreenshotImportSupport.reviewTitle(likelyCount: likelyDetected.count))
+            Text(verbatim: ScreenshotImportSupport.reviewTitle(likelyCount: likelyDetected.count,
+                                                               tickedCount: likelyDetected.filter(ScreenshotImportSupport.readyToTick).count))
                 .font(.question(.title))
                 .foregroundStyle(Color.inkText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -526,6 +527,8 @@ struct ScreenshotImportView: View {
             phase = .nothingFound
         case "results":
             detected = ScreenshotImportDemo.results(currency: currency)
+        case "recurring":
+            detected = ScreenshotImportDemo.recurring(currency: currency, rates: currencyManager.rates)
         case "bank", "bank-unreadable", "bank-listed", "bank-nothing-new", "bank-editing", "bank-edited", "bank-others":
             detected = ScreenshotImportDemo.bank(currency: currency, rates: currencyManager.rates)
             showsOtherCharges = state == "bank-others"

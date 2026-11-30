@@ -284,7 +284,15 @@ extension ScreenshotParser {
         let ns = text as NSString
         let figures: [(money: ReceiptTextAnalyzer.Money, range: NSRange)] = ReceiptTextAnalyzer.moneyFigures(in: text).compactMap { figure in
             // A figure followed by "%" is a share or a change, never money (R17; "11 %" in French).
-            if ns.substring(from: figure.range.location + figure.range.length).trimmingCharacters(in: .whitespaces).hasPrefix("%") { return nil }
+            let rest = ns.substring(from: figure.range.location + figure.range.length)
+            if rest.trimmingCharacters(in: .whitespaces).hasPrefix("%") { return nil }
+            // R20 (d): an amount cut by the edge or by something drawn over it ("$2,3C", "$74.3", "$1,2…"): a letter glued
+            // to its last digit (not a currency's code or a credit mark), an ellipsis after it, or one digit after its
+            // separator. Never read.
+            let glued = rest.prefix { $0.isLetter && $0.isASCII }
+            if !glued.isEmpty, !currencyCodes.contains(glued.uppercased()), !["CR", "DR", "DB"].contains(glued.uppercased()) { return nil }
+            if rest.hasPrefix("…") || rest.hasPrefix("..") { return nil }
+            if ns.substring(with: figure.range).range(of: #"\d[.,]\d$"#, options: .regularExpression) != nil { return nil }
             let body = ns.substring(with: figure.range)
             guard let firstDigit = body.firstIndex(where: \.isNumber) else { return figure }
             let digitsStart = figure.range.location + body.distance(from: body.startIndex, to: firstDigit)

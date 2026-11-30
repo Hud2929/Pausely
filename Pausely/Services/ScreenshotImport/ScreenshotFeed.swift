@@ -49,7 +49,7 @@ extension ScreenshotParser {
         var dayWithFigure = Set<Int>()
         for (index, line) in list.enumerated() {
             // An account's number heads the account's own lines (R17): no row's band runs across it.
-            if listHeading(line) != nil || isSummaryLine(line.text) || isButtonRow(line) || isAccountNumber(line.text) {
+            if listHeading(line) != nil || isSummaryLine(line.text) || isButtonRow(line) || isAccountNumber(line.text) || isNavigationBar(line) {
                 isHeader[index] = true
                 continue
             }
@@ -106,13 +106,20 @@ extension ScreenshotParser {
         guard anchors.count >= 2 else { return nil }
         let anchorIDs = Set(anchors.map(\.id))
         var hangingDates: [Int: [TextObservation]] = [:]
+        /// R20 (e): how often, under the amount ("Monthly", "Yearly", "JÄHRLICH"): the row's period, never dropped.
+        var hangingPeriods: [Int: [TextObservation]] = [:]
         for (index, line) in list.enumerated() where !isHeader[index] {
             for (place, run) in line.parts.enumerated() where !hanging.contains(index * 1000 + place) && !anchorIDs.contains(index * 1000 + place) {
                 let edge = rightToLeft ? run.boundingBox.minX : run.boundingBox.maxX
                 guard abs(edge - column) <= 0.03, run.text.count <= 14,
                       let owner = anchors.firstIndex(where: { isTightUnder(run, $0.run) }) else { continue }
                 hanging.insert(index * 1000 + place)
-                if dayOnlyLine(run.text, now: now, calendar: calendar) != nil { hangingDates[owner, default: []].append(run) }
+                if dayOnlyLine(run.text, now: now, calendar: calendar) != nil {
+                    hangingDates[owner, default: []].append(run)
+                } else if extractFrequency(in: run.text.lowercased()) != nil || saysItNeverHappened(run.text) || isOneTime(run.text) {
+                    // A state under the amount ("Expired", "One-time") is kept too: it keeps the row out or unticked.
+                    hangingPeriods[owner, default: []].append(run)
+                }
             }
         }
 
@@ -141,7 +148,13 @@ extension ScreenshotParser {
             list[upper].minY - list[lower].maxY <= max(list[upper].height, list[lower].height) * 0.6
         }
         /// On a list of bills, a name a little apart above the amount's own line (within two and a half lines): a bill's
-        /// name over its "Due 01/10/26  $59.98" (R17).
+        /// name over its "Due 01/10/26  $59.98" (R17), never over a line with a name of its own, however short ("E.ON", R19).
+        let hasAName: (Int) -> Bool = { index in
+            list[index].parts.contains { run in
+                run.text.filter(\.isLetter).count >= 3 && figuresIn(run.text).isEmpty && !isSublineWords(run.text, now: now, calendar: calendar)
+                    && extractDateInfo(in: run.text.lowercased(), now: now, calendar: calendar).date == nil
+            }
+        }
         let near: (Int, Int) -> Bool = { upper, lower in
             list[upper].minY - list[lower].maxY <= max(list[upper].height, list[lower].height) * 2.5
         }
@@ -165,7 +178,7 @@ extension ScreenshotParser {
                 // Up the lines tight above, to the line that names the row (R16): a line of a name as tall as the amount
                 // stops the climb; a row's day, time, place, state or kind under its name does not.
                 while !namesTheRow(name, anchor.run.boundingBox.height), free(name - 1),
-                      tight(name - 1, name) || page.billsList && name == anchor.line && near(name - 1, name)
+                      tight(name - 1, name) || page.billsList && name == anchor.line && !hasAName(name) && near(name - 1, name)
                         && namesTheRow(name - 1, anchor.run.boundingBox.height) {
                     name -= 1
                 }
@@ -245,7 +258,8 @@ extension ScreenshotParser {
                     list[index].parts.enumerated().filter { !hanging.contains(index * 1000 + $0.offset) && !anchorIDs.contains(index * 1000 + $0.offset) }
                         .map { (run: withoutFigures($0.element), line: index) }
                 }.filter { !$0.run.text.isEmpty }
-                guard let row = rowLines(anchor: anchors[k], nameLine: nameLines[k], wraps: wraps[k] ?? [], runs: runs, dates: hangingDates[k] ?? [],
+                guard let row = rowLines(anchor: anchors[k], nameLine: nameLines[k], wraps: wraps[k] ?? [], runs: runs,
+                                         dates: hangingDates[k] ?? [], periods: hangingPeriods[k] ?? [],
                                          rightToLeft: rightToLeft, defaultCurrency: defaultCurrency, now: now, calendar: calendar) else { continue }
                 place(row.name, gap: afterHeader ? 0.003 : 0.03)
                 for subline in row.sublines { place(subline, gap: 0.003) }
@@ -261,14 +275,18 @@ extension ScreenshotParser {
     private static func isSublineWords(_ text: String, now: Date, calendar: Calendar) -> Bool {
         let lower = text.lowercased()
         return dayOnlyLine(text, now: now, calendar: calendar) != nil || datedDetail(text, now: now, calendar: calendar) != nil
-            || daysFromNow(text, now: now, calendar: calendar) != nil || startsWithTimeOfDay(text) || isRowLabel(lower) || filesAsSubscription(text) || !looksLikeAName(text, scripts: page.scripts)
+            || daysFromNow(text, now: now, calendar: calendar) != nil || startsWithTimeOfDay(text) || isRowLabel(lower) || filesAsSubscription(text)
+            || isRowDetail(text) || !looksLikeAName(text, scripts: page.scripts)
     }
 
     /// A row's name's line (holding its amount) and its sublines, or nil for a row not taken (money in, a payment to a card,
     /// a transfer in): its whole band goes with it, and nothing in it passes to a neighbour.
-    private static func rowLines(anchor: FeedAmount, nameLine: Int, wraps: [Int], runs: [(run: TextObservation, line: Int)], dates: [TextObservation],
+    private static func rowLines(anchor: FeedAmount, nameLine: Int, wraps: [Int], runs: [(run: TextObservation, line: Int)],
+                                 dates: [TextObservation], periods: [TextObservation],
                                  rightToLeft: Bool, defaultCurrency: String, now: Date, calendar: Calendar)
         -> (name: [TextObservation], sublines: [[TextObservation]])? {
+        // R20: the amount's own line holding an account's masked number ("Credit card ...2110  $500.99") is an account's tile.
+        if runs.contains(where: { $0.line == anchor.line && isAccountLine($0.run.text) }) || isAccountLine(anchor.run.text) { return nil }
         let words = runs.filter { $0.run.text.filter(\.isLetter).count >= 1 || $0.run.text.contains(where: \.isNumber) }
         // A logo's mark or glyph at the logo's place, beside the names, is neither the name nor a subline.
         let named = words.filter { $0.run.text.count > 3 }
@@ -301,7 +319,8 @@ extension ScreenshotParser {
         // R15 E5: money in, named on the row or under it ("Early Pay ACH from FEDEX", "Match as refund of Dec 23").
         let nameWords = joined.map(\.text).joined(separator: " ")
         if isMoneyIn(name: nameWords, sublines: sublines.map { $0.map(\.text).joined(separator: " ") }) { return nil }
-        return (name, (dates + subDays).prefix(1).map { [$0] } + sublines)
+        // How often and a state come right under the name, before a link or a note can end the row (R20).
+        return (name, (dates + subDays).prefix(1).map { [$0] } + periods.map { [$0] } + sublines)
     }
 
     /// The edge of an amount that ends its run (begins it, right to left): the run's figure with nothing after it but a

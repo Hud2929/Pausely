@@ -13572,6 +13572,110 @@
         }
       }
     },
+    "Found %lld. Select the ones that are yours.": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم يُعثر على أي عنصر."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم العثور على عنصر واحد. حدده إن كان لك."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم العثور على عنصرين. حدد ما يخصك."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم العثور على %lld عناصر. حدد ما يخصك."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم العثور على %lld عنصرًا. حدد ما يخصك."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تم العثور على %lld عنصر. حدد ما يخصك."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gefunden. Wählen Sie die aus, die Ihre sind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se encontraron %lld. Selecciona los que sean tuyos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld trouvés. Sélectionnez ceux qui sont à vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld件見つかりました。ご自身のものを選択してください。"
+          }
+        }
+      }
+    },
+    "Found 1. Select it if it is yours.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم العثور على عنصر واحد. حدده إن كان لك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 gefunden. Wählen Sie es aus, wenn es Ihres ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se encontró 1. Selecciónalo si es tuyo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 trouvé. Sélectionnez-le s'il est à vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1件見つかりました。ご自身のものなら選択してください。"
+          }
+        }
+      }
+    },
     "Found 1 subscription": {
       "localizations": {
         "ar": {

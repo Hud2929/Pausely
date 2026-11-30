@@ -33,6 +33,9 @@ extension ScreenshotParser {
         let ns = text as NSString
         guard let label = summaryLabel?.firstMatch(in: text, range: NSRange(location: 0, length: ns.length)) else { return false }
         let rest = ns.substring(from: label.range.location + label.range.length)
+        // A whole day after the label is a row's: "Spent · September 22" under a charge (R19), never "Spent in September".
+        if rest.range(of: #"\p{L}{3,}\.?\s+\d{1,2}(?!\d)|\d{1,2}\.?\s+\p{L}{3,}"#, options: .regularExpression) != nil,
+           datedDetail(text, now: Date(), calendar: .billing) != nil { return false }
         return rest.split(whereSeparator: { !$0.isLetter }).allSatisfy { word in
             let lower = word.lowercased()
             return figureWords.contains(lower) || currencyCodes.contains(String(word)) || monthStarts.contains(String(lower.prefix(3)))
@@ -45,14 +48,37 @@ extension ScreenshotParser {
     static func withoutLogoMarks(_ observations: [TextObservation]) -> [TextObservation] {
         observations.filter { mark in
             let text = mark.text.trimmingCharacters(in: .whitespaces)
+            // R18: a logo's own lettering beside the name it spells (the phone read "Spectrum" drawn small in the logo,
+            // then "Spectrum"): the same letters on the same line, at most two thirds as tall. Never a name twice.
+            // The measures first: comparing the letters of every pair of runs on a page is the slow part.
+            if observations.contains(where: { name in
+                mark.boundingBox.height <= name.boundingBox.height * 0.67
+                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < name.boundingBox.height && name != mark
+                    && name.text.count >= 3 && name.text.lowercased().filter(\.isLetter) == text.lowercased().filter(\.isLetter)
+                    && text.filter(\.isLetter).count >= 3
+            }) { return false }
+            // R20: or the start of it, drawn smaller just left of it ("Corner" in the logo beside "Corner Gym Plus").
+            if observations.contains(where: { name in
+                mark.boundingBox.height <= name.boundingBox.height * 0.8 && mark.boundingBox.maxX <= name.boundingBox.minX
+                    && name.boundingBox.minX - mark.boundingBox.maxX < 0.08
+                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < name.boundingBox.height && name != mark
+                    && text.filter(\.isLetter).count >= 4
+                    && name.text.lowercased().filter(\.isLetter).hasPrefix(text.lowercased().filter(\.isLetter))
+            }) { return false }
             // R16: an icon Vision read as a character or two ("41" for a knife and fork), drawn taller than the name just right
             // of it, wherever the row starts.
             if text.count <= 2, observations.contains(where: { name in
-                name != mark && name.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: name.text).isEmpty
-                    // Centred on the row's name and its subline, a logo sits a little under the name (R17, "R" beside "Rent").
-                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < mark.boundingBox.height * 0.75
+                // Centred on the row's name and its subline, a logo sits a little under the name (R17, "R" beside "Rent").
+                abs(name.boundingBox.midY - mark.boundingBox.midY) < mark.boundingBox.height * 0.75
                     && name.boundingBox.minX - mark.boundingBox.maxX >= 0.02 && name.boundingBox.minX - mark.boundingBox.maxX < 0.12
                     && mark.boundingBox.height >= name.boundingBox.height * 1.3
+                    && name != mark && name.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: name.text).isEmpty
+            }) { return false }
+            // R20: a single letter just left of a name it begins ("a" beside "Amazon"), wherever the row starts: the logo's.
+            if text.count == 1, let initial = text.lowercased().first, initial.isLetter, observations.contains(where: { name in
+                name.boundingBox.minX - mark.boundingBox.maxX >= 0.02 && name.boundingBox.minX - mark.boundingBox.maxX < 0.12
+                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < max(mark.boundingBox.height, name.boundingBox.height) / 2
+                    && name != mark && name.text.count >= 3 && name.text.lowercased().first == initial
             }) { return false }
             // One or two characters, or three with a "+" or "&" ("M&S"): "All" before "Money in" is a word, never a mark.
             let short = text.count <= 2 || text.count == 3 && text.contains(where: { "+&".contains($0) })
@@ -225,10 +251,12 @@ extension ScreenshotParser {
         guard (2...3).contains(line.parts.count) else { return nil }
         let parts = line.parts.sorted { $0.boundingBox.minX < $1.boundingBox.minX }
         guard let first = parts.first, let last = parts.last else { return nil }
+        // Words only: a chevron read as "•" or "›" beside "See all" is part of the link (R20).
         func isLink(_ part: TextObservation) -> Bool {
-            part.text.count <= 16 && part.text.split(separator: " ").count <= 2 && !part.text.contains(where: \.isNumber)
+            part.text.count <= 16 && part.text.split(separator: " ").filter { $0.contains(where: \.isLetter) }.count <= 2
+                && !part.text.contains(where: \.isNumber)
         }
-        if listHeading(first.text) == .list, parts[1].boundingBox.minX - first.boundingBox.maxX >= 0.2, parts.dropFirst().allSatisfy(isLink) {
+        if listHeading(first.text) == .list, parts[1].boundingBox.minX - first.boundingBox.maxX >= 0.15, parts.dropFirst().allSatisfy(isLink) {
             return .list
         }
         // G11b: right to left, the heading at the right and its link well to its left ("عرض الكل    العمليات").
@@ -257,6 +285,72 @@ extension ScreenshotParser {
         return false
     }
 
+    /// R19: two cards side by side ("Próximos recibos": a card for each charge, two to a row) are read one after the
+    /// other, the left card's lines and then the right's, never across both. A block of three lines or more, each of two
+    /// runs set apart, the left runs starting together and the right runs starting together, and each side holding a name
+    /// and an amount. The right card is laid under the left one, and what was under them moves down to make room.
+    static func withCardsSideBySide(_ observations: [TextObservation], lines: [VisualLine]) -> [TextObservation] {
+        let pair = { (line: VisualLine) -> (left: TextObservation, right: TextObservation)? in
+            let parts = line.parts.sorted { $0.boundingBox.minX < $1.boundingBox.minX }
+            guard parts.count == 2, parts[1].boundingBox.minX - parts[0].boundingBox.maxX >= 0.04 else { return nil }
+            return (parts[0], parts[1])
+        }
+        // A name first, then an amount: a column of amounts has no name and is passed over without reading its figures.
+        let card = { (runs: [TextObservation]) in
+            runs.contains { $0.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: $0.text).isEmpty }
+                && runs.contains { $0.text.contains(where: \.isNumber) && !statementMoneyFigures(in: $0.text).isEmpty }
+        }
+        var index = 0
+        while index < lines.count {
+            guard let first = pair(lines[index]) else { index += 1; continue }
+            var block = [lines[index]]
+            while index + block.count < lines.count, let next = pair(lines[index + block.count]),
+                  abs(next.left.boundingBox.minX - first.left.boundingBox.minX) <= 0.03,
+                  abs(next.right.boundingBox.minX - first.right.boundingBox.minX) <= 0.03,
+                  (block.last?.minY ?? 0) - lines[index + block.count].maxY <= 0.04 {
+                block.append(lines[index + block.count])
+            }
+            let lefts = block.compactMap { pair($0)?.left }, rights = block.compactMap { pair($0)?.right }
+            guard block.count >= 3, card(rights), card(lefts), let top = block.first?.maxY, let bottom = block.last?.minY else {
+                index += block.count
+                continue
+            }
+            let drop = top - bottom + 0.02, shift = first.right.boundingBox.minX - first.left.boundingBox.minX
+            return observations.map { run in
+                var box = run.boundingBox
+                if rights.contains(run) {
+                    box = box.offsetBy(dx: -shift, dy: -drop)
+                } else if box.midY < bottom {
+                    box = box.offsetBy(dx: 0, dy: -drop)
+                }
+                return TextObservation(text: run.text, boundingBox: box)
+            }
+        }
+        return observations
+    }
+
+    /// The services a row's name is matched against: the built-in merchants and the app's catalog.
+    static func serviceCatalog() -> MerchantCatalog {
+        MerchantCatalog.builtin.extending(with: CatalogData.entries.map { ($0.name, $0.category.displayName, $0.cancellationURL) })
+    }
+
+    /// Parses multiple screenshots (e.g. a scrolled Apple Subscriptions list) and merges duplicates.
+    static func parse(pages: [[TextObservation]],
+                      defaultCurrency: String,
+                      now: Date = Date(),
+                      calendar: Calendar = .billing,
+                      rates: CurrencyRates = .fallback) -> [DetectedItem] {
+        let catalog = serviceCatalog()
+        var merged: [DetectedItem] = []
+        for page in pages {
+            let items = parseSinglePage(page, catalog: catalog, defaultCurrency: defaultCurrency, now: now, calendar: calendar)
+            for item in items {
+                merge(item, into: &merged)
+            }
+        }
+        return sortedItems(merged, defaultCurrency: defaultCurrency, rates: rates)
+    }
+
     /// Convenience helper for parsing plain top-to-bottom OCR lines (useful in tests and fallback paths).
     static func parse(lines: [String],
                       defaultCurrency: String,
@@ -272,4 +366,17 @@ extension ScreenshotParser {
         return parse(pages: [observations], defaultCurrency: defaultCurrency, now: now, calendar: calendar, rates: rates)
     }
 
+
+    /// The rows in the order the review shows them: running before ended, then by what they cost a year, then by name.
+    static func sortedItems(_ items: [DetectedItem], defaultCurrency: String, rates: CurrencyRates = .fallback) -> [DetectedItem] {
+        items.sorted { lhs, rhs in
+            if lhs.isCancelled != rhs.isCancelled { return !lhs.isCancelled }
+            let lRaw = (lhs.amount ?? 0) * ProvenSubscription.periodsPerYear(lhs.frequency)
+            let rRaw = (rhs.amount ?? 0) * ProvenSubscription.periodsPerYear(rhs.frequency)
+            let lCost = rates.convert(lRaw, from: lhs.currency, to: defaultCurrency) ?? 0
+            let rCost = rates.convert(rRaw, from: rhs.currency, to: defaultCurrency) ?? 0
+            if lCost != rCost { return lCost > rCost }
+            return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+        }
+    }
 }
