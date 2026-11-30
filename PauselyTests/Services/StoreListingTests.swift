@@ -188,6 +188,28 @@ final class StoreListingTests: XCTestCase {
 
     /// Google's own sign-in waits for Google's approval: while a release build hasn't it, no language of
     /// the listing says it, in the app's own words for it.
+    /// The iPad's pictures say iPad: the frame script swaps the caption's iPhone for iPad on that device and
+    /// stops if one would still say iPhone there.
+    func testTheIPadsPicturesSayIPad() throws {
+        let script = try String(contentsOf: root.appendingPathComponent("scripts/store_frames.swift"), encoding: .utf8)
+        XCTAssertTrue(script.contains("let onIPad = layout.name == \"ipad-13\""))
+        XCTAssertTrue(script.contains("replacingOccurrences(of: \"iPhone\", with: \"iPad\")"))
+        XCTAssertTrue(script.contains("says iPhone on the iPad"))
+        XCTAssertTrue(try captionPlan().captions.values.contains { $0.values.contains { $0.headline.contains("iPhone") } },
+                      "a caption names the device, so the swap matters")
+    }
+
+    /// The listing says what the app says about mail: it never leaves the iPhone. Nothing about servers,
+    /// where subscriptions someone adds do go.
+    func testTheListingMakesNoClaimAboutServers() throws {
+        for listing in try listings() {
+            let said = [listing.description, listing.promo, listing.whatsNew].joined(separator: "\n")
+            for word in ["server", "serveur", "servidor", "Server", "サーバー", "خادم", "خوادم"] {
+                XCTAssertFalse(said.localizedCaseInsensitiveContains(word), "\(listing.locale) speaks of \(word)")
+            }
+        }
+    }
+
     func testTheListingNeverOffersGoogleSignInWhileItIsOff() throws {
         let flags = try String(contentsOf: root.appendingPathComponent("Pausely/Core/FeatureFlags.swift"), encoding: .utf8)
         try XCTSkipIf(!flags.contains("static let gmailImportEnabled = onInDebugBuilds"), "Google's sign-in ships: this no longer applies")
@@ -339,6 +361,14 @@ final class StoreListingTests: XCTestCase {
             }
             XCTAssertEqual(captions["07_pauseplan"]?.eyebrow.contains("Pausely Pro"), true, language)
             let services = try number(#"\d+"#, in: try XCTUnwrap(captions["10_catalog"]?.eyebrow))
+            // No caption speaks of servers: under the email picture the app says what you add goes to your
+            // account, so "nothing reaches our servers" was untrue (2026-11-30).
+            let all = captions.values.map { $0.eyebrow + " " + $0.headline }.joined(separator: "\n")
+            for word in ["server", "serveur", "servidor", "Server", "サーバー", "خادم", "خوادم"] {
+                XCTAssertFalse(all.localizedCaseInsensitiveContains(word), "\(language): a caption speaks of \(word)")
+            }
+            // A caption names the iPhone, never the iPad: the frames say iPad on the iPad's pictures (`store_frames`).
+            XCTAssertFalse(all.contains("iPad"), "\(language): the iPhone's pictures would say iPad")
             if language == "en" {
                 // Held as the listing is: nothing the importers can't vouch for, nothing the release build lacks.
                 let said = captions.values.map { ($0.eyebrow + " " + $0.headline).lowercased() }.joined(separator: "\n")

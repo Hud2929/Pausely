@@ -13,7 +13,9 @@
 // Writes AppStoreScreenshots/store/<locale>/<device>/*.png       what is uploaded, at the capture's size
 //
 // A caption's headline breaks where it says "\n", and what stands between two stars is the part in
-// colour. A headline too wide or too tall for its place is set smaller, never cut.
+// colour. A headline too wide or too tall for its place is set smaller, never cut. Captions name the
+// iPhone; on the iPad's pictures they name the iPad, as the screen under them does, and a caption that
+// would still say iPhone there stops the run.
 import CoreGraphics
 import CoreText
 import Foundation
@@ -290,6 +292,9 @@ for locale in wanted {
     guard let words = spec.captions[place.language] else { fail("captions.json has no captions in \(place.language)") }
     let faces = faces(for: place.language)
     for layout in layouts {
+        let onIPad = layout.name == "ipad-13"
+        let words = onIPad ? words.mapValues { Spec.Caption(eyebrow: $0.eyebrow.replacingOccurrences(of: "iPhone", with: "iPad"),
+                                                            headline: $0.headline.replacingOccurrences(of: "iPhone", with: "iPad")) } : words
         let from = capturesRoot.appendingPathComponent("\(place.capture)/\(layout.name)")
         let to = storeRoot.appendingPathComponent("\(locale)/\(layout.name)")
         // Every headline of a set is the size of the one with the least room, so the set reads as one.
@@ -300,6 +305,7 @@ for locale in wanted {
                 fail("\(place.capture)/\(layout.name)/\(frame.source).png is \(capture.width) by \(capture.height)")
             }
             guard let caption = words[frame.source], let theme = themes[frame.theme] else { fail("no caption or theme for \(frame.source) in \(place.language)") }
+            if onIPad, (caption.eyebrow + caption.headline).contains("iPhone") { fail("\(frame.source) in \(place.language) says iPhone on the iPad") }
             let image = picture(capture, caption: caption, layout: layout, theme: theme, faces: faces, size: size)
             try? FileManager.default.createDirectory(at: to, withIntermediateDirectories: true)
             let file = to.appendingPathComponent(frame.file + ".png")
