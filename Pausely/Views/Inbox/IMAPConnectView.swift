@@ -1,5 +1,12 @@
 import SwiftUI
 
+/// Which app-password page to open, and the address to open it on (a reconnected inbox's).
+struct IMAPRequest: Identifiable {
+    let id = UUID()
+    let preset: IMAPPreset?
+    let address: String
+}
+
 /// Connects an inbox that uses an app password (iCloud, Yahoo, AOL, Gmail without Google sign-in, and any
 /// IMAP server). The password is checked against the server before anything is saved, and then lives only
 /// in this iPhone's Keychain.
@@ -105,11 +112,12 @@ struct IMAPConnectView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                                 .accessibilityHidden(true)
                         }
+                        // What Pausely does with the mailbox and the password, each held by `InboxPrivacyTests`.
                         Group {
                             if effectivePreset?.takesMainPassword == true {
-                                Text("Pausely only reads. It opens your mailbox read-only and never marks anything as read. The password stays in this iPhone's Keychain.")
+                                Text("Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The password is kept in this iPhone's Keychain and goes only to your email provider.")
                             } else {
-                                Text("Pausely only reads. It opens your mailbox read-only and never marks anything as read. The app password stays in this iPhone's Keychain; you can remove it at your provider whenever you like.")
+                                Text("Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPhone's Keychain and goes only to your email provider; you can remove it there whenever you like.")
                             }
                         }
                             .font(.footnote)
@@ -166,7 +174,7 @@ struct IMAPConnectView: View {
                 } else if effectivePreset == nil {
                     Text("Enter your email address, an app password and your provider's IMAP server.")
                 } else {
-                    Text("You'll need an app password: a separate password just for Pausely, so your main password stays private.")
+                    Text("An app password is a separate password you make in your account's security settings, just for Pausely. Your main password stays private.")
                 }
             }
                 .font(.body)

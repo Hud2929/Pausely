@@ -70,7 +70,8 @@ struct IMAPPreset: Identifiable, Hashable {
                    passwordPage: URL(string: "https://login.aol.com/account/security"),
                    steps: [L10n.string("Open AOL Account Security."), L10n.string("Choose Generate app password and name it Pausely."),
                            L10n.string("Paste the password here.")]),
-        IMAPPreset(id: "gmail-imap", name: L10n.string("Gmail (app password)"), host: "imap.gmail.com",
+        // Named "Gmail": where it is listed, Google's own sign-in is not (`InboxProviderList`).
+        IMAPPreset(id: "gmail-imap", name: "Gmail", host: "imap.gmail.com",
                    domains: [],
                    passwordPage: URL(string: "https://myaccount.google.com/apppasswords"),
                    steps: [L10n.string("Turn on 2-Step Verification for your Google Account if it isn't on."),

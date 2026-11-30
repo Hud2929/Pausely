@@ -1,6 +1,6 @@
 # App Store Connect: "App Privacy" answers for Pausely
 
-Written 2026-11-17 (updated 2026-11-26) from the code (what the app sends to the server), not from marketing text. These
+Written 2026-11-17 (updated 2026-11-26, and 2026-11-30 for email import by app password) from the code (what the app sends to the server), not from marketing text. These
 are the answers for App Store Connect → the app → App Privacy. They say what
 `Pausely/PrivacyInfo.xcprivacy` declares and what the policy at https://pausely.pro/privacy.html
 says; `PrivacyManifestTests` fails when this table and the manifest list different types.
@@ -51,9 +51,29 @@ only — never in local guest mode); optional difficulty scores go to `cancel_di
 - **Import from screenshots (optional):** Screenshots selected from Photos are read purely in memory on
   the device using Apple's Vision framework and are never saved to disk or sent to Pausely's servers.
 
-- **Find in Email** (switched off in release builds): mail is read on the iPhone, and only the name,
-  amount and date of each charge are kept, on the iPhone. Nothing from a mailbox reaches Pausely's
-  servers. If that ever changes, these answers change first.
+- **Find in Email (optional; in release builds by app password from the version after 1.0.6).** The
+  person connects their own inbox (Gmail, iCloud Mail, Yahoo Mail, AOL Mail or any IMAP server) with an
+  app password they make in that account's own security settings. "Sign in with Google" and "Sign in
+  with Microsoft" stay off in release builds until Google and Microsoft approve them (`FeatureFlags`).
+  - **What is read:** messages that look like receipts, fetched from the person's own mail provider
+    straight to the iPhone over TLS, read-only (IMAP `EXAMINE` and `BODY.PEEK`: nothing is sent, moved,
+    deleted or marked as read), and read on the iPhone.
+  - **What is kept, and where, all on the iPhone:** the inbox's address and server (the app's
+    preferences, `mailbox_accounts_v1`); the app password (the Keychain, this device only: never synced
+    to iCloud Keychain or restored to another device); for each folder, how far the last search read;
+    and a few facts of each receipt (who charged, how much, in which currency, when, how often) in
+    `receipt_ledger.json` (complete file protection, excluded from backups), never the email itself.
+  - **What leaves the iPhone:** the address and app password go only to the person's own mail
+    provider, to sign in. Nothing from the mailbox and not the password reaches Pausely's servers
+    (`InboxPrivacyTests` reads the mail code for any other way out). A subscription found there reaches
+    the account only when the person adds it to their list; it is then the list's data in the table
+    above (Other Financial Info, Other User Content), already declared.
+  - **So no answer changes.** Apple counts data as collected when it is sent off the device to the
+    developer or its partners; the mail provider is the person's own, chosen by them, and receives only
+    what lets them sign in to their own inbox. The manifest and `docs/app_privacy_declaration.json` stay
+    as they are. If mail or its facts ever reach Pausely's servers, these answers change first.
+  - **Disconnecting** (Find in Email → the inbox's menu → Disconnect) removes the address, the password,
+    the folder positions and the facts found only in that inbox.
 - **Logos** are fetched from each service's own website (Duolingo's from the Amazon CloudFront address
   its site uses), and **exchange rates** from a public rates service. Neither request carries the
   account or the list.

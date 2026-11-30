@@ -365,6 +365,11 @@ final class ScreenTourTests: XCTestCase {
             (["--fresh-demo-data", "--demo-tab=0", "--demo-banner"], "home-demobanner"),
             // The screenshot importer: its first page, rows as Apple Subscriptions gives them, a bank's feed as the
             // parser reads it (followed to its end), and a screenshot with nothing found.
+            // Email import as the release build has it (`--release-flags`): every inbox by app password, Gmail first,
+            // and Gmail's page for one; the privacy page, which then names it.
+            (["--demo-inbox", "--reset-inbox", "--release-flags"], "inbox-release"),
+            (["--demo-imap-connect=gmail-imap", "--release-flags"], "inbox-connect-gmail"),
+            (["--demo-settings=privacy", "--release-flags"], "privacy-release"),
             (["--demo-screenshot-import=ready"], "import-ready"),
             (["--empty-demo-data", "--demo-screenshot-import=results"], "import-results"),
             (["--empty-demo-data", "--demo-screenshot-import=bank"], "import-bank"),

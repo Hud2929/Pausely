@@ -8,6 +8,13 @@ import XCTest
 ///   "It only reads: it never sends, changes or deletes email."  → read-only sign-in scopes, read-only IMAP commands
 ///   disconnecting removes an inbox's facts and its password      → `testDisconnectingForgetsTheInbox`
 ///
+/// And on the page that asks for an app password ("Connect Gmail", "Connect iCloud Mail", …):
+///   "opens your mailbox read-only, on this iPhone"               → the read-only commands above, and no way out
+///   "Nothing from your mailbox is sent to Pausely."              → `testMailCodeHasNoOtherWayOut`
+///   "kept in this iPhone's Keychain and goes only to your email provider"
+///                                                                 → `testThePasswordIsKeptOnThisIPhoneOnly`, and the hosts above
+///   each provider's steps and its own page for app passwords     → `testEachInboxByAppPasswordSaysHowAndWhere`
+///
 /// The source-scanning tests fail when someone adds a host, a scope or a command that breaks a promise,
 /// which is the moment the wording on screen would become untrue.
 @MainActor
@@ -166,6 +173,61 @@ final class InboxPrivacyTests: XCTestCase {
                        "read-only: never Mail.ReadWrite, Mail.Send or a shared mailbox")
         XCTAssertEqual(oauth.authorizeURL.host, "login.microsoftonline.com")
         XCTAssertTrue(oauth.authorizeURL.path.hasPrefix("/common/"), "work, school and personal accounts")
+    }
+
+    // MARK: "kept in this iPhone's Keychain and goes only to your email provider"
+
+    /// The password is a Keychain item of this iPhone: readable after the first unlock, never synced to
+    /// iCloud Keychain or restored onto another device.
+    func testThePasswordIsKeptOnThisIPhoneOnly() throws {
+        let id = "privacy-keychain-\(UUID().uuidString)"
+        defer { MailboxAccountStore.deleteSecret(.password, for: id) }
+        XCTAssertTrue(MailboxAccountStore.setSecret("abcd-efgh-ijkl-mnop", .password, for: id))
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "com.pausely.app.mailbox",
+            kSecAttrAccount as String: "\(id).password",
+            kSecReturnAttributes as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne,
+            kSecAttrSynchronizable as String: kSecAttrSynchronizableAny
+        ]
+        var item: CFTypeRef?
+        XCTAssertEqual(SecItemCopyMatching(query as CFDictionary, &item), errSecSuccess)
+        let attributes = try XCTUnwrap(item as? [String: Any])
+        XCTAssertEqual(attributes[kSecAttrAccessible as String] as? String, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
+        XCTAssertNotEqual(attributes[kSecAttrSynchronizable as String] as? Bool, true, "never synced to iCloud Keychain")
+        XCTAssertEqual(MailboxAccountStore.secret(.password, for: id), "abcd-efgh-ijkl-mnop")
+    }
+
+    // MARK: Each provider's page
+
+    /// Without Google's sign-in (every release build until Google approves it), Gmail is offered by app
+    /// password, first, with iCloud, Yahoo and AOL. Each page says how to make one, in a few steps, and
+    /// opens the provider's own page for it: the account's security settings.
+    func testEachInboxByAppPasswordSaysHowAndWhere() throws {
+        XCTAssertEqual(InboxProviderList.appPasswordPresets(googleSignIn: false), ["gmail-imap", "icloud", "yahoo", "aol"])
+        XCTAssertEqual(InboxProviderList.appPasswordPresets(googleSignIn: true), ["icloud", "yahoo", "aol"],
+                       "never two Gmail rows side by side")
+        let ownPages = ["gmail-imap": "myaccount.google.com", "icloud": "account.apple.com",
+                        "yahoo": "login.yahoo.com", "aol": "login.aol.com"]
+        for (id, host) in ownPages {
+            let preset = try XCTUnwrap(IMAPPreset.find(id), id)
+            XCTAssertEqual(preset.passwordPage?.host, host, id)
+            XCTAssertTrue((2...3).contains(preset.steps.count), "\(id): a few steps")
+            XCTAssertFalse(preset.takesMainPassword, "\(id) takes an app password")
+        }
+        let gmail = try XCTUnwrap(IMAPPreset.find("gmail-imap"))
+        XCTAssertEqual(gmail.name, "Gmail")
+        XCTAssertEqual(gmail.host, "imap.gmail.com")
+        XCTAssertTrue(gmail.steps[0].contains("2-Step Verification"), "Gmail makes app passwords only with 2-Step Verification on")
+        XCTAssertEqual(gmail.passwordPage?.path, "/apppasswords")
+        XCTAssertEqual(IMAPPreset.forAddress("jane@gmail.com")?.id, "gmail-imap", "a Gmail address typed anywhere goes the same way")
+
+        // A release build's switches: Google's and Microsoft's sign-ins off until they approve, app passwords on.
+        let flags = try String(contentsOf: Self.root.appendingPathComponent("Pausely/Core/FeatureFlags.swift"), encoding: .utf8)
+        XCTAssertTrue(flags.contains("static let gmailImportEnabled = onInDebugBuilds"))
+        XCTAssertTrue(flags.contains("static let microsoftImportEnabled = onInDebugBuilds"))
+        XCTAssertTrue(flags.contains("static let imapImportEnabled = true"))
     }
 
     // MARK: Disconnecting

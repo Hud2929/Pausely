@@ -14286,40 +14286,6 @@
         }
       }
     },
-    "Gmail (app password)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏Gmail (كلمة مرور التطبيق)"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gmail (App-Passwort)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gmail (contraseña de aplicación)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gmail (mot de passe d'application)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gmail（アプリパスワード）"
-          }
-        }
-      }
-    },
     "Gmail sign-in isn't set up in this build.": {
       "localizations": {
         "ar": {
@@ -22828,230 +22794,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは解約済みとしてリストに残し、回避した請求を節約レシートに記録します。"
-          }
-        }
-      }
-    },
-    "Pausely only reads. It opens your mailbox read-only and never marks anything as read. The app password stays in this iPhone's Keychain; you can remove it at your provider whenever you like.": {
-      "localizations": {
-        "ar": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط. يفتح صندوق بريدك للقراءة فقط ولا يضع علامة «مقروء» على أي رسالة. تبقى كلمة مرور التطبيق في سلسلة المفاتيح على هذا الـ iPad، ويمكنك حذفها لدى مزوّدك متى شئت."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط. يفتح صندوق بريدك للقراءة فقط ولا يضع علامة «مقروء» على أي رسالة. تبقى كلمة مرور التطبيق في سلسلة المفاتيح على هذا الـ iPhone، ويمكنك حذفها لدى مزوّدك متى شئت."
-                }
-              }
-            }
-          }
-        },
-        "de": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur. Es öffnet Ihr Postfach schreibgeschützt und markiert nie etwas als gelesen. Das App-Passwort bleibt im Schlüsselbund dieses iPads; Sie können es jederzeit bei Ihrem Anbieter entfernen."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur. Es öffnet Ihr Postfach schreibgeschützt und markiert nie etwas als gelesen. Das App-Passwort bleibt im Schlüsselbund dieses iPhones; Sie können es jederzeit bei Ihrem Anbieter entfernen."
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Pausely only reads. It opens your mailbox read-only and never marks anything as read. The app password stays in this iPad's Keychain; you can remove it at your provider whenever you like."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Pausely only reads. It opens your mailbox read-only and never marks anything as read. The app password stays in this iPhone's Keychain; you can remove it at your provider whenever you like."
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee. Abre tu buzón en modo de solo lectura y nunca marca nada como leído. La contraseña de aplicación se queda en el llavero de este iPad; puedes eliminarla en tu proveedor cuando quieras."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee. Abre tu buzón en modo de solo lectura y nunca marca nada como leído. La contraseña de aplicación se queda en el llavero de este iPhone; puedes eliminarla en tu proveedor cuando quieras."
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire. Il ouvre votre boîte en lecture seule et ne marque jamais rien comme lu. Le mot de passe d’application reste dans le trousseau de cet iPad ; vous pouvez le supprimer chez votre fournisseur quand vous voulez."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire. Il ouvre votre boîte en lecture seule et ne marque jamais rien comme lu. Le mot de passe d’application reste dans le trousseau de cet iPhone ; vous pouvez le supprimer chez votre fournisseur quand vous voulez."
-                }
-              }
-            }
-          }
-        },
-        "ja": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。メールボックスを読み取り専用で開き、既読にすることもありません。アプリパスワードはこのiPadのキーチェーンに保存され、いつでもプロバイダ側で削除できます。"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。メールボックスを読み取り専用で開き、既読にすることもありません。アプリパスワードはこのiPhoneのキーチェーンに保存され、いつでもプロバイダ側で削除できます。"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Pausely only reads. It opens your mailbox read-only and never marks anything as read. The password stays in this iPhone's Keychain.": {
-      "localizations": {
-        "ar": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط. يفتح صندوق بريدك للقراءة فقط ولا يضع علامة «مقروء» على أي رسالة. تبقى كلمة المرور في سلسلة المفاتيح على هذا الـ iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط. يفتح صندوق بريدك للقراءة فقط ولا يضع علامة «مقروء» على أي رسالة. تبقى كلمة المرور في سلسلة المفاتيح على هذا الـ iPhone."
-                }
-              }
-            }
-          }
-        },
-        "de": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur. Es öffnet Ihr Postfach schreibgeschützt und markiert nie etwas als gelesen. Das Passwort bleibt im Schlüsselbund dieses iPads."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur. Es öffnet Ihr Postfach schreibgeschützt und markiert nie etwas als gelesen. Das Passwort bleibt im Schlüsselbund dieses iPhones."
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Pausely only reads. It opens your mailbox read-only and never marks anything as read. The password stays in this iPad's Keychain."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Pausely only reads. It opens your mailbox read-only and never marks anything as read. The password stays in this iPhone's Keychain."
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee. Abre tu buzón en modo de solo lectura y nunca marca nada como leído. La contraseña se queda en el llavero de este iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee. Abre tu buzón en modo de solo lectura y nunca marca nada como leído. La contraseña se queda en el llavero de este iPhone."
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire. Il ouvre votre boîte en lecture seule et ne marque jamais rien comme lu. Le mot de passe reste dans le trousseau de cet iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire. Il ouvre votre boîte en lecture seule et ne marque jamais rien comme lu. Le mot de passe reste dans le trousseau de cet iPhone."
-                }
-              }
-            }
-          }
-        },
-        "ja": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。メールボックスを読み取り専用で開き、既読にすることもありません。パスワードはこのiPadのキーチェーンに保存されます。"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。メールボックスを読み取り専用で開き、既読にすることもありません。パスワードはこのiPhoneのキーチェーンに保存されます。"
-                }
-              }
-            }
           }
         }
       }
@@ -36040,40 +35782,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "サブスクではないと指定したもの"
-          }
-        }
-      }
-    },
-    "You'll need an app password: a separate password just for Pausely, so your main password stays private.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ستحتاج إلى كلمة مرور للتطبيق: كلمة مرور منفصلة خاصة بـ P⁠a⁠u⁠s⁠e⁠l⁠y، لتبقى كلمة مرورك الأساسية سرّية."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sie brauchen ein App-Passwort: ein eigenes Passwort nur für P⁠a⁠u⁠s⁠e⁠l⁠y, damit Ihr Hauptpasswort privat bleibt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Necesitarás una contraseña de aplicación: una contraseña aparte solo para P⁠a⁠u⁠s⁠e⁠l⁠y, para que tu contraseña principal siga siendo privada."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il vous faut un mot de passe d’application : un mot de passe à part, réservé à P⁠a⁠u⁠s⁠e⁠l⁠y, pour que votre mot de passe principal reste privé."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリパスワードが必要です。P⁠a⁠u⁠s⁠e⁠l⁠y専用の別のパスワードなので、メインのパスワードは知られません。"
           }
         }
       }
@@ -54486,6 +54194,264 @@
           "stringUnit": {
             "state": "translated",
             "value": "スクリーンショットから読み込むとき、追加する前に行の名前・料金・通貨・日付を修正できます。"
+          }
+        }
+      }
+    },
+    "Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPhone's Keychain and goes only to your email provider; you can remove it there whenever you like.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pausely only reads: it opens your mailbox read-only, on this iPad, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPad's Keychain and goes only to your email provider; you can remove it there whenever you like."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPhone's Keychain and goes only to your email provider; you can remove it there whenever you like."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط: يفتح صندوق بريدك للقراءة فقط، على هذا الـ iPad، ولا يضع علامة «مقروء» على أي رسالة. لا يُرسَل شيء من صندوق بريدك إلى P⁠a⁠u⁠s⁠e⁠l⁠y. تُحفظ كلمة مرور التطبيق في سلسلة المفاتيح على هذا الـ iPad ولا تذهب إلا إلى مزوّد بريدك، ويمكنك حذفها لديه متى شئت."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط: يفتح صندوق بريدك للقراءة فقط، على هذا الـ iPhone، ولا يضع علامة «مقروء» على أي رسالة. لا يُرسَل شيء من صندوق بريدك إلى P⁠a⁠u⁠s⁠e⁠l⁠y. تُحفظ كلمة مرور التطبيق في سلسلة المفاتيح على هذا الـ iPhone ولا تذهب إلا إلى مزوّد بريدك، ويمكنك حذفها لديه متى شئت."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur: Es öffnet Ihr Postfach schreibgeschützt auf diesem iPad und markiert nie etwas als gelesen. Nichts aus Ihrem Postfach wird an P⁠a⁠u⁠s⁠e⁠l⁠y gesendet. Das App-Passwort bleibt im Schlüsselbund dieses iPads und geht nur an Ihren E-Mail-Anbieter; Sie können es dort jederzeit entfernen."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur: Es öffnet Ihr Postfach schreibgeschützt auf diesem iPhone und markiert nie etwas als gelesen. Nichts aus Ihrem Postfach wird an P⁠a⁠u⁠s⁠e⁠l⁠y gesendet. Das App-Passwort bleibt im Schlüsselbund dieses iPhones und geht nur an Ihren E-Mail-Anbieter; Sie können es dort jederzeit entfernen."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee: abre tu buzón en modo de solo lectura, en este iPad, y nunca marca nada como leído. Nada de tu buzón se envía a P⁠a⁠u⁠s⁠e⁠l⁠y. La contraseña de aplicación se guarda en el llavero de este iPad y solo va a tu proveedor de correo; puedes eliminarla allí cuando quieras."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee: abre tu buzón en modo de solo lectura, en este iPhone, y nunca marca nada como leído. Nada de tu buzón se envía a P⁠a⁠u⁠s⁠e⁠l⁠y. La contraseña de aplicación se guarda en el llavero de este iPhone y solo va a tu proveedor de correo; puedes eliminarla allí cuando quieras."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire : il ouvre votre boîte en lecture seule, sur cet iPad, et ne marque jamais rien comme lu. Rien de votre boîte n'est envoyé à P⁠a⁠u⁠s⁠e⁠l⁠y. Le mot de passe d'application reste dans le trousseau de cet iPad et ne va qu'à votre fournisseur de messagerie ; vous pouvez l'y supprimer quand vous voulez."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire : il ouvre votre boîte en lecture seule, sur cet iPhone, et ne marque jamais rien comme lu. Rien de votre boîte n'est envoyé à P⁠a⁠u⁠s⁠e⁠l⁠y. Le mot de passe d'application reste dans le trousseau de cet iPhone et ne va qu'à votre fournisseur de messagerie ; vous pouvez l'y supprimer quand vous voulez."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。このiPadでメールボックスを読み取り専用で開き、既読にすることもありません。メールボックスの内容がP⁠a⁠u⁠s⁠e⁠l⁠yに送られることはありません。アプリパスワードはこのiPadのキーチェーンに保存され、メールプロバイダにだけ送られます。不要になればプロバイダ側でいつでも削除できます。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。このiPhoneでメールボックスを読み取り専用で開き、既読にすることもありません。メールボックスの内容がP⁠a⁠u⁠s⁠e⁠l⁠yに送られることはありません。アプリパスワードはこのiPhoneのキーチェーンに保存され、メールプロバイダにだけ送られます。不要になればプロバイダ側でいつでも削除できます。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The password is kept in this iPhone's Keychain and goes only to your email provider.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pausely only reads: it opens your mailbox read-only, on this iPad, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The password is kept in this iPad's Keychain and goes only to your email provider."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The password is kept in this iPhone's Keychain and goes only to your email provider."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط: يفتح صندوق بريدك للقراءة فقط، على هذا الـ iPad، ولا يضع علامة «مقروء» على أي رسالة. لا يُرسَل شيء من صندوق بريدك إلى P⁠a⁠u⁠s⁠e⁠l⁠y. تُحفظ كلمة المرور في سلسلة المفاتيح على هذا الـ iPad ولا تذهب إلا إلى مزوّد بريدك."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "‏P⁠a⁠u⁠s⁠e⁠l⁠y يقرأ فقط: يفتح صندوق بريدك للقراءة فقط، على هذا الـ iPhone، ولا يضع علامة «مقروء» على أي رسالة. لا يُرسَل شيء من صندوق بريدك إلى P⁠a⁠u⁠s⁠e⁠l⁠y. تُحفظ كلمة المرور في سلسلة المفاتيح على هذا الـ iPhone ولا تذهب إلا إلى مزوّد بريدك."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur: Es öffnet Ihr Postfach schreibgeschützt auf diesem iPad und markiert nie etwas als gelesen. Nichts aus Ihrem Postfach wird an P⁠a⁠u⁠s⁠e⁠l⁠y gesendet. Das Passwort bleibt im Schlüsselbund dieses iPads und geht nur an Ihren E-Mail-Anbieter."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest nur: Es öffnet Ihr Postfach schreibgeschützt auf diesem iPhone und markiert nie etwas als gelesen. Nichts aus Ihrem Postfach wird an P⁠a⁠u⁠s⁠e⁠l⁠y gesendet. Das Passwort bleibt im Schlüsselbund dieses iPhones und geht nur an Ihren E-Mail-Anbieter."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee: abre tu buzón en modo de solo lectura, en este iPad, y nunca marca nada como leído. Nada de tu buzón se envía a P⁠a⁠u⁠s⁠e⁠l⁠y. La contraseña se guarda en el llavero de este iPad y solo va a tu proveedor de correo."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y solo lee: abre tu buzón en modo de solo lectura, en este iPhone, y nunca marca nada como leído. Nada de tu buzón se envía a P⁠a⁠u⁠s⁠e⁠l⁠y. La contraseña se guarda en el llavero de este iPhone y solo va a tu proveedor de correo."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire : il ouvre votre boîte en lecture seule, sur cet iPad, et ne marque jamais rien comme lu. Rien de votre boîte n'est envoyé à P⁠a⁠u⁠s⁠e⁠l⁠y. Le mot de passe reste dans le trousseau de cet iPad et ne va qu'à votre fournisseur de messagerie."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ne fait que lire : il ouvre votre boîte en lecture seule, sur cet iPhone, et ne marque jamais rien comme lu. Rien de votre boîte n'est envoyé à P⁠a⁠u⁠s⁠e⁠l⁠y. Le mot de passe reste dans le trousseau de cet iPhone et ne va qu'à votre fournisseur de messagerie."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。このiPadでメールボックスを読み取り専用で開き、既読にすることもありません。メールボックスの内容がP⁠a⁠u⁠s⁠e⁠l⁠yに送られることはありません。パスワードはこのiPadのキーチェーンに保存され、メールプロバイダにだけ送られます。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yは読み取るだけです。このiPhoneでメールボックスを読み取り専用で開き、既読にすることもありません。メールボックスの内容がP⁠a⁠u⁠s⁠e⁠l⁠yに送られることはありません。パスワードはこのiPhoneのキーチェーンに保存され、メールプロバイダにだけ送られます。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "An app password is a separate password you make in your account's security settings, just for Pausely. Your main password stays private.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمة مرور التطبيق كلمة مرور منفصلة تنشئها في إعدادات الأمان في حسابك، خاصة بـ P⁠a⁠u⁠s⁠e⁠l⁠y. تبقى كلمة مرورك الأساسية سرّية."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein App-Passwort ist ein eigenes Passwort, das Sie in den Sicherheitseinstellungen Ihres Kontos nur für P⁠a⁠u⁠s⁠e⁠l⁠y erstellen. Ihr Hauptpasswort bleibt privat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una contraseña de aplicación es una contraseña aparte que creas en la configuración de seguridad de tu cuenta, solo para P⁠a⁠u⁠s⁠e⁠l⁠y. Tu contraseña principal sigue siendo privada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un mot de passe d'application est un mot de passe à part que vous créez dans les réglages de sécurité de votre compte, réservé à P⁠a⁠u⁠s⁠e⁠l⁠y. Votre mot de passe principal reste privé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリパスワードは、アカウントのセキュリティ設定で作るP⁠a⁠u⁠s⁠e⁠l⁠y専用の別のパスワードです。メインのパスワードは知られません。"
           }
         }
       }

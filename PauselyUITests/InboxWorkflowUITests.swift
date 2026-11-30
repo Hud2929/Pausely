@@ -3,7 +3,8 @@ import XCTest
 /// The whole "Find in Email" workflow through the screens, against a real IMAP server (the local test server).
 /// Run with TEST_RUNNER_PAUSELY_LOCAL_IMAP_UI=host:port:user:password and, optionally,
 /// TEST_RUNNER_PAUSELY_LOCAL_IMAP_UI_EXPECT="Name A,Name B" (subscriptions the mailbox must show).
-/// It imports what it finds into the app on that simulator, so use a test simulator.
+/// It imports what it finds into the app on that simulator, so use a test simulator. The app runs with the
+/// release build's switches (`--release-flags`): no Google or Microsoft sign-in, every inbox by app password.
 final class InboxWorkflowUITests: XCTestCase {
 
     override func setUp() {
@@ -13,7 +14,7 @@ final class InboxWorkflowUITests: XCTestCase {
     private func launch(reset: Bool) -> XCUIApplication {
         let app = XCUIApplication()
         // An empty list and no Pro, so the free limit is part of what's tested.
-        app.launchArguments = ["--uitesting", "--demo-inbox", "--empty-demo-data", "-AppleLanguages", "(en)",
+        app.launchArguments = ["--uitesting", "--release-flags", "--demo-inbox", "--empty-demo-data", "-AppleLanguages", "(en)",
                                "-debug_premium_override", "NO", "-debug_free_pro", "NO"] + (reset ? ["--reset-inbox"] : [])
         app.launch()
         return app
@@ -53,9 +54,17 @@ final class InboxWorkflowUITests: XCTestCase {
         let other = app.buttons["connect-other"]
         XCTAssertTrue(other.waitForExistence(timeout: 15))
         snap("1-start")
-        other.tap()
+        // What a release build offers: Gmail, iCloud, Yahoo and AOL by app password, and any other server.
+        for id in ["connect-gmail-imap", "connect-icloud", "connect-yahoo", "connect-aol"] {
+            XCTAssertTrue(app.buttons[id].exists, "\(id) is offered")
+        }
+        XCTAssertFalse(app.buttons["connectGmail"].exists, "no Google sign-in until Google approves it")
+        XCTAssertFalse(app.buttons["connectMicrosoft"].exists, "no Microsoft sign-in until Microsoft approves it")
+        // With Gmail listed too, "Other email" is the fifth row, at the screen's foot: brought up first.
+        let window = app.windows.firstMatch.frame
+        for _ in 0..<3 where other.frame.maxY > window.maxY - 80 { app.swipeUp() }
         let address = app.textFields["imapAddress"]
-        XCTAssertTrue(address.waitForExistence(timeout: 5))
+        XCTAssertTrue(other.tap(until: address.exists, within: 8), "Other email opens the page for any server")
         focus(address)
         address.typeText(user)
         let secret = app.secureTextFields["imapPassword"]

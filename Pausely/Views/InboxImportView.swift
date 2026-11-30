@@ -20,11 +20,12 @@ struct InboxImportView: View {
     @State private var didPreselect = false
     @State private var importing = false
     @State private var outcome: TallyImporter.Outcome?
-    @State private var imapPreset: IMAPPreset?
-    @State private var imapAddress = ""
-    @State private var pendingIMAP: (preset: IMAPPreset?, address: String)?
+    /// The app-password page to show, with what it opens on. One value, not three: with the preset held
+    /// apart from the "showing" flag, the page could open on the flag before the preset arrived, and
+    /// Gmail's row opened "Connect your email" (seen 2026-11-30).
+    @State private var imapRequest: IMAPRequest?
+    @State private var pendingIMAP: IMAPRequest?
     @State private var pendingOAuth: MailboxKind?
-    @State private var showingIMAP = false
     @State private var showingProviders = false
     @State private var showingPaywall = false
     /// The finding last hidden with "This isn't a subscription", until it is undone or another is hidden.
@@ -118,15 +119,15 @@ struct InboxImportView: View {
                         .foregroundStyle(Color.inkText)
                 }
             }
-            .sheet(isPresented: $showingIMAP) {
-                IMAPConnectView(preset: imapPreset, startAddress: imapAddress)
+            .sheet(item: $imapRequest) { request in
+                IMAPConnectView(preset: request.preset, startAddress: request.address)
                     // On iPad a form sheet squeezed the steps and fields into a small box (B1).
                     .presentationSizing(.page)
             }
             .sheet(isPresented: $showingProviders, onDismiss: {
                 if let pending = pendingIMAP {
                     pendingIMAP = nil
-                    imapPreset = pending.preset; imapAddress = pending.address; showingIMAP = true
+                    imapRequest = pending
                 } else if let oauth = pendingOAuth {
                     pendingOAuth = nil
                     Task { if oauth == .gmail { await scanner.connectGmail() } else { await scanner.connectMicrosoft() } }
@@ -219,12 +220,10 @@ struct InboxImportView: View {
 
     private func openIMAP(_ preset: IMAPPreset?) {
         if showingProviders {
-            pendingIMAP = (preset, "")
+            pendingIMAP = IMAPRequest(preset: preset, address: "")
             showingProviders = false
         } else {
-            imapPreset = preset
-            imapAddress = ""
-            showingIMAP = true
+            imapRequest = IMAPRequest(preset: preset, address: "")
         }
     }
 
@@ -301,9 +300,7 @@ struct InboxImportView: View {
     /// Signs in again where it can; an app-password inbox gets its page with the address filled in.
     private func reconnect(_ account: MailboxAccount) {
         if account.kind == .imap {
-            imapPreset = account.presetID.flatMap(IMAPPreset.find)
-            imapAddress = account.address
-            showingIMAP = true
+            imapRequest = IMAPRequest(preset: account.presetID.flatMap(IMAPPreset.find), address: account.address)
         } else {
             Task { await scanner.reconnect(account) }
         }

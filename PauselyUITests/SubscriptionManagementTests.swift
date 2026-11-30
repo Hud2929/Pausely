@@ -55,11 +55,14 @@ final class SubscriptionManagementTests: XCTestCase {
         // Keep: nothing changes. On iOS 26 the question is a popover with no Keep button; tapping
         // outside it keeps the subscription. Earlier versions show an action sheet with Keep.
         let question = app.staticTexts["Remove \"Spotify\"?"]
-        spotify.swipeLeft()
         // By its identifier: a button that has one is no longer found by its label.
         let swipeRemove = app.buttons["swipeRemove"].firstMatch
+        // A swipe made as the tab is still settling can be taken back, as a tap can (`tap(until:)`):
+        // one more, and a row that offers nothing still fails.
+        spotify.swipeLeft()
+        if !swipeRemove.waitForExistence(timeout: 3) { spotify.swipeLeft() }
         XCTAssertTrue(swipeRemove.waitForExistence(timeout: 3), "swiping left offers Remove")
-        XCTAssertTrue(swipeRemove.tap(until: question.exists, within: 3), "removing asks first")
+        XCTAssertTrue(swipeRemove.tap(until: question.exists, within: 6), "removing asks first")
         let keep = app.buttons["Keep"]
         if keep.exists { keep.tap() } else { app.otherElements["PopoverDismissRegion"].firstMatch.tap() }
         XCTAssertTrue(waitUntilGone(question, timeout: 3))
@@ -67,8 +70,9 @@ final class SubscriptionManagementTests: XCTestCase {
 
         // Remove: it leaves the list.
         spotify.swipeLeft()
-        XCTAssertTrue(app.buttons["swipeRemove"].firstMatch.waitForExistence(timeout: 3))
-        XCTAssertTrue(app.buttons["swipeRemove"].firstMatch.tap(until: question.exists, within: 3))
+        if !swipeRemove.waitForExistence(timeout: 3) { spotify.swipeLeft() }
+        XCTAssertTrue(swipeRemove.waitForExistence(timeout: 3))
+        XCTAssertTrue(swipeRemove.tap(until: question.exists, within: 6))
         let confirm = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).allElementsBoundByIndex.last
         XCTAssertNotNil(confirm)
         confirm?.tap()

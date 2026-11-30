@@ -21,6 +21,12 @@ struct InboxProviderList: View {
     /// address typed under "Other email" still finds it (`IMAPPreset.forAddress`).
     private var googleSignIn: Bool { FeatureFlags.gmailImportEnabled && GmailMailboxProvider.isConfigured }
 
+    /// The inboxes reached with an app password, in the order they are listed. Without Google's sign-in
+    /// (every release build until Google approves it) Gmail is one of them, and first: most people's inbox.
+    nonisolated static func appPasswordPresets(googleSignIn: Bool) -> [String] {
+        googleSignIn ? ["icloud", "yahoo", "aol"] : ["gmail-imap", "icloud", "yahoo", "aol"]
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             if googleSignIn {
@@ -44,7 +50,7 @@ struct InboxProviderList: View {
                 }
             }
             if FeatureFlags.imapImportEnabled {
-                ForEach(googleSignIn ? ["icloud", "yahoo", "aol"] : ["icloud", "yahoo", "aol", "gmail-imap"], id: \.self) { id in
+                ForEach(Self.appPasswordPresets(googleSignIn: googleSignIn), id: \.self) { id in
                     if let preset = IMAPPreset.find(id) {
                         row(Text(verbatim: preset.name), detail: Text("With an app password"), icon: preset.name, id: "connect-\(id)") {
                             onAppPassword(preset)

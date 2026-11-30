@@ -179,8 +179,9 @@ final class StoreListingTests: XCTestCase {
     }
 
     /// The eight pictures on the listing are captures of a debug build, which has what the
-    /// release build has not: finding subscriptions in email. A capture run (`--screenshots`)
-    /// switches that off, so no picture shows a way in that a customer will not find; the tour's
+    /// release build has not: Google's and Microsoft's own sign-ins to an inbox. A capture run
+    /// (`--screenshots`) switches those off, so no picture shows a way in that a customer will not
+    /// find; email by app password is in the release build, and so may be in a picture. The tour's
     /// capture test takes every picture in such a run, of one list. (The pictures in the
     /// repository until 2026-11-17 were of the design before this one.)
     func testAPictureForTheStoreShowsOnlyWhatTheReleaseBuildShows() throws {
@@ -190,10 +191,11 @@ final class StoreListingTests: XCTestCase {
         XCTAssertTrue(FeatureFlags.inboxImportEnabled)
         #endif
         let flags = try String(contentsOf: root.appendingPathComponent("Pausely/Core/FeatureFlags.swift"), encoding: .utf8)
-        XCTAssertTrue(flags.contains("#if DEBUG\n        return !LaunchFlag.screenshots.isSet\n        #else\n        return false\n        #endif"))
-        for flag in ["gmailImportEnabled", "microsoftImportEnabled", "imapImportEnabled"] {
+        XCTAssertTrue(flags.contains("#if DEBUG\n        return !LaunchFlag.screenshots.isSet && !LaunchFlag.isSet(\"--release-flags\")\n        #else\n        return false\n        #endif"))
+        for flag in ["gmailImportEnabled", "microsoftImportEnabled"] {
             XCTAssertTrue(flags.contains("static let \(flag) = onInDebugBuilds"), flag)
         }
+        XCTAssertTrue(flags.contains("static let imapImportEnabled = true"), "email by app password ships")
         let tour = try String(contentsOf: root.appendingPathComponent("PauselyUITests/ScreenTourTests.swift"), encoding: .utf8)
         let capture = try XCTUnwrap(tour.range(of: "func testStoreScreenshots() throws {"))
         let body = String(tour[capture.upperBound...].prefix(1400))
