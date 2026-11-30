@@ -276,12 +276,13 @@ final class AuditRegressionTests: XCTestCase {
         XCTAssertEqual(created.notifyBeforeDays, 7)
     }
 
-    /// Email import ships by app password; Google's and Microsoft's own sign-ins do not (`FeatureFlags`).
+    /// Email import ships by app password and with Microsoft's sign-in; Google's own sign-in does not
+    /// (`FeatureFlags`), so What's New never offers it.
     func testWhatsNewSheetNeverAdvertisesASignInTheBuildLacks() throws {
         let url = root.appendingPathComponent("Pausely/Views/Components/WhatsNewSheet.swift")
         try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "Source tree unavailable")
         let source = try String(contentsOf: url, encoding: .utf8)
-        for sign in ["Sign in with Google", "Sign in with Microsoft", "Outlook"] {
+        for sign in ["Sign in with Google", "Google sign-in"] {
             XCTAssertFalse(source.contains(sign), "Release What's New must not advertise \(sign)")
         }
     }

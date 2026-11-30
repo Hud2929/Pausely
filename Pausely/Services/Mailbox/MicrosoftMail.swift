@@ -2,8 +2,8 @@ import Foundation
 
 /// Outlook.com, Hotmail, Live and MSN mail, and Microsoft 365. Microsoft switched off passwords and app
 /// passwords for these inboxes in other apps in September 2024: they connect only through Microsoft's own
-/// sign-in (`MicrosoftGraphProvider`). Where that sign-in is not in the build, an address or a server of
-/// theirs is answered before any password is asked for, so nobody types one only to be refused.
+/// sign-in (`MicrosoftGraphProvider`). An address or a server of theirs typed for "Other email" goes there
+/// before any password is asked for, so nobody types one only to be refused.
 enum MicrosoftMail {
 
     /// Microsoft's consumer mail domains, by their name: "outlook", "hotmail" or "live" followed by a
@@ -42,6 +42,12 @@ enum MicrosoftMail {
         guard labels.count >= 2 else { return false }
         let domain = labels.suffix(labels.count >= 3 && labels[labels.count - 2].count <= 3 ? 3 : 2).joined(separator: ".")
         return ["outlook.com", "hotmail.com", "office365.com", "office.com"].contains(domain) || isMicrosoft(domain: domain)
+    }
+
+    /// A personal Microsoft address (Outlook.com, Hotmail, Live, MSN): no organization stands between it and
+    /// Microsoft's sign-in. A Microsoft 365 organization's own address is not one.
+    static func isPersonal(address: String) -> Bool {
+        isMicrosoft(address: address) && !address.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasSuffix(".onmicrosoft.com")
     }
 
     /// Whether this build connects these inboxes at all: only through Microsoft's own sign-in.

@@ -1,8 +1,9 @@
 import XCTest
 
 /// Email import as a release build offers it (`--release-flags`: the release build's switches in a
-/// debug build): every inbox by app password, Gmail first, and choosing Gmail opens the page for an
-/// app password, never a Google sign-in. Nothing here connects to a server.
+/// debug build): Gmail first, by app password, never a Google sign-in; then Outlook and Hotmail with
+/// Microsoft's own sign-in; then iCloud, Yahoo and AOL. Nothing here connects to a server: Microsoft's
+/// page is played by `--demo-signin` (closed, or left without access).
 @MainActor
 final class EmailImportReleaseTests: XCTestCase {
 
@@ -27,11 +28,16 @@ final class EmailImportReleaseTests: XCTestCase {
         XCTAssertEqual(field.value as? String, expected)
     }
 
-    func testGmailInAReleaseBuildIsReachedByAnAppPassword() {
+    private func launchTheInboxes(_ more: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting", "--release-flags", "--demo-inbox", "--reset-inbox", "--empty-demo-data",
-                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + more
         app.launch()
+        return app
+    }
+
+    func testGmailInAReleaseBuildIsReachedByAnAppPassword() {
+        let app = launchTheInboxes()
 
         let gmail = app.buttons["connect-gmail-imap"]
         XCTAssertTrue(gmail.waitForExistence(timeout: 20), "Gmail is offered")
@@ -39,9 +45,12 @@ final class EmailImportReleaseTests: XCTestCase {
             XCTAssertTrue(app.buttons[id].exists, "\(id) is offered")
         }
         XCTAssertFalse(app.buttons["connectGmail"].exists, "no Google sign-in in a release build")
-        XCTAssertFalse(app.buttons["connectMicrosoft"].exists, "no Microsoft sign-in in a release build")
-        // Gmail is listed first, above iCloud.
-        XCTAssertLessThan(gmail.frame.minY, app.buttons["connect-icloud"].frame.minY)
+        // Gmail first, then Outlook and Hotmail with Microsoft's sign-in, then iCloud.
+        let outlook = app.buttons["connectMicrosoft"]
+        XCTAssertTrue(outlook.exists, "Outlook and Hotmail are offered")
+        XCTAssertTrue(outlook.label.contains("Sign in with Microsoft. A work or school account may need its organization's approval."), outlook.label)
+        XCTAssertLessThan(gmail.frame.minY, outlook.frame.minY)
+        XCTAssertLessThan(outlook.frame.minY, app.buttons["connect-icloud"].frame.minY)
         XCTAssertTrue(gmail.label.hasPrefix("Gmail"), gmail.label)
 
         let address = app.textFields["imapAddress"]
@@ -61,14 +70,12 @@ final class EmailImportReleaseTests: XCTestCase {
         XCTAssertTrue(promise.label.contains("kept in this iPhone's Keychain"))
     }
 
-    /// Microsoft takes no password from other apps for Outlook, Hotmail, Live or MSN mail, and its own
-    /// sign-in is not in a release build: such an address is answered as it is typed, before any password
-    /// is asked for, with the other ways in. Someone else's domain is asked for its password as before.
-    func testAnOutlookAddressIsAnsweredBeforeAnyPassword() {
-        let app = XCUIApplication()
-        app.launchArguments = ["--uitesting", "--release-flags", "--demo-inbox", "--reset-inbox", "--empty-demo-data",
-                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launch()
+    /// Microsoft takes no password from other apps for Outlook, Hotmail, Live or MSN mail: such an address
+    /// typed for "Other email" is led to Microsoft's sign-in as it is typed, before any password is asked
+    /// for. Someone else's domain is asked for its password as before. A sign-in left without access says
+    /// so, offers the other ways in, and connects nothing.
+    func testAnOutlookAddressGoesToMicrosoftsSignIn() {
+        let app = launchTheInboxes(["--demo-signin=refused"])
         let other = app.buttons["connect-other"]
         XCTAssertTrue(other.waitForExistence(timeout: 20))
         for _ in 0..<3 where other.frame.maxY > app.windows.firstMatch.frame.maxY - 80 { app.swipeUp() }
@@ -85,16 +92,56 @@ final class EmailImportReleaseTests: XCTestCase {
 
         type(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "example.org".count) + "Hotmail.co.uk",
              into: address, until: "Jane.Doe@Hotmail.co.uk")
-        XCTAssertTrue(note.waitForExistence(timeout: 5), "a Hotmail address is answered as it is typed")
+        XCTAssertTrue(note.waitForExistence(timeout: 5), "a Hotmail address is led to Microsoft as it is typed")
         XCTAssertFalse(password.exists, "no password is asked for")
-        XCTAssertFalse(app.buttons["imapConnect"].exists, "nothing to connect")
+        XCTAssertFalse(app.buttons["imapConnect"].exists)
         XCTAssertFalse(app.textFields["imapHost"].exists)
-        let yet = "Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password, so Pausely can't connect this inbox yet."
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", yet)).firstMatch.exists, "said plainly, with no date")
+        let why = "Microsoft doesn't take passwords from other apps for Outlook, Hotmail, Live or MSN mail, so this inbox connects with Microsoft's own sign-in."
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", why)).firstMatch.exists, "one plain line says why")
+        let grants = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Microsoft's sign-in lets Pausely read your mail and see your address, nothing else")).firstMatch
+        XCTAssertTrue(grants.exists, "and what the sign-in grants")
+        XCTAssertFalse(app.staticTexts["A work or school account may need its organization's approval first."].exists, "a Hotmail address is personal")
+
+        // Microsoft's page, left without access: said here, with the other ways in; nothing connected.
+        let signIn = app.buttons["microsoftSignInButton"]
+        let problem = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@",
+                                                           "Microsoft didn't give Pausely access to this mailbox, so nothing was connected.")).firstMatch
+        XCTAssertTrue(signIn.tap(until: problem.exists, within: 8), "the sign-in comes back without access, and says so")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 3), "nothing covers what it says")
         XCTAssertTrue(app.buttons["microsoftByHandButton"].exists, "adding by hand is offered")
         let screenshots = app.buttons["microsoftScreenshotsButton"]
         XCTAssertTrue(screenshots.tap(until: app.buttons["chooseScreenshotsButton"].exists, within: 8), "and importing from screenshots opens")
         XCTAssertTrue(app.buttons["screenshotImportClose"].tap(until: !app.buttons["chooseScreenshotsButton"].exists, within: 8))
-        XCTAssertTrue(note.waitForExistence(timeout: 5), "and closes back to the answer")
+        XCTAssertTrue(problem.waitForExistence(timeout: 5), "and closes back to the page")
+        XCTAssertFalse(password.exists, "still no password")
+
+        // Back on the list: nothing was connected.
+        XCTAssertTrue(app.buttons["Cancel"].tap(until: !address.exists, within: 8))
+        XCTAssertTrue(other.waitForExistence(timeout: 5), "the inboxes to choose from, as before")
+        XCTAssertFalse(app.staticTexts["Your inboxes"].exists, "no inbox connected")
+    }
+
+    /// Outlook from the list: a sign-in closed on Microsoft's page is a quiet stop; one left without
+    /// access says so, with the other ways in. Neither connects anything.
+    func testOutlookFromTheListConnectsNothingWithoutAccess() {
+        var app = launchTheInboxes(["--demo-signin=cancel"])
+        var outlook = app.buttons["connectMicrosoft"]
+        XCTAssertTrue(outlook.waitForExistence(timeout: 20))
+        outlook.tap()
+        let problem = element(app, "inboxProblem")
+        XCTAssertFalse(problem.waitForExistence(timeout: 3), "closing Microsoft's page is not a problem")
+        XCTAssertTrue(outlook.waitForExistence(timeout: 5), "the inboxes to choose from, as before")
+        XCTAssertFalse(app.staticTexts["Your inboxes"].exists, "no inbox connected")
+
+        app.terminate()
+        app = launchTheInboxes(["--demo-signin=refused"])
+        outlook = app.buttons["connectMicrosoft"]
+        XCTAssertTrue(outlook.waitForExistence(timeout: 20))
+        let refused = element(app, "inboxProblem")
+        XCTAssertTrue(outlook.tap(until: refused.exists, within: 8), "left without access: said")
+        XCTAssertEqual(refused.label, "Microsoft didn't give Pausely access to this mailbox, so nothing was connected. A work or school account may need its organization's approval first: its IT administrator can give it. Until then, you can import from screenshots or add subscriptions by hand.")
+        XCTAssertTrue(app.buttons["notApprovedScreenshotsButton"].exists)
+        XCTAssertTrue(app.buttons["notApprovedByHandButton"].exists)
+        XCTAssertFalse(app.staticTexts["Your inboxes"].exists, "no inbox connected")
     }
 }

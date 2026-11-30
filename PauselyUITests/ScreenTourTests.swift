@@ -370,6 +370,7 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-inbox", "--reset-inbox", "--release-flags"], "inbox-release"),
             (["--demo-imap-connect=gmail-imap", "--release-flags"], "inbox-connect-gmail"),
             (["--demo-imap-connect=jane@outlook.com", "--release-flags"], "inbox-connect-outlook"),
+            (["--demo-imap-connect=jane@contoso.onmicrosoft.com", "--release-flags"], "inbox-connect-work"),
             (["--demo-settings=privacy", "--release-flags"], "privacy-release"),
             (["--demo-import-invite"], "invite"),
             (["--demo-import-invite=added"], "invite-added"),
@@ -478,6 +479,13 @@ final class ScreenTourTests: XCTestCase {
         state("inbox-nothing", ["--demo-inbox=nothing"]) { _ in }
         state("inbox-failed", ["--demo-inbox=failed"]) { _ in }
         state("inbox-add", ["--demo-inbox=nothing"]) { app in self.tap(app, "addInboxMainButton") }
+        // Outlook chosen and Microsoft's page left without access (`--demo-signin`): said, with the other ways in.
+        state("inbox-not-approved", ["--demo-inbox", "--reset-inbox", "--release-flags", "--demo-signin=refused"]) { app in
+            self.tap(app, "connectMicrosoft")
+        }
+        state("inbox-connect-refused", ["--demo-imap-connect=jane@outlook.com", "--release-flags", "--demo-signin=refused"]) { app in
+            self.tap(app, "microsoftSignInButton")
+        }
         // The mailbox page as it usually is: the app password has just been copied, so there is
         // something to paste. With nothing on the clipboard the system greys its paste button
         // out, and that was all the tour had ever captured of it.

@@ -3,7 +3,7 @@ import XCTest
 
 /// Outlook, Hotmail, Live and MSN inboxes connect only through Microsoft's own sign-in (Microsoft switched
 /// off passwords for other apps in September 2024). Their addresses and servers are known before a
-/// password is asked for; everyone else's are not mistaken for them.
+/// password is asked for, and go to that sign-in; everyone else's are not mistaken for them.
 final class MicrosoftMailTests: XCTestCase {
 
     func testEachOfMicrosoftsDomains() {
@@ -40,6 +40,21 @@ final class MicrosoftMailTests: XCTestCase {
                      "outlook.mycompany.com", "imap.liveoak.com", ""] {
             XCTAssertFalse(MicrosoftMail.isMicrosoft(host: host), host)
         }
+    }
+
+    /// A personal address has no organization between it and Microsoft's sign-in; a Microsoft 365
+    /// organization's own address may (the page then says so).
+    func testPersonalAndWorkAddresses() {
+        XCTAssertTrue(MicrosoftMail.isPersonal(address: "jane@hotmail.com"))
+        XCTAssertTrue(MicrosoftMail.isPersonal(address: "Jane@Outlook.fr"))
+        XCTAssertFalse(MicrosoftMail.isPersonal(address: "jane@contoso.onmicrosoft.com"))
+        XCTAssertFalse(MicrosoftMail.isPersonal(address: "jane@contoso.com"))
+    }
+
+    /// This build has Microsoft's sign-in, as a release build does: such an inbox is led to it, never refused.
+    @MainActor func testTheseInboxesAreLedToMicrosoftsSignIn() {
+        XCTAssertTrue(FeatureFlags.microsoftImportEnabled)
+        XCTAssertTrue(MicrosoftMail.signInAvailable)
     }
 
     /// No preset of the app-password list leads to them: "Other email" is the only way an address of

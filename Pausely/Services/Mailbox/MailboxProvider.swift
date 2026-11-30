@@ -81,6 +81,9 @@ enum MailboxError: LocalizedError, Equatable {
     /// The provider says the item (or a sync position) no longer exists.
     case notFound
     case cancelled
+    /// Microsoft gave no access: a work or school account its organization hasn't let Pausely read, or
+    /// access declined on Microsoft's page. Nothing was connected (`OAuthSession.refusal`).
+    case notApproved
 
     var errorDescription: String? {
         switch self {
@@ -93,6 +96,8 @@ enum MailboxError: LocalizedError, Equatable {
         case .insecure(let detail): return detail
         case .notFound: return L10n.string("Not found.")
         case .cancelled: return L10n.string("Stopped.")
+        case .notApproved:
+            return L10n.string("Microsoft didn't give Pausely access to this mailbox, so nothing was connected. A work or school account may need its organization's approval first: its IT administrator can give it. Until then, you can import from screenshots or add subscriptions by hand.")
         }
     }
 }

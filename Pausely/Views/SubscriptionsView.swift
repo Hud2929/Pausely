@@ -23,6 +23,8 @@ struct SubscriptionsView: View {
 
     enum ActiveSheet: Identifiable {
         case browser
+        case screenshotImport
+        case inbox
         case detail(Subscription)
         case choose
         case paywall
@@ -30,6 +32,8 @@ struct SubscriptionsView: View {
         var id: String {
             switch self {
             case .browser: return "browser"
+            case .screenshotImport: return "screenshotImport"
+            case .inbox: return "inbox"
             case .detail(let sub): return "detail-\(sub.id)"
             case .choose: return "choose"
             case .paywall: return "paywall"
@@ -111,6 +115,10 @@ struct SubscriptionsView: View {
             switch sheet {
             case .browser:
                 SubscriptionBrowserView()
+            case .screenshotImport:
+                ScreenshotImportView()
+            case .inbox:
+                InboxImportView()
             case .detail(let subscription):
                 // A page on iPad: a 540-point card cut the page mid-row (the reach rating of 2026-11-23).
                 SubscriptionManagementView(subscription: subscription)
@@ -341,20 +349,12 @@ struct SubscriptionsView: View {
 
     // MARK: - Empty
 
+    /// The same as Home's: the two imports lead, then one by hand.
     private var empty: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Nothing on your list yet.")
-                .font(.question(.title2))
-                .foregroundStyle(Color.inkText)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("Add what you pay for. Pausely asks before each renewal whether it's still worth it.")
-                .font(.body)
-                .foregroundStyle(Color.inkTextMuted)
-                .fixedSize(horizontal: false, vertical: true)
-            Button { activeSheet = .browser } label: { Text("Add subscription") }
-                .buttonStyle(.ink)
-                .padding(.top, 12)
-        }
+        HomeEmpty(onAdd: { activeSheet = .browser },
+                  onImportScreenshots: { activeSheet = .screenshotImport },
+                  onImportEmail: FeatureFlags.inboxImportEnabled ? { activeSheet = .inbox } : nil,
+                  screen: "list")
     }
 }
 

@@ -21,46 +21,63 @@ struct InboxProviderList: View {
     /// address typed under "Other email" still finds it (`IMAPPreset.forAddress`).
     private var googleSignIn: Bool { FeatureFlags.gmailImportEnabled && GmailMailboxProvider.isConfigured }
 
-    /// The inboxes reached with an app password, in the order they are listed. Without Google's sign-in
-    /// (every release build until Google approves it) Gmail is one of them, and first: most people's inbox.
-    nonisolated static func appPasswordPresets(googleSignIn: Bool) -> [String] {
-        googleSignIn ? ["icloud", "yahoo", "aol"] : ["gmail-imap", "icloud", "yahoo", "aol"]
+    private var microsoftSignIn: Bool { MicrosoftMail.signInAvailable }
+
+    /// One row of the list: a provider's own sign-in, an inbox reached with an app password, or any other.
+    enum Row: Hashable {
+        case googleSignIn, microsoftSignIn, appPassword(String), other
+    }
+
+    /// The rows in the order a person looks for their inbox: Gmail, then Outlook and Hotmail, then iCloud,
+    /// Yahoo and AOL, then any other. Without Google's sign-in (every release build until Google approves
+    /// it) Gmail is reached by app password; there is never a second Gmail row beside it (A14, 2026-11-22).
+    nonisolated static func rows(googleSignIn: Bool, microsoftSignIn: Bool, appPasswords: Bool) -> [Row] {
+        var rows: [Row] = []
+        if googleSignIn { rows.append(.googleSignIn) } else if appPasswords { rows.append(.appPassword("gmail-imap")) }
+        if microsoftSignIn { rows.append(.microsoftSignIn) }
+        if appPasswords { rows += ["icloud", "yahoo", "aol"].map(Row.appPassword) + [.other] }
+        return rows
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            if googleSignIn {
-                row(Text(verbatim: "Gmail"), detail: Text("Sign in with Google"), icon: "Gmail", id: "connectGmail") {
-                    if let onOAuth {
-                        onOAuth(.gmail)
-                    } else {
-                        onChoose()
-                        connect("connectGmail") { await scanner.connectGmail() }
+            ForEach(Self.rows(googleSignIn: googleSignIn, microsoftSignIn: microsoftSignIn,
+                              appPasswords: FeatureFlags.imapImportEnabled), id: \.self) { item in
+                switch item {
+                case .googleSignIn:
+                    row(Text(verbatim: "Gmail"), detail: Text("Sign in with Google"), icon: "Gmail", id: "connectGmail") {
+                        signIn(.gmail, "connectGmail") { await scanner.connectGmail() }
                     }
-                }
-            }
-            if FeatureFlags.microsoftImportEnabled && MicrosoftGraphProvider.isConfigured {
-                row(Text(verbatim: "Outlook, Hotmail, Live, MSN"), detail: Text("Sign in with Microsoft"), icon: "Outlook", id: "connectMicrosoft") {
-                    if let onOAuth {
-                        onOAuth(.microsoft)
-                    } else {
-                        onChoose()
-                        connect("connectMicrosoft") { await scanner.connectMicrosoft() }
+                case .microsoftSignIn:
+                    // Said before the sign-in, where it decides whether to try: an organization's account
+                    // may be stopped on Microsoft's page.
+                    row(Text(verbatim: "Outlook, Hotmail, Live, MSN"),
+                        detail: Text("Sign in with Microsoft. A work or school account may need its organization's approval."),
+                        icon: "Outlook", id: "connectMicrosoft") {
+                        signIn(.microsoft, "connectMicrosoft") { await scanner.connectMicrosoft() }
                     }
-                }
-            }
-            if FeatureFlags.imapImportEnabled {
-                ForEach(Self.appPasswordPresets(googleSignIn: googleSignIn), id: \.self) { id in
+                case .appPassword(let id):
                     if let preset = IMAPPreset.find(id) {
                         row(Text(verbatim: preset.name), detail: Text("With an app password"), icon: preset.name, id: "connect-\(id)") {
                             onAppPassword(preset)
                         }
                     }
-                }
-                row(Text("Other email"), detail: Text("GMX, WEB.DE, Zoho, Fastmail and more"), icon: "", id: "connect-other") {
-                    onAppPassword(nil)
+                case .other:
+                    row(Text("Other email"), detail: Text("GMX, WEB.DE, Zoho, Fastmail and more"), icon: "", id: "connect-other") {
+                        onAppPassword(nil)
+                    }
                 }
             }
+        }
+    }
+
+    /// A provider's own sign-in: handed to the screen where a sheet must close first, opened here otherwise.
+    private func signIn(_ kind: MailboxKind, _ id: String, _ action: @escaping () async -> Void) {
+        if let onOAuth {
+            onOAuth(kind)
+        } else {
+            onChoose()
+            connect(id, action)
         }
     }
 

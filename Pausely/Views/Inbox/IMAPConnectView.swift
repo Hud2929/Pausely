@@ -31,15 +31,11 @@ struct IMAPConnectView: View {
 
     private enum Field { case address, password, host, port }
 
-    /// The other ways in, offered when this inbox cannot be connected.
-    private enum OtherWay: String, Identifiable {
-        case screenshots, byHand
-        var id: String { rawValue }
-    }
-    @State private var otherWay: OtherWay?
+    /// What Microsoft's sign-in, started from this page, came back with when it connected nothing.
+    @State private var microsoftProblem: String?
 
     /// An Outlook, Hotmail, Live or MSN address, or a Microsoft mail server: Microsoft takes no password
-    /// from other apps for them, so none is asked for (`MicrosoftMail`).
+    /// from other apps for them, so none is asked for; they go to Microsoft's own sign-in (`MicrosoftMail`).
     private var isMicrosoftInbox: Bool {
         MicrosoftMail.isMicrosoft(address: address)
             || (needsServer && MicrosoftMail.isMicrosoft(host: customHost))
@@ -169,12 +165,6 @@ struct IMAPConnectView: View {
             .onDisappear {
                 connectTask?.cancel()
                 connectTask = nil
-            }
-            .sheet(item: $otherWay) { way in
-                switch way {
-                case .screenshots: ScreenshotImportView()
-                case .byHand: SubscriptionBrowserView()
-                }
             }
             .onAppear {
                 if address.isEmpty, !startAddress.isEmpty { address = startAddress }
@@ -318,33 +308,56 @@ struct IMAPConnectView: View {
     }
 
     /// Said as soon as the address is theirs, before a password is asked for: Microsoft takes none from
-    /// other apps for these inboxes, so typing one could only end in a refusal. No date is promised.
+    /// other apps for these inboxes, so the page offers Microsoft's own sign-in instead, with what it grants.
     private var microsoftNote: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if MicrosoftMail.signInAvailable {
-                Text("Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password. Choose Outlook on the list of inboxes to sign in with Microsoft.")
-                    .font(.body)
-                    .foregroundStyle(Color.inkText)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                Text("Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password, so Pausely can't connect this inbox yet.")
-                    .font(.body)
-                    .foregroundStyle(Color.inkText)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("You can import your subscriptions from screenshots or add them by hand instead.")
+            Text("Microsoft doesn't take passwords from other apps for Outlook, Hotmail, Live or MSN mail, so this inbox connects with Microsoft's own sign-in.")
+                .font(.body)
+                .foregroundStyle(Color.inkText)
+                .fixedSize(horizontal: false, vertical: true)
+            // A work or school address (its own domain, a Microsoft 365 server): its organization decides.
+            if !MicrosoftMail.isPersonal(address: address) {
+                Text("A work or school account may need its organization's approval first.")
                     .font(.subheadline)
                     .foregroundStyle(Color.inkTextMuted)
                     .fixedSize(horizontal: false, vertical: true)
-                Button { otherWay = .screenshots } label: { Text("Import from screenshots") }
-                    .buttonStyle(.ink(.quiet))
-                    .accessibilityIdentifier("microsoftScreenshotsButton")
-                Button { otherWay = .byHand } label: { Text("Add one by hand") }
-                    .buttonStyle(.ink(.quiet))
-                    .accessibilityIdentifier("microsoftByHandButton")
             }
+            if let microsoftProblem {
+                InboxSignInProblem(message: microsoftProblem, identifier: "microsoftProblem", waysPrefix: "microsoft")
+            }
+            Button(action: signInWithMicrosoft) {
+                if connecting { Busy(Text("Connecting…")) } else { Text("Sign in with Microsoft") }
+            }
+            .buttonStyle(.ink)
+            .disabled(connecting)
+            .accessibilityIdentifier("microsoftSignInButton")
+            // What the sign-in grants, held by `InboxPrivacyTests`.
+            Text("Microsoft's sign-in lets Pausely read your mail and see your address, nothing else: it can't send, change or delete anything. The sign-in is kept in this iPhone's Keychain, and nothing from your mailbox is sent to Pausely.")
+                .font(.footnote)
+                .foregroundStyle(Color.inkTextFaint)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("microsoftNote")
+    }
+
+    /// Microsoft's sign-in, over this page. Connected, the page closes and the search starts; cancelled,
+    /// nothing changes; refused, it says so here, with the other ways in. A password is never asked for.
+    private func signInWithMicrosoft() {
+        guard !connecting else { return }
+        connecting = true
+        focused = nil   // the keyboard would stay up over what the sign-in comes back with
+        microsoftProblem = nil
+        let before = Set(scanner.accounts.map(\.id))
+        connectTask = Task {
+            await scanner.connectMicrosoft()
+            connecting = false
+            if scanner.accounts.contains(where: { !before.contains($0.id) }) {
+                dismiss()
+            } else {
+                microsoftProblem = scanner.error
+            }
+        }
     }
 
     private func connect() {

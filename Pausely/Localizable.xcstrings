@@ -54198,108 +54198,6 @@
         }
       }
     },
-    "Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password. Choose Outlook on the list of inboxes to sign in with Microsoft.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم تعد Microsoft تسمح للتطبيقات الأخرى بتسجيل الدخول إلى بريد Outlook أو Hotmail أو Live أو MSN بكلمة سر. اختر Outlook من قائمة صناديق البريد لتسجيل الدخول عبر Microsoft."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoft lässt andere Apps nicht mehr mit einem Passwort bei Outlook-, Hotmail-, Live- oder MSN-Mail anmelden. Wählen Sie Outlook in der Liste der Postfächer, um sich mit Microsoft anzumelden."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoft ya no deja que otras apps inicien sesión en el correo de Outlook, Hotmail, Live o MSN con una contraseña. Elige Outlook en la lista de buzones para iniciar sesión con Microsoft."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoft ne permet plus aux autres apps de se connecter à Outlook, Hotmail, Live ou MSN avec un mot de passe. Choisissez Outlook dans la liste des boîtes mail pour vous connecter avec Microsoft."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoftは、Outlook、Hotmail、Live、MSNのメールに他のアプリがパスワードでサインインすることを認めなくなりました。受信箱の一覧でOutlookを選び、Microsoftでサインインしてください。"
-          }
-        }
-      }
-    },
-    "Microsoft no longer lets other apps sign in to Outlook, Hotmail, Live or MSN mail with a password, so Pausely can't connect this inbox yet.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم تعد Microsoft تسمح للتطبيقات الأخرى بتسجيل الدخول إلى بريد Outlook أو Hotmail أو Live أو MSN بكلمة سر، لذا لا يستطيع P⁠a⁠u⁠s⁠e⁠l⁠y ربط صندوق البريد هذا بعد."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoft lässt andere Apps nicht mehr mit einem Passwort bei Outlook-, Hotmail-, Live- oder MSN-Mail anmelden, daher kann P⁠a⁠u⁠s⁠e⁠l⁠y dieses Postfach noch nicht verbinden."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoft ya no deja que otras apps inicien sesión en el correo de Outlook, Hotmail, Live o MSN con una contraseña, así que P⁠a⁠u⁠s⁠e⁠l⁠y aún no puede conectar este buzón."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoft ne permet plus aux autres apps de se connecter à Outlook, Hotmail, Live ou MSN avec un mot de passe : P⁠a⁠u⁠s⁠e⁠l⁠y ne peut donc pas encore connecter cette boîte mail."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microsoftは、Outlook、Hotmail、Live、MSNのメールに他のアプリがパスワードでサインインすることを認めなくなったため、P⁠a⁠u⁠s⁠e⁠l⁠yはまだこの受信箱に接続できません。"
-          }
-        }
-      }
-    },
-    "You can import your subscriptions from screenshots or add them by hand instead.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يمكنك بدلًا من ذلك استيراد اشتراكاتك من لقطات الشاشة أو إضافتها يدويًا."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sie können Ihre Abos stattdessen aus Screenshots importieren oder von Hand hinzufügen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En su lugar, puedes importar tus suscripciones desde capturas o añadirlas a mano."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous pouvez plutôt importer vos abonnements depuis des captures ou les ajouter à la main."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "代わりに、スクリーンショットからサブスクを読み込むか、手動で追加できます。"
-          }
-        }
-      }
-    },
     "Add one by hand": {
       "localizations": {
         "ar": {
@@ -54653,6 +54551,254 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "このiPhoneで読み取り専用で読み取ります。見つかったものは追加する前に確認できます。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Microsoft didn't give Pausely access to this mailbox, so nothing was connected. A work or school account may need its organization's approval first: its IT administrator can give it. Until then, you can import from screenshots or add subscriptions by hand.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تمنح Microsoft تطبيق P⁠a⁠u⁠s⁠e⁠l⁠y إذنًا بالوصول إلى صندوق البريد هذا، لذا لم يُربط أي شيء. قد يحتاج حساب العمل أو الدراسة أولًا إلى موافقة مؤسسته، ويستطيع مسؤول تقنية المعلومات فيها منحها. وإلى ذلك الحين، يمكنك الاستيراد من لقطات الشاشة أو إضافة الاشتراكات يدويًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft hat P⁠a⁠u⁠s⁠e⁠l⁠y keinen Zugriff auf dieses Postfach gegeben, daher wurde nichts verbunden. Ein Arbeits- oder Schulkonto braucht unter Umständen zuerst die Freigabe seiner Organisation: Die IT-Administration kann sie erteilen. Bis dahin können Sie Abos aus Screenshots importieren oder von Hand hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft no dio a P⁠a⁠u⁠s⁠e⁠l⁠y acceso a este buzón, así que no se conectó nada. Una cuenta de trabajo o de centro educativo puede necesitar antes la aprobación de su organización: su administrador de TI puede darla. Mientras tanto, puedes importar desde capturas o añadir suscripciones a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft n'a pas donné à P⁠a⁠u⁠s⁠e⁠l⁠y l'accès à cette boîte mail : rien n'a été connecté. Un compte professionnel ou scolaire peut d'abord nécessiter l'accord de son organisation, que son administrateur informatique peut donner. En attendant, vous pouvez importer depuis des captures ou ajouter des abonnements à la main."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MicrosoftがP⁠a⁠u⁠s⁠e⁠l⁠yにこのメールボックスへのアクセスを許可しなかったため、何も接続されていません。職場または学校のアカウントでは、先に組織の承認が必要な場合があります（IT管理者が承認できます）。それまでは、スクリーンショットから読み込むか、手動でサブスクを追加できます。"
+          }
+        }
+      }
+    },
+    "Microsoft doesn't take passwords from other apps for Outlook, Hotmail, Live or MSN mail, so this inbox connects with Microsoft's own sign-in.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تقبل Microsoft كلمات سر من التطبيقات الأخرى لبريد Outlook أو Hotmail أو Live أو MSN، لذا يُربط صندوق البريد هذا عبر تسجيل الدخول الخاص بـ Microsoft."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft nimmt für Outlook-, Hotmail-, Live- und MSN-Mail keine Passwörter von anderen Apps an, daher wird dieses Postfach über die Anmeldung von Microsoft verbunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft no acepta contraseñas de otras apps para el correo de Outlook, Hotmail, Live o MSN, así que este buzón se conecta con el inicio de sesión de Microsoft."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft n'accepte pas les mots de passe d'autres apps pour Outlook, Hotmail, Live ou MSN : cette boîte mail se connecte avec la connexion Microsoft."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MicrosoftはOutlook、Hotmail、Live、MSNのメールについて他のアプリからのパスワードを受け付けないため、この受信箱はMicrosoft自身のサインインで接続します。"
+          }
+        }
+      }
+    },
+    "A work or school account may need its organization's approval first.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قد يحتاج حساب العمل أو الدراسة أولًا إلى موافقة مؤسسته."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Arbeits- oder Schulkonto braucht unter Umständen zuerst die Freigabe seiner Organisation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una cuenta de trabajo o de centro educativo puede necesitar antes la aprobación de su organización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un compte professionnel ou scolaire peut d'abord nécessiter l'accord de son organisation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "職場または学校のアカウントでは、先に組織の承認が必要な場合があります。"
+          }
+        }
+      }
+    },
+    "Sign in with Microsoft. A work or school account may need its organization's approval.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدخول باستخدام Microsoft. قد يحتاج حساب العمل أو الدراسة إلى موافقة مؤسسته."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Microsoft anmelden. Ein Arbeits- oder Schulkonto braucht unter Umständen die Freigabe seiner Organisation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Microsoft. Una cuenta de trabajo o de centro educativo puede necesitar la aprobación de su organización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec Microsoft. Un compte professionnel ou scolaire peut nécessiter l'accord de son organisation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoftでサインイン。職場または学校のアカウントでは、組織の承認が必要な場合があります。"
+          }
+        }
+      }
+    },
+    "Microsoft's sign-in lets Pausely read your mail and see your address, nothing else: it can't send, change or delete anything. The sign-in is kept in this iPhone's Keychain, and nothing from your mailbox is sent to Pausely.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Microsoft's sign-in lets Pausely read your mail and see your address, nothing else: it can't send, change or delete anything. The sign-in is kept in this iPad's Keychain, and nothing from your mailbox is sent to Pausely."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Microsoft's sign-in lets Pausely read your mail and see your address, nothing else: it can't send, change or delete anything. The sign-in is kept in this iPhone's Keychain, and nothing from your mailbox is sent to Pausely."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يتيح تسجيل الدخول عبر Microsoft لتطبيق P⁠a⁠u⁠s⁠e⁠l⁠y قراءة بريدك ومعرفة عنوانك فقط، لا شيء غير ذلك: لا يستطيع إرسال أي شيء أو تغييره أو حذفه. يُحفظ تسجيل الدخول في سلسلة مفاتيح هذا الـ iPad، ولا يُرسل أي شيء من صندوق بريدك إلى P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يتيح تسجيل الدخول عبر Microsoft لتطبيق P⁠a⁠u⁠s⁠e⁠l⁠y قراءة بريدك ومعرفة عنوانك فقط، لا شيء غير ذلك: لا يستطيع إرسال أي شيء أو تغييره أو حذفه. يُحفظ تسجيل الدخول في سلسلة مفاتيح هذا الـ iPhone، ولا يُرسل أي شيء من صندوق بريدك إلى P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Die Anmeldung bei Microsoft erlaubt P⁠a⁠u⁠s⁠e⁠l⁠y, Ihre E-Mails zu lesen und Ihre Adresse zu sehen, sonst nichts: Es kann nichts senden, ändern oder löschen. Die Anmeldung wird im Schlüsselbund dieses iPads gespeichert, und nichts aus Ihrem Postfach wird an P⁠a⁠u⁠s⁠e⁠l⁠y gesendet."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Die Anmeldung bei Microsoft erlaubt P⁠a⁠u⁠s⁠e⁠l⁠y, Ihre E-Mails zu lesen und Ihre Adresse zu sehen, sonst nichts: Es kann nichts senden, ändern oder löschen. Die Anmeldung wird im Schlüsselbund dieses iPhone gespeichert, und nichts aus Ihrem Postfach wird an P⁠a⁠u⁠s⁠e⁠l⁠y gesendet."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "El inicio de sesión de Microsoft permite a P⁠a⁠u⁠s⁠e⁠l⁠y leer tu correo y ver tu dirección, nada más: no puede enviar, cambiar ni eliminar nada. El inicio de sesión se guarda en el llavero de este iPad y nada de tu buzón se envía a P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "El inicio de sesión de Microsoft permite a P⁠a⁠u⁠s⁠e⁠l⁠y leer tu correo y ver tu dirección, nada más: no puede enviar, cambiar ni eliminar nada. El inicio de sesión se guarda en el llavero de este iPhone y nada de tu buzón se envía a P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La connexion Microsoft permet à P⁠a⁠u⁠s⁠e⁠l⁠y de lire vos e-mails et de voir votre adresse, rien d'autre : il ne peut rien envoyer, modifier ni supprimer. La connexion est conservée dans le trousseau de cet iPad, et rien de votre boîte mail n'est envoyé à P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La connexion Microsoft permet à P⁠a⁠u⁠s⁠e⁠l⁠y de lire vos e-mails et de voir votre adresse, rien d'autre : il ne peut rien envoyer, modifier ni supprimer. La connexion est conservée dans le trousseau de cet iPhone, et rien de votre boîte mail n'est envoyé à P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Microsoftのサインインで許可されるのは、メールの読み取りとアドレスの確認だけです。送信、変更、削除は一切できません。サインイン情報はこのiPadのキーチェーンに保存され、メールボックスの内容がP⁠a⁠u⁠s⁠e⁠l⁠yに送られることはありません。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Microsoftのサインインで許可されるのは、メールの読み取りとアドレスの確認だけです。送信、変更、削除は一切できません。サインイン情報はこのiPhoneのキーチェーンに保存され、メールボックスの内容がP⁠a⁠u⁠s⁠e⁠l⁠yに送られることはありません。"
                 }
               }
             }

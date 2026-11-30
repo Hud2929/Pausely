@@ -74,7 +74,8 @@ final class MicrosoftGraphProvider: MailboxProvider {
             callbackScheme: "msauth.com.pausely.app.Pausely",
             scopes: ["offline_access", "User.Read", "Mail.Read"],
             extraAuthorizeParameters: ["prompt": "select_account", "response_mode": "query"],
-            sendsScopeOnTokenRequest: true)
+            sendsScopeOnTokenRequest: true,
+            refusalsCanBeAnOrganizations: true)
     }
 
     // MARK: - Connecting
@@ -101,7 +102,9 @@ final class MicrosoftGraphProvider: MailboxProvider {
             return account
         } catch {
             MailboxAccountStore.remove(id)
-            throw error
+            // Refused a second after signing in: Microsoft let the account sign in but not read its mail (an
+            // organization's rule). A sign-in can't have expired by then.
+            throw (error as? MailboxError) == .authExpired ? MailboxError.notApproved : error
         }
     }
 

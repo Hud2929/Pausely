@@ -51,29 +51,41 @@ only — never in local guest mode); optional difficulty scores go to `cancel_di
 - **Import from screenshots (optional):** Screenshots selected from Photos are read purely in memory on
   the device using Apple's Vision framework and are never saved to disk or sent to Pausely's servers.
 
-- **Import from email (optional; in release builds by app password from the version after 1.0.6).** The
-  person connects their own inbox (Gmail, iCloud Mail, Yahoo Mail, AOL Mail or any IMAP server) with an
-  app password they make in that account's own security settings. "Sign in with Google" and "Sign in
-  with Microsoft" stay off in release builds until Google and Microsoft approve them (`FeatureFlags`).
+- **Import from email (optional; in release builds from the version after 1.0.6).** The person
+  connects their own inbox in one of two ways. Gmail, iCloud Mail, Yahoo Mail, AOL Mail or any IMAP
+  server: with an app password they make in that account's own security settings. Outlook, Hotmail,
+  Live, MSN and Microsoft 365: with Microsoft's own sign-in, because Microsoft takes no passwords from
+  other apps for these inboxes (Entra app "Pausely", client 856a7218-9a16-4f20-91d9-2529e3b6f9d2).
+  "Sign in with Google" stays off in release builds until Google approves it (`FeatureFlags`).
   - **What is read:** messages that look like receipts, fetched from the person's own mail provider
-    straight to the iPhone over TLS, read-only (IMAP `EXAMINE` and `BODY.PEEK`: nothing is sent, moved,
-    deleted or marked as read), and read on the iPhone.
+    straight to the iPhone over TLS, and read on the iPhone. By app password: read-only IMAP (`EXAMINE`
+    and `BODY.PEEK`: nothing is sent, moved, deleted or marked as read). By Microsoft's sign-in: Microsoft
+    Graph with the permissions `Mail.Read` (read mail), `User.Read` (the account's address) and
+    `offline_access` (stay signed in), and nothing that can send, change or delete mail
+    (`InboxPrivacyTests.testOutlookSignInMatchesTheMicrosoftRegistration`).
   - **What is kept, and where, all on the iPhone:** the inbox's address and server (the app's
-    preferences, `mailbox_accounts_v1`); the app password (the Keychain, this device only: never synced
-    to iCloud Keychain or restored to another device); for each folder, how far the last search read;
-    and a few facts of each receipt (who charged, how much, in which currency, when, how often) in
-    `receipt_ledger.json` (complete file protection, excluded from backups), never the email itself.
+    preferences, `mailbox_accounts_v1`); the app password, or Microsoft's access and refresh tokens (the
+    Keychain, this device only: never synced to iCloud Keychain or restored to another device); for each
+    folder, how far the last search read; and a few facts of each receipt (who charged, how much, in
+    which currency, when, how often) in `receipt_ledger.json` (complete file protection, excluded from
+    backups), never the email itself.
   - **What leaves the iPhone:** the address and app password go only to the person's own mail
-    provider, to sign in. Nothing from the mailbox and not the password reaches Pausely's servers
-    (`InboxPrivacyTests` reads the mail code for any other way out). A subscription found there reaches
-    the account only when the person adds it to their list; it is then the list's data in the table
-    above (Other Financial Info, Other User Content), already declared.
+    provider, to sign in. Microsoft's sign-in happens on Microsoft's own page; its tokens go only to
+    Microsoft (login.microsoftonline.com, graph.microsoft.com). Nothing from the mailbox, and no password
+    or token, reaches Pausely's servers (`InboxPrivacyTests` reads the mail code for any other way out).
+    A subscription found there reaches the account only when the person adds it to their list; it is
+    then the list's data in the table above (Other Financial Info, Other User Content), already declared.
   - **So no answer changes.** Apple counts data as collected when it is sent off the device to the
-    developer or its partners; the mail provider is the person's own, chosen by them, and receives only
-    what lets them sign in to their own inbox. The manifest and `docs/app_privacy_declaration.json` stay
-    as they are. If mail or its facts ever reach Pausely's servers, these answers change first.
-  - **Disconnecting** (Import from email → the inbox's menu → Disconnect) removes the address, the password,
-    the folder positions and the facts found only in that inbox.
+    developer or its partners; the mail provider (Microsoft included) is the person's own, chosen by
+    them, and receives only what lets them sign in to their own inbox. The manifest and
+    `docs/app_privacy_declaration.json` stay as they are. If mail or its facts ever reach Pausely's
+    servers, these answers change first.
+  - **A sign-in that connects nothing** (closed, declined, or a work or school account its organization
+    hasn't approved) leaves no inbox and no token behind (`MicrosoftSignInTests`).
+  - **Disconnecting** (Import from email → the inbox's menu → Disconnect) removes the address, the
+    password or tokens, the folder positions and the facts found only in that inbox. Microsoft offers no
+    way for an app to withdraw its own access; the person can remove it at account.live.com/consent/Manage
+    (a work or school account: its organization's My Apps page).
 - **Logos** are fetched from each service's own website (Duolingo's from the Amazon CloudFront address
   its site uses), and **exchange rates** from a public rates service. Neither request carries the
   account or the list.

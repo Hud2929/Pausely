@@ -15,6 +15,10 @@ import XCTest
 ///                                                                 → `testThePasswordIsKeptOnThisIPhoneOnly`, and the hosts above
 ///   each provider's steps and its own page for app passwords     → `testEachInboxByAppPasswordSaysHowAndWhere`
 ///
+/// And where an Outlook, Hotmail, Live or MSN inbox goes to Microsoft's sign-in:
+///   "lets Pausely read your mail and see your address, nothing else" → the scopes in `testOnlyReadOnlyAccessIsAskedFor`
+///   "The sign-in is kept in this iPhone's Keychain"              → `testMicrosoftsSignInIsKeptOnThisIPhoneOnly`
+///
 /// The source-scanning tests fail when someone adds a host, a scope or a command that breaks a promise,
 /// which is the moment the wording on screen would become untrue.
 @MainActor
@@ -202,11 +206,15 @@ final class InboxPrivacyTests: XCTestCase {
     // MARK: Each provider's page
 
     /// Without Google's sign-in (every release build until Google approves it), Gmail is offered by app
-    /// password, first, with iCloud, Yahoo and AOL. Each page says how to make one, in a few steps, and
-    /// opens the provider's own page for it: the account's security settings.
+    /// password, first, then Outlook and Hotmail with Microsoft's own sign-in, then iCloud, Yahoo and AOL.
+    /// Each app-password page says how to make one, in a few steps, and opens the provider's own page for
+    /// it: the account's security settings.
     func testEachInboxByAppPasswordSaysHowAndWhere() throws {
-        XCTAssertEqual(InboxProviderList.appPasswordPresets(googleSignIn: false), ["gmail-imap", "icloud", "yahoo", "aol"])
-        XCTAssertEqual(InboxProviderList.appPasswordPresets(googleSignIn: true), ["icloud", "yahoo", "aol"],
+        XCTAssertEqual(InboxProviderList.rows(googleSignIn: false, microsoftSignIn: true, appPasswords: true),
+                       [.appPassword("gmail-imap"), .microsoftSignIn, .appPassword("icloud"), .appPassword("yahoo"),
+                        .appPassword("aol"), .other], "a release build's list")
+        XCTAssertEqual(InboxProviderList.rows(googleSignIn: true, microsoftSignIn: true, appPasswords: true),
+                       [.googleSignIn, .microsoftSignIn, .appPassword("icloud"), .appPassword("yahoo"), .appPassword("aol"), .other],
                        "never two Gmail rows side by side")
         let ownPages = ["gmail-imap": "myaccount.google.com", "icloud": "account.apple.com",
                         "yahoo": "login.yahoo.com", "aol": "login.aol.com"]
@@ -223,11 +231,40 @@ final class InboxPrivacyTests: XCTestCase {
         XCTAssertEqual(gmail.passwordPage?.path, "/apppasswords")
         XCTAssertEqual(IMAPPreset.forAddress("jane@gmail.com")?.id, "gmail-imap", "a Gmail address typed anywhere goes the same way")
 
-        // A release build's switches: Google's and Microsoft's sign-ins off until they approve, app passwords on.
+        // A release build's switches: Google's sign-in off until Google approves; Microsoft's and app passwords on.
         let flags = try String(contentsOf: Self.root.appendingPathComponent("Pausely/Core/FeatureFlags.swift"), encoding: .utf8)
         XCTAssertTrue(flags.contains("static let gmailImportEnabled = onInDebugBuilds"))
-        XCTAssertTrue(flags.contains("static let microsoftImportEnabled = onInDebugBuilds"))
+        XCTAssertTrue(flags.contains("static let microsoftImportEnabled = true"))
         XCTAssertTrue(flags.contains("static let imapImportEnabled = true"))
+    }
+
+    /// Microsoft's sign-in is two Keychain items of this iPhone (the access token with its expiry, and the
+    /// refresh token): readable after the first unlock, never synced or restored onto another device. And
+    /// the page that offers the sign-in says what it grants, as the scopes above hold it.
+    func testMicrosoftsSignInIsKeptOnThisIPhoneOnly() throws {
+        let id = "privacy-oauth-\(UUID().uuidString)"
+        defer { MailboxAccountStore.remove(id) }
+        let tokens = OAuthSession.Tokens(accessToken: "access", refreshToken: "refresh", expiresAt: Date(timeIntervalSinceReferenceDate: 900_000_000))
+        XCTAssertTrue(OAuthSession.store(tokens, for: id))
+        for secret in ["accessToken", "refreshToken"] {
+            let query: [String: Any] = [
+                kSecClass as String: kSecClassGenericPassword,
+                kSecAttrService as String: "com.pausely.app.mailbox",
+                kSecAttrAccount as String: "\(id).\(secret)",
+                kSecReturnAttributes as String: true,
+                kSecMatchLimit as String: kSecMatchLimitOne,
+                kSecAttrSynchronizable as String: kSecAttrSynchronizableAny
+            ]
+            var item: CFTypeRef?
+            XCTAssertEqual(SecItemCopyMatching(query as CFDictionary, &item), errSecSuccess, secret)
+            let attributes = try XCTUnwrap(item as? [String: Any])
+            XCTAssertEqual(attributes[kSecAttrAccessible as String] as? String, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String, secret)
+            XCTAssertNotEqual(attributes[kSecAttrSynchronizable as String] as? Bool, true, "\(secret) is never synced")
+        }
+        XCTAssertEqual(OAuthSession.load(for: id), tokens)
+
+        let page = try String(contentsOf: Self.root.appendingPathComponent("Pausely/Views/Inbox/IMAPConnectView.swift"), encoding: .utf8)
+        XCTAssertTrue(page.contains("Microsoft's sign-in lets Pausely read your mail and see your address, nothing else: it can't send, change or delete anything. The sign-in is kept in this iPhone's Keychain, and nothing from your mailbox is sent to Pausely."))
     }
 
     // MARK: Disconnecting

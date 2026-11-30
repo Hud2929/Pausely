@@ -16,6 +16,9 @@ enum OAuthSession {
         var extraAuthorizeParameters: [String: String] = [:]
         /// Microsoft wants the scope repeated on token requests; Google doesn't.
         var sendsScopeOnTokenRequest = false
+        /// Microsoft's page can end without access for a reason that isn't the person's "no": a work or
+        /// school account whose organization hasn't approved the app. Said as that, never as a silent stop.
+        var refusalsCanBeAnOrganizations = false
     }
 
     struct Tokens: Codable, Equatable {
@@ -47,17 +50,7 @@ enum OAuthSession {
         guard let url = components?.url else { throw MailboxError.notConfigured(L10n.string("Couldn't open the sign-in page.")) }
 
         let callback = try await present(url: url, callbackScheme: provider.callbackScheme)
-        let query = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
-        if let error = query.first(where: { $0.name == "error" })?.value {
-            if error == "access_denied" { throw MailboxError.cancelled }
-            throw MailboxError.authFailed(L10n.string("Sign-in didn't finish (\(error))."))
-        }
-        guard query.first(where: { $0.name == "state" })?.value == state else {
-            throw MailboxError.insecure(L10n.string("The sign-in response didn't match this request, so Pausely ignored it."))
-        }
-        guard let code = query.first(where: { $0.name == "code" })?.value else {
-            throw MailboxError.authFailed(L10n.string("No sign-in code came back."))
-        }
+        let code = try Self.code(from: callback, state: state, provider: provider)
 
         var form = [
             "grant_type": "authorization_code",
@@ -68,6 +61,35 @@ enum OAuthSession {
         ]
         if provider.sendsScopeOnTokenRequest { form["scope"] = provider.scopes.joined(separator: " ") }
         return try await tokenRequest(provider.tokenURL, form: form, previousRefresh: nil)
+    }
+
+    /// The sign-in code the page sent back, or what its refusal means. Nothing is stored before this passes,
+    /// so a cancelled or refused sign-in leaves nothing connected.
+    static func code(from callback: URL, state: String, provider: Provider) throws -> String {
+        let query = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        func value(_ name: String) -> String? { query.first(where: { $0.name == name })?.value }
+        if let error = value("error") {
+            throw refusal(error, description: value("error_description"), fromOrganizations: provider.refusalsCanBeAnOrganizations)
+        }
+        guard value("state") == state else {
+            throw MailboxError.insecure(L10n.string("The sign-in response didn't match this request, so Pausely ignored it."))
+        }
+        guard let code = value("code") else { throw MailboxError.authFailed(L10n.string("No sign-in code came back.")) }
+        return code
+    }
+
+    /// Microsoft's codes for an organization that hasn't let the app in: consent not given (65001), an
+    /// administrator's approval needed (90094, and 90095 where it can be asked for), the person not
+    /// assigned to the app (50105), and a conditional-access rule (53003).
+    static let organizationRefusals = ["AADSTS65001", "AADSTS90094", "AADSTS90095", "AADSTS50105", "AADSTS53003"]
+
+    /// "access_denied" is Google's cancel button, and Microsoft's way back without access (declined, or a
+    /// work account's "Need admin approval" page left): the second is said, with the other ways in.
+    static func refusal(_ error: String, description: String?, fromOrganizations: Bool) -> MailboxError {
+        let detail = (description ?? "").uppercased()
+        if error == "consent_required" || organizationRefusals.contains(where: detail.contains) { return .notApproved }
+        if error == "access_denied" { return fromOrganizations ? .notApproved : .cancelled }
+        return .authFailed(L10n.string("Sign-in didn't finish (\(error))."))
     }
 
     static func refresh(_ provider: Provider, refreshToken: String) async throws -> Tokens {
@@ -88,9 +110,12 @@ enum OAuthSession {
             let refresh_token: String?
             let expires_in: Double?
             let error: String?
+            let error_description: String?
         }
         let payload = try? JSONDecoder().decode(Payload.self, from: data)
         guard status == 200, let access = payload?.access_token else {
+            let detail = (payload?.error_description ?? "").uppercased()
+            if organizationRefusals.contains(where: detail.contains) { throw MailboxError.notApproved }
             if payload?.error == "invalid_grant" { throw MailboxError.authExpired }
             throw MailboxError.authFailed(L10n.string("Sign-in couldn't be completed (\(payload?.error ?? "HTTP \(status)"))."))
         }
@@ -175,6 +200,14 @@ enum OAuthSession {
 
     @MainActor
     private static func present(url: URL, callbackScheme: String) async throws -> URL {
+        #if DEBUG
+        // `--demo-signin=cancel|refused`: the two ways a sign-in page comes back without access (closed, or
+        // left without consent), for UI tests and captures. No test opens a real sign-in page.
+        if let demo = LaunchFlag.value(of: "--demo-signin") {
+            if demo == "refused" { return URL(string: "\(callbackScheme)://auth?error=access_denied&error_subcode=cancel")! }
+            throw MailboxError.cancelled
+        }
+        #endif
         let holder = SessionHolder()
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in

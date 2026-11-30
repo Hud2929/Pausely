@@ -54,13 +54,13 @@ final class InboxWorkflowUITests: XCTestCase {
         let other = app.buttons["connect-other"]
         XCTAssertTrue(other.waitForExistence(timeout: 15))
         snap("1-start")
-        // What a release build offers: Gmail, iCloud, Yahoo and AOL by app password, and any other server.
-        for id in ["connect-gmail-imap", "connect-icloud", "connect-yahoo", "connect-aol"] {
+        // What a release build offers: Gmail, iCloud, Yahoo and AOL by app password, Outlook and Hotmail with
+        // Microsoft's sign-in, and any other server.
+        for id in ["connect-gmail-imap", "connectMicrosoft", "connect-icloud", "connect-yahoo", "connect-aol"] {
             XCTAssertTrue(app.buttons[id].exists, "\(id) is offered")
         }
         XCTAssertFalse(app.buttons["connectGmail"].exists, "no Google sign-in until Google approves it")
-        XCTAssertFalse(app.buttons["connectMicrosoft"].exists, "no Microsoft sign-in until Microsoft approves it")
-        // With Gmail listed too, "Other email" is the fifth row, at the screen's foot: brought up first.
+        // "Other email" is the sixth row, below the screen's foot: brought up first.
         let window = app.windows.firstMatch.frame
         for _ in 0..<3 where other.frame.maxY > window.maxY - 80 { app.swipeUp() }
         let address = app.textFields["imapAddress"]

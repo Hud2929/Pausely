@@ -9,11 +9,12 @@ enum FeatureFlags {
     /// To ship it: set this to `true` once Google has approved the app.
     static let gmailImportEnabled = onInDebugBuilds
 
-    /// Outlook, Hotmail, Live, MSN and Microsoft 365 through Microsoft Graph. Needs the app registration's
-    /// client id (Info.plist MS_CLIENT_ID) and Microsoft's publisher verification, which has not been given;
-    /// release builds stay off until it is and a real account has been connected. Microsoft no longer accepts
-    /// app passwords over IMAP for most of these accounts, so they have no way in meanwhile.
-    static let microsoftImportEnabled = onInDebugBuilds
+    /// Outlook, Hotmail, Live, MSN and Microsoft 365 through Microsoft Graph, with Microsoft's own sign-in:
+    /// since September 2024 Microsoft takes no passwords or app passwords from other apps for these inboxes.
+    /// The Entra app "Pausely" is registered (Info.plist MS_CLIENT_ID) and a real sign-in passed on
+    /// 2026-11-18. Microsoft's consent page says "unverified" until the publisher is verified, and a work or
+    /// school account may need its organization's approval (`MailboxError.notApproved`).
+    static let microsoftImportEnabled = true
 
     /// Gmail, iCloud, Yahoo, AOL, GMX, WEB.DE, Zoho, Fastmail and any other IMAP inbox, with an app password
     /// the person makes in their own mail account. No provider has to approve it, so it ships: read-only

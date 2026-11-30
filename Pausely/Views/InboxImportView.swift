@@ -202,10 +202,8 @@ struct InboxImportView: View {
                 providerButtons.padding(.top, 16)
             }
 
-            if let error = scanner.error {
-                ProblemLine(message: error, identifier: "inboxProblem")
-                    .padding(.top, 12)
-            }
+            // Microsoft's "no access" comes with the other ways in (`InboxSignInProblem`).
+            if let error = scanner.error { InboxSignInProblem(message: error).padding(.top, 12) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
