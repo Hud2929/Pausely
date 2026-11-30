@@ -28,7 +28,7 @@ struct PrivacySecurityView: View {
                                 ? L10n.string("Available once you sign in. In local-only mode, nothing is sent to Pausely's servers.")
                                 : L10n.string("Optional 1–5 ratings you submit after cancelling are combined into anonymous averages per service."))
                 if FeatureFlags.inboxImportEnabled {
-                    SettingsRow(title: L10n.string("Find in Email"),
+                    SettingsRow(title: L10n.string("Import from email"),
                                 detail: L10n.string("Receipts are read on this iPhone. A few facts of each charge are kept (who charged, how much, when, how often), never the email itself."))
                 }
                 SettingsRow(title: L10n.string("No ads, no selling data"),

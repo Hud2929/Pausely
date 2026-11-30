@@ -39,6 +39,9 @@ struct PauselyApp: App {
             UserDefaults.standard.removeObject(forKey: "hasCompletedOnboarding")
             UserDefaults.standard.removeObject(forKey: "hasSeenFirstRunPaywall")
             UserDefaults.standard.removeObject(forKey: "pendingFirstRunPlan")
+            UserDefaults.standard.removeObject(forKey: ImportInvite.seenKey)
+            UserDefaults.standard.removeObject(forKey: ImportInvite.importedKey)
+            MailboxAccountStore.removeAll()
             PendingTally.clear()
             TallyImporter.clearWaiting()
         }

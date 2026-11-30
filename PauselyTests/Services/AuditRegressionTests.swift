@@ -276,12 +276,14 @@ final class AuditRegressionTests: XCTestCase {
         XCTAssertEqual(created.notifyBeforeDays, 7)
     }
 
-    func testWhatsNewSheetNeverAdvertisesDisabledEmailImport() throws {
+    /// Email import ships by app password; Google's and Microsoft's own sign-ins do not (`FeatureFlags`).
+    func testWhatsNewSheetNeverAdvertisesASignInTheBuildLacks() throws {
         let url = root.appendingPathComponent("Pausely/Views/Components/WhatsNewSheet.swift")
         try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "Source tree unavailable")
         let source = try String(contentsOf: url, encoding: .utf8)
-        XCTAssertFalse(source.contains("Find in Email"), "Release What's New must not advertise disabled email import")
-        XCTAssertFalse(source.lowercased().contains("search your inbox"))
+        for sign in ["Sign in with Google", "Sign in with Microsoft", "Outlook"] {
+            XCTAssertFalse(source.contains(sign), "Release What's New must not advertise \(sign)")
+        }
     }
 
     func testScreenshotImportIsPriceIncreaseNormalizesCycleAndCurrency() {

@@ -43,6 +43,7 @@ enum DebugLaunchRouter {
         case browser
         case screenshotImport(String)
         case checkIn
+        case importInvite(added: Bool)
     }
 
     private static func currentDestination() -> Destination? {
@@ -81,6 +82,8 @@ enum DebugLaunchRouter {
         if let mode = LaunchFlag.value(of: "--demo-screenshot-import") { return .screenshotImport(mode) }
         // `--demo-checkin` opens the check-in itself; `=home` only puts in its history (Home's row, Profile's).
         if LaunchFlag.value(of: "--demo-checkin") == "" { return .checkIn }
+        // `--demo-import-invite` opens the page after the setup questions; `=added` as it is after three were imported.
+        if let invite = LaunchFlag.value(of: "--demo-import-invite") { return .importInvite(added: invite == "added") }
         return nil
     }
 
@@ -186,6 +189,8 @@ enum DebugLaunchRouter {
             ScreenshotImportView(demoState: mode)
         case .checkIn:
             MonthlyCheckInView()
+        case .importInvite(let added):
+            ImportInvitePage(onContinue: {}, demoAlreadyAdded: added ? 3 : 0)
         }
     }
 

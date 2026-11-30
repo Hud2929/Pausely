@@ -1,7 +1,7 @@
 import XCTest
 @testable import Pausely
 
-/// The promises printed on the "Find in Email" screen, each held by a test:
+/// The promises printed on the "Import from email" screens, each held by a test:
 ///
 ///   "Your email never leaves your iPhone."                      → the mail code talks only to mail providers
 ///   "keeps a few facts from each ..., never the email itself"   → the ledger has no field that holds email text
@@ -161,7 +161,7 @@ final class InboxPrivacyTests: XCTestCase {
     func testOutlookSignInMatchesTheMicrosoftRegistration() throws {
         let id = MicrosoftGraphProvider.clientID
         XCTAssertNotNil(UUID(uuidString: id), "MS_CLIENT_ID in Configuration/Info.plist is a GUID, not \"\(id)\"")
-        XCTAssertTrue(MicrosoftGraphProvider.isConfigured, "Outlook is hidden from Find in Email without it")
+        XCTAssertTrue(MicrosoftGraphProvider.isConfigured, "Outlook is hidden from Import from email without it")
 
         let oauth = MicrosoftGraphProvider.oauth
         XCTAssertEqual(oauth.clientID, id)

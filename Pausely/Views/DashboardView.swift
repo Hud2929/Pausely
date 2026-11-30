@@ -73,7 +73,7 @@ struct DashboardView: View {
                 } else if store.subscriptions.isEmpty {
                     HomeEmpty(onAdd: { activeSheet = .add },
                               onImportScreenshots: { activeSheet = .screenshotImport },
-                              onFindInEmail: FeatureFlags.inboxImportEnabled ? { activeSheet = .inbox } : nil)
+                              onImportEmail: FeatureFlags.inboxImportEnabled ? { activeSheet = .inbox } : nil)
                         .padding(.top, 40)
                 } else {
                     attention.padding(.top, 28)

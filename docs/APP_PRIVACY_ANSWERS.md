@@ -51,7 +51,7 @@ only — never in local guest mode); optional difficulty scores go to `cancel_di
 - **Import from screenshots (optional):** Screenshots selected from Photos are read purely in memory on
   the device using Apple's Vision framework and are never saved to disk or sent to Pausely's servers.
 
-- **Find in Email (optional; in release builds by app password from the version after 1.0.6).** The
+- **Import from email (optional; in release builds by app password from the version after 1.0.6).** The
   person connects their own inbox (Gmail, iCloud Mail, Yahoo Mail, AOL Mail or any IMAP server) with an
   app password they make in that account's own security settings. "Sign in with Google" and "Sign in
   with Microsoft" stay off in release builds until Google and Microsoft approve them (`FeatureFlags`).
@@ -72,7 +72,7 @@ only — never in local guest mode); optional difficulty scores go to `cancel_di
     developer or its partners; the mail provider is the person's own, chosen by them, and receives only
     what lets them sign in to their own inbox. The manifest and `docs/app_privacy_declaration.json` stay
     as they are. If mail or its facts ever reach Pausely's servers, these answers change first.
-  - **Disconnecting** (Find in Email → the inbox's menu → Disconnect) removes the address, the password,
+  - **Disconnecting** (Import from email → the inbox's menu → Disconnect) removes the address, the password,
     the folder positions and the facts found only in that inbox.
 - **Logos** are fetched from each service's own website (Duolingo's from the Amazon CloudFront address
   its site uses), and **exchange rates** from a public rates service. Neither request carries the

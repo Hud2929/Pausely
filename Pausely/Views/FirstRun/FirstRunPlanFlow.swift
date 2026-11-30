@@ -15,6 +15,8 @@ struct FirstRunPlanFlow: View {
     @State private var initialReminderDays = OnboardingProfile.load().validReminderDays
     @State private var savingsMilestones: Bool = UserDefaults.standard.object(forKey: ReminderScheduler.savingsMilestonesKey) as? Bool ?? true
     @State private var showingPlan = false
+    /// "Bring in the rest of your subscriptions", between the questions and the paywall (`ImportInvite`).
+    @State private var showingInvite = false
     @State private var isFinishing = false
     /// The system prompt is up: nothing else is chosen until it is answered.
     @State private var isAsking = false
@@ -35,6 +37,9 @@ struct FirstRunPlanFlow: View {
                     trigger: profile.curatedTrigger(waitingCount: waiting, hasPauseEligible: hasPause),
                     fromFirstRunReveal: true
                 ))
+            } else if showingInvite {
+                ImportInvitePage { Task { await continueToPlan() } }
+                    .transition(.opacity)
             } else {
                 questionScreen
             }
@@ -264,6 +269,19 @@ struct FirstRunPlanFlow: View {
         if saved.validReminderDays == previousLead {
             await ReminderScheduler.shared.reschedule(store.subscriptions)
         }
+        let defaults = UserDefaults.standard
+        if ImportInvite.shows(questionsAnswered: true, alreadyShown: defaults.bool(forKey: ImportInvite.seenKey),
+                              inboxesConnected: InboxScanner.shared.accounts.count,
+                              importedDuringFirstRun: defaults.bool(forKey: ImportInvite.importedKey)) {
+            defaults.set(true, forKey: ImportInvite.seenKey)
+            withAnimation(Motion.unlessReduced(Motion.arrive)) { showingInvite = true }
+            return
+        }
+        await continueToPlan()
+    }
+
+    /// Pro is offered with the list as it stands now, imports included: the paywall reads it as it draws.
+    private func continueToPlan() async {
         if PaymentManager.shared.isPremium {
             dismiss()
             return

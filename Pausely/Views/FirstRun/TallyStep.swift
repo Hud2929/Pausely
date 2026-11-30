@@ -83,6 +83,7 @@ struct TallyStep: View {
         }
         .sheet(isPresented: $showingScreenshotImport) {
             ScreenshotImportView(onPickForTally: { lines in
+                if !lines.isEmpty { UserDefaults.standard.set(true, forKey: ImportInvite.importedKey) }
                 tally.mergeDetected(lines)
                 if !tally.lines.isEmpty { onReveal() }
             })

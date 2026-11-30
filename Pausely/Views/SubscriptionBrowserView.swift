@@ -77,79 +77,6 @@ struct SubscriptionBrowserView: View {
         trimmedSearch.isEmpty && selectedCategory == nil
     }
 
-    /// On-device screenshot import offered in every build (including App Store releases).
-    private var screenshotImportRow: some View {
-        VStack(spacing: 0) {
-            Button(action: { activeSheet = .screenshotImport }) {
-                HStack(spacing: 12) {
-                    if !typeSize.isAccessibilitySize {
-                        Image(systemName: "photo.on.rectangle.angled")
-                            .font(.body)
-                            .foregroundStyle(Color.inkText)
-                            .frame(width: 36, height: 36)
-                            .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous))
-                            .accessibilityHidden(true)
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Import from screenshots")
-                            .font(.body.weight(.medium))
-                            .foregroundStyle(Color.inkText)
-                            .multilineTextAlignment(.leading)
-                        Text("Read Apple Subscriptions or bank lists on this iPhone")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.inkTextMuted)
-                            .multilineTextAlignment(.leading)
-                    }
-                    Spacer(minLength: 8)
-                    RowChevron()
-                }
-                .padding(.vertical, 12)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("browserScreenshotImport")
-            Hairline()
-        }
-    }
-
-    /// The quicker way to fill the list, offered before the catalog.
-    private var findInEmailRow: some View {
-        VStack(spacing: 0) {
-            Button(action: { activeSheet = .inbox }) {
-                HStack(spacing: 12) {
-                    // At accessibility text sizes the words take the row; the pictures step aside.
-                    if !typeSize.isAccessibilitySize {
-                        Image(systemName: "envelope")
-                            .font(.body)
-                            .foregroundStyle(Color.inkText)
-                            .frame(width: 36, height: 36)
-                            .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous))
-                            .accessibilityHidden(true)
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Find in Email")
-                            .font(.body.weight(.medium))
-                            .foregroundStyle(Color.inkText)
-                            .multilineTextAlignment(.leading)
-                        Text("Pausely reads your receipts on this iPhone")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.inkTextMuted)
-                            .multilineTextAlignment(.leading)
-                    }
-                    Spacer(minLength: 8)
-                    RowChevron()
-                }
-                .padding(.vertical, 12)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("browserFindInEmail")
-            Hairline()
-        }
-    }
-
     private var addYourOwnButton: some View {
         Button { activeSheet = .custom } label: {
             Text("Add your own")
@@ -211,8 +138,9 @@ struct SubscriptionBrowserView: View {
                         noResultsView
                     } else {
                         if showFeatured {
-                            screenshotImportRow
-                            if FeatureFlags.inboxImportEnabled { findInEmailRow }
+                            ImportChoices(onScreenshots: { activeSheet = .screenshotImport },
+                                          onEmail: FeatureFlags.inboxImportEnabled ? { activeSheet = .inbox } : nil,
+                                          screenshotsID: "browserScreenshotImport", emailID: "browserImportEmail")
                             sectionTitle(L10n.string("Popular"))
                             ForEach(popularEntries, id: \.popularRowID) { entry in row(entry) }
                             sectionTitle(L10n.string("All services"))

@@ -14,6 +14,19 @@ final class EmailImportReleaseTests: XCTestCase {
         app.descendants(matching: .any)[id].firstMatch
     }
 
+    /// Types until the field holds `expected`. Under load the simulator can drop a key, so what was
+    /// typed is then deleted and the whole of `expected` typed again (three tries at most).
+    private func type(_ keys: String, into field: XCUIElement, until expected: String) {
+        var keys = keys
+        for _ in 0..<3 {
+            field.typeText(keys)
+            let typed = field.value as? String ?? ""
+            if typed == expected { return }
+            keys = String(repeating: XCUIKeyboardKey.delete.rawValue, count: typed.count + 2) + expected
+        }
+        XCTAssertEqual(field.value as? String, expected)
+    }
+
     func testGmailInAReleaseBuildIsReachedByAnAppPassword() {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting", "--release-flags", "--demo-inbox", "--reset-inbox", "--empty-demo-data",
@@ -66,12 +79,12 @@ final class EmailImportReleaseTests: XCTestCase {
         let password = app.secureTextFields["imapPassword"]
         // Someone's own domain is not Microsoft's: its password is asked for.
         address.tap()
-        address.typeText("Jane.Doe@example.org")
+        type("Jane.Doe@example.org", into: address, until: "Jane.Doe@example.org")
         XCTAssertTrue(password.exists, "jane@example.org is asked for its password")
         XCTAssertFalse(note.exists)
 
-        address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "example.org".count) + "Hotmail.co.uk")
-        XCTAssertEqual(address.value as? String, "Jane.Doe@Hotmail.co.uk")
+        type(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "example.org".count) + "Hotmail.co.uk",
+             into: address, until: "Jane.Doe@Hotmail.co.uk")
         XCTAssertTrue(note.waitForExistence(timeout: 5), "a Hotmail address is answered as it is typed")
         XCTAssertFalse(password.exists, "no password is asked for")
         XCTAssertFalse(app.buttons["imapConnect"].exists, "nothing to connect")

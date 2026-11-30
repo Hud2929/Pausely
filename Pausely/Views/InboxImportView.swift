@@ -111,7 +111,7 @@ struct InboxImportView: View {
             }
             .background(Color.ink.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { addBar }
-            .navigationTitle("Find in Email")
+            .navigationTitle("Import from email")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

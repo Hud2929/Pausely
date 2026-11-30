@@ -371,6 +371,8 @@ final class ScreenTourTests: XCTestCase {
             (["--demo-imap-connect=gmail-imap", "--release-flags"], "inbox-connect-gmail"),
             (["--demo-imap-connect=jane@outlook.com", "--release-flags"], "inbox-connect-outlook"),
             (["--demo-settings=privacy", "--release-flags"], "privacy-release"),
+            (["--demo-import-invite"], "invite"),
+            (["--demo-import-invite=added"], "invite-added"),
             (["--demo-screenshot-import=ready"], "import-ready"),
             (["--empty-demo-data", "--demo-screenshot-import=results"], "import-results"),
             (["--empty-demo-data", "--demo-screenshot-import=bank"], "import-bank"),

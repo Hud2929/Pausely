@@ -12998,40 +12998,6 @@
         }
       }
     },
-    "Find in Email": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البحث في البريد"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In E-Mails suchen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buscar en el correo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chercher dans les e-mails"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "メールから探す"
-          }
-        }
-      }
-    },
     "Find subscriptions": {
       "localizations": {
         "ar": {
@@ -22832,118 +22798,6 @@
         }
       }
     },
-    "Pausely reads your receipts on this iPhone": {
-      "localizations": {
-        "ar": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "يقرأ P⁠a⁠u⁠s⁠e⁠l⁠y إيصالاتك على هذا الـ iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "يقرأ P⁠a⁠u⁠s⁠e⁠l⁠y إيصالاتك على هذا الـ iPhone"
-                }
-              }
-            }
-          }
-        },
-        "de": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest Ihre Belege auf diesem iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y liest Ihre Belege auf diesem iPhone"
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Pausely reads your receipts on this iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Pausely reads your receipts on this iPhone"
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y lee tus recibos en este iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y lee tus recibos en este iPhone"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y lit vos reçus sur cet iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y lit vos reçus sur cet iPhone"
-                }
-              }
-            }
-          }
-        },
-        "ja": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yがこの iPad 上で領収書を読み取ります"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yがこの iPhone 上で領収書を読み取ります"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "Pausely reminds you before each renewal so you can keep it or cancel it.": {
       "localizations": {
         "ar": {
@@ -24176,118 +24030,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%3$@：%2$lld件中%1$lld件を読み取り済み"
-          }
-        }
-      }
-    },
-    "Read Apple Subscriptions or bank lists on this iPhone": {
-      "localizations": {
-        "ar": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "اقرأ اشتراكات Apple أو قوائم البنك على هذا الـ iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "اقرأ اشتراكات Apple أو قوائم البنك على هذا الـ iPhone"
-                }
-              }
-            }
-          }
-        },
-        "de": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Apple-Abos oder Banklisten direkt auf diesem iPad lesen"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Apple-Abos oder Banklisten direkt auf diesem iPhone lesen"
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Read Apple Subscriptions or bank lists on this iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Read Apple Subscriptions or bank lists on this iPhone"
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Lee Suscripciones de Apple o listas bancarias en este iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Lee Suscripciones de Apple o listas bancarias en este iPhone"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Lisez vos abonnements Apple ou relevés bancaires sur cet iPad"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Lisez vos abonnements Apple ou relevés bancaires sur cet iPhone"
-                }
-              }
-            }
-          }
-        },
-        "ja": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Appleのサブスクや銀行一覧をこのiPad上で読み取ります"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Appleのサブスクや銀行一覧をこのiPhone上で読み取ります"
-                }
-              }
-            }
           }
         }
       }
@@ -54588,6 +54330,332 @@
           "stringUnit": {
             "state": "translated",
             "value": "手動で追加する"
+          }
+        }
+      }
+    },
+    "Bring in the rest of your subscriptions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف بقية اشتراكاتك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holen Sie Ihre übrigen Abos dazu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trae el resto de tus suscripciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez le reste de vos abonnements"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残りのサブスクも取り込みましょう"
+          }
+        }
+      }
+    },
+    "Read them from screenshots or from your email instead of typing each one in.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقرأها من لقطات الشاشة أو من بريدك الإلكتروني بدل كتابة كل واحد منها."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen Sie sie aus Screenshots oder Ihren E-Mails ein, statt jedes einzeln einzutippen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Léelas desde capturas o desde tu correo en lugar de escribir cada una."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez-les depuis des captures ou vos e-mails au lieu de tout saisir un par un."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1つずつ入力する代わりに、スクリーンショットやメールから読み込めます。"
+          }
+        }
+      }
+    },
+    "Import from email": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد من البريد الإلكتروني"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus E-Mails importieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar desde el correo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer depuis les e-mails"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールから読み込む"
+          }
+        }
+      }
+    },
+    "Read on this iPhone. You check what was found before anything is added.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read on this iPad. You check what was found before anything is added."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read on this iPhone. You check what was found before anything is added."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تُقرأ على هذا الـ iPad. تراجع ما وُجد قبل إضافة أي شيء."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تُقرأ على هذا الـ iPhone. تراجع ما وُجد قبل إضافة أي شيء."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wird auf diesem iPad gelesen. Sie prüfen, was gefunden wurde, bevor etwas hinzugefügt wird."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wird auf diesem iPhone gelesen. Sie prüfen, was gefunden wurde, bevor etwas hinzugefügt wird."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se lee en este iPad. Revisas lo encontrado antes de que se añada nada."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se lee en este iPhone. Revisas lo encontrado antes de que se añada nada."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lu sur cet iPad. Vous vérifiez ce qui a été trouvé avant tout ajout."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lu sur cet iPhone. Vous vérifiez ce qui a été trouvé avant tout ajout."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "このiPadで読み取ります。見つかったものは追加する前に確認できます。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "このiPhoneで読み取ります。見つかったものは追加する前に確認できます。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Read on this iPhone, read-only. You check what was found before anything is added.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read on this iPad, read-only. You check what was found before anything is added."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read on this iPhone, read-only. You check what was found before anything is added."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تُقرأ على هذا الـ iPad، للقراءة فقط. تراجع ما وُجد قبل إضافة أي شيء."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تُقرأ على هذا الـ iPhone، للقراءة فقط. تراجع ما وُجد قبل إضافة أي شيء."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wird auf diesem iPad nur gelesen. Sie prüfen, was gefunden wurde, bevor etwas hinzugefügt wird."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wird auf diesem iPhone nur gelesen. Sie prüfen, was gefunden wurde, bevor etwas hinzugefügt wird."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se lee en este iPad, solo lectura. Revisas lo encontrado antes de que se añada nada."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se lee en este iPhone, solo lectura. Revisas lo encontrado antes de que se añada nada."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lu sur cet iPad, en lecture seule. Vous vérifiez ce qui a été trouvé avant tout ajout."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lu sur cet iPhone, en lecture seule. Vous vérifiez ce qui a été trouvé avant tout ajout."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "このiPadで読み取り専用で読み取ります。見つかったものは追加する前に確認できます。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "このiPhoneで読み取り専用で読み取ります。見つかったものは追加する前に確認できます。"
+                }
+              }
+            }
           }
         }
       }

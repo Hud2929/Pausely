@@ -46,7 +46,7 @@ struct ProfileView: View {
                     if FeatureFlags.inboxImportEnabled {
                         let inboxes = scanner.accounts
                         row("envelope",
-                            L10n.string("Find in Email"),
+                            L10n.string("Import from email"),
                             value: inboxes.isEmpty ? nil : (inboxes.count == 1 ? inboxes[0].address : L10n.number(inboxes.count)),
                             id: "inboxImportButton") { sheet = .inbox }
                     }

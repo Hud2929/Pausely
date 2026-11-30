@@ -64,8 +64,9 @@ final class SubscriptionManagementTests: XCTestCase {
         XCTAssertTrue(swipeRemove.waitForExistence(timeout: 3), "swiping left offers Remove")
         XCTAssertTrue(swipeRemove.tap(until: question.exists, within: 6), "removing asks first")
         let keep = app.buttons["Keep"]
-        if keep.exists { keep.tap() } else { app.otherElements["PopoverDismissRegion"].firstMatch.tap() }
-        XCTAssertTrue(waitUntilGone(question, timeout: 3))
+        // A tap outside the popover can be taken back under load, as any tap can: once more.
+        let decline = keep.exists ? keep : app.otherElements["PopoverDismissRegion"].firstMatch
+        XCTAssertTrue(decline.tap(until: !question.exists, within: 3), "declining closes the question")
         XCTAssertTrue(spotify.waitForExistence(timeout: 3), "declining leaves it on the list")
 
         // Remove: it leaves the list.
@@ -85,7 +86,11 @@ final class SubscriptionManagementTests: XCTestCase {
         XCTAssertTrue(netflix.waitForExistence(timeout: 10))
         netflix.swipeRight()
         let details = app.buttons["Details"]
-        if details.waitForExistence(timeout: 2) { details.tap() }   // a short swipe shows the button; a long one opens it
-        XCTAssertTrue(app.buttons["removeSubscriptionButton"].waitForExistence(timeout: 5), "the subscription's screen opens")
+        let screen = app.buttons["removeSubscriptionButton"]
+        // A swipe that brought neither (taken back under load, as a tap can be): one more.
+        if !details.waitForExistence(timeout: 2), !screen.exists, netflix.isHittable { netflix.swipeRight() }
+        // A short swipe shows the button; a long one opens the screen.
+        if details.waitForExistence(timeout: 2) { XCTAssertTrue(details.tap(until: screen.exists, within: 8), "Details opens the screen") }
+        XCTAssertTrue(screen.waitForExistence(timeout: 5), "the subscription's screen opens")
     }
 }
