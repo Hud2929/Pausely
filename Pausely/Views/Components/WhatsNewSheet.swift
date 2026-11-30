@@ -21,13 +21,13 @@ struct WhatsNewSheet: View {
 
                 // Only what this build really does.
                 VStack(alignment: .leading, spacing: 0) {
-                    item("12-month forecast & cut simulator", "Spot your heaviest renewal months ahead and test cancellations side by side in Insights.")
+                    item("Monthly check-in", "On the 1st: what you paid last month, what changed and what renews next, on one slip.")
                     Hairline()
-                    item("Smarter Pause Plan rotation", "Keep one streaming service on at a time, extend or switch turns live, and sync your plan across devices.")
+                    item("Decide later asks when", "Pick tomorrow, the weekend or the day before it renews, and Pausely asks again then.")
                     Hairline()
-                    item("Smarter on-device screenshot import", "Scan Apple Subscriptions or recurring charge screenshots in memory — nothing leaves your iPhone.")
+                    item("Reminders with the amount and the day", "Every renewal reminder now says what will be charged and when.")
                     Hairline()
-                    item("Cancel & refund email drafts", "Preview and send ready-to-go cancellation or refund emails, and track every avoided charge on your Savings Receipt.")
+                    item("Correct any imported row", "Screenshot import lets you fix a row's name, price, currency or date before adding it.")
                 }
                 .padding(.top, 20)
             }
@@ -77,7 +77,7 @@ struct WhatsNewSheetModifier: ViewModifier {
     @State private var showSheet = false
 
     /// Identifies the current What's New content. Bump it only when the sheet's content changes.
-    private let currentVersion = "1.12"
+    private let currentVersion = "1.13"
 
     func body(content: Content) -> some View {
         content
@@ -92,7 +92,7 @@ struct WhatsNewSheetModifier: ViewModifier {
                     try? await Task.sleep(for: .seconds(1))
                     let center = VerdictCenter.shared
                     guard !Task.isCancelled, center.presented == nil, !center.showingPausePlan,
-                          !center.showingSavingsReceipt, center.subscriptionToShow == nil else { return }
+                          !center.showingSavingsReceipt, !center.showingCheckIn, center.subscriptionToShow == nil else { return }
                     showSheet = true
                 }
             }

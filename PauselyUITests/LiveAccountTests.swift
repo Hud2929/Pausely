@@ -57,8 +57,14 @@ final class LiveAccountTests: XCTestCase {
         let plain = app.textFields[id], secure = app.secureTextFields[id]
         let field = plain.waitForExistence(timeout: 8) ? plain : secure
         XCTAssertTrue(field.waitForExistence(timeout: 8), "\(id) is on the screen")
-        field.tap()
+        focus(field)
         field.typeText(text)
+    }
+
+    /// A tap the simulator took back leaves the box without the keyboard, and typing then fails
+    /// ("no element has keyboard focus", 2026-11-29 on a loaded Mac): tapped until it has it.
+    private func focus(_ field: XCUIElement) {
+        field.tap(until: (field.value(forKey: "hasKeyboardFocus") as? Bool) == true, within: 3)
     }
 
     /// On a new-password box the system offers a password of its own, on a sheet over the form ("Use Strong
@@ -67,11 +73,13 @@ final class LiveAccountTests: XCTestCase {
     private func typeNewPassword(_ password: String, until accepted: XCUIElement) {
         let field = app.secureTextFields["passwordTextField"]
         XCTAssertTrue(field.waitForExistence(timeout: 10), "the password box is on the screen")
-        field.tap()
-        if app.buttons["GenerateStrongPasswordButton"].waitForExistence(timeout: 5) {
-            app.buttons["xmark"].firstMatch.tap()
+        focus(field)
+        let offered = app.buttons["GenerateStrongPasswordButton"]
+        if offered.waitForExistence(timeout: 5) {
+            let close = app.buttons["xmark"].firstMatch
+            close.tap(until: !offered.exists, within: 4)
             sleep(1)
-            field.tap()
+            focus(field)
         }
         field.typeText(password)
         sleep(1)
@@ -84,6 +92,15 @@ final class LiveAccountTests: XCTestCase {
         guard go.waitForExistence(timeout: seconds), app.pickerWheels.count >= 3 else { return }
         app.pickerWheels.element(boundBy: 2).adjust(toPickerWheelValue: "1990")
         capture("age-check")
+        // After a sign-in the system may still be offering to save the password, on a sheet over this
+        // screen; Continue is under it until a person says "Not Now" (2026-11-29: it came up late).
+        if !waitHittable(go, 2) {
+            let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            for host in [app!, springboard] {
+                let notNow = host.buttons["Not Now"].firstMatch
+                if notNow.waitForExistence(timeout: 2) { notNow.tap() }
+            }
+        }
         XCTAssertTrue(waitHittable(go, 5), "a date of birth makes Continue live")
         go.tap()
     }
@@ -181,7 +198,9 @@ final class LiveAccountTests: XCTestCase {
         delete.tap()
         let confirm = app.alerts.buttons["Delete"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 8), "deleting asks first")
-        confirm.tap()
+        // The alert leaves when its button is taken; a tap the simulator took back left it up for the
+        // whole minute below (2026-11-29).
+        XCTAssertTrue(confirm.tap(until: !confirm.exists, within: 8), "Delete is taken")
         XCTAssertTrue(waitHittable(app.buttons["getStartedButton"], 60), "a deleted account returns to the first screen")
         capture("after-delete")
     }

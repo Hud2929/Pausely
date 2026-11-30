@@ -49612,40 +49612,6 @@
         }
       }
     },
-    "Keep one streaming service on at a time, extend or switch turns live, and sync your plan across devices.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أبقِ خدمة بث واحدة مفعّلة في كل مرة، ومدّد أو بدّل الأدوار مباشرة، وزامن خطتك عبر أجهزتك."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Halten Sie immer nur einen Streaming-Dienst aktiv, verlängern oder wechseln Sie Runden direkt und synchronisieren Sie Ihren Plan geräteübergreifend."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantén activo un solo servicio de streaming a la vez, amplía o cambia turnos al momento y sincroniza tu plan entre dispositivos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gardez un seul service de streaming actif à la fois, prolongez ou changez de tour en direct et synchronisez votre plan sur vos appareils."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "動画配信サービスを1つずつ切り替え、その場で延長・変更し、デバイス間でプランを同期できます。"
-          }
-        }
-      }
-    },
     "My free trial ends on %@. Please confirm cancellation in writing before that date.": {
       "localizations": {
         "ar": {
@@ -49952,40 +49918,6 @@
         }
       }
     },
-    "Preview and send ready-to-go cancellation or refund emails, and track every avoided charge on your Savings Receipt.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عاين وأرسل رسائل الإلغاء أو الاسترداد الجاهزة، وتابع كل دفعة تجنبتها في إيصال التوفير."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prüfen und senden Sie fertige Kündigungs- oder Erstattungs-E-Mails und verfolgen Sie jede vermiedene Abbuchung auf Ihrem Sparbeleg."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisa y envía correos de cancelación o reembolso listos para usar y registra cada cobro evitado en tu Recibo de ahorro."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Relisez et envoyez des e-mails de résiliation ou de remboursement prêts à l’emploi, et suivez chaque prélèvement évité sur votre Reçu d’économies."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解約・返金メールの下書きを確認して送信し、防いだ請求をすべて節約レシートに記録できます。"
-          }
-        }
-      }
-    },
     "Reminders are hidden": {
       "localizations": {
         "ar": {
@@ -50156,40 +50088,6 @@
         }
       }
     },
-    "Smarter Pause Plan rotation": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تبديل أذكى في خطة الإيقاف"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Besserer Pausenplan-Wechsel"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rotación más inteligente en Plan de Pausa"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rotation améliorée du Plan de pause"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "より賢い一時停止プラン"
-          }
-        }
-      }
-    },
     "Spot unused subscriptions and cancel them in seconds.": {
       "localizations": {
         "ar": {
@@ -50220,40 +50118,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "使っていないサブスクを見つけて数秒で解約できます。"
-          }
-        }
-      }
-    },
-    "Spot your heaviest renewal months ahead and test cancellations side by side in Insights.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اكتشف أكثر الأشهر تكلفة مسبقًا وجرّب الإلغاءات جنبًا إلى جنب في التحليلات."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erkennen Sie Ihre teuersten Monate im Voraus und testen Sie Kündigungen nebeneinander unter Einblicke."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detecta los meses con más renovaciones por adelantado y compara cancelaciones lado a lado en Resumen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repérez vos mois les plus chargés à l’avance et comparez des résiliations côte à côte dans Aperçu."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分析タブで請求が重なる月を先に確認し、解約シミュレーションを並べて比較できます。"
           }
         }
       }
@@ -51150,152 +51014,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "日付を保存"
-          }
-        }
-      }
-    },
-    "Smarter on-device screenshot import": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استيراد أذكى من لقطات الشاشة على الجهاز"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intelligenterer Screenshot-Import auf dem Gerät"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importación de capturas más inteligente en el dispositivo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import de captures plus précis sur l’appareil"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "端末内スクリーンショット読み込みを強化"
-          }
-        }
-      }
-    },
-    "Scan Apple Subscriptions or recurring charge screenshots in memory — nothing leaves your iPhone.": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Scan Apple Subscriptions or recurring charge screenshots in memory — nothing leaves your iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Scan Apple Subscriptions or recurring charge screenshots in memory — nothing leaves your iPhone."
-                }
-              }
-            }
-          }
-        },
-        "ar": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "اقرأ لقطات شاشة اشتراكات Apple أو الرسوم المتكررة في الذاكرة — لا شيء يغادر جهاز iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "اقرأ لقطات شاشة اشتراكات Apple أو الرسوم المتكررة في الذاكرة — لا شيء يغادر جهاز iPhone."
-                }
-              }
-            }
-          }
-        },
-        "de": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Scannen Sie Screenshots von Apple-Abos oder regelmäßigen Abbuchungen lokal im Speicher – nichts verlässt Ihr iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Scannen Sie Screenshots von Apple-Abos oder regelmäßigen Abbuchungen lokal im Speicher – nichts verlässt Ihr iPhone."
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Lee capturas de Suscripciones de Apple o cargos recurrentes en memoria — nada sale de tu iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Lee capturas de Suscripciones de Apple o cargos recurrentes en memoria — nada sale de tu iPhone."
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Analysez vos captures d’abonnements Apple ou de prélèvements récurrents en mémoire — rien ne quitte votre iPad."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Analysez vos captures d’abonnements Apple ou de prélèvements récurrents en mémoire — rien ne quitte votre iPhone."
-                }
-              }
-            }
-          }
-        },
-        "ja": {
-          "variations": {
-            "device": {
-              "ipad": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Appleのサブスクリプションや定期請求のスクリーンショットをメモリ上で解析します。iPadの外へ送信されることはありません。"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Appleのサブスクリプションや定期請求のスクリーンショットをメモリ上で解析します。iPhoneの外へ送信されることはありません。"
-                }
-              }
-            }
           }
         }
       }
@@ -54530,6 +54248,244 @@
           "stringUnit": {
             "state": "translated",
             "value": "毎月1日に、先月の支払いと次の更新をお知らせ"
+          }
+        }
+      }
+    },
+    "On the 1st: what you paid last month, what changed and what renews next, on one slip.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في أول كل شهر: ما دفعته الشهر الماضي، وما تغيّر، وما سيتجدد بعده، على إيصال واحد."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Ersten jedes Monats: was Sie letzten Monat bezahlt haben, was sich geändert hat und was sich als Nächstes verlängert, auf einem Beleg."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El día 1: lo que pagaste el mes pasado, qué cambió y qué se renueva después, en un solo recibo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le 1er du mois : ce que vous avez payé le mois dernier, ce qui a changé et ce qui se renouvelle ensuite, sur un seul reçu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎月1日に、先月の支払い・変わったこと・次の更新を1枚のレシートにまとめます。"
+          }
+        }
+      }
+    },
+    "Decide later asks when": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«قرّر لاحقًا» يسألك متى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Später entscheiden“ fragt, wann"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Decidir más tarde» pregunta cuándo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Décider plus tard » demande quand"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「あとで決める」でタイミングを選べます"
+          }
+        }
+      }
+    },
+    "Pick tomorrow, the weekend or the day before it renews, and Pausely asks again then.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر الغد أو عطلة نهاية الأسبوع أو اليوم السابق للتجديد، وسيسألك P⁠a⁠u⁠s⁠e⁠l⁠y مرة أخرى حينها."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie morgen, das Wochenende oder den Tag vor der Verlängerung, dann fragt P⁠a⁠u⁠s⁠e⁠l⁠y Sie erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige mañana, el fin de semana o el día antes de que se renueve, y P⁠a⁠u⁠s⁠e⁠l⁠y te volverá a preguntar entonces."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez demain, le week-end ou la veille du renouvellement, et P⁠a⁠u⁠s⁠e⁠l⁠y vous redemandera à ce moment-là."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明日、週末、更新日の前日から選ぶと、そのときにP⁠a⁠u⁠s⁠e⁠l⁠yがもう一度確認します。"
+          }
+        }
+      }
+    },
+    "Reminders with the amount and the day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكيرات بالمبلغ واليوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen mit Betrag und Tag"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios con el importe y el día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels avec le montant et le jour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金額と日付つきのリマインダー"
+          }
+        }
+      }
+    },
+    "Every renewal reminder now says what will be charged and when.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل تذكير بالتجديد يذكر الآن ما سيُخصم ومتى."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Verlängerungserinnerung nennt jetzt, was abgebucht wird und wann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada recordatorio de renovación indica ahora cuánto se cobrará y cuándo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque rappel de renouvellement indique maintenant ce qui sera prélevé et quand."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新のリマインダーに、請求される金額と日付が表示されるようになりました。"
+          }
+        }
+      }
+    },
+    "Correct any imported row": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صحّح أي صف مستورد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede importierte Zeile korrigieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrige cualquier fila importada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigez toute ligne importée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ行を修正"
+          }
+        }
+      }
+    },
+    "Screenshot import lets you fix a row's name, price, currency or date before adding it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتيح لك الاستيراد من لقطات الشاشة تصحيح اسم الصف أو سعره أو عملته أو تاريخه قبل إضافته."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Import aus Screenshots können Sie Name, Preis, Währung oder Datum einer Zeile korrigieren, bevor Sie sie hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al importar desde capturas puedes corregir el nombre, el precio, la moneda o la fecha de una fila antes de añadirla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'import depuis des captures vous permet de corriger le nom, le prix, la devise ou la date d'une ligne avant de l'ajouter."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットから読み込むとき、追加する前に行の名前・料金・通貨・日付を修正できます。"
           }
         }
       }
