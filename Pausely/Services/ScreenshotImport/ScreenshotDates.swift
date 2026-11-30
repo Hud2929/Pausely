@@ -33,6 +33,11 @@ extension ScreenshotParser {
         var listTop: CGFloat?
         /// The towns the page's rows print before their region (`pageTowns(_:)`).
         var towns: Set<String> = []
+        /// R15: the page marks money in with "+" and leaves money out unmarked, with no "-" anywhere: an unmarked bare amount
+        /// ending a row is a charge (`markedBareAmount`).
+        var plusMarksMoneyIn = false
+        /// R15 E4: how many of the page's runs are written in each script (`looksLikeAName`).
+        var scripts: [Script: Int] = [:]
     }
 
     @TaskLocal static var page = PageReading()
@@ -70,7 +75,8 @@ extension ScreenshotParser {
         return laterIfMonthFirst ? .dayFirst : .monthFirst
     }
 
-    private static let detailSeparators = try? NSRegularExpression(pattern: #"\s*[.·•|,\-–—]\s+(?=\p{L})"#)
+    /// The mark between a day and what it was; a "+" is a bullet Vision misread ("11.09.26 + Ausgang").
+    private static let detailSeparators = try? NSRegularExpression(pattern: #"\s*[.·•|,\-–—+]\s+(?=\p{L})"#)
 
     /// A day and what it was, under a row: "Nov 19 · Automatic Payment", "Nov 19. Payment", "16 Nov - Money Received". The
     /// row's date; the words after it are a status, never a new row.

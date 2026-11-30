@@ -29,12 +29,16 @@ extension ScreenshotParser {
         let before = lines.filter { line in top.map { line.midY > $0 + 0.0001 } ?? false }
         let list = lines.filter { line in top.map { line.midY <= $0 + 0.0001 } ?? true }
         guard list.count >= 2 else { return nil }
-        let priced = list.filter { $0.parts.contains { !statementMoneyFigures(in: $0.text).isEmpty } }
+        // A list that writes no money's mark at all ("26.00", "+12.00"): there a run that is one bare amount is an amount (R15).
+        let bare = !list.contains { $0.parts.contains { !statementMoneyFigures(in: $0.text).isEmpty } }
+            && list.flatMap(\.parts).filter { bareAmountRange($0.text) != nil }.count >= 2
+        let figuresIn = { (text: String) in feedFigures(in: text, bare: bare) }
+        let priced = list.filter { $0.parts.contains { !figuresIn($0.text).isEmpty } }
         guard priced.filter({ $0.parts.count == 1 && $0.parts[0].boundingBox.width > 0.7 }).count * 2 < priced.count else { return nil }
         let rightToLeft = list.filter { isRightToLeft($0.text) }.count * 2 > list.count
 
         // Where names start (end, right to left): the usual edge of the runs with words.
-        let wordEdges = list.flatMap(\.parts).filter { $0.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: $0.text).isEmpty }
+        let wordEdges = list.flatMap(\.parts).filter { $0.text.filter(\.isLetter).count >= 3 && figuresIn($0.text).isEmpty }
             .map { rightToLeft ? $0.boundingBox.maxX : $0.boundingBox.minX }.sorted()
         let nameEdge = wordEdges.isEmpty ? nil : wordEdges[wordEdges.count / 2]
 
@@ -44,11 +48,11 @@ extension ScreenshotParser {
         var isHeader = [Bool](repeating: false, count: list.count)
         var dayWithFigure = Set<Int>()
         for (index, line) in list.enumerated() {
-            if listHeading(line) != nil || isSummaryLine(line.text) {
+            if listHeading(line) != nil || isSummaryLine(line.text) || isButtonRow(line) {
                 isHeader[index] = true
                 continue
             }
-            let words = line.parts.filter { statementMoneyFigures(in: $0.text).isEmpty }.map(\.text).joined(separator: " ")
+            let words = line.parts.filter { figuresIn($0.text).isEmpty }.map(\.text).joined(separator: " ")
             guard !words.isEmpty, dayOnlyLine(words, now: now, calendar: calendar) != nil else { continue }
             let above = index > 0 ? list[index - 1].minY - line.maxY : .greatestFiniteMagnitude
             let below = index + 1 < list.count ? line.minY - list[index + 1].maxY : .greatestFiniteMagnitude
@@ -56,7 +60,7 @@ extension ScreenshotParser {
                 rightToLeft ? (line.parts.map(\.boundingBox.maxX).max() ?? 0) > edge + 0.05
                     : (line.parts.map(\.boundingBox.minX).min() ?? 1) < edge - 0.05
             } ?? false
-            if line.parts.contains(where: { !statementMoneyFigures(in: $0.text).isEmpty }) { dayWithFigure.insert(index) }
+            if line.parts.contains(where: { !figuresIn($0.text).isEmpty }) { dayWithFigure.insert(index) }
             isHeader[index] = atEdge || below + 0.006 < above
         }
 
@@ -64,7 +68,7 @@ extension ScreenshotParser {
         var amounts: [FeedAmount] = []
         for (index, line) in list.enumerated() where !isHeader[index] {
             for (place, run) in line.parts.enumerated() {
-                guard let found = amountAtEdge(of: run, rightToLeft: rightToLeft) else { continue }
+                guard let found = amountAtEdge(of: run, rightToLeft: rightToLeft, bare: bare) else { continue }
                 amounts.append(FeedAmount(line: index, id: index * 1000 + place, run: run, edge: found.edge, signed: found.signed, into: found.into))
             }
         }
@@ -87,7 +91,7 @@ extension ScreenshotParser {
         // amount went unread, never that row's price.
         if inColumn.contains(where: { hanging.contains($0.id) && !$0.signed }) {
             anchors.removeAll { anchor in
-                !list[anchor.line].parts.contains { $0.text.filter(\.isLetter).count >= 2 && statementMoneyFigures(in: $0.text).isEmpty }
+                !list[anchor.line].parts.contains { $0.text.filter(\.isLetter).count >= 2 && figuresIn($0.text).isEmpty }
             }
         }
         // A day with a figure whose figure hangs under no amount is a day's header with its total.
@@ -124,6 +128,14 @@ extension ScreenshotParser {
             list[index].parts.filter { $0.text.filter(\.isLetter).count >= 2 }.map(\.boundingBox.height).max() ?? 0
         }
         let anchorLines = Set(anchors.map(\.line))
+        let namesTheRow: (Int, CGFloat) -> Bool = { index, amountHeight in
+            list[index].parts.enumerated().contains { place, run in
+                let id = index * 1000 + place
+                guard !hanging.contains(id), !anchorIDs.contains(id), run.boundingBox.height >= amountHeight * 0.85,
+                      run.text.filter(\.isLetter).count >= 3, figuresIn(run.text).isEmpty else { return false }
+                return !isSublineWords(run.text, now: now, calendar: calendar)
+            }
+        }
         let tight: (Int, Int) -> Bool = { upper, lower in
             list[upper].minY - list[lower].maxY <= max(list[upper].height, list[lower].height) * 0.6
         }
@@ -144,7 +156,9 @@ extension ScreenshotParser {
             }
             var name = anchor.line
             if hasWords(anchor.line) {
-                while free(name - 1), tight(name - 1, name) { name -= 1 }
+                // Up the lines tight above, to the line that names the row (R16): a line of a name as tall as the amount
+                // stops the climb; a row's day, time, place, state or kind under its name does not.
+                while !namesTheRow(name, anchor.run.boundingBox.height), free(name - 1), tight(name - 1, name) { name -= 1 }
             } else {
                 let neighbours = [anchor.line - 1, anchor.line + 1].filter { free($0) && tight(min($0, anchor.line), max($0, anchor.line)) }
                 if let best = neighbours.max(by: { wordHeight($0) < wordHeight($1) }) { name = best }
@@ -179,8 +193,15 @@ extension ScreenshotParser {
         enum Piece { case line([TextObservation]), row(Int) }
         var pieces: [(y: CGFloat, piece: Piece, header: Bool)] = []
         for (index, line) in list.enumerated() where owner[index] == nil {
-            let runs = line.parts.enumerated().filter { !hanging.contains(index * 1000 + $0.offset) && !anchorIDs.contains(index * 1000 + $0.offset) }
+            var runs = line.parts.enumerated().filter { !hanging.contains(index * 1000 + $0.offset) && !anchorIDs.contains(index * 1000 + $0.offset) }
                 .map(\.element)
+            // R15: an amount in no row of the list is a row only when its line reads as one, words and then the amount at
+            // the line's end ("City Council Tax  £175.00" on a card drawn larger than the list). A figure alone ("£100" on a
+            // chart's axis), or before words ("£136.90  Manage Space", a pot's balance), is no price.
+            let ordered = runs.sorted { rightToLeft ? $0.boundingBox.maxX > $1.boundingBox.maxX : $0.boundingBox.minX < $1.boundingBox.minX }
+            let rowShaped = ordered.count >= 2 && !figuresIn(ordered[ordered.count - 1].text).isEmpty
+                && ordered.dropLast().contains { $0.text.filter(\.isLetter).count >= 3 && figuresIn($0.text).isEmpty }
+            if !isHeader[index], !rowShaped { runs = runs.map(withoutFigures).filter { !$0.text.isEmpty } }
             pieces.append((line.midY, .line(runs), isHeader[index]))
         }
         for k in anchors.indices { pieces.append((list[nameLines[k]].maxY + 0.0005, .row(k), false)) }
@@ -224,6 +245,15 @@ extension ScreenshotParser {
         return before + laid
     }
 
+    /// The words of a row's subline, never its name: its day ("14.09.26 • Ausgang", "Due in 2 days"), its time ("16:30 · Becky"),
+    /// the bank's kind of payment, its state or direction, or the bank filing it as a subscription. (Where it was is not one:
+    /// "MONOPRIX PARIS 15" names the shop with its town.)
+    private static func isSublineWords(_ text: String, now: Date, calendar: Calendar) -> Bool {
+        let lower = text.lowercased()
+        return dayOnlyLine(text, now: now, calendar: calendar) != nil || datedDetail(text, now: now, calendar: calendar) != nil
+            || daysFromNow(text, now: now, calendar: calendar) != nil || startsWithTimeOfDay(text) || isRowLabel(lower) || filesAsSubscription(text) || !looksLikeAName(text, scripts: page.scripts)
+    }
+
     /// A row's name's line (holding its amount) and its sublines, or nil for a row not taken (money in, a payment to a card,
     /// a transfer in): its whole band goes with it, and nothing in it passes to a neighbour.
     private static func rowLines(anchor: FeedAmount, nameLine: Int, wraps: [Int], runs: [(run: TextObservation, line: Int)], dates: [TextObservation],
@@ -242,8 +272,13 @@ extension ScreenshotParser {
         let subDays: [TextObservation] = marked.filter { $0.line != nameLine && dayOnlyLine($0.run.text, now: now, calendar: calendar) != nil }
             .map(\.run)
         let real = marked.filter { word in !(word.line != nameLine && subDays.contains(word.run)) }
-        // The name's line, with the rest of a wrapped descriptor read after it as one run.
-        let own = real.filter { $0.line == nameLine }.map(\.run).sorted { $0.boundingBox.minX < $1.boundingBox.minX }
+        // The name's line, with the rest of a wrapped descriptor read after it as one run. A name read twice on its line (the
+        // logo's lettering beside it, "NORTH LANE  North Lane") is read once (R15).
+        let letters = { (run: TextObservation) in run.text.lowercased().filter(\.isLetter) }
+        let ownRuns = real.filter { $0.line == nameLine }.map(\.run).sorted { $0.boundingBox.minX < $1.boundingBox.minX }
+        let own = ownRuns.enumerated().filter { place, run in
+            letters(run).count < 3 || !ownRuns[(place + 1)...].contains { letters($0) == letters(run) }
+        }.map(\.element)
         let rest = wraps.flatMap { line in real.filter { $0.line == line }.map(\.run).sorted { $0.boundingBox.minX < $1.boundingBox.minX } }
         let joined: [TextObservation] = rest.isEmpty || own.isEmpty ? own
             : [TextObservation(text: (own + rest).map(\.text).joined(separator: " "), boundingBox: own[0].boundingBox)]
@@ -253,14 +288,17 @@ extension ScreenshotParser {
         let price = extractPriceAndFrequency(in: text, defaultCurrency: defaultCurrency, bankRow: true).price
         if anchor.into || isIncomeOrTransfer(text.lowercased()) || price.map({ isMoneyInByMarks(text, at: $0.range) }) == true { return nil }
         let sublines = Dictionary(grouping: real.filter { $0.line != nameLine && !wraps.contains($0.line) }, by: \.line).sorted { $0.key < $1.key }.map { $0.value.map(\.run) }
+        // R15 E5: money in, named on the row or under it ("Early Pay ACH from FEDEX", "Match as refund of Dec 23").
+        let nameWords = joined.map(\.text).joined(separator: " ")
+        if isMoneyIn(name: nameWords, sublines: sublines.map { $0.map(\.text).joined(separator: " ") }) { return nil }
         return (name, (dates + subDays).prefix(1).map { [$0] } + sublines)
     }
 
     /// The edge of an amount that ends its run (begins it, right to left): the run's figure with nothing after it but a
     /// chevron or a credit's mark, and whether it carries a sign. The edge is the figure's own, read from where it sits in
     /// the run.
-    private static func amountAtEdge(of run: TextObservation, rightToLeft: Bool) -> (edge: CGFloat, signed: Bool, into: Bool)? {
-        let figures = statementMoneyFigures(in: run.text)
+    private static func amountAtEdge(of run: TextObservation, rightToLeft: Bool, bare: Bool) -> (edge: CGFloat, signed: Bool, into: Bool)? {
+        let figures = feedFigures(in: run.text, bare: bare)
         guard let last = figures.last else { return nil }
         let ns = run.text as NSString
         let end = last.range.location + last.range.length
@@ -286,6 +324,16 @@ extension ScreenshotParser {
             if window.count >= best.count { best = Array(window) }
         }
         return best.isEmpty ? nil : best[best.count / 2]
+    }
+
+    /// A run's money figures, or on a list that writes no money's mark (`bare`), its one bare amount.
+    private static func feedFigures(in text: String, bare: Bool) -> [(money: ReceiptTextAnalyzer.Money, range: NSRange)] {
+        let figures = statementMoneyFigures(in: text)
+        guard figures.isEmpty, bare, let range = bareAmountRange(text) else { return figures }
+        let digits = (text as NSString).substring(with: range).filter { $0.isNumber || $0 == "." || $0 == "," }
+        let decimal = digits.count >= 3 ? String(digits.dropLast(3)).filter(\.isNumber) + "." + String(digits.suffix(2)) : digits
+        guard let amount = Decimal(string: decimal) else { return [] }
+        return [(ReceiptTextAnalyzer.Money(amount: amount, currency: nil), range)]
     }
 
     /// A run with its money figures taken out ("19 Nov, 18:02 · $20.00" is "19 Nov, 18:02 ·").

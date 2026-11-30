@@ -14,14 +14,23 @@ final class ScreenshotFolderCheckTests: XCTestCase {
         }
         let currency = environment["PAUSELY_SCREENSHOT_CHECK_CURRENCY"].flatMap { $0.isEmpty ? nil : $0 } ?? "USD"
         let showsRawText = environment["PAUSELY_SCREENSHOT_CHECK_RAW"] == "1"
+        // `PAUSELY_SCREENSHOT_CHECK_DUMP=<folder>` also writes what the reader saw in each picture, with where each run
+        // of text sits, as `<picture>.json`; a folder of those files is read again without the reader (a `.json` in
+        // the checked folder stands for its picture), so a change to the parser is checked against the same text.
+        let dump = environment["PAUSELY_SCREENSHOT_CHECK_DUMP"].flatMap { $0.isEmpty ? nil : URL(fileURLWithPath: $0) }
         let pictures = try FileManager.default
             .contentsOfDirectory(at: URL(fileURLWithPath: folder), includingPropertiesForKeys: nil)
-            .filter { ["png", "jpg", "jpeg", "heic"].contains($0.pathExtension.lowercased()) }
+            .filter { ["png", "jpg", "jpeg", "heic", "json"].contains($0.pathExtension.lowercased()) }
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
         XCTAssertFalse(pictures.isEmpty, "no pictures in \(folder)")
 
         for picture in pictures {
-            let observations = try await ScreenshotOCR.recognizeText(in: Data(contentsOf: picture))
+            let observations = picture.pathExtension.lowercased() == "json"
+                ? try Self.observations(from: Data(contentsOf: picture))
+                : try await ScreenshotOCR.recognizeText(in: Data(contentsOf: picture))
+            if let dump {
+                try Self.json(observations).write(to: dump.appendingPathComponent(picture.lastPathComponent + ".json"))
+            }
             let pictureCurrency = currency == "auto" ? Self.currency(forPictureNamed: picture.lastPathComponent) : currency
             let items = ScreenshotParser.parse(pages: [observations], defaultCurrency: pictureCurrency)
             print("IMPORTCHECK \(picture.lastPathComponent) (\(pictureCurrency)): \(items.count) rows")
@@ -32,6 +41,23 @@ final class ScreenshotFolderCheckTests: XCTestCase {
             if showsRawText {
                 print("IMPORTCHECK   read: \(observations.map(\.text))")
             }
+        }
+    }
+
+    private static func json(_ observations: [ScreenshotParser.TextObservation]) throws -> Data {
+        let runs = observations.map { run -> [String: Any] in
+            let box = run.boundingBox
+            return ["text": run.text, "x": box.minX, "y": box.minY, "w": box.width, "h": box.height]
+        }
+        return try JSONSerialization.data(withJSONObject: runs, options: [.prettyPrinted])
+    }
+
+    private static func observations(from data: Data) throws -> [ScreenshotParser.TextObservation] {
+        let runs = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] ?? []
+        return runs.compactMap { run in
+            guard let text = run["text"] as? String, let x = run["x"] as? Double, let y = run["y"] as? Double,
+                  let w = run["w"] as? Double, let h = run["h"] as? Double else { return nil }
+            return ScreenshotParser.TextObservation(text: text, boundingBox: CGRect(x: x, y: y, width: w, height: h))
         }
     }
 

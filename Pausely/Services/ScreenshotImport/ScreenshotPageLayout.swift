@@ -13,7 +13,7 @@ extension ScreenshotParser {
     private static let figureWords: Set<String> = ["pts", "points", "punkte", "pkt", "kr", "円", "ر", "س", "د", "إ"]
     private static let monthStarts: Set<String> = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
                                                    "mär", "mai", "okt", "dez", "fév", "avr", "jui", "aoû", "déc", "ene", "abr", "ago", "dic"]
-    private static let currencyCodes = Set(Locale.commonISOCurrencyCodes)
+    static let currencyCodes = Set(Locale.commonISOCurrencyCodes)
 
     /// A list's count with its total ("3 active · £37.97 a month", "5 subscriptions · $64.20/mo"): on any page, never a row.
     private static let listTotal = try? NSRegularExpression(
@@ -45,6 +45,14 @@ extension ScreenshotParser {
     static func withoutLogoMarks(_ observations: [TextObservation]) -> [TextObservation] {
         observations.filter { mark in
             let text = mark.text.trimmingCharacters(in: .whitespaces)
+            // R16: an icon Vision read as a character or two ("41" for a knife and fork), drawn taller than the name just right
+            // of it, wherever the row starts.
+            if text.count <= 2, observations.contains(where: { name in
+                name != mark && name.text.filter(\.isLetter).count >= 3 && statementMoneyFigures(in: name.text).isEmpty
+                    && abs(name.boundingBox.midY - mark.boundingBox.midY) < mark.boundingBox.height / 2
+                    && name.boundingBox.minX - mark.boundingBox.maxX >= 0.02 && name.boundingBox.minX - mark.boundingBox.maxX < 0.12
+                    && mark.boundingBox.height >= name.boundingBox.height * 1.3
+            }) { return false }
             // One or two characters, or three with a "+" or "&" ("M&S"): "All" before "Money in" is a word, never a mark.
             let short = text.count <= 2 || text.count == 3 && text.contains(where: { "+&".contains($0) })
             let farLeft = mark.boundingBox.minX < 0.12, farRight = mark.boundingBox.minX > 0.85
@@ -153,13 +161,24 @@ extension ScreenshotParser {
         let heights = marked.joined().filter { $0.mark != nil }.map(\.run.boundingBox.height).sorted()
         let usual = heights.isEmpty ? nil : heights[heights.count / 2]
         var furniture = false
+        /// A line above that reads as a row (words and then an amount), or an amount marked as money out: the page may be a
+        /// list scrolled past its first day, or one charge shown alone.
+        var rowAbove = false
         for (index, line) in lines.enumerated() {
             let priced = marked[index].contains { $0.mark != nil }
             if let heading = listHeading(line) {
                 if heading == .list || priced || !isUnderARow(index, in: lines) { return index }
             } else if isDay[index], priced || !isUnderARow(index, in: lines) {
-                return furniture ? index : nil
+                // R15: with no row above the first day (only a balance, a title, buttons), the list starts at the day.
+                return furniture || !rowAbove ? index : nil
             }
+            // Words and then an amount on one line, from the runs' marks already read (a run with a mark is one amount alone).
+            let runs = marked[index].sorted { $0.run.boundingBox.minX < $1.run.boundingBox.minX }
+            if !rowAbove, let last = runs.last, last.mark != nil,
+               runs.dropLast().contains(where: { $0.mark == nil && $0.run.text.filter(\.isLetter).count >= 3 }) {
+                rowAbove = true
+            }
+            if marked[index].contains(where: { $0.mark == .out }) { rowAbove = true }
             let oversized = usual.map { usual in marked[index].contains { $0.mark != nil && $0.run.boundingBox.height > usual * 1.5 } } ?? false
             if oversized || isSummaryLine(line.text) { furniture = true }
         }

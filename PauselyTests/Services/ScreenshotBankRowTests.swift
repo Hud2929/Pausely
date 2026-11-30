@@ -545,11 +545,15 @@ final class ScreenshotBankRowTests: XCTestCase {
             + [StatementInk("عرض الكل", x: 56, y: 644, size: 28), StatementInk("العمليات", y: 640, size: 34, right: true, bold: true)]
             + threeCardRows), "USD", label: "G11b")
         XCTAssertEqual(amounts(items), amountsOf(["11.99", "38.50", "9.99"]), describe(items))
-        // A left-to-right heading drawn at the right is not one.
-        let latin = parse(StatementShot(inks: labelled("Cash advance limit", "$1,000.00", y: 160)
+        // A left-to-right heading drawn at the right is not one: the list has no start. (Until R16 this was seen through the
+        // account's labelled limit read as a row; with no evidence of a charge on it, that figure is no row either way now.)
+        let latinShot = StatementShot(inks: labelled("Cash advance limit", "$1,000.00", y: 160)
             + [StatementInk("Show all", x: 56, y: 644, size: 28), StatementInk("Recent activity", y: 640, size: 34, right: true, bold: true)]
-            + threeCardRows), "USD", label: "G11b latin")
-        XCTAssertTrue(amounts(latin).contains(Decimal(string: "1000.00")!), describe(latin))
+            + threeCardRows)
+        let latin = parse(latinShot, "USD", label: "G11b latin")
+        XCTAssertNil(ScreenshotParser.pageRows(ScreenshotParser.clusterLines(latinShot.observations), now: day(2026, 11, 23),
+                                               calendar: calendar).listTop, describe(latin))
+        XCTAssertFalse(amounts(latin).contains(Decimal(string: "1000.00")!), "a limit is no charge: \(describe(latin))")
     }
 
     // MARK: - The graphical batch's rules

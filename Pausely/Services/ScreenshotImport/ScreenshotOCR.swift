@@ -48,7 +48,8 @@ enum ScreenshotOCR {
         guard !data.isEmpty else { throw Failure.unreadableImage }
         try Task.checkCancellation()
         return try await runOffMain {
-            if let image = UIImage(data: data),
+            let image = UIImage(data: data)
+            if let image,
                image.size.width > 0,
                image.size.height > image.size.width * tallAspectThreshold,
                let upright = uprightCGImage(from: image) {
@@ -57,7 +58,8 @@ enum ScreenshotOCR {
             let request = makeRequest()
             let handler = VNImageRequestHandler(data: data, options: [:])
             try handler.perform([request])
-            return extractObservations(from: request)
+            let size = image.map { CGSize(width: $0.size.width * $0.scale, height: $0.size.height * $0.scale) } ?? .zero
+            return extractObservations(from: request, pictureSize: size)
         }
     }
 
@@ -98,7 +100,11 @@ enum ScreenshotOCR {
         let request = makeRequest()
         let handler = VNImageRequestHandler(cgImage: cgImage, orientation: orientation, options: [:])
         try handler.perform([request])
-        return extractObservations(from: request)
+        // Vision's boxes are in the picture as it is turned up: a picture lying on its side is as tall as it is wide.
+        let sideways: Set<CGImagePropertyOrientation> = [.left, .right, .leftMirrored, .rightMirrored]
+        let size = sideways.contains(orientation) ? CGSize(width: cgImage.height, height: cgImage.width)
+            : CGSize(width: cgImage.width, height: cgImage.height)
+        return extractObservations(from: request, pictureSize: size)
     }
 
     /// Runs Vision across overlapping vertical strips of a tall scrolling screenshot, remapping each
@@ -174,15 +180,19 @@ enum ScreenshotOCR {
         return rendered.cgImage
     }
 
+    /// What the reader found, as the parser reads it (`ScreenshotParser.uprightRuns`): runs cut by the picture's edge left out,
+    /// and a tilted phone turned upright.
     private nonisolated static func extractObservations(
-        from request: VNRecognizeTextRequest
+        from request: VNRecognizeTextRequest, pictureSize: CGSize
     ) -> [ScreenshotParser.TextObservation] {
-        (request.results ?? []).compactMap { observation in
+        let runs: [ReadRun] = (request.results ?? []).compactMap { observation in
             guard let top = observation.topCandidates(1).first else { return nil }
             let text = top.string.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { return nil }
-            return ScreenshotParser.TextObservation(text: text, boundingBox: observation.boundingBox)
+            return ReadRun(text: text, boundingBox: observation.boundingBox, bottomLeft: observation.bottomLeft,
+                           bottomRight: observation.bottomRight, topRight: observation.topRight, topLeft: observation.topLeft)
         }
+        return ScreenshotParser.uprightRuns(runs, pictureSize: pictureSize)
     }
 
     private nonisolated static func cgOrientation(from uiOrientation: UIImage.Orientation) -> CGImagePropertyOrientation {

@@ -165,6 +165,12 @@ enum ScreenshotParser {
         var reading = PageReading()
         if !detectPageContext(lines: lines).isApple {
             reading.bank = true
+            // R15: a sentence is never a row (E2), and a look-alike of the reader's money mark is the reader's (E3).
+            let read = withLookAlikeMarks(observations.filter { !isSentence($0.text) }, reader: defaultCurrency)
+            if read != observations {
+                observations = read
+                lines = clusterLines(observations)
+            }
             reading.slashOrder = slashOrder(of: lines.map(\.text), now: now, calendar: calendar)
             reading.marksMisread = marksMisread(observations.map(\.text), reader: defaultCurrency)
             reading.paymentCodes = carriesPaymentCodes(lines.map(\.text), now: now, calendar: calendar)
@@ -175,6 +181,8 @@ enum ScreenshotParser {
             reading.unmarkedIsMoneyIn = unmarkedIsMoneyIn(rows.marks)
             reading.minusIsMoneyIn = !reading.unmarkedIsMoneyIn && !printsBalancesUnderRows(lines) && minusIsMoneyIn(rows.marks)
             reading.amountHeight = rows.height
+            reading.plusMarksMoneyIn = rows.marks.contains(.into) && rows.marks.contains(MoneyMark.none) && !rows.marks.contains(.out)
+            reading.scripts = scripts(of: observations)
             observations = withoutLogoMarks(observations)
             if reading.marksMisread {
                 observations = observations.map { TextObservation(text: readingStrayMarks($0.text, as: defaultCurrency), boundingBox: $0.boundingBox) }
@@ -212,6 +220,12 @@ enum ScreenshotParser {
         let balancesUnderRows = !context.isApple && printsBalancesUnderRows(lines)
         /// The date over a group of a bank's rows ("Nov 19, 2026", "Yesterday"): every row under it without its own.
         var groupDate: Date?
+        /// R16 (d): which day's header the group date is (a new one for each header), and the rows each header dates.
+        var groupSerial = 0
+        /// A day's header or a list's heading is over the rows that follow.
+        var groupOpen = false
+        var groupRows: [Int: [String]] = [:]
+        var rowEvidence: Set<String> = []
         let endOfToday = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
         var lastStatementDate: Date?
 
@@ -236,6 +250,13 @@ enum ScreenshotParser {
             var chargeDate: Date?
             /// Its day came from a line that is only a day (S1: such a day may be a header's given to the wrong row).
             var dayFromDayLine = false
+            /// A line under it says the money came in ("Match as refund of Dec 23", R15 E5).
+            var moneyIn = false
+            /// R16 (d), evidence on the row itself: its amount marked as money out, a time under it, or the bank filing it as a
+            /// subscription.
+            var markedOut = false
+            var timed = false
+            var filedAsSubscription = false
         }
 
         /// A line of how often and when ("Monthly · next 19 Dec 2026") that heads the row under it.
@@ -285,6 +306,9 @@ enum ScreenshotParser {
             guard let card = current else { return }
             current = nil
             guard card.amount != nil || card.renewalDate != nil || card.trialEndsAt != nil || card.isCancelled else { return }
+            // R15: on a bank's page a row's name looks like a name (E4), and money coming in is never a row (E5).
+            if !context.isApple, page.bank, !looksLikeAName(card.name, scripts: page.scripts, payments: page.paymentCodes) || card.moneyIn
+                || isMoneyIn(name: card.name, sublines: []) { return }
             // A group's date is a priced row's date; it never keeps a line with no price of its own.
             let groupDay = card.renewalDate == nil && card.amount != nil ? groupDate : nil
             var renewal = card.renewalDate ?? groupDay, charged = card.chargeDate ?? groupDay
@@ -316,6 +340,14 @@ enum ScreenshotParser {
                 seenOn: charged.flatMap { $0 < endOfToday ? [$0] : nil } ?? []
             )
             if !context.isApple, !upcoming, let renewal { datedRows.append((item.id, renewal, card.renewalDate == nil || card.dayFromDayLine)) }
+            if !context.isApple {
+                // Its own day or the day of the header right over it, a time, a mark of money out, how often it comes.
+                let own = card.renewalDate != nil || groupDay != nil || card.trialEndsAt != nil || card.markedOut || card.timed
+                    || card.filedAsSubscription || card.frequency != nil || card.everyFourWeeks || card.everyTwoMonths
+                if own { rowEvidence.insert(item.id) }
+                // Every priced row under a list's heading or a day's header is a sibling, whatever its own evidence.
+                if groupOpen, card.amount != nil { groupRows[groupSerial, default: []].append(item.id) }
+            }
             merge(item, into: &items)
         }
 
@@ -355,6 +387,8 @@ enum ScreenshotParser {
                 heading = nil
                 groupDate = nil
                 upcoming = kind == .upcoming
+                groupSerial += 1
+                groupOpen = true
                 continue
             }
 
@@ -381,7 +415,7 @@ enum ScreenshotParser {
             }
             // A statement's header, and every line of a statement read by its columns or its shape.
             // The account's own figures above its list ("Minimum Payment Due $35.00", "Payment Due Date Dec 15").
-            if isListTotal(text) || isTabBar(line) || !context.isApple && isSummaryLine(text) {
+            if isListTotal(text) || isTabBar(line) || !context.isApple && (isSummaryLine(text) || isButtonRow(line)) {
                 flushCurrent()
                 heading = nil
                 continue
@@ -397,11 +431,22 @@ enum ScreenshotParser {
                 if case .charge(let charge) = statementLine { current = statementCard(charge, line: line) }
                 continue
             }
+            // A span of days is a summary's period (R16): it heads no rows and dates none.
+            if !context.isApple, isDateRange(text), statementMoneyFigures(in: text).isEmpty {
+                flushCurrent()
+                heading = nil
+                groupDate = nil
+                groupOpen = false
+                continue
+            }
             // A date alone heads the rows under it, or is the date of the priced row just above it.
             if !context.isApple, let day = dayOnlyLine(text, now: now, calendar: calendar, ahead: upcoming) {
                 let below = next.map { line.minY - $0.maxY } ?? .greatestFiniteMagnitude
                 let above = current.map { $0.lastMinY - line.maxY } ?? .greatestFiniteMagnitude
-                if var card = current, card.amount != nil, card.renewalDate == nil, above <= 0.085, !(below + 0.006 < above) {
+                // Under a day's header, a day set apart below a row heads the next rows; it is never that row's own day (R15).
+                // Tight under the row it is the row's own (a feed's day under its amount, a day beside a pill).
+                if var card = current, card.amount != nil, card.renewalDate == nil, groupDate == nil || above <= 0.012,
+                   above <= 0.085, !(below + 0.006 < above) {
                     card.renewalDate = day
                     card.chargeDate = day
                     card.dayFromDayLine = true
@@ -411,10 +456,12 @@ enum ScreenshotParser {
                     flushCurrent()
                     heading = nil
                     groupDate = day
+                    groupSerial += 1
+                    groupOpen = true
                 }
                 continue
             }
-            if isChromeNoise(text, lower: lower) { continue }
+            if isChromeNoise(text, lower: lower) || !context.isApple && isAccountNumber(text) { continue }
             if isRowLabel(lower), context.isApple || isLabelOnly(text, lower: lower) {
                 if !context.isApple { _ = attachKind(text, line) }
                 continue
@@ -433,7 +480,7 @@ enum ScreenshotParser {
                 if large || day != nil {
                     flushCurrent()
                     heading = nil
-                    if let day { groupDate = day }
+                    if let day { groupDate = day; groupSerial += 1; groupOpen = true }
                     continue
                 }
             }
@@ -441,6 +488,10 @@ enum ScreenshotParser {
             if !context.isApple, price == nil, isPlaceLine(text) || startsWithTimeOfDay(text) {
                 if var card = current, card.lastMinY - line.maxY <= 0.085 {
                     card.lastMinY = line.minY
+                    // The bank files the row as a subscription ("17:00 Subscriptions"): a repeat mark (R15).
+                    if filesAsSubscription(text) { card.repeats = true; card.filedAsSubscription = true }
+                    if startsWithTimeOfDay(text) { card.timed = true }
+                    if isMoneyIn(name: "", sublines: [text]) { card.moneyIn = true }
                     current = card
                 }
                 continue
@@ -465,7 +516,14 @@ enum ScreenshotParser {
             let fourWeeks = isEveryFourWeeks(lower)
             let twoMonths = isEveryTwoMonths(lower)
             let freq = (fourWeeks || twoMonths) ? nil : (priceAndFreq.frequency ?? extractFrequency(in: lower))
-            let dateInfo = extractDateInfo(in: text, now: now, calendar: calendar)
+            // A count in brackets ("Gesamter Kontostand (3/3)", one page of three) is never a day.
+            let dateInfo = extractDateInfo(in: text.replacingOccurrences(of: #"\(\s*\d{1,2}\s*/\s*\d{1,2}\s*\)"#, with: " ",
+                                                                         options: .regularExpression), now: now, calendar: calendar)
+            // R16 (b): a day's word is a repeat mark when it names a renewal or a trial ("Renews Dec 19"), or on Apple's list;
+            // a bill's "due Jun 19" on a bank's page is not one.
+            let renews = dateInfo.hasKeyword && (context.isApple || namesARenewal(lower))
+            /// R16 (d): the amount carries its own mark of money out, or the page marks money in with "+" and leaves charges bare.
+            let markedOut = price.map { !isUnmarked(text, at: $0.range) } ?? false
             let isTrialLine = containsTrialWord(lower)
             let isFutureTrialExpiry = isTrialLine && !containsPastExpiryWord(lower)
             let isExpiredLine = !isFutureTrialExpiry && containsExpiryWord(lower)
@@ -496,13 +554,14 @@ enum ScreenshotParser {
                     isCancelled: cancelled,
                     paymentMethod: row.paymentMethod ?? context.paymentMethod,
                     lastMinY: line.minY,
-                    repeats: context.listRepeats || resolved.isSubscription || freq != nil || fourWeeks || twoMonths || dateInfo.hasKeyword
-                        || row.repeats,
+                    repeats: context.listRepeats || resolved.isSubscription || freq != nil || fourWeeks || twoMonths || renews || row.repeats,
                     everyFourWeeks: fourWeeks,
                     everyTwoMonths: twoMonths,
                     currencyAssumed: price.currencyAssumed,
                     chargeDate: context.isApple || dateInfo.hasKeyword ? nil : rowDate
                 )
+                // A page that marks money in with "+" and leaves its charges bare: a bare amount on a row's own line is a charge.
+                card.markedOut = markedOut || page.plusMarksMoneyIn
                 applyHeading(to: &card)
                 current = card
                 continue
@@ -517,7 +576,7 @@ enum ScreenshotParser {
                 let above = current.map { $0.lastMinY - line.maxY } ?? .greatestFiniteMagnitude
                 if below + 0.006 < above {
                     heading = HeadingDetail(frequency: freq, date: isExpiredLine ? nil : dateInfo.date,
-                                            repeats: freq != nil || fourWeeks || twoMonths || dateInfo.hasKeyword,
+                                            repeats: freq != nil || fourWeeks || twoMonths || renews,
                                             everyFourWeeks: fourWeeks, everyTwoMonths: twoMonths)
                     continue
                 }
@@ -538,11 +597,12 @@ enum ScreenshotParser {
                     card.amount = price.amount
                     card.currency = price.currency
                     card.currencyAssumed = price.currencyAssumed
+                    card.markedOut = markedOut
                 }
                 if let freq, (price != nil || card.frequency == nil) { card.frequency = freq; card.repeats = true }
                 if fourWeeks { card.everyFourWeeks = true; card.repeats = true }
                 if twoMonths { card.everyTwoMonths = true; card.repeats = true }
-                if dateInfo.hasKeyword { card.repeats = true }
+                if renews { card.repeats = true }
                 if isTrialLine { card.sawTrial = true }
                 if let date = dateInfo.date {
                     if isTrialLine || (card.sawTrial && card.trialEndsAt == nil && !isExpiredLine) {
@@ -602,13 +662,14 @@ enum ScreenshotParser {
                         isCancelled: section == .inactive || isExpiredLine,
                         paymentMethod: cleaned.paymentMethod ?? context.paymentMethod,
                         lastMinY: line.minY,
-                        repeats: context.listRepeats || resolved.isSubscription || freq != nil || fourWeeks || twoMonths || dateInfo.hasKeyword
+                        repeats: context.listRepeats || resolved.isSubscription || freq != nil || fourWeeks || twoMonths || renews
                             || bank?.repeats == true,
                         everyFourWeeks: fourWeeks,
                         everyTwoMonths: twoMonths,
                         currencyAssumed: price?.currencyAssumed ?? false,
                         chargeDate: bank == nil || dateInfo.hasKeyword ? nil : dateInfo.date
                     )
+                    card.markedOut = markedOut
                     applyHeading(to: &card)
                     current = card
                 }
@@ -626,12 +687,10 @@ enum ScreenshotParser {
                 items[index].seenOn.removeAll { calendar.isDate($0, inSameDayAs: row.day) }
             }
         }
+        if !context.isApple, page.bank, !items.isEmpty {
+            items = withEvidence(items, lines: lines, subscriptions: context.listRepeats, statement: isStatement,
+                                 own: rowEvidence, groups: Array(groupRows.values), catalog: catalog)
+        }
         return items
-    }
-
-    /// Days in an order no list keeps: rising somewhere and falling somewhere.
-    static func isImpossibleOrder(_ days: [Date]) -> Bool {
-        let pairs = zip(days, days.dropFirst())
-        return pairs.contains { $0 < $1 } && pairs.contains { $0 > $1 }
     }
 }

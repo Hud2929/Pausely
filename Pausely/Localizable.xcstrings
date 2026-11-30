@@ -2023,6 +2023,136 @@
         }
       }
     },
+    "%lld other charges read": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم تُقرأ مدفوعات أخرى"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئت دفعة أخرى واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئت دفعتان أخريان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئت %lld مدفوعات أخرى"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئت %lld دفعة أخرى"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئت %lld دفعة أخرى"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 weitere Abbuchung gelesen"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld weitere Abbuchungen gelesen"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 other charge read"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld other charges read"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 otro cargo leído"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld otros cargos leídos"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 autre paiement lu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld autres paiements lus"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "その他の支払いを%lld件読み取りました"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld subscriptions": {
       "localizations": {
         "ar": {
@@ -8777,6 +8907,40 @@
         }
       }
     },
+    "Collapsed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطوي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingeklappt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraído"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réduit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "折りたたみ"
+          }
+        }
+      }
+    },
     "Coming up": {
       "localizations": {
         "ar": {
@@ -12534,6 +12698,40 @@
         }
       }
     },
+    "Expanded": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موسّع"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgeklappt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expandido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展開"
+          }
+        }
+      }
+    },
     "Expect a charge of %@ around %@.": {
       "localizations": {
         "ar": {
@@ -14394,6 +14592,40 @@
         }
       }
     },
+    "Hide": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausblenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非表示"
+          }
+        }
+      }
+    },
     "Hide why %@ was found": {
       "localizations": {
         "ar": {
@@ -14458,6 +14690,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "回答を隠します"
+          }
+        }
+      }
+    },
+    "Hides the charges that do not look like subscriptions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُخفي المدفوعات التي لا تبدو اشتراكات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blendet die Abbuchungen aus, die nicht wie Abos aussehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oculta los cargos que no parecen suscripciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masque les paiements qui ne ressemblent pas à des abonnements"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サブスクに見えない支払いを非表示にします"
           }
         }
       }
@@ -27817,6 +28083,40 @@
         }
       }
     },
+    "Show": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示"
+          }
+        }
+      }
+    },
     "Show %@ again": {
       "localizations": {
         "ar": {
@@ -27983,6 +28283,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "回答を表示します"
+          }
+        }
+      }
+    },
+    "Shows the charges that do not look like subscriptions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُظهر المدفوعات التي لا تبدو اشتراكات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt die Abbuchungen, die nicht wie Abos aussehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra los cargos que no parecen suscripciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche les paiements qui ne ressemblent pas à des abonnements"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サブスクに見えない支払いを表示します"
           }
         }
       }
@@ -29161,6 +29495,40 @@
         }
       }
     },
+    "Tap a row to select or unselect it. Tap the pencil to correct its name, price, currency or date.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر على أي صف لتحديده أو إلغاء تحديده. انقر على القلم لتصحيح اسمه أو سعره أو عملته أو تاريخه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf eine Zeile zum Aus- oder Abwählen. Tippen Sie auf den Stift, um Name, Preis, Währung oder Datum zu korrigieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una fila para seleccionarla o quitarla. Toca el lápiz para corregir su nombre, precio, moneda o fecha."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez une ligne pour la sélectionner ou la désélectionner. Touchez le crayon pour corriger son nom, son prix, sa devise ou sa date."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行をタップして選択・解除できます。鉛筆をタップすると名前、料金、通貨、日付を修正できます。"
+          }
+        }
+      }
+    },
     "Tap Cancel Subscription. You may need to scroll down to find it.": {
       "localizations": {
         "ar": {
@@ -29225,40 +29593,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "「サブスクリプション」をタップします。"
-          }
-        }
-      }
-    },
-    "Tap a row to select or unselect. Tap any price to edit it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انقر على أي صف لتحديده أو إلغاء تحديده. انقر على أي سعر لتعديله."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tippen Sie auf eine Zeile zum Aus- oder Abwählen. Tippen Sie auf einen Preis, um ihn zu bearbeiten."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca una fila para seleccionarla o quitarla. Toca cualquier precio para editarlo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touchez une ligne pour la sélectionner ou la désélectionner. Touchez un prix pour le modifier."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "行をタップして選択・解除できます。料金をタップすると編集できます。"
           }
         }
       }

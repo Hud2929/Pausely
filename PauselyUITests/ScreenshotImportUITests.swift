@@ -51,8 +51,16 @@ final class ScreenshotImportUITests: XCTestCase {
         let confirm = app.buttons["confirmScreenshotImportButton"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Found 3 subscriptions"].exists, "not the seven rows")
-        XCTAssertTrue(app.staticTexts["Other charges"].exists)
         XCTAssertEqual(confirm.label, "Add 3 to my list")
+
+        // The other charges start closed: one line says how many, and opens them in place.
+        let others = app.buttons["otherChargesToggle"]
+        XCTAssertTrue(others.waitForExistence(timeout: 5))
+        XCTAssertEqual(others.label, "4 other charges read")
+        XCTAssertEqual(others.value as? String, "Collapsed")
+        XCTAssertFalse(app.buttons["screenshotRow_Starbucks Store"].exists, "closed to begin with")
+        XCTAssertTrue(others.tap(until: app.staticTexts["Other charges"].exists))
+        XCTAssertEqual(others.value as? String, "Expanded")
 
         let coffee = app.buttons["screenshotRow_Starbucks Store"]
         XCTAssertTrue(coffee.waitForExistence(timeout: 5))
@@ -77,6 +85,14 @@ final class ScreenshotImportUITests: XCTestCase {
         return app
     }
 
+    /// Opens the other charges, closed to begin with.
+    private func openOtherCharges(in app: XCUIApplication) {
+        let others = app.buttons["otherChargesToggle"]
+        XCTAssertTrue(others.waitForExistence(timeout: 5))
+        for _ in 0..<4 where !others.isHittable { app.swipeUp() }
+        XCTAssertTrue(others.tap(until: app.staticTexts["Other charges"].exists))
+    }
+
     /// Ticks a row on the review, scrolling down to it first.
     private func tick(_ name: String, in app: XCUIApplication, until arrived: @autoclosure () -> Bool) {
         let row = app.buttons["screenshotRow_\(name)"]
@@ -91,6 +107,7 @@ final class ScreenshotImportUITests: XCTestCase {
         let app = launchImport("bank")
         let confirm = app.buttons["confirmScreenshotImportButton"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        openOtherCharges(in: app)
         tick("Hydro One", in: app, until: confirm.label == "Add 4 to my list")
         tick("Shell Oil", in: app, until: confirm.label == "Add 5 to my list")
         tick("Target", in: app, until: confirm.label == "Add 6 to my list")
@@ -185,6 +202,26 @@ final class ScreenshotImportUITests: XCTestCase {
         XCTAssertTrue(confirm.tap(until: done.exists))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Planet Fitness'")).firstMatch.exists, "added as corrected")
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Corner Gym'")).firstMatch.exists)
+    }
+
+    /// A feed with no row that looks like a subscription says so plainly, keeps its other charges closed behind one line, and
+    /// offers another screenshot; a charge ticked there is added like any other.
+    func testAFeedWithNoSubscriptionKeepsItsOtherChargesClosed() {
+        let app = launchImport("others-only")
+        XCTAssertTrue(app.staticTexts["No active subscriptions found"].waitForExistence(timeout: 10))
+        let others = app.buttons["otherChargesToggle"]
+        XCTAssertTrue(others.exists)
+        XCTAssertEqual(others.label, "4 other charges read")
+        XCTAssertFalse(app.buttons["screenshotRow_Shell Oil"].exists)
+        XCTAssertTrue(app.buttons["Scan another screenshot"].exists)
+        let confirm = app.buttons["confirmScreenshotImportButton"]
+        XCTAssertFalse(confirm.exists, "nothing to add until a charge is ticked")
+        openOtherCharges(in: app)
+        tick("Shell Oil", in: app, until: confirm.exists)
+        XCTAssertEqual(confirm.label, "Add 1 to my list")
+        // Closed again, the tick stays.
+        XCTAssertTrue(others.tap(until: !app.buttons["screenshotRow_Shell Oil"].exists))
+        XCTAssertEqual(confirm.label, "Add 1 to my list")
     }
 
     /// An image that could not be read says so: alone, on the page of nothing found; beside others, above the slip.

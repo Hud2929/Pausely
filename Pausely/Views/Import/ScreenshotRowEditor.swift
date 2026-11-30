@@ -90,7 +90,7 @@ struct ScreenshotRowEditor: View {
                 HStack(spacing: 10) {
                     // The figure alone, as the add form writes it: the currency sits beside the field.
                     TextField(text: $edit.amountText,
-                              prompt: item.amount.map { Hint.text(AmountText.text(for: $0, currency: item.currency)) }) { EmptyView() }
+                              prompt: item.amount.map { Hint.text(AmountText.text(for: $0, currency: edit.currency)) }) { EmptyView() }
                         .keyboardType(.decimalPad)
                         // In a right-to-left layout the figure sits beside its currency, as on the price sheet.
                         .multilineTextAlignment(direction == .rightToLeft ? .trailing : .leading)
@@ -99,14 +99,34 @@ struct ScreenshotRowEditor: View {
                         .focused($focus, equals: .amount)
                         .accessibilityLabel(Text(verbatim: priceLabel))
                         .accessibilityHint(item.amount.map {
-                            Text(verbatim: L10n.string("Leave empty to keep \(MoneyFormat.string($0, item.currency, locale: L10n.locale))"))
+                            Text(verbatim: L10n.string("Leave empty to keep \(MoneyFormat.string($0, edit.currency, locale: L10n.locale))"))
                         } ?? Text(verbatim: ""))
                         .accessibilityIdentifier("priceField")
-                    // The currency as every other screen writes it ("ر.س.", not "SAR").
-                    Text(verbatim: MoneyFormat.symbol(for: item.currency))
-                        .font(.proof(.subheadline))
+                    // The currency, from the app's list, as the add form offers it: a misread mark is corrected here.
+                    Menu {
+                        ForEach(CurrencyManager.shared.currencies, id: \.code) { option in
+                            Button {
+                                edit.currency = option.code
+                            } label: {
+                                if option.code == MoneyFormat.normalizedCode(edit.currency) {
+                                    Label("\(option.code) · \(option.localizedName())", systemImage: "checkmark")
+                                } else {
+                                    Text("\(option.code) · \(option.localizedName())")
+                                }
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(verbatim: MoneyFormat.normalizedCode(edit.currency))
+                                .font(.proof(.subheadline))
+                            Image(systemName: "chevron.up.chevron.down")
+                                .font(.caption2.weight(.bold))
+                        }
                         .foregroundStyle(Color.inkTextMuted)
-                        .accessibilityHidden(true)
+                        .tapArea(.trailing)
+                    }
+                    .accessibilityLabel(Text("Currency, \(MoneyFormat.normalizedCode(edit.currency))"))
+                    .accessibilityIdentifier("rowEditCurrency")
                 }
             }
 

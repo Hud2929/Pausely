@@ -159,7 +159,11 @@ extension ScreenshotParser {
         let ns = text as NSString
         for match in markedBareAmount?.matches(in: text, range: NSRange(location: 0, length: ns.length)) ?? [] {
             let marked = (1...4).contains { $0 != 2 && match.range(at: $0).location != NSNotFound }
-            guard marked, let parsed = ReceiptTextAnalyzer.parseAmount(ns.substring(with: match.range(at: 2)), currency: reader),
+            // On a page that marks money in with "+" and leaves money out unmarked, an unmarked amount ending the row is
+            // money out (R15, `PageReading.plusMarksMoneyIn`).
+            let endsRow = ns.substring(from: match.range.location + match.range.length).trimmingCharacters(in: .whitespaces).isEmpty
+            guard marked || page.plusMarksMoneyIn && endsRow && !ns.substring(to: match.range.location).hasSuffix("+"),
+                  let parsed = ReceiptTextAnalyzer.parseAmount(ns.substring(with: match.range(at: 2)), currency: reader),
                   parsed.value > 0, parsed.value < largestCharge(in: reader) else { continue }
             return PriceMatch(amount: parsed.value, currency: reader, range: match.range, earliestRange: match.range,
                               latestRange: match.range, currencyAssumed: true)
@@ -192,6 +196,11 @@ extension ScreenshotParser {
     private static let markWords = try? NSRegularExpression(pattern: #"(?i)\b(?:dr|db|cr)\b"#)
     private static let bareAmountAlone = try? NSRegularExpression(pattern:
         #"^[+\-−(]?\s?(\d{1,3}(?:[,.\x{00A0} ]\d{3})*[.,]\d{2})\s?[-−)]?\s?(?:DR|Dr|DB|CR|Cr)?$"#)
+
+    /// The figure of a run that is one bare amount and nothing else ("26.00", "+1,992.03", "15.99-"): its range, or nil.
+    static func bareAmountRange(_ text: String) -> NSRange? {
+        bareAmountAlone?.firstMatch(in: text, range: NSRange(location: 0, length: (text as NSString).length))?.range(at: 1)
+    }
 
     /// The marks of a run that is one amount and nothing else ("-$15.49", "($212.47)", "₹649.00 Dr", "+£2,150.00",
     /// "$500.00"): money out (a minus before or after it, brackets, Dr, DB), money in ("+", Cr), or none. Nil for a run that

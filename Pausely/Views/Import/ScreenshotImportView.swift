@@ -25,6 +25,8 @@ struct ScreenshotImportView: View {
     @State private var detected: [ScreenshotParser.DetectedItem] = []
     @State private var selectedIDs: Set<String> = []
     @State private var editing: ScreenshotRowEditing?
+    /// "Other charges" starts closed (2026-11-29): a line under the likely slip says how many were read, and opens them.
+    @State private var showsOtherCharges = false
     @State private var outcome: TallyImporter.Outcome?
     @State private var scanNote: String?
     @State private var unreadable: ScreenshotImportSupport.UnreadablePage?
@@ -173,8 +175,8 @@ struct ScreenshotImportView: View {
                 .padding(.top, 8)
                 .accessibilityAddTraits(.isHeader)
 
-            if !activeDetected.isEmpty {
-                Text("Tap a row to select or unselect. Tap any price to edit it.")
+            if !likelyDetected.isEmpty || showsOtherCharges && !otherDetected.isEmpty {
+                Text("Tap a row to select or unselect it. Tap the pencil to correct its name, price, currency or date.")
                     .font(.subheadline)
                     .foregroundStyle(Color.inkTextMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -196,19 +198,25 @@ struct ScreenshotImportView: View {
 
             // Shop purchases and bills read from a bank's screen: shown, never ticked for the person, and never
             // counted in the title (a statement of three subscriptions and seventeen purchases said "Found 20").
+            // Closed to begin with, even when no row looks like a subscription: one quiet line says how many were read.
             if !otherDetected.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Other charges")
-                        .font(.headline)
-                        .foregroundStyle(Color.inkText)
-                        .padding(.top, 24)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Not counted as subscriptions. Tick any you want to track.")
-                        .font(.footnote)
-                        .foregroundStyle(Color.inkTextMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                    rowSlip(otherDetected, inOtherCharges: true)
-                        .padding(.top, 4)
+                OtherChargesToggle(count: otherDetected.count, isOpen: $showsOtherCharges)
+                    .padding(.top, likelyDetected.isEmpty ? 12 : 16)
+                if showsOtherCharges {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Other charges")
+                            .font(.headline)
+                            .foregroundStyle(Color.inkText)
+                            .padding(.top, 8)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Not counted as subscriptions. Tick any you want to track.")
+                            .font(.footnote)
+                            .foregroundStyle(Color.inkTextMuted)
+                            .fixedSize(horizontal: false, vertical: true)
+                        rowSlip(otherDetected, inOtherCharges: true)
+                            .padding(.top, 4)
+                    }
+                    .transition(.opacity)
                 }
             }
 
@@ -301,7 +309,8 @@ struct ScreenshotImportView: View {
             case .review:
                 let scanTitle = canBatchImport ? L10n.string("Scan more screenshots") : L10n.string("Scan another screenshot")
                 VStack(spacing: 10) {
-                    if !activeDetected.isEmpty {
+                    // With no row that looks like a subscription, the add button waits until a charge is ticked.
+                    if !activeDetected.isEmpty, !likelyDetected.isEmpty || !chosenItems.isEmpty {
                         Button {
                             handleAddTapped()
                         } label: {
@@ -517,11 +526,15 @@ struct ScreenshotImportView: View {
             phase = .nothingFound
         case "results":
             detected = ScreenshotImportDemo.results(currency: currency)
-        case "bank", "bank-unreadable", "bank-listed", "bank-nothing-new", "bank-editing", "bank-edited":
+        case "bank", "bank-unreadable", "bank-listed", "bank-nothing-new", "bank-editing", "bank-edited", "bank-others":
             detected = ScreenshotImportDemo.bank(currency: currency, rates: currencyManager.rates)
+            showsOtherCharges = state == "bank-others"
             if state == "bank-listed" { store.subscriptions = ScreenshotImportDemo.listed(matching: detected) }
             if state == "bank-unreadable" { scanNote = ScreenshotImportSupport.unreadableNote(failed: 1) }
             if state == "bank-nothing-new" { scanNote = ScreenshotImportSupport.nothingNewNote(images: 1) }
+        case "others-only":
+            // A feed in which no row looks like a subscription: the other charges, closed.
+            detected = ScreenshotImportDemo.bank(currency: currency, rates: currencyManager.rates).filter { !ScreenshotImportSupport.isLikely($0) }
         default:
             break
         }

@@ -151,6 +151,23 @@ final class ScreenshotRowEditTests: XCTestCase {
         XCTAssertNil(edited(unpriced) { $0.name = "Gym" }.amount, "a row with no price keeps having none until one is typed")
     }
 
+    /// R15: the editor shows the row's price as the field's value, not as a hint, and the price's currency can be corrected
+    /// (Vision reads "£" as "€"): the corrected money is what goes to the list.
+    func testThePriceIsTheFieldsValueAndItsCurrencyCanBeCorrected() {
+        let misread = Item(id: "corner bakery", name: "Corner Bakery", category: SubscriptionCategory.other.displayName,
+                           amount: Decimal(string: "3.40"), currency: "EUR", frequency: .monthly, renewalDate: nil, trialEndsAt: nil,
+                           isCancelled: false, currencyAssumed: true)
+        let edit = ScreenshotRowEdit(misread, now: now, calendar: calendar)
+        XCTAssertEqual(edit.amountText, AmountText.text(for: Decimal(string: "3.40")!, currency: "EUR"))
+        XCTAssertEqual(edit.applied(to: misread, among: [misread], catalog: catalog, now: now, calendar: calendar), misread,
+                       "a price left as it was changes nothing, its currency still a guess")
+        let pounds = edited(misread) { $0.currency = "GBP" }
+        XCTAssertEqual(pounds.currency, "GBP")
+        XCTAssertEqual(pounds.amount, Decimal(string: "3.40"))
+        XCTAssertFalse(pounds.currencyAssumed)
+        XCTAssertEqual(ScreenshotImportSupport.tallyLine(for: pounds, existing: nil)?.currency, "GBP", "what is added is in pounds")
+    }
+
     func testOnlyANameAndAPriceThatReadsAsOneCanBeSaved() {
         var edit = ScreenshotRowEdit(row("Corner Gym"), now: now, calendar: calendar)
         XCTAssertTrue(edit.canSave)

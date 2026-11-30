@@ -11,8 +11,10 @@ struct ScreenshotRowEdit: Equatable {
     enum Day: Equatable { case charged, due }
 
     var name: String
-    /// What was typed for the price; empty keeps the row's own.
+    /// The price as the field shows it: the row's own to begin with; emptied, the row keeps its own.
     var amountText = ""
+    /// The money the price is in: a mark the reader misread ("€" for "£") is corrected here like any other field.
+    var currency: String
     var frequency: BillingFrequency
     var date: Date?
     let day: Day
@@ -23,6 +25,8 @@ struct ScreenshotRowEdit: Equatable {
     init(_ item: Item, now: Date = Date(), calendar: Calendar = .billing) {
         opened = item
         name = item.name
+        amountText = item.amount.map { AmountText.text(for: $0, currency: item.currency) } ?? ""
+        currency = item.currency
         frequency = item.frequency
         day = Self.day(of: item, now: now, calendar: calendar)
         date = Self.date(of: item)
@@ -65,9 +69,9 @@ struct ScreenshotRowEdit: Equatable {
         name.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
-    /// The price typed, when one was: nil for nothing typed.
+    /// The price in the field, when it reads as one: nil for an empty field.
     var typedAmount: Decimal? {
-        guard let amount = AmountText.parse(amountText, currency: opened.currency), amount > 0 else { return nil }
+        guard let amount = AmountText.parse(amountText, currency: currency), amount > 0 else { return nil }
         return amount
     }
 
@@ -96,8 +100,13 @@ struct ScreenshotRowEdit: Equatable {
             }
             if out.name != item.name { out.id = Self.id(for: out.name, item: item, among: rows) }
         }
-        if let amount = typedAmount {
+        // A price or a currency the person set is theirs: neither is a guess any more.
+        if let amount = typedAmount, amount != item.amount {
             out.amount = amount
+            out.currencyAssumed = false
+        }
+        if MoneyFormat.normalizedCode(currency) != MoneyFormat.normalizedCode(item.currency) {
+            out.currency = MoneyFormat.normalizedCode(currency)
             out.currencyAssumed = false
         }
         if frequency != opened.frequency {

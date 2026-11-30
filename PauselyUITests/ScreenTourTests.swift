@@ -367,6 +367,9 @@ final class ScreenTourTests: XCTestCase {
             // A row's editor open (the gym's), and the review once the gym's name and day were corrected.
             (["--empty-demo-data", "--demo-screenshot-import=bank-editing"], "import-editor"),
             (["--empty-demo-data", "--demo-screenshot-import=bank-edited"], "import-edited"),
+            // The other charges open, and a feed with no subscription in it (its other charges closed).
+            (["--empty-demo-data", "--demo-screenshot-import=bank-others"], "import-bank-others"),
+            (["--empty-demo-data", "--demo-screenshot-import=others-only"], "import-others-only"),
         ]
         for screen in screens where wanted(screen.name) {
             let app = launch(screen.flags)
@@ -478,6 +481,7 @@ final class ScreenTourTests: XCTestCase {
         }
         // Every row ticked on the free plan: seven for five places, so the choice of which opens; then Spotify swapped in.
         let tickEveryRow = { (app: XCUIApplication) in
+            self.tap(app, "otherChargesToggle")
             for name in ["Hydro One", "Shell Oil", "Target", "Starbucks Store"] { self.tick(app, "screenshotRow_\(name)") }
             self.tap(app, "confirmScreenshotImportButton")
         }
