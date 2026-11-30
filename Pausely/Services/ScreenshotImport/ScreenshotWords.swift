@@ -343,10 +343,13 @@ extension ScreenshotParser {
         let words = Set(lower.split { !$0.isLetter }.map(String.init))
         let bills: Set<String> = ["rent", "insurance", "electric", "electricity", "energy", "water", "mortgage", "loan",
                                   "utility", "utilities", "hydro", "council", "miete", "versicherung", "strom", "loyer",
-                                  "assurance", "électricité", "alquiler", "seguro", "luz", "facture", "factura", "家賃", "保険"]
+                                  "assurance", "électricité", "alquiler", "seguro", "luz", "facture", "factura", "家賃", "保険",
+                                  // R19: a tax, or a payment to the government: never a subscription.
+                                  "tax", "taxes", "impuesto", "impuestos", "gobierno", "hacienda", "steuer", "steuern", "finanzamt",
+                                  "impôt", "impôts", "税金", "ضريبة"]
         if !words.isDisjoint(with: bills) || (repeats && words.contains("gas")) { return true }
         // German and Japanese compound nouns ("Hausratversicherung", "Kaltmiete", "生命保険", "家賃振込").
-        let compoundRoots = ["versicherung", "miete", "strom", "家賃", "保険"]
+        let compoundRoots = ["versicherung", "miete", "strom", "steuer", "家賃", "保険"]
         return compoundRoots.contains { lower.contains($0) }
     }
 

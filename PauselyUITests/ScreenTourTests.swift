@@ -18,7 +18,10 @@ final class ScreenTourTests: XCTestCase {
     override func setUpWithError() throws {
         let path = ProcessInfo.processInfo.environment["PAUSELY_TOUR_DIR"] ?? ""
         try XCTSkipIf(path.isEmpty, "Set PAUSELY_TOUR_DIR to run the screen tour")
-        outputDir = URL(fileURLWithPath: path)
+        // On an iPhone the runner cannot write to the Mac: a path that is not absolute is inside the runner's own
+        // container (for example `tmp/tour`), copied back with `xcrun devicectl device copy from`.
+        outputDir = path.hasPrefix("/") ? URL(fileURLWithPath: path)
+            : URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(path, isDirectory: true)
         try FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
         continueAfterFailure = true
         // `PAUSELY_TOUR_ORIENTATION=landscape`: the device on its side. iPad allows it; iPhone is

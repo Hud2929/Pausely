@@ -27,7 +27,7 @@ extension ScreenshotParser {
                 guard bills, own.contains(item.id) else { return false }
                 return !item.name.contains(where: \.isNumber) || resolveService(item.name, catalog: catalog).isKnown
             }
-            if statement || crop || bills || own.contains(item.id) || grouped.contains(item.id) { return true }
+            if statement || crop || bills || listOfSubscriptions || own.contains(item.id) || grouped.contains(item.id) { return true }
             let known = resolveService(item.name, catalog: catalog)
             return known.isKnown && known.isSubscription
         }
@@ -69,6 +69,9 @@ extension ScreenshotParser {
     private static let sentenceBefore: Set<String> = [
         "of", "on", "spent", "spend", "spending", "save", "saved", "saving", "earned", "earn", "about", "around", "than", "least",
         "ausgegeben", "gespart", "dépensé", "économisé", "gastado", "ahorrado", "ahorra",
+        // R19: an offer's verb before its amount ("Get $30"): a promotion, never a charge.
+        "get", "claim", "win", "unlock", "receive", "gagnez", "obtenez", "recevez", "erhalte", "erhalten", "sichere", "gana",
+        "obtén", "consigue", "recibe",
     ]
     private static let sentenceAfter: Set<String> = [
         "left", "under", "over", "budgeted", "remaining", "saved", "spent", "earned", "of", "on", "at", "in", "for", "to", "with",
@@ -78,7 +81,9 @@ extension ScreenshotParser {
     /// A money mark or an amount with its cents somewhere in the text (dollar, euro, pound, yen, rupee, won by code point).
     private static let moneyHint = try? NSRegularExpression(pattern: #"[\x{0024}\x{20AC}\x{00A3}\x{00A5}\x{20B9}\x{20A9}]|\d[.,]\d{2}(?!\d)"#)
     private static let sentenceWordBeforeFigure = try? NSRegularExpression(pattern:
-        #"(?<!\p{L})(?:of|on|spent|spend|spending|save|saved|saving|earned|earn|about|around|than|least|ausgegeben|gespart|dépensé|économisé|gastado|ahorrado|ahorra)\s+\S?\d"#)
+        #"(?<!\p{L})(?:of|on|spent|spend|spending|save|saved|saving|earned|earn|about|around|than|least|ausgegeben|gespart|dépensé|économisé|gastado|ahorrado|ahorra|"#
+        // R19: an offer's verb before its amount ("Get $30", "Claim £20", "Gagnez 10 €"): a promotion, never a charge.
+        + #"get|claim|win|unlock|receive|gagnez|obtenez|recevez|erhalte|erhalten|sichere|gana|obtén|consigue|recibe)\s+\S?\d"#)
 
     /// A run that carries its amount inside running words: a sentence of a summary, an insight or a notification ("You've spent
     /// $844 on ride share", "£18 spent at Sunglass Hut", "$2,272 left"). How often ("$78 per month") and a currency's code are
@@ -163,12 +168,34 @@ extension ScreenshotParser {
         "einnahmen", "compte", "comptes", "solde", "épargne", "livret", "prêt", "dépenses", "revenus", "cuenta", "cuentas",
         "saldo", "ahorro", "préstamo", "gastos", "ingresos", "fondos", "pensiones", "残高", "口座", "収入", "支出", "収支", "食費",
         "住宅", "日用品", "ポイント", "رصيد", "حساب", "دخل", "مصروفات",
+        // R19: a budget's line for bills ("Bills  -$1,385"): the kind of a list, never a payee.
+        "bills", "bill", "utilities", "rechnungen", "factures", "facturas",
         // R17: a spending category, as a budget or a month's breakdown names its total ("Achats & shopping", "Food / Drink").
         "shopping", "food", "drink", "drinks", "restaurants", "transport", "transportation", "travel", "entertainment", "health",
         "personal", "care", "education", "miscellaneous", "achats", "courses", "alimentation", "restauration", "loisirs", "santé",
         "logement", "transports", "einkäufe", "lebensmittel", "freizeit", "gesundheit", "wohnen", "verkehr", "compras",
         "alimentación", "comida", "restaurantes", "ocio", "salud", "vivienda", "transporte", "交通費", "娯楽", "医療", "衣服", "美容",
         "趣味", "تسوق", "طعام", "مطاعم", "مواصلات", "ترفيه", "صحة",
+    ]
+
+    /// R19 (c): how often and how much, in the app's languages: words of a budget's or a plan's line, never a merchant's.
+    private static let howOftenOrMuch: Set<String> = [
+        "per", "par", "pro", "por", "al", "a", "an", "each", "every", "month", "months", "monthly", "mo", "year", "years", "yearly",
+        "yr", "annual", "annually", "week", "weeks", "weekly", "daily", "mois", "mensuel", "mensuelle", "annuel", "annuelle",
+        "hebdomadaire", "monat", "monate", "monatlich", "jahr", "jährlich", "woche", "wöchentlich", "mes", "meses", "mensual",
+        "año", "anual", "semana", "semanal", "毎月", "月額", "年額", "毎年", "毎週", "شهري", "سنوي", "أسبوعي", "شهريا",
+        "left", "remaining", "planned", "spend", "spent", "spending", "overspent", "underspent", "budget", "budgeted",
+        "average", "available", "restant", "reste", "dépensé", "dépenses", "prévu", "budgété", "übrig",
+        "verbleibend", "geplant", "ausgegeben", "ausgaben", "restante", "gastado", "gastos", "previsto", "presupuesto", "残り",
+        "予算", "支出", "متبقي", "مخطط", "other", "others", "autres", "sonstige", "sonstiges", "otros", "otras", "その他", "أخرى",
+        "this", "next", "last", "ce", "cette", "diesen", "dieser", "este", "esta",
+    ]
+
+    /// The words a broken caption ends in: articles and prepositions (a name never does).
+    private static let danglingWords: Set<String> = [
+        "the", "of", "for", "to", "at", "in", "on", "since", "from", "by", "with", "and", "le", "la", "les", "de", "du", "des",
+        "depuis", "pour", "à", "au", "aux", "et", "der", "die", "das", "dem", "den", "seit", "für", "von", "mit", "und", "el",
+        "los", "las", "del", "desde", "para", "con", "en", "y",
     ]
 
     /// A count of shares or units: a holding, never a charge.
@@ -212,6 +239,11 @@ extension ScreenshotParser {
         }
         let range = NSRange(location: 0, length: (trimmed as NSString).length)
         if !payments, personByTitle?.firstMatch(in: trimmed, range: range) != nil { return false }
+        // R19 (c): a phrase that says how often or how much ("Par mois", "Planned Spend", "Overspent", "Monatlich"), and a
+        // caption broken across lines, its name ending in an article or a preposition ("Évolution depuis le").
+        if words.allSatisfy({ howOftenOrMuch.contains($0) || notNames.contains($0) || isMonthName($0) }) { return false }
+        let spaced = trimmed.lowercased().split(whereSeparator: \.isWhitespace)
+        if spaced.count >= 2, let last = spaced.last, danglingWords.contains(String(last)) { return false }
         // R17: a holding ("23.796 shares", "12 Anteile"), a day of the week alone ("MON").
         if trimmed.contains(where: \.isNumber), holding?.firstMatch(in: trimmed, range: range) != nil { return false }
         if words.allSatisfy({ isDayWord($0) }) { return false }

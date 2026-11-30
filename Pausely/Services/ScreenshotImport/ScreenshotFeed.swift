@@ -141,7 +141,13 @@ extension ScreenshotParser {
             list[upper].minY - list[lower].maxY <= max(list[upper].height, list[lower].height) * 0.6
         }
         /// On a list of bills, a name a little apart above the amount's own line (within two and a half lines): a bill's
-        /// name over its "Due 01/10/26  $59.98" (R17).
+        /// name over its "Due 01/10/26  $59.98" (R17), never over a line with a name of its own, however short ("E.ON", R19).
+        let hasAName: (Int) -> Bool = { index in
+            list[index].parts.contains { run in
+                run.text.filter(\.isLetter).count >= 3 && figuresIn(run.text).isEmpty && !isSublineWords(run.text, now: now, calendar: calendar)
+                    && extractDateInfo(in: run.text.lowercased(), now: now, calendar: calendar).date == nil
+            }
+        }
         let near: (Int, Int) -> Bool = { upper, lower in
             list[upper].minY - list[lower].maxY <= max(list[upper].height, list[lower].height) * 2.5
         }
@@ -165,7 +171,7 @@ extension ScreenshotParser {
                 // Up the lines tight above, to the line that names the row (R16): a line of a name as tall as the amount
                 // stops the climb; a row's day, time, place, state or kind under its name does not.
                 while !namesTheRow(name, anchor.run.boundingBox.height), free(name - 1),
-                      tight(name - 1, name) || page.billsList && name == anchor.line && near(name - 1, name)
+                      tight(name - 1, name) || page.billsList && name == anchor.line && !hasAName(name) && near(name - 1, name)
                         && namesTheRow(name - 1, anchor.run.boundingBox.height) {
                     name -= 1
                 }

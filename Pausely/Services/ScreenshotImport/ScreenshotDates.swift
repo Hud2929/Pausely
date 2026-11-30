@@ -87,8 +87,20 @@ extension ScreenshotParser {
         for match in detailSeparators?.matches(in: text, range: NSRange(location: 0, length: ns.length)) ?? [] {
             if let day = dayOnlyLine(ns.substring(to: match.range.location), now: now, calendar: calendar, ahead: ahead) { return day }
         }
+        // R19: what it was, then the day ("Spent · September 22", "Paid • 3 Nov"): a word or two before a bullet or a bar.
+        guard text.contains(where: { "·•|".contains($0) }) else { return nil }
+        for match in stateSeparators?.matches(in: text, range: NSRange(location: 0, length: ns.length)) ?? [] {
+            let before = ns.substring(to: match.range.location)
+            guard before.split(whereSeparator: \.isWhitespace).count <= 2, before.contains(where: \.isLetter),
+                  !before.contains(where: \.isNumber) else { continue }
+            if let day = dayOnlyLine(ns.substring(from: match.range.location + match.range.length), now: now, calendar: calendar, ahead: ahead) {
+                return day
+            }
+        }
         return nil
     }
+
+    private static let stateSeparators = try? NSRegularExpression(pattern: #"\s*[·•|]\s*"#)
 
     private static let futureDateKeywords = [
         "renews", "renew", "next bill", "next charge", "next payment", "next ", "billing date", "due ",
