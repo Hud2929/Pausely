@@ -343,6 +343,12 @@ enum ServiceDomains {
         "discord.com": "https://discord.com/assets/favicon.ico",
         "notion.com": "https://www.notion.com/front-static/logo-ios.png",
         "duolingo.com": "https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png",
+        // spotify.com's usual addresses answer with a redirect to its own CDN, which a redirect may not
+        // follow; the CDN's touch icon answered directly, 144 pixels, on 2026-11-30.
+        "spotify.com": "https://www.scdn.co/i/_global/touch-icon-144.png",
+        // max.com moves to hbomax.com: the service is called HBO Max again (July 2025). Its touch icon
+        // answered there directly, 180 pixels, on 2026-11-30.
+        "max.com": "https://www.hbomax.com/apple-touch-icon.png",
     ]
 
     /// Hosts that are not on a service's domain and still its own: the address the service's own
@@ -352,6 +358,10 @@ enum ServiceDomains {
         "duolingo.com": "d35aaqx5ub95lt.cloudfront.net",
         // Deezer's front page names its 72-point icon there (read on 2026-11-22); its own favicon is 16.
         "deezer.com": "cdn-files.dzcdn.net",
+        // Spotify's own CDN, where spotify.com's icon addresses redirect (2026-11-30).
+        "spotify.com": "www.scdn.co",
+        // HBO Max's site, where max.com redirects (2026-11-30).
+        "max.com": "www.hbomax.com",
     ]
 
     /// Whether an address is on a service's own site: its domain, a name under it, or the one

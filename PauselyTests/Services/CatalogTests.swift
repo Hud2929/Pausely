@@ -140,7 +140,7 @@ final class CatalogTests: XCTestCase {
     func testAnIconKeptElsewhereIsAskedForFirstAndOnlyOnTheServicesOwnSite() throws {
         XCTAssertEqual(LogoStore.sources(for: "netflix.com").map(\.absoluteString),
                        ["https://netflix.com/apple-touch-icon.png", "https://www.netflix.com/apple-touch-icon.png", "https://netflix.com/favicon.ico"])
-        XCTAssertEqual(ServiceDomains.iconAddresses.count, 6)
+        XCTAssertEqual(ServiceDomains.iconAddresses.count, 8)
         for (domain, address) in ServiceDomains.iconAddresses {
             let url = try XCTUnwrap(URL(string: address), address)
             // On the service's own domain, or the one host its own front page names for its icon.
@@ -152,7 +152,9 @@ final class CatalogTests: XCTestCase {
         }
         // The services that showed a letter on a new install, on the first screens with logos.
         XCTAssertEqual(ServiceDomains.assetHosts, ["duolingo.com": "d35aaqx5ub95lt.cloudfront.net",
-                                                   "deezer.com": "cdn-files.dzcdn.net"])
+                                                   "deezer.com": "cdn-files.dzcdn.net",
+                                                   "spotify.com": "www.scdn.co",
+                                                   "max.com": "www.hbomax.com"])
         // Gmail's icon is asked of Gmail's own site (gmail.com has none).
         XCTAssertEqual(ServiceDomains.domain(for: "Gmail"), "mail.google.com")
         // What "its own site" means, and that an address anywhere else is never asked.
@@ -161,7 +163,8 @@ final class CatalogTests: XCTestCase {
         XCTAssertFalse(ServiceDomains.isOwnSite(try XCTUnwrap(URL(string: "http://www.youtube.com/img/favicon_144.png")), of: "youtube.com"), "not over plain http")
         XCTAssertFalse(ServiceDomains.isOwnSite(try XCTUnwrap(URL(string: "https://d35aaqx5ub95lt.cloudfront.net/x.png")), of: "dropbox.com"),
                        "the one listed host is Duolingo's, and nobody else's")
-        for name in ["YouTube Premium", "Google One", "PlayStation Plus", "Discord Nitro", "Notion", "Duolingo"] {
+        // Spotify and Max were letters on the store pictures of 2026-11-30: their usual addresses redirect.
+        for name in ["YouTube Premium", "Google One", "PlayStation Plus", "Discord Nitro", "Notion", "Duolingo", "Spotify", "Max", "HBO Max"] {
             let domain = try XCTUnwrap(ServiceDomains.domain(for: name), name)
             XCTAssertNotNil(ServiceDomains.iconAddresses[domain], "\(name) is asked for its icon where its site keeps none")
         }
