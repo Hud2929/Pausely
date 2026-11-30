@@ -88,7 +88,11 @@ final class StatementImportLiveTests: XCTestCase {
             XCTAssertTrue(row(app, name).isSelected, "\(name) is ticked")
             print("LIVEPROOF review row: \(row(app, name).label)")
         }
-        XCTAssertTrue(app.staticTexts["Other charges"].exists)
+        // The other charges start closed under one line (since 2026-11-29, `otherChargesToggle`): opened, the
+        // coffees are there, unticked.
+        let others = app.buttons["otherChargesToggle"]
+        XCTAssertTrue(others.waitForExistence(timeout: 5), "the other charges are offered")
+        XCTAssertTrue(others.tap(until: app.staticTexts["Other charges"].exists), "and open in place")
         let coffee = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'screenshotRow_Starbucks'")).firstMatch
         XCTAssertTrue(coffee.exists)
         XCTAssertFalse(coffee.isSelected, "a coffee is not ticked")

@@ -20,8 +20,9 @@ import db_apply  # noqa: E402  (run(sql): the Management API, with the CLI's sig
 
 APP_ID = "6759973158"
 BUNDLE = "com.pausely.app.Pausely"
-BUILD = Path("/tmp/PauselyBuild")
-RELEASE_APP = Path("/tmp/PauselyBuildRelease/Build/Products/Release-iphonesimulator/Pausely.app")
+# The build folders `scripts/proof.sh` uses: PAUSELY_BUILD_DIR, and its Release build beside it.
+BUILD = Path(os.environ.get("PAUSELY_BUILD_DIR", "/tmp/PauselyBuild"))
+RELEASE_APP = Path(f"{BUILD}Release/Build/Products/Release-iphonesimulator/Pausely.app")
 TESTS = {"signup": "testANewPersonSignsUpTypesTheMailedCodeAndDeletesTheAccount",
          "review": "testTheAccountGivenToAppReviewSignsIn"}
 results = []
