@@ -117,6 +117,7 @@ extension ScreenshotParser {
     /// look-alike is the reader's money, unless it sits beside or right under an amount in the reader's own mark (a home
     /// amount with the foreign amount it was, "-£10.40" over "€12.00"): there both are as written.
     static func withLookAlikeMarks(_ observations: [TextObservation], reader: String) -> [TextObservation] {
+        let observations = withYenSignRead(observations, reader: reader)
         // The pound and the euro, by their code points.
         let (pound, euro) = (Character("\u{00A3}"), Character("\u{20AC}"))
         let pairs: [String: (own: Character, lookAlike: Character)] = ["GBP": (pound, euro), "EUR": (euro, pound)]
@@ -141,6 +142,24 @@ extension ScreenshotParser {
                                    boundingBox: run.boundingBox)
         }
     }
+
+    /// R21 (2026-12-01): the iPhone's own reader gives the yen sign back as one letter, the shapes it makes of it ("-980H",
+    /// "-600F", "1,490F", "648Ґ"), where the simulator reads it whole. For a yen reader only, a run that is just a signed,
+    /// grouped or three-digit number and one of those letters is an amount in yen. Never "P" (a shop's points, "100P"), never
+    /// a longer word after the number, never for any other reader.
+    static func withYenSignRead(_ observations: [TextObservation], reader: String) -> [TextObservation] {
+        guard MoneyFormat.normalizedCode(reader) == "JPY" else { return observations }
+        return observations.map { run in
+            let ns = run.text as NSString
+            guard let match = yenAsALetter?.firstMatch(in: run.text, range: NSRange(location: 0, length: ns.length)) else { return run }
+            let number = ns.substring(with: match.range(at: 1))
+            guard number.first.map({ "+-−".contains($0) }) == true || number.contains(",") || number.filter(\.isNumber).count >= 3
+            else { return run }
+            return TextObservation(text: number + " JPY", boundingBox: run.boundingBox)
+        }
+    }
+
+    private static let yenAsALetter = try? NSRegularExpression(pattern: #"^\s*([+\-−]?\d[\d,.]*)\s?[HFГҐ]\s*$"#)
 
     // MARK: - E4 A name looks like a name
 
