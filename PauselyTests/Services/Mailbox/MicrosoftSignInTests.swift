@@ -25,8 +25,15 @@ final class MicrosoftSignInTests: XCTestCase {
                        .failure(.insecure(L10n.string("The sign-in response didn't match this request, so Pausely ignored it."))))
         XCTAssertEqual(outcome("state=\(state)"), .failure(.authFailed(L10n.string("No sign-in code came back."))))
         // Declined, or a work account's "Need admin approval" page left: said, not dropped silently.
-        XCTAssertEqual(outcome("error=access_denied&error_subcode=cancel"), .failure(.notApproved))
+        XCTAssertEqual(outcome("error=access_denied"), .failure(.notApproved))
         XCTAssertEqual(outcome("error=access_denied&error_description=AADSTS65004%3A+User+declined+to+consent"), .failure(.notApproved))
+        XCTAssertEqual(outcome("error=access_denied&error_subcode=bad_token"), .failure(.notApproved))
+        // Microsoft's own Cancel button: a quiet stop, as when the sheet is closed, never "your organization must approve".
+        XCTAssertEqual(outcome("error=access_denied&error_subcode=cancel"), .failure(.cancelled))
+        XCTAssertEqual(outcome("error=access_denied&error_subcode=cancel&error_description=AADSTS65004%3A+User+declined+to+consent"),
+                       .failure(.cancelled))
+        // Unless what comes back names an organization's refusal.
+        XCTAssertEqual(outcome("error=access_denied&error_subcode=cancel&error_description=AADSTS90094%3A+Admin+approval"), .failure(.notApproved))
         // An organization's own refusals, whatever the error word.
         for code in OAuthSession.organizationRefusals {
             XCTAssertEqual(outcome("error=invalid_request&error_description=\(code)%3A+details"), .failure(.notApproved), code)
@@ -61,7 +68,7 @@ final class MicrosoftSignInTests: XCTestCase {
                       || InboxScanner.shared.accounts.contains { !$0.address.hasSuffix(".test") },
                       "real inboxes are connected on this simulator")
         StrictMicrosoft.reset()
-        URLProtocol.registerClass(StrictMicrosoft.self)
+        MailboxHTTP.useStandIns([StrictMicrosoft.self])
         tookOver = true
         await InboxScanner.shared.disconnectAll()
     }
@@ -70,7 +77,7 @@ final class MicrosoftSignInTests: XCTestCase {
         guard tookOver else { return }
         await InboxScanner.shared.disconnectAll()
         InboxScanner.shared.error = nil
-        URLProtocol.unregisterClass(StrictMicrosoft.self)
+        MailboxHTTP.useStandIns([])
         tookOver = false
     }
 

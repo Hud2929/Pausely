@@ -344,7 +344,8 @@ struct IMAPConnectView: View {
         .accessibilityIdentifier("microsoftNote")
     }
 
-    /// Microsoft's sign-in, over this page. Connected, the page closes and the search starts; cancelled,
+    /// Microsoft's sign-in, over this page. Connected, the page closes and the search starts; connected already, the
+    /// page closes too, and the inboxes say so (`alreadyConnected`): it stopped and sat here without a word. Cancelled,
     /// nothing changes; refused, it says so here, with the other ways in. A password is never asked for.
     private func signInWithMicrosoft() {
         guard !connecting else { return }
@@ -355,7 +356,7 @@ struct IMAPConnectView: View {
         connectTask = Task {
             await scanner.connectMicrosoft()
             connecting = false
-            if scanner.accounts.contains(where: { !before.contains($0.id) }) {
+            if scanner.accounts.contains(where: { !before.contains($0.id) }) || scanner.alreadyConnected != nil {
                 dismiss()
             } else if let problem = scanner.error {
                 // Said here, where the person is, and only here: the list underneath doesn't repeat it.

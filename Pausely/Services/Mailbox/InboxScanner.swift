@@ -48,6 +48,9 @@ final class InboxScanner: ObservableObject {
     @Published private(set) var receiptsSeen: [ReceiptSeen] = []
     @Published var report: IntelligenceReport?
     @Published var error: String?
+    /// The address of an inbox signed in to again while it was connected already: said over the inboxes until the
+    /// next sign-in or search, or until the page opens again. The sign-in ended with nothing to show for it otherwise.
+    @Published var alreadyConnected: String?
     @Published private(set) var accountErrors: [String: String] = [:]
     @Published private(set) var stats = ScanStats()
 
@@ -169,6 +172,7 @@ final class InboxScanner: ObservableObject {
             let provider = makeProvider(updated, password: cleanPassword)
             try await provider.open()
             await provider.close()
+            if Task.isCancelled { throw MailboxError.cancelled }  // Cancel tapped while it connected: nothing is saved
             guard MailboxAccountStore.setSecret(cleanPassword, .password, for: updated.id) else {
                 throw MailboxError.server(L10n.string("Couldn't save the password securely on this iPhone."))
             }
@@ -184,6 +188,8 @@ final class InboxScanner: ObservableObject {
         let provider = makeProvider(account, password: cleanPassword)
         try await provider.open()
         await provider.close()
+        // Cancel tapped while "Connecting…" showed, after the server said yes: no password kept, no inbox added.
+        if Task.isCancelled { throw MailboxError.cancelled }
         guard MailboxAccountStore.setSecret(cleanPassword, .password, for: account.id) else {
             throw MailboxError.server(L10n.string("Couldn't save the password securely on this iPhone."))
         }
@@ -195,6 +201,7 @@ final class InboxScanner: ObservableObject {
     /// Runs a provider's connect step and keeps the result (the first account wins if it was already connected).
     func connect(_ action: () async throws -> MailboxAccount) async {
         error = nil
+        alreadyConnected = nil
         do {
             let account = try await action()
             accounts = MailboxAccountStore.all()
@@ -208,6 +215,7 @@ final class InboxScanner: ObservableObject {
                 accountErrors[kept.id] = nil
                 MailboxAccountStore.remove(account.id)
                 accounts = MailboxAccountStore.all()
+                alreadyConnected = kept.address
             }
         } catch MailboxError.cancelled {
             return
@@ -268,24 +276,11 @@ final class InboxScanner: ObservableObject {
         // a search that wiped the demo's results, and the screen fell back to its first page.
         if isShowingDemo { return }
         #endif
+        isScanning = true  // here, not when the task starts: a call in between started a second search
         let task = Task { await runScan() }
         scanTask = task
         await task.value
         scanTask = nil
-    }
-
-    /// How many messages a search will open, projected from the share of the headers checked so far that
-    /// looked like receipts, within the most one search reads.
-    nonisolated static func projectedReads(wanted: Int, checked: Int, of total: Int) -> Int {
-        guard checked > 0 else { return min(bodyBudget, max(1, total / 4)) }
-        return min(bodyBudget, max(1, Int((Double(wanted) / Double(checked) * Double(total)).rounded())))
-    }
-
-    /// Whole minutes still needed at the pace so far, rounded up; nil under a minute.
-    nonisolated static func minutesLeft(done: Int, total: Int, elapsed: TimeInterval) -> Int? {
-        guard done > 0, total > done, elapsed > 0 else { return nil }
-        let seconds = elapsed / Double(done) * Double(total - done)
-        return seconds < 60 ? nil : Int((seconds / 60).rounded(.up))
     }
 
     func cancelScan() {
@@ -304,6 +299,7 @@ final class InboxScanner: ObservableObject {
         isScanning = true
         progress = 0
         error = nil
+        alreadyConnected = nil
         accountErrors = [:]
         stats = ScanStats()
         receiptsSeen = []

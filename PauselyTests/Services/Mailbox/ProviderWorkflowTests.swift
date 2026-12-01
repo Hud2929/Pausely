@@ -343,7 +343,7 @@ final class ProviderWorkflowTests: XCTestCase {
                       "real inboxes are connected on this simulator")
         fixture = FixtureMailbox.load()
         FakeMailAPI.with { $0 = FakeMailAPI.State(); $0.messages = fixture.messages }
-        URLProtocol.registerClass(FakeMailAPI.self)
+        MailboxHTTP.useStandIns([FakeMailAPI.self])
         tookOver = true
         await InboxScanner.shared.disconnectAll()
     }
@@ -356,7 +356,7 @@ final class ProviderWorkflowTests: XCTestCase {
     override func tearDown() async throws {
         guard tookOver else { return }
         await InboxScanner.shared.disconnectAll()
-        URLProtocol.unregisterClass(FakeMailAPI.self)
+        MailboxHTTP.useStandIns([])
         tookOver = false
     }
 

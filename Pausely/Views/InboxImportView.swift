@@ -65,16 +65,11 @@ struct InboxImportView: View {
                 VStack(spacing: 24) {
                     Color.clear.frame(height: 0).id("top")
                     if let disconnected, outcome == nil, !scanner.isScanning {
-                        Label {
-                            Text(verbatim: L10n.string("\(AddressText.breakable(disconnected)) is disconnected."))
-                                .fixedSize(horizontal: false, vertical: true)
-                        } icon: { Image(systemName: "checkmark.circle") }
-                            .font(.subheadline)
-                            .foregroundStyle(Color.inkTextMuted)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(Text(verbatim: L10n.string("\(disconnected) is disconnected.")))
-                            .accessibilityIdentifier("disconnectedNote")
+                        InboxNote(shown: L10n.string("\(AddressText.breakable(disconnected)) is disconnected."),
+                                  spoken: L10n.string("\(disconnected) is disconnected."), identifier: "disconnectedNote")
+                    } else if let again = scanner.alreadyConnected, outcome == nil, !scanner.isScanning {
+                        InboxNote(shown: L10n.string("\(AddressText.breakable(again)) is already connected."),
+                                  spoken: L10n.string("\(again) is already connected."), identifier: "alreadyConnectedNote")
                     }
                     if let outcome {
                         InboxOutcome(outcome: outcome, list: store.subscriptions,
@@ -150,7 +145,7 @@ struct InboxImportView: View {
             }
             .sheet(item: $addingByHand) { AddSubscriptionView(startName: $0.name) }
         }
-        .onAppear { scanner.showSaved() }
+        .onAppear { scanner.alreadyConnected = nil; scanner.showSaved() }
         // Only the person's own ticks are kept: the clearing a new search does is not a choice.
         .onChange(of: selected) { _, now in if didPreselect, !scanner.isScanning { scanner.savedSelection = now } }
         // On iPad a page, with the reading column inside it: from Home, the catalog and Profile it was a
@@ -166,6 +161,11 @@ struct InboxImportView: View {
             guard after > before else { return }
             outcome = nil
             Task { await scanner.scanAll() }
+        }
+        // Signed in again to an inbox that is here already: read out, as it is shown at the top.
+        .onChange(of: scanner.alreadyConnected) { _, address in
+            guard let address else { return }
+            Task { try? await Task.sleep(for: .milliseconds(600)); AccessibilityNotification.Announcement(L10n.string("\(address) is already connected.")).post() }
         }
         // A sign-in started from the list comes back to it: what went wrong is scrolled to and read out.
         .onChange(of: scanner.error) { _, error in

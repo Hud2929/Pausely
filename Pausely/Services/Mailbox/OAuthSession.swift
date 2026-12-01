@@ -1,6 +1,7 @@
 import Foundation
 import AuthenticationServices
 import CryptoKit
+import os
 import UIKit
 
 /// Sign-in with an OAuth provider (Google, Microsoft) as a public client: authorization code with PKCE
@@ -69,7 +70,8 @@ enum OAuthSession {
         let query = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
         func value(_ name: String) -> String? { query.first(where: { $0.name == name })?.value }
         if let error = value("error") {
-            throw refusal(error, description: value("error_description"), fromOrganizations: provider.refusalsCanBeAnOrganizations)
+            throw refusal(error, description: value("error_description"), subcode: value("error_subcode"),
+                          fromOrganizations: provider.refusalsCanBeAnOrganizations)
         }
         guard value("state") == state else {
             throw MailboxError.insecure(L10n.string("The sign-in response didn't match this request, so Pausely ignored it."))
@@ -84,11 +86,13 @@ enum OAuthSession {
     static let organizationRefusals = ["AADSTS65001", "AADSTS90094", "AADSTS90095", "AADSTS50105", "AADSTS53003"]
 
     /// "access_denied" is Google's cancel button, and Microsoft's way back without access (declined, or a
-    /// work account's "Need admin approval" page left): the second is said, with the other ways in.
-    static func refusal(_ error: String, description: String?, fromOrganizations: Bool) -> MailboxError {
+    /// work account's "Need admin approval" page left): the second is said, with the other ways in. Microsoft's own
+    /// Cancel button comes back as "access_denied" with `error_subcode=cancel`: a stop, like closing the sheet, and
+    /// never told as an organization's refusal.
+    static func refusal(_ error: String, description: String?, subcode: String? = nil, fromOrganizations: Bool) -> MailboxError {
         let detail = (description ?? "").uppercased()
         if error == "consent_required" || organizationRefusals.contains(where: detail.contains) { return .notApproved }
-        if error == "access_denied" { return fromOrganizations ? .notApproved : .cancelled }
+        if error == "access_denied" { return fromOrganizations && subcode != "cancel" ? .notApproved : .cancelled }
         return .authFailed(L10n.string("Sign-in didn't finish (\(error))."))
     }
 
@@ -103,7 +107,7 @@ enum OAuthSession {
         request.httpMethod = "POST"
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         request.httpBody = Data(formEncode(form).utf8)
-        let (data, response) = try await URLSession.shared.safeData(for: request)
+        let (data, response) = try await MailboxHTTP.session.safeData(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         struct Payload: Decodable {
             let access_token: String?
@@ -204,7 +208,7 @@ enum OAuthSession {
         // `--demo-signin=cancel|refused`: the two ways a sign-in page comes back without access (closed, or
         // left without consent), for UI tests and captures. No test opens a real sign-in page.
         if let demo = LaunchFlag.value(of: "--demo-signin") {
-            if demo == "refused" { return URL(string: "\(callbackScheme)://auth?error=access_denied&error_subcode=cancel")! }
+            if demo == "refused" { return URL(string: "\(callbackScheme)://auth?error=access_denied")! }
             throw MailboxError.cancelled
         }
         #endif
@@ -264,6 +268,26 @@ enum OAuthSession {
 // MARK: - HTTP with retries
 
 enum MailboxHTTP {
+    /// The one session every request to a mail service goes through: sign-in tokens, the mail that is read (subjects,
+    /// senders, whole messages) and revoking. Ephemeral, with no URL cache and every answer loaded afresh, so none of it
+    /// is written to disk: Pausely keeps a few facts from each receipt, "never the email itself" (`InboxPrivacyNote`).
+    /// `URLSession.shared` keeps answers in a cache on disk. Tests set one with stand-ins for the mail services in its
+    /// place (`MailboxHTTP.useStandIns`, in PauselyTests).
+    static var session: URLSession {
+        get { current.withLock { $0 } }
+        set { current.withLock { $0 = newValue } }
+    }
+
+    static func configuration(standIns: [AnyClass] = []) -> URLSessionConfiguration {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        configuration.protocolClasses = standIns + (configuration.protocolClasses ?? [])
+        return configuration
+    }
+
+    private static let current = OSAllocatedUnfairLock(initialState: URLSession(configuration: configuration()))
+
     #if DEBUG
     /// DEBUG: what the servers answered during a scan, for the real-inbox test reports: how many
     /// requests, how many were refused for going too fast, and the seconds spent waiting them out.
@@ -347,7 +371,7 @@ enum MailboxHTTP {
             try Task.checkCancellation()
             var authorized = request
             authorized.setValue("Bearer \(current)", forHTTPHeaderField: "Authorization")
-            let (data, response) = try await URLSession.shared.safeData(for: authorized)
+            let (data, response) = try await session.safeData(for: authorized)
             let http = response as? HTTPURLResponse
             #if DEBUG
             diagnostics.noteSent()

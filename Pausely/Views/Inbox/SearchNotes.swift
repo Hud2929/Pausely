@@ -230,6 +230,27 @@ struct InboxPrivacyNote: View {
 
 /// What a main button says while its work runs: a spinner alone drew as a blank paper button on iOS 26,
 /// whose tint it ignored (the rating of 2026-11-22).
+/// Something done, said over the inboxes until something else happens: an inbox disconnected, or signed in to again
+/// while it was connected already. `shown` may break an address where it must; `spoken` is read whole.
+struct InboxNote: View {
+    let shown: String
+    let spoken: String
+    let identifier: String
+
+    var body: some View {
+        Label {
+            Text(verbatim: shown)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: { Image(systemName: "checkmark.circle") }
+            .font(.subheadline)
+            .foregroundStyle(Color.inkTextMuted)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: spoken))
+            .accessibilityIdentifier(identifier)
+    }
+}
+
 struct Busy: View {
     let words: Text
     init(_ words: Text) { self.words = words }
