@@ -40,6 +40,9 @@ def months_back(count, day, hour=9):
     while month <= 0:
         month += 12
         year -= 1
+    while month > 12:  # a negative count is months ahead: December's next month is January
+        month -= 12
+        year += 1
     day = min(day, calendar.monthrange(year, month)[1])
     return datetime.datetime(year, month, day, hour, 14, 0, tzinfo=datetime.timezone.utc)
 
