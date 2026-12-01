@@ -54,6 +54,9 @@ final class ScreenshotImportUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Found 3. Select the ones that are yours."].exists, "not the seven rows")
         XCTAssertEqual(confirm.label, "Add 2 to my list")
         XCTAssertFalse(app.buttons["screenshotRow_Corner Gym"].isSelected, "a name the catalog does not know starts unticked")
+        // The title follows the ticks: the gym ticked too, all three are counted as subscriptions; unticked, it asks again.
+        tick("Corner Gym", in: app, until: app.staticTexts["Found 3 subscriptions"].exists)
+        tick("Corner Gym", in: app, until: app.staticTexts["Found 3. Select the ones that are yours."].exists)
 
         // The other charges start closed: one line says how many, and opens them in place.
         let others = app.buttons["otherChargesToggle"]

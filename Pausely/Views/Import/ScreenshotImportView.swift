@@ -169,7 +169,7 @@ struct ScreenshotImportView: View {
     private var reviewContent: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: ScreenshotImportSupport.reviewTitle(likelyCount: likelyDetected.count,
-                                                               tickedCount: likelyDetected.filter(ScreenshotImportSupport.readyToTick).count))
+                                                               tickedCount: likelyDetected.filter { selectedIDs.contains($0.id) }.count))
                 .font(.question(.title))
                 .foregroundStyle(Color.inkText)
                 .fixedSize(horizontal: false, vertical: true)

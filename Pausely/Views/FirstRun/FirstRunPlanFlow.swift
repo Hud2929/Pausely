@@ -20,6 +20,8 @@ struct FirstRunPlanFlow: View {
     @State private var isFinishing = false
     /// The system prompt is up: nothing else is chosen until it is answered.
     @State private var isAsking = false
+    /// The App Store's prices are being asked for before Pro is offered: nothing on the page is tapped meanwhile.
+    @State private var isContinuing = false
 
     private let totalSteps = 3
 
@@ -38,7 +40,7 @@ struct FirstRunPlanFlow: View {
                     fromFirstRunReveal: true
                 ))
             } else if showingInvite {
-                ImportInvitePage { Task { await continueToPlan() } }
+                ImportInvitePage(isWaiting: isContinuing) { Task { await continueToPlan() } }
                     .transition(.opacity)
             } else {
                 questionScreen
@@ -281,7 +283,12 @@ struct FirstRunPlanFlow: View {
     }
 
     /// Pro is offered with the list as it stands now, imports included: the paywall reads it as it draws.
+    /// A sheet opened from the import page during the wait was torn down when it ended, and a second tap went past Pro:
+    /// one wait at a time, and the page's choices held while it lasts.
     private func continueToPlan() async {
+        guard !isContinuing else { return }
+        isContinuing = true
+        defer { isContinuing = false }
         if PaymentManager.shared.isPremium {
             dismiss()
             return

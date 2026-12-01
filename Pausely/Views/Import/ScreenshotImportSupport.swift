@@ -24,8 +24,9 @@ enum ScreenshotImportSupport {
     }
 
     /// The review's title counts the rows that look like subscriptions, never the shop purchases beside them. When some
-    /// of them are not ticked for the person (names the catalog does not know), it says how many were read and asks
-    /// them to choose: a count of subscriptions would claim what nobody has decided.
+    /// of them are not ticked (names the catalog does not know start unticked), it says how many were read and asks the
+    /// person to choose: a count of subscriptions would claim what nobody has decided. `tickedCount` is the rows ticked
+    /// on the screen now, so the title follows the person's ticks.
     static func reviewTitle(likelyCount: Int, tickedCount: Int? = nil) -> String {
         if likelyCount > 0, let tickedCount, tickedCount < likelyCount {
             return likelyCount == 1 ? L10n.string("Found 1. Select it if it is yours.")

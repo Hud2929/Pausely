@@ -5,6 +5,8 @@ import SwiftUI
 /// its own screen and comes back here; what was added meanwhile is counted, and "Continue" then goes
 /// on. Shown once (`ImportInvite`).
 struct ImportInvitePage: View {
+    /// What comes after is loading (the App Store's prices): no way in opens and "Continue" waits.
+    var isWaiting = false
     let onContinue: () -> Void
 
     @ObservedObject private var store = SubscriptionStore.shared
@@ -21,7 +23,8 @@ struct ImportInvitePage: View {
         var id: String { rawValue }
     }
 
-    init(onContinue: @escaping () -> Void) {
+    init(isWaiting: Bool = false, onContinue: @escaping () -> Void) {
+        self.isWaiting = isWaiting
         self.onContinue = onContinue
     }
 
@@ -54,6 +57,7 @@ struct ImportInvitePage: View {
                     .padding(.top, 10)
                 ImportChoices(onScreenshots: { sheet = .screenshots },
                               onEmail: FeatureFlags.inboxImportEnabled ? { sheet = .email } : nil)
+                    .disabled(isWaiting)
                     .padding(.top, 20)
                 if added > 0 {
                     Text(verbatim: L10n.string("\(added) added to your list"))
@@ -89,6 +93,7 @@ struct ImportInvitePage: View {
                     .accessibilityIdentifier("importInviteNotNow")
                 }
             }
+            .disabled(isWaiting)
             .padding(.horizontal, Layout.margin)
             .padding(.top, 12)
             .padding(.bottom, 8)
