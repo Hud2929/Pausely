@@ -117,6 +117,43 @@ final class ScreenshotRowDetailRuleTests: XCTestCase {
         XCTAssertEqual(items.map(\.name), ["Mara Lin"], describe(items))
     }
 
+    /// A subscription's row: its name and price on one line, how often under them.
+    private func subscriptionRow(_ name: String, _ amount: String, _ period: String, y: CGFloat) -> [StatementInk] {
+        [StatementInk(name, x: 200, y: y, size: 32, bold: true), StatementInk(amount, x: 200, y: y, size: 32, right: true),
+         StatementInk(period, x: 200, y: y + 44, size: 26, muted: true)]
+    }
+
+    /// A section's heading right under a list's last row ("Cancelled" under the one row of "Active") heads the rows below
+    /// it. Read as that row's state, it kept the active row off the review, and nobody saw it. (A list read as a feed
+    /// spaces its lines anew; a section of one priced row is read line by line, as here.)
+    func testASectionsHeadingUnderTheLastRowLeavesThatRowIn() {
+        for (active, heading, period, amount, currency, price) in [
+            ("Active", "Cancelled", "Monthly", "$9.99", "USD", "9.99"),
+            ("Aktiv", "Abgelaufen", "Monatlich", "9,99 €", "EUR", "9.99"),
+            ("有効", "期限切れ", "毎月", "¥980", "JPY", "980"),
+            ("نشطة", "ملغاة", "شهري", "SAR 29.99", "SAR", "29.99")
+        ] {
+            let inks = [StatementInk(active, x: 200, y: 500, size: 30, bold: true)] + subscriptionRow("Streamwell", amount, period, y: 580)
+                + [StatementInk(heading, x: 200, y: 760, size: 30, bold: true), StatementInk("Pagefold", x: 200, y: 840, size: 32, bold: true)]
+            let items = parse(StatementShot(inks: inks), currency)
+            let row = items.first { $0.name == "Streamwell" }
+            XCTAssertEqual(row?.amount, Decimal(string: price), "\(heading): \(describe(items))")
+            XCTAssertEqual(row?.isCancelled, false, "\(heading): \(describe(items))")
+        }
+    }
+
+    /// The same word right under its own row, nearer it than the next row, is that row's state: the row stays out, read
+    /// line by line (one priced row) or as a feed.
+    func testAStateUnderItsOwnRowStillKeepsItOut() {
+        let top = [StatementInk("Payments", x: 200, y: 500, size: 30, bold: true)] + subscriptionRow("Streamwell", "$9.99", "Monthly", y: 580)
+            + [StatementInk("Expired", x: 200, y: 668, size: 26, muted: true)]
+        let alone = parse(StatementShot(inks: top + [StatementInk("Pagefold", x: 200, y: 780, size: 32, bold: true)]), "USD")
+        XCTAssertFalse(alone.contains { $0.name == "Streamwell" }, describe(alone))
+        let feed = parse(StatementShot(inks: top + subscriptionRow("Cloudkeep", "$4.99", "Monthly", y: 780)), "USD")
+        XCTAssertFalse(feed.contains { $0.name == "Streamwell" }, describe(feed))
+        XCTAssertTrue(feed.contains { $0.name == "Cloudkeep" }, describe(feed))
+    }
+
     func testABudgetsProgressUnderARowMakesItABudgetsLine() {
         let items = parse(StatementShot(inks: [StatementInk("Category budgets", x: 230, y: 1700, size: 30, bold: true),
                                                StatementInk("Dining Out", x: 380, y: 1800, size: 32), StatementInk("-$91.37", x: 270, y: 1800, size: 34, right: true),

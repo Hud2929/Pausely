@@ -307,7 +307,10 @@ enum ScreenshotParser {
             // R20: a title or navigation bar ("<  Subscriptions  Add") is no row; a state that says the payment never
             // happened ("Expired", "Declined") keeps the row it is on or under out; a one-time payment never repeats.
             if isNavigationBar(line) { flushCurrent(); continue }
-            if !context.isApple, saysItNeverHappened(text), var card = current, card.lastMinY - line.maxY <= 0.085 {
+            // A section's heading ("Cancelled", "Abgelaufen", "期限切れ", "ملغاة" over the rows under it) is no state of the
+            // row above it: it sits nearer the line under it, as a list's heading does (`listHeading` below).
+            if !context.isApple, saysItNeverHappened(text), var card = current, card.lastMinY - line.maxY <= 0.085,
+               !(isInactiveHeader(lower) && (next.map { line.minY - $0.maxY } ?? .greatestFiniteMagnitude) + 0.006 < card.lastMinY - line.maxY) {
                 card.failed = true
                 current = card
             }
