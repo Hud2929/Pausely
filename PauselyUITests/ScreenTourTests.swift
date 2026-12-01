@@ -259,8 +259,10 @@ final class ScreenTourTests: XCTestCase {
                 + ["-selected_currency", "", "-app_language", "system"]
             app.launch()
             sleep(4)
-            // The inboxes with the privacy promise at the top, so it and every row are in the picture.
-            if screen.file == "04_email" { bringToTop(app, "inboxPrivacyNote") }
+            // The inboxes under the privacy promise. On the iPad the promise is brought to the top, so it and every row
+            // are in the picture. On the iPhone the page is taken as it opens: scrolled, its title and intro showed
+            // through the bar as ghost text (and the Japanese intro was cut in half); there the last row runs off the foot.
+            if screen.file == "04_email", app.windows.firstMatch.frame.width > 600 { bringToTop(app, "inboxPrivacyNote") }
             let png = XCUIScreen.main.screenshot().pngRepresentation
             try png.write(to: outputDir.appendingPathComponent(screen.file + ".png"))
         }
