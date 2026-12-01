@@ -114,6 +114,37 @@ final class IMAPProtocolTests: XCTestCase {
         }
     }
 
+    /// What the client does with the first line a server sends: frames it, then parses it.
+    private func readGreeting(_ text: String) throws -> IMAPResponse {
+        let data = bytes(text)
+        guard let length = try IMAPFraming.completeResponseLength(in: data) else { throw IMAPProtocolError.malformed("incomplete") }
+        return try IMAPParser.parseResponse(Array(data[0..<length]))
+    }
+
+    /// A length of Int.max, with a "+" in front or without: the parser once took the "+" off and added the length to
+    /// its place in the line, which overflowed and took the app down. Both are refused, framed or parsed alone.
+    func testALiteralLengthNoMessageCouldHaveThrowsAndNeverTraps() throws {
+        let signed = "* CAPABILITY {+9223372036854775807}\r\n"
+        let huge = "* CAPABILITY {9223372036854775807}\r\n"
+        for read in [readGreeting, parse] {
+            XCTAssertThrowsError(try read(signed)) { XCTAssertEqual($0 as? IMAPProtocolError, .malformed("bad literal")) }
+            XCTAssertThrowsError(try read(huge)) { XCTAssertEqual($0 as? IMAPProtocolError, .literalTooLarge(Int.max)) }
+        }
+        XCTAssertThrowsError(try parse("* 1 FETCH (BODY[] {9223372036854775807+}\r\nx)\r\n")) {
+            XCTAssertEqual($0 as? IMAPProtocolError, .literalTooLarge(Int.max))
+        }
+        for bad in ["{5++}", "{+5}", "{5 }", "{}"] {
+            XCTAssertThrowsError(try parse("* 1 FETCH (BODY[] \(bad)\r\nhello)\r\n"), bad) {
+                XCTAssertEqual($0 as? IMAPProtocolError, .malformed("bad literal"), bad)
+            }
+        }
+        // The two forms a server may use still read: "{5}", and "{5+}" (LITERAL+).
+        for good in ["{5}", "{5+}"] {
+            let item = try XCTUnwrap(IMAPParser.fetchItem(try readGreeting("* 3 FETCH (BODY[]<0> \(good)\r\nhello UID 9)\r\n")), good)
+            XCTAssertEqual(item.section, Data("hello".utf8), good)
+        }
+    }
+
     /// Deeply nested parenthesized lists from a hostile IMAP server must throw instead of overflowing the stack.
     func testDeeplyNestedListsThrowMalformed() {
         let deep = "* 1 FETCH " + String(repeating: "(", count: 64) + "A" + String(repeating: ")", count: 64) + "\r\n"

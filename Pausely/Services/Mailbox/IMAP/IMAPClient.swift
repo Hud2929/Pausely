@@ -9,7 +9,13 @@ actor IMAPClient {
     struct Configuration {
         var host: String
         var port: UInt16 = 993
+        /// The longest wait for the next piece of an answer.
         var commandTimeout: TimeInterval = 40
+        /// The longest a whole command may take, its answer included, however steadily a server keeps sending.
+        var commandDeadline: TimeInterval = 160
+        /// The most one command's answer may hold. A message is fetched at most 6 MB at a time and a batch of
+        /// headers is a few hundred KB; a server sending more is refused rather than kept in memory.
+        var maxCommandBytes = 32 * 1024 * 1024
         /// DEBUG only: plain TCP to localhost, for the end-to-end test server. Ignored in release builds
         /// and for any other host.
         var allowsInsecureLocalhost = false
@@ -55,7 +61,8 @@ actor IMAPClient {
             connection.cancel()
         }
 
-        let greeting = try await readResponse()
+        var greetingBytes = 0
+        let greeting = try await readResponse(until: Date().addingTimeInterval(configuration.commandDeadline), counting: &greetingBytes)
         switch greeting.status {
         case "OK", "PREAUTH": break
         case "BYE": throw MailboxError.server(greeting.text.isEmpty ? L10n.string("The server closed the connection.") : greeting.text)
@@ -174,7 +181,8 @@ actor IMAPClient {
         let literalPlus = capabilities.contains("LITERAL+")
         var untagged: [IMAPResponse] = []
         let maxUntagged = 5_000
-        let deadline = Date().addingTimeInterval(max(configuration.commandTimeout * 4, 120))
+        let deadline = Date().addingTimeInterval(configuration.commandDeadline)
+        var received = 0
 
         for (index, argument) in arguments.enumerated() {
             if index > 0 { line.append(32) }
@@ -192,7 +200,7 @@ actor IMAPClient {
                             if Date() > deadline {
                                 throw MailboxError.network(L10n.string("The server took too long to answer."))
                             }
-                            let next = try await readResponse()
+                            let next = try await readResponse(until: deadline, counting: &received)
                             switch next.kind {
                             case .continuation:
                                 break
@@ -224,7 +232,7 @@ actor IMAPClient {
             if Date() > deadline {
                 throw MailboxError.network(L10n.string("The server took too long to answer."))
             }
-            let response = try await readResponse()
+            let response = try await readResponse(until: deadline, counting: &received)
             switch response.kind {
             case .untagged:
                 if response.status == "BYE", !(arguments.first == .raw("LOGOUT")) {
@@ -256,25 +264,43 @@ actor IMAPClient {
 
     // MARK: - Reading and writing
 
-    private func readResponse() async throws -> IMAPResponse {
+    /// The next whole response, by `deadline` however slowly it comes, with its size added to what the command has
+    /// `received` (refused past `maxCommandBytes`): a server that sends a byte now and then, or answer after answer,
+    /// held the search open, or filled the memory, without end. Either way the connection is dropped, so the goodbye
+    /// that follows does not wait on that server again.
+    private func readResponse(until deadline: Date, counting received: inout Int) async throws -> IMAPResponse {
         while true {
             if let length = try IMAPFraming.completeResponseLength(in: buffer) {
+                received += length
+                guard received <= configuration.maxCommandBytes else {
+                    cancel()
+                    throw MailboxError.server(L10n.string("The server sent more data than expected."))
+                }
                 let bytes = Array(buffer[0..<length])
                 buffer.removeFirst(length)
                 return try IMAPParser.parseResponse(bytes)
             }
             guard let connection else { throw MailboxError.network(L10n.string("Not connected.")) }
             try Task.checkCancellation()
+            let left = deadline.timeIntervalSinceNow
+            guard left > 0 else {
+                cancel()
+                throw MailboxError.network(L10n.string("The server took too long to answer."))
+            }
             let chunk: [UInt8]
             do {
                 // Stopping a scan (or disconnecting) closes the connection at once instead of waiting out a read.
                 chunk = try await withTaskCancellationHandler {
-                    try await Self.receive(on: connection, timeout: configuration.commandTimeout)
+                    try await Self.receive(on: connection, timeout: min(configuration.commandTimeout, left))
                 } onCancel: {
                     connection.cancel()
                 }
             } catch {
                 if Task.isCancelled { throw MailboxError.cancelled }
+                if Date() >= deadline {
+                    cancel()
+                    throw MailboxError.network(L10n.string("The server took too long to answer."))
+                }
                 throw error
             }
             if chunk.isEmpty { throw MailboxError.network(L10n.string("The connection closed.")) }

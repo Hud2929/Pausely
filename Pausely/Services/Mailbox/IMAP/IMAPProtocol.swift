@@ -75,20 +75,26 @@ enum IMAPFraming {
             var end = lineEnd
             if end > position, buffer[end - 1] == 13 { end -= 1 }
             if end > position, buffer[end - 1] == UInt8(ascii: "}"),
-               let open = lastIndex(of: UInt8(ascii: "{"), in: buffer, from: position, to: end - 1) {
-                var digits = Array(buffer[(open + 1)..<(end - 1)])
-                if digits.last == UInt8(ascii: "+") { digits.removeLast() }
-                if !digits.isEmpty, digits.allSatisfy({ $0 >= 48 && $0 <= 57 }),
-                   let count = Int(String(decoding: digits, as: UTF8.self)) {
-                    guard count <= maxLiteral else { throw IMAPProtocolError.literalTooLarge(count) }
-                    let literalStart = lineEnd + 1
-                    guard buffer.count >= literalStart + count else { return nil }
-                    position = literalStart + count
-                    continue
-                }
+               let open = lastIndex(of: UInt8(ascii: "{"), in: buffer, from: position, to: end - 1),
+               let count = literalLength(buffer[(open + 1)..<(end - 1)]) {
+                guard count <= maxLiteral else { throw IMAPProtocolError.literalTooLarge(count) }
+                let literalStart = lineEnd + 1
+                guard buffer.count >= literalStart + count else { return nil }
+                position = literalStart + count
+                continue
             }
             return lineEnd + 1 - start
         }
+    }
+
+    /// The length a literal announces between its braces ("123" or "123+"): ASCII digits and at most one "+" after
+    /// them, nothing else. The framing and the parser both read it this way, so nothing one lets through is read
+    /// differently by the other (a "+" in front once passed the framing as text and reached the parser as a length).
+    static func literalLength(_ inside: ArraySlice<UInt8>) -> Int? {
+        var digits = inside
+        if digits.last == UInt8(ascii: "+") { digits.removeLast() }
+        guard !digits.isEmpty, digits.allSatisfy({ $0 >= 48 && $0 <= 57 }) else { return nil }
+        return Int(String(decoding: digits, as: UTF8.self))  // nil past Int.max
     }
 
     private static func indexOfLF(_ buffer: [UInt8], from: Int) -> Int? {
@@ -299,14 +305,19 @@ enum IMAPParser {
                 throw IMAPProtocolError.malformed("unterminated quoted string")
             case UInt8(ascii: "{"):
                 advance()
-                let digits = readUntil(UInt8(ascii: "}")).replacingOccurrences(of: "+", with: "")
-                // A negative length would make an impossible range below: refuse it like any other bad literal.
-                guard let count = Int(digits), count >= 0, peek() == UInt8(ascii: "}") else { throw IMAPProtocolError.malformed("bad literal") }
+                let start = index
+                _ = readUntil(UInt8(ascii: "}"))
+                // The framing's rule (`literalLength`): a sign, a "+" in front or a second "+" is no length at all.
+                guard peek() == UInt8(ascii: "}"), let count = IMAPFraming.literalLength(bytes[start..<index]) else {
+                    throw IMAPProtocolError.malformed("bad literal")
+                }
+                guard count <= IMAPFraming.maxLiteral else { throw IMAPProtocolError.literalTooLarge(count) }
                 advance()
                 if peek() == 13 { advance() }
                 guard peek() == 10 else { throw IMAPProtocolError.malformed("literal without line end") }
                 advance()
-                guard index + count <= bytes.count else { throw IMAPProtocolError.malformed("short literal") }
+                // Compared without adding to the index, which a length near Int.max would overflow.
+                guard count <= bytes.count - index else { throw IMAPProtocolError.malformed("short literal") }
                 let data = Data(bytes[index..<(index + count)])
                 index += count
                 return .string(data)
