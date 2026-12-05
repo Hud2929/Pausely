@@ -121,10 +121,11 @@ final class MicrosoftGraphProvider: MailboxProvider {
 
     func open() async throws {
         _ = try await token()
-        // Never read Junk or Deleted Items.
-        for wellKnown in ["junkemail", "deleteditems"] {
-            if let data = try? await get("/me/mailFolders/\(wellKnown)?$select=id"),
-               let folder = try? JSONDecoder().decode(GraphFolder.self, from: data) {
+        // Never read Junk or Deleted Items (fetched concurrently).
+        async let junk = try? get("/me/mailFolders/junkemail?$select=id")
+        async let deleted = try? get("/me/mailFolders/deleteditems?$select=id")
+        for data in await [junk, deleted].compactMap({ $0 }) {
+            if let folder = try? JSONDecoder().decode(GraphFolder.self, from: data) {
                 excludedFolderIDs.insert(folder.id)
             }
         }
@@ -142,11 +143,27 @@ final class MicrosoftGraphProvider: MailboxProvider {
         }
         let queries = Self.searchQueries(plan)
         let perQueryCap = max(100, (plan.maxCandidates * 2) / max(1, queries.count))
-        for query in queries {
+        let maxPages = max(1, min(2, (perQueryCap + 99) / 100))
+        let maxFound = plan.maxCandidates * 2
+        // Run up to `parallelReads` KQL searches in flight at once, preserving query priority order.
+        for chunk in InboxSearchPlan.batches(Array(queries.enumerated()), size: parallelReads) {
             try Task.checkCancellation()
-            let batch = try await search(query, maxPages: max(1, min(4, (perQueryCap + 49) / 50)))
-            found += batch.prefix(perQueryCap)
-            if found.count >= plan.maxCandidates * 2 { break }
+            let results: [(Int, [GraphMessage])] = try await withThrowingTaskGroup(of: (Int, [GraphMessage]).self) { group in
+                for (index, query) in chunk {
+                    group.addTask {
+                        let batch = try await self.search(query, maxPages: maxPages)
+                        return (index, Array(batch.prefix(perQueryCap)))
+                    }
+                }
+                var collected: [(Int, [GraphMessage])] = []
+                for try await item in group { collected.append(item) }
+                return collected.sorted { $0.0 < $1.0 }
+            }
+            for (_, batch) in results {
+                found += batch
+                if found.count >= maxFound { break }
+            }
+            if found.count >= maxFound { break }
         }
         // Start watching for new mail from now on.
         let deltaLink = try? await startDelta()
@@ -199,7 +216,7 @@ final class MicrosoftGraphProvider: MailboxProvider {
         components.queryItems = [
             URLQueryItem(name: "$search", value: "\"\(kql)\""),
             URLQueryItem(name: "$select", value: Self.select),
-            URLQueryItem(name: "$top", value: "50")
+            URLQueryItem(name: "$top", value: "100")
         ]
         var next = components.url
         var messages: [GraphMessage] = []
@@ -305,7 +322,7 @@ final class MicrosoftGraphProvider: MailboxProvider {
         }
     }
 
-    struct GraphMessage: Decodable {
+    struct GraphMessage: Decodable, Sendable {
         let id: String
         let subject: String?
         let from: Recipient?
@@ -315,11 +332,11 @@ final class MicrosoftGraphProvider: MailboxProvider {
         let parentFolderId: String?
         let removed: Removed?
 
-        struct Recipient: Decodable {
+        struct Recipient: Decodable, Sendable {
             let emailAddress: Address?
-            struct Address: Decodable { let name: String?; let address: String? }
+            struct Address: Decodable, Sendable { let name: String?; let address: String? }
         }
-        struct Removed: Decodable { let reason: String? }
+        struct Removed: Decodable, Sendable { let reason: String? }
 
         enum CodingKeys: String, CodingKey {
             case id, subject, from, receivedDateTime, internetMessageId, bodyPreview, parentFolderId

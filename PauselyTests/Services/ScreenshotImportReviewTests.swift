@@ -239,4 +239,33 @@ final class ScreenshotImportReviewTests: XCTestCase {
         XCTAssertEqual(ScreenshotImportSupport.unreadableNote(failed: 2), "2 images couldn't be read and were skipped.")
         XCTAssertNil(ScreenshotImportSupport.unreadableNote(failed: 0))
     }
+
+    // MARK: - Free screenshot import allowance
+
+    func testOnlyAScanWithAnActiveLikelySubscriptionConsumesAFreeImport() {
+        XCTAssertFalse(ScreenshotImportSupport.consumesFreeImport([]), "empty image never burns the free import")
+        var cancelled = row("Hulu", "17.99")
+        cancelled.isCancelled = true
+        XCTAssertFalse(ScreenshotImportSupport.consumesFreeImport([cancelled]), "expired/cancelled rows alone don't burn the free import")
+        let purchasesOnly = [row("Starbucks", "5.25", doubt: .mayNotRepeat), row("Hydro One", "96.20", doubt: .aBill)]
+        XCTAssertFalse(ScreenshotImportSupport.consumesFreeImport(purchasesOnly), "one-time purchases alone don't burn the free import")
+        XCTAssertTrue(ScreenshotImportSupport.consumesFreeImport([row("Netflix", "15.49")]), "an active likely subscription consumes the free import")
+        XCTAssertTrue(ScreenshotImportSupport.consumesFreeImport(purchasesOnly + [row("Spotify", "11.99")]))
+    }
+
+    func testScreenshotLimitPaywallContextPrioritizesUnlimitedScreenshots() {
+        let context = ScreenshotImportSupport.paywallContext(
+            trigger: .batchScreenshotImport,
+            chosenItems: [],
+            existingCharging: [],
+            outcome: nil,
+            displayCurrency: "USD",
+            rates: .fallback,
+            screenshotLimitReached: true
+        )
+        XCTAssertEqual(context.trigger, .batchScreenshotImport)
+        XCTAssertTrue(context.screenshotLimitReached)
+        XCTAssertEqual(PaywallCase.orderedFeatures(prioritizing: context.trigger).first, .batchScreenshotImport)
+        XCTAssertEqual(ProFeature.batchScreenshotImport.title, "Unlimited screenshot imports (up to 10 at once)")
+    }
 }

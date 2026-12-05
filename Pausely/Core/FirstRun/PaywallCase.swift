@@ -31,6 +31,8 @@ struct PaywallContext: Equatable, Sendable {
     var forecastCurrency: String? = nil
     var forecastIsConverted: Bool = false
     var simulatorYearlySavings: Decimal? = nil
+    /// True when the person already used their free screenshot import and hit the screenshot limit.
+    var screenshotLimitReached: Bool = false
 
     init(trigger: ProFeature? = nil,
          serviceName: String? = nil,
@@ -49,7 +51,8 @@ struct PaywallContext: Equatable, Sendable {
          forecastPeakAmount: Decimal? = nil,
          forecastCurrency: String? = nil,
          forecastIsConverted: Bool = false,
-         simulatorYearlySavings: Decimal? = nil) {
+         simulatorYearlySavings: Decimal? = nil,
+         screenshotLimitReached: Bool = false) {
         self.trigger = trigger
         self.serviceName = serviceName
         self.serviceChargeAmount = serviceChargeAmount
@@ -68,6 +71,7 @@ struct PaywallContext: Equatable, Sendable {
         self.forecastCurrency = forecastCurrency
         self.forecastIsConverted = forecastIsConverted
         self.simulatorYearlySavings = simulatorYearlySavings
+        self.screenshotLimitReached = screenshotLimitReached
     }
 }
 

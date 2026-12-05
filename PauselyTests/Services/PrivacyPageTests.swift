@@ -145,7 +145,7 @@ final class PrivacyPageTests: XCTestCase {
         }
         XCTAssertEqual(imported.sorted(), ["AppIntents", "Auth", "AuthenticationServices", "Combine", "CoreGraphics",
                                            "CoreSpotlight", "CryptoKit", "Dispatch", "Foundation", "FoundationModels",
-                                           "MessageUI", "Network", "PhotosUI", "PostgREST",
+                                           "ImageIO", "MessageUI", "Network", "PhotosUI", "PostgREST",
                                            "SafariServices", "Security", "StoreKit", "Supabase", "SwiftUI", "TipKit",
                                            "UIKit", "UniformTypeIdentifiers", "UserNotifications", "Vision", "WidgetKit", "os"],
                        "a new framework: say here what it is for")

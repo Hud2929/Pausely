@@ -148,6 +148,9 @@ final class IMAPMailboxProvider: MailboxProvider {
     // MARK: - Reading
 
     static let headerFields = "FROM SUBJECT DATE MESSAGE-ID LIST-UNSUBSCRIBE LIST-ID PRECEDENCE"
+    /// How many raw message bodies are fetched in one read-only `UID FETCH` round-trip.
+    static let bodyBatchSize = 8
+    var parallelReads: Int { Self.bodyBatchSize }
 
     func summaries(_ refs: [MessageRef]) async throws -> [MessageSummary] {
         var summaries: [MessageSummary] = []
@@ -155,7 +158,7 @@ final class IMAPMailboxProvider: MailboxProvider {
         for (folder, folderRefs) in byFolder {
             try await select(folder)
             let uids = folderRefs.compactMap { UInt32($0.id) }
-            for batch in InboxSearchPlan.batches(uids, size: 60) {
+            for batch in InboxSearchPlan.batches(uids, size: 100) {
                 try Task.checkCancellation()
                 let items = try await client.uidFetch(batch, items: "(UID INTERNALDATE BODY.PEEK[HEADER.FIELDS (\(Self.headerFields))])")
                 for item in items {
@@ -170,6 +173,67 @@ final class IMAPMailboxProvider: MailboxProvider {
             }
         }
         return summaries
+    }
+
+    /// Fetches up to `bodyBatchSize` raw bodies per folder in a single read-only `UID FETCH` round-trip,
+    /// falling back to one-by-one fetches only if a server refuses a multi-body batch.
+    func rawMessages(_ refs: [MessageRef]) async throws -> [MessageRef: Data] {
+        guard refs.count > 1 else {
+            guard let ref = refs.first, let raw = try await rawMessage(ref) else { return [:] }
+            return [ref: raw]
+        }
+        var out: [MessageRef: Data] = [:]
+        var lastFailure: Error?
+        var folderOrder: [String] = []
+        var grouped: [String: [MessageRef]] = [:]
+        for ref in refs {
+            let folder = ref.folder ?? "INBOX"
+            if grouped[folder] == nil { folderOrder.append(folder) }
+            grouped[folder, default: []].append(ref)
+        }
+        for folder in folderOrder {
+            let folderRefs = grouped[folder] ?? []
+            try await select(folder)
+            for batch in InboxSearchPlan.batches(folderRefs, size: Self.bodyBatchSize) {
+                try Task.checkCancellation()
+                let pairs = batch.compactMap { ref -> (ref: MessageRef, uid: UInt32)? in
+                    guard let uid = UInt32(ref.id) else { return nil }
+                    return (ref, uid)
+                }
+                guard !pairs.isEmpty else { continue }
+                let byUID = Dictionary(pairs.map { ($0.uid, $0.ref) }, uniquingKeysWith: { first, _ in first })
+                do {
+                    let items = try await client.uidFetch(
+                        pairs.map(\.uid),
+                        items: "(UID BODY.PEEK[]<0.\(MIMEParser.maxMessageBytes)>)"
+                    )
+                    for item in items {
+                        guard let uid = item.uid, let ref = byUID[uid], let section = item.section else { continue }
+                        out[ref] = section
+                    }
+                } catch {
+                    if error is CancellationError { throw error }
+                    if case MailboxError.cancelled = error { throw error }
+                    if case MailboxError.authExpired = error { throw error }
+                    if case MailboxError.throttled = error { throw error }
+                    // Fall back to individual fetches if the server rejects a multi-body command or hits a size cap.
+                    for (ref, _) in pairs {
+                        try Task.checkCancellation()
+                        do {
+                            if let raw = try await rawMessage(ref) { out[ref] = raw }
+                        } catch {
+                            if error is CancellationError { throw error }
+                            if case MailboxError.cancelled = error { throw error }
+                            if case MailboxError.authExpired = error { throw error }
+                            if case MailboxError.throttled = error { throw error }
+                            lastFailure = error
+                        }
+                    }
+                }
+            }
+        }
+        if out.isEmpty, !refs.isEmpty, let lastFailure { throw lastFailure }
+        return out
     }
 
     func rawMessage(_ ref: MessageRef) async throws -> Data? {

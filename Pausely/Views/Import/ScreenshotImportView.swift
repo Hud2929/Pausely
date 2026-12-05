@@ -36,6 +36,11 @@ struct ScreenshotImportView: View {
     @State private var pendingPaywallFromPicker = false
     @State private var isAdding = false
     @State private var scanTask: Task<Void, Never>?
+    @State private var freeUsesCount = FreeTier.screenshotImportsUsed()
+    @State private var usedFreeImportInSession = false
+    #if DEBUG
+    @State private var demoFreeLimitReached = false
+    #endif
 
     private enum Phase {
         case ready
@@ -45,6 +50,12 @@ struct ScreenshotImportView: View {
     }
 
     private var canBatchImport: Bool { payments.isUnlocked(.batchScreenshotImport) }
+    private var canScanScreenshot: Bool {
+        #if DEBUG
+        if demoState != nil { return canBatchImport || !demoFreeLimitReached }
+        #endif
+        return ProFeature.canUseScreenshotImport(usedCount: freeUsesCount, isPro: canBatchImport)
+    }
     private var maxPhotos: Int { canBatchImport ? ScreenshotImportReadyView.proBatch : 1 }
 
     private var activeDetected: [ScreenshotParser.DetectedItem] {
@@ -94,7 +105,9 @@ struct ScreenshotImportView: View {
                 } else {
                     switch phase {
                     case .ready:
-                        ScreenshotImportReadyView(canBatchImport: canBatchImport, onSeeBatchPro: {
+                        ScreenshotImportReadyView(canBatchImport: canBatchImport,
+                                                  canScanScreenshot: canScanScreenshot,
+                                                  onSeeBatchPro: {
                             paywallTrigger = .batchScreenshotImport
                         })
                     case .reading(let count):
@@ -131,6 +144,7 @@ struct ScreenshotImportView: View {
             scanTask = nil
         }
         .onAppear {
+            freeUsesCount = FreeTier.screenshotImportsUsed()
             #if DEBUG
             if let demoState, detected.isEmpty { applyDemo(demoState) }
             #endif
@@ -143,7 +157,8 @@ struct ScreenshotImportView: View {
         .sheet(item: $paywallTrigger) { trigger in
             StoreKitUpgradeView(context: ScreenshotImportSupport.paywallContext(
                 trigger: trigger, chosenItems: chosenItems, existingCharging: store.subscriptions.charging,
-                outcome: outcome, displayCurrency: currencyManager.selectedCurrency, rates: currencyManager.rates
+                outcome: outcome, displayCurrency: currencyManager.selectedCurrency, rates: currencyManager.rates,
+                screenshotLimitReached: !canScanScreenshot
             )) {
                 if trigger == .unlimitedSubscriptions {
                     if let current = outcome {
@@ -240,7 +255,7 @@ struct ScreenshotImportView: View {
             }
 
             if !canBatchImport {
-                ProOfferRow(title: L10n.string("Import up to \(ScreenshotImportReadyView.proBatch) screenshots at once"),
+                ProOfferRow(title: L10n.string("Unlimited screenshot imports (up to \(ScreenshotImportReadyView.proBatch) at once)"),
                             titleFont: .subheadline.weight(.medium)) { paywallTrigger = .batchScreenshotImport }
                     .accessibilityIdentifier("reviewBatchProButton")
                     .padding(.top, 16)
@@ -289,21 +304,37 @@ struct ScreenshotImportView: View {
         } else {
             switch phase {
             case .ready:
-                let batchTitle = canBatchImport ? L10n.string("Choose screenshots") : L10n.string("Choose a screenshot")
                 VStack(spacing: 10) {
-                    PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
-                        Text(verbatim: batchTitle)
-                    }
-                    .buttonStyle(.ink)
-                    .accessibilityIdentifier("chooseScreenshotsButton")
+                    if canScanScreenshot {
+                        let batchTitle = canBatchImport ? L10n.string("Choose screenshots") : L10n.string("Choose a screenshot")
+                        PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
+                            Text(verbatim: batchTitle)
+                        }
+                        .buttonStyle(.ink)
+                        .accessibilityIdentifier("chooseScreenshotsButton")
 
-                    Button {
-                        if let url = CancelHelp.applesSubscriptions { openURL(url) }
-                    } label: {
-                        Text("Open Apple subscriptions")
+                        Button {
+                            if let url = CancelHelp.applesSubscriptions { openURL(url) }
+                        } label: {
+                            Text("Open Apple subscriptions")
+                        }
+                        .buttonStyle(.ink(.quiet))
+                        .accessibilityIdentifier("openAppleSubscriptionsButton")
+                    } else {
+                        Button { paywallTrigger = .batchScreenshotImport } label: {
+                            Text("Unlock with Pausely Pro")
+                        }
+                        .buttonStyle(.ink)
+                        .accessibilityIdentifier("unlockScreenshotProButton")
+
+                        if onPickForTally != nil {
+                            Button { dismiss() } label: { Text("Back to list") }
+                                .buttonStyle(.ink(.quiet))
+                        } else {
+                            Button { showingManualAdd = true } label: { Text("Add your own") }
+                                .buttonStyle(.ink(.quiet))
+                        }
                     }
-                    .buttonStyle(.ink(.quiet))
-                    .accessibilityIdentifier("openAppleSubscriptionsButton")
                 }
             case .reading:
                 EmptyView()
@@ -321,25 +352,49 @@ struct ScreenshotImportView: View {
                         .disabled(chosenItems.isEmpty || isAdding)
                         .accessibilityIdentifier("confirmScreenshotImportButton")
 
-                        PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
-                            Text(verbatim: scanTitle)
+                        if canScanScreenshot {
+                            PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
+                                Text(verbatim: scanTitle)
+                            }
+                            .buttonStyle(.ink(.quiet))
+                            .disabled(isAdding)
+                        } else {
+                            Button { paywallTrigger = .batchScreenshotImport } label: {
+                                Text("Read more with Pro")
+                            }
+                            .buttonStyle(.ink(.quiet))
+                            .disabled(isAdding)
+                            .accessibilityIdentifier("readMoreScreenshotsProButton")
                         }
-                        .buttonStyle(.ink(.quiet))
-                        .disabled(isAdding)
-                    } else {
+                    } else if canScanScreenshot {
                         PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
                             Text(verbatim: scanTitle)
                         }
                         .buttonStyle(.ink)
                         .disabled(isAdding)
+                    } else {
+                        Button { paywallTrigger = .batchScreenshotImport } label: {
+                            Text("Read more with Pro")
+                        }
+                        .buttonStyle(.ink)
+                        .disabled(isAdding)
+                        .accessibilityIdentifier("readMoreScreenshotsProButton")
                     }
                 }
             case .nothingFound:
                 VStack(spacing: 10) {
-                    PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
-                        Text("Try another screenshot")
+                    if canScanScreenshot {
+                        PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
+                            Text("Try another screenshot")
+                        }
+                        .buttonStyle(.ink)
+                    } else {
+                        Button { paywallTrigger = .batchScreenshotImport } label: {
+                            Text("Unlock with Pausely Pro")
+                        }
+                        .buttonStyle(.ink)
+                        .accessibilityIdentifier("unlockScreenshotProButton")
                     }
-                    .buttonStyle(.ink)
 
                     if onPickForTally != nil {
                         Button { dismiss() } label: { Text("Back to list") }
@@ -402,30 +457,65 @@ struct ScreenshotImportView: View {
         )
     }
 
+    private func recordFreeImportUse() {
+        guard !canBatchImport, !usedFreeImportInSession else { return }
+        usedFreeImportInSession = true
+        #if DEBUG
+        if demoState != nil {
+            demoFreeLimitReached = true
+            return
+        }
+        #endif
+        FreeTier.recordScreenshotImportUse()
+        freeUsesCount = FreeTier.screenshotImportsUsed()
+    }
+
     private func process(_ items: [PhotosPickerItem]) async {
+        guard canScanScreenshot else {
+            pickerItems = []
+            paywallTrigger = .batchScreenshotImport
+            return
+        }
         phase = .reading(count: items.count)
         scanNote = nil
         unreadable = nil
         let currency = currencyManager.selectedCurrency
-        var pages: [[ScreenshotParser.TextObservation]] = []
+        var pagesByIndex: [Int: [ScreenshotParser.TextObservation]] = [:]
         var failedCount = 0
 
-        for item in items {
-            if Task.isCancelled { return }
-            do {
-                guard let data = try await item.loadTransferable(type: Data.self) else {
-                    failedCount += 1
-                    continue
+        let maxConcurrent = min(3, max(1, items.count))
+        await withTaskGroup(of: (Int, Result<[ScreenshotParser.TextObservation], Error>).self) { group in
+            var nextIndex = 0
+            func enqueue() {
+                guard nextIndex < items.count else { return }
+                let idx = nextIndex
+                let item = items[idx]
+                nextIndex += 1
+                group.addTask {
+                    do {
+                        try Task.checkCancellation()
+                        guard let data = try await item.loadTransferable(type: Data.self) else {
+                            return (idx, .failure(ScreenshotOCR.Failure.unreadableImage))
+                        }
+                        return (idx, .success(try await ScreenshotOCR.recognizeText(in: data)))
+                    } catch {
+                        return (idx, .failure(error))
+                    }
                 }
-                let observations = try await ScreenshotOCR.recognizeText(in: data)
-                pages.append(observations)
-            } catch is CancellationError {
-                return
-            } catch {
-                failedCount += 1
+            }
+            for _ in 0..<maxConcurrent { enqueue() }
+            for await (idx, result) in group {
+                switch result {
+                case .success(let observations):
+                    pagesByIndex[idx] = observations
+                case .failure(let error):
+                    if !(error is CancellationError) { failedCount += 1 }
+                }
+                if !Task.isCancelled { enqueue() }
             }
         }
         if Task.isCancelled { return }
+        let pages = (0..<items.count).compactMap { pagesByIndex[$0] }
 
         let parsed = ScreenshotParser.parse(pages: pages, defaultCurrency: currency, rates: currencyManager.rates)
         pickerItems = []
@@ -445,6 +535,10 @@ struct ScreenshotImportView: View {
             return
         }
 
+        if ScreenshotImportSupport.consumesFreeImport(parsed) {
+            recordFreeImportUse()
+        }
+
         // Merge with any earlier batch scanned in this sheet session without losing user edits or ticks.
         var combined = detected
         let addedIDs = ScreenshotParser.mergeBatch(parsed, into: &combined, defaultCurrency: currency, rates: currencyManager.rates)
@@ -459,6 +553,7 @@ struct ScreenshotImportView: View {
     private func handleAddTapped() {
         let lines = chosenLines
         guard !lines.isEmpty else { return }
+        recordFreeImportUse()
         if let onPickForTally {
             Feel.landed()
             onPickForTally(lines)
@@ -520,6 +615,12 @@ struct ScreenshotImportView: View {
     private func applyDemo(_ state: String) {
         let currency = currencyManager.selectedCurrency
         switch state {
+        case "limit":
+            demoFreeLimitReached = true
+            phase = .ready
+        case "results-limit":
+            demoFreeLimitReached = true
+            detected = ScreenshotImportDemo.results(currency: currency)
         case "reading":
             phase = .reading(count: 1)
         case "nothing", "unreadable":

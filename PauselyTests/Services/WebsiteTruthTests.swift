@@ -59,8 +59,9 @@ final class WebsiteTruthTests: XCTestCase {
         XCTAssertNil(terms.range(of: #"at least (?!16)\d+ years"#, options: .regularExpression), "one minimum age, not two")
 
         XCTAssertTrue(terms.contains("Track up to \(FreeTier.subscriptionLimit) subscriptions"))
+        XCTAssertTrue(terms.contains("\(FreeTier.screenshotImportLimit) free screenshot import"))
         XCTAssertEqual(ProFeature.allCases, [.unlimitedSubscriptions, .pausePlan, .spendForecast, .batchScreenshotImport, .cancelConcierge])
-        XCTAssertTrue(terms.contains("Tracks all of your subscriptions, adds Pause Plan, 12-month forecast and cut simulator, batch screenshot import (up to 10 at once), and pre-drafted cancellation and refund emails"))
+        XCTAssertTrue(terms.contains("Tracks all of your subscriptions, adds Pause Plan, 12-month forecast and cut simulator, unlimited screenshot imports (up to 10 at once), and pre-drafted cancellation and refund emails"))
     }
 
     /// Everyone the app or the website sends anything to is named in the policy.

@@ -244,4 +244,37 @@ final class ScreenshotImportUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["1 image couldn't be read and was skipped."].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Found 3. Select the ones that are yours."].exists)
     }
+
+    /// After the single free screenshot import has been used, the ready screen explains the 1-import free limit,
+    /// hides the free photo picker, and opens the Pausely Pro paywall listing unlimited screenshot imports.
+    func testFreeScreenshotLimitPromptsProAndOpensPaywall() {
+        let app = launchImport("limit")
+        XCTAssertTrue(app.staticTexts["Import from screenshots"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["screenshotFreeLimitMessage"].exists)
+        XCTAssertFalse(app.buttons["chooseScreenshotsButton"].exists)
+
+        let unlock = app.buttons["unlockScreenshotProButton"]
+        XCTAssertTrue(unlock.exists)
+        let paywallClose = app.buttons["paywallClose"]
+        XCTAssertTrue(unlock.tap(until: paywallClose.exists), "opens Pausely Pro paywall")
+        XCTAssertTrue(app.staticTexts["The free plan includes 1 screenshot import. Go Pro for unlimited imports."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Unlimited screenshot imports (up to 10 at once)"].exists)
+    }
+
+    /// On the review screen right after the free screenshot import was consumed, the user can still import
+    /// the subscriptions found in that screenshot, while reading additional screenshots offers Pausely Pro.
+    func testReviewAfterFreeUseOffersProForAdditionalScreenshots() {
+        let app = launchImport("results-limit")
+        let confirm = app.buttons["confirmScreenshotImportButton"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertEqual(confirm.label, "Add 3 to my list")
+
+        let readMorePro = app.buttons["readMoreScreenshotsProButton"]
+        XCTAssertTrue(readMorePro.exists)
+        XCTAssertFalse(app.buttons["Read another screenshot"].exists)
+
+        let paywallClose = app.buttons["paywallClose"]
+        XCTAssertTrue(readMorePro.tap(until: paywallClose.exists), "Read more with Pro opens paywall")
+        XCTAssertTrue(app.staticTexts["Unlimited screenshot imports (up to 10 at once)"].waitForExistence(timeout: 5))
+    }
 }

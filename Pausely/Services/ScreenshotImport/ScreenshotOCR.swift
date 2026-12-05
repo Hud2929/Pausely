@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import UIKit
 import Vision
 
@@ -48,19 +49,30 @@ enum ScreenshotOCR {
         guard !data.isEmpty else { throw Failure.unreadableImage }
         try Task.checkCancellation()
         return try await runOffMain {
-            let image = UIImage(data: data)
-            if let image,
-               image.size.width > 0,
-               image.size.height > image.size.width * tallAspectThreshold,
+            let size = imagePixelSize(in: data) ?? .zero
+            if size.width > 0,
+               size.height > size.width * tallAspectThreshold,
+               let image = UIImage(data: data),
                let upright = uprightCGImage(from: image) {
                 return try performTiledRecognition(on: upright)
             }
             let request = makeRequest()
             let handler = VNImageRequestHandler(data: data, options: [:])
             try handler.perform([request])
-            let size = image.map { CGSize(width: $0.size.width * $0.scale, height: $0.size.height * $0.scale) } ?? .zero
             return extractObservations(from: request, pictureSize: size)
         }
+    }
+
+    /// Reads upright pixel dimensions from image headers only, avoiding full bitmap decoding before Vision.
+    private nonisolated static func imagePixelSize(in data: Data) -> CGSize? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = props[kCGImagePropertyPixelWidth] as? CGFloat,
+              let height = props[kCGImagePropertyPixelHeight] as? CGFloat,
+              width > 0, height > 0 else { return nil }
+        let orientation = (props[kCGImagePropertyOrientation] as? UInt32) ?? 1
+        // EXIF orientations 5..8 rotate the image 90°/270°, swapping width and height.
+        return (5...8).contains(orientation) ? CGSize(width: height, height: width) : CGSize(width: width, height: height)
     }
 
     nonisolated static func recognizeText(in image: UIImage) async throws -> [ScreenshotParser.TextObservation] {

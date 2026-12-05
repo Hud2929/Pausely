@@ -6251,40 +6251,6 @@
         }
       }
     },
-    "Batch screenshot import (up to 10 at once)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استيراد دفعة من لقطات الشاشة (حتى عشر دفعة واحدة)"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stapel-Screenshot-Import (bis zu 10 auf einmal)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar hasta 10 capturas a la vez"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import groupé de captures (jusqu’à 10 à la fois)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スクリーンショットのまとめ読み込み（最大10枚）"
-          }
-        }
-      }
-    },
     "Before each renewal Pausely asks: keep it or cancel it? Every subscription you cancel shows up here with the charges it avoided.": {
       "localizations": {
         "ar": {
@@ -38700,74 +38666,6 @@
         }
       }
     },
-    "Import up to %lld screenshots at once": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استيراد ما يصل إلى %lld لقطات شاشة دفعة واحدة"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bis zu %lld Screenshots gleichzeitig importieren"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar hasta %lld capturas a la vez"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importer jusqu'à %lld captures d'écran à la fois"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最大%lld枚のスクリーンショットをまとめて読み込む"
-          }
-        }
-      }
-    },
-    "Import up to %lld screenshots at once.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استورد ما يصل إلى %lld لقطات شاشة دفعة واحدة."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importieren Sie bis zu %lld Screenshots gleichzeitig."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importa hasta %lld capturas de pantalla a la vez."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importez jusqu'à %lld captures d'écran à la fois."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最大%lld枚のスクリーンショットをまとめて読み込みます。"
-          }
-        }
-      }
-    },
     "Keep about %@ a year by rotating your streaming.": {
       "localizations": {
         "ar": {
@@ -46704,86 +46602,6 @@
         }
       }
     },
-    "Unlimited tracking, Pause Plan, 12-month forecast & cut simulator, batch screenshot import, and email drafts are now unlocked.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlimited tracking, Pause Plan, 12-month forecast & cut simulator, batch screenshot import, and email drafts are now unlocked."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أصبح التتبّع غير المحدود وخطة الإيقاف وتوقّعات اثني عشر شهرًا ومحاكاة الإلغاء واستيراد دفعة لقطات الشاشة ومسودات الرسائل متاحة الآن."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unbegrenzte Abos, Pausenplan, 12-Monats-Prognose & Kündigungs-Simulator, Stapel-Screenshot-Import und E-Mail-Entwürfe sind jetzt freigeschaltet."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El seguimiento ilimitado, el Plan de Pausa, la previsión a 12 meses y simulador de recortes, la importación por lotes de capturas y los borradores de correo ya están desbloqueados."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le suivi illimité, le plan de pause, les prévisions sur 12 mois et le simulateur de coupes, l’import groupé de captures et les modèles d’e-mails sont maintenant débloqués."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無制限の管理、一時停止プラン、12か月予測と解約シミュレーター、まとめスクリーンショット読み込み、メール下書きが利用できるようになりました。"
-          }
-        }
-      }
-    },
-    "Your account stays ready for unlimited tracking, Pause Plan, 12-month forecast & cut simulator, batch screenshot imports, and email drafts whenever you add subscriptions.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your account stays ready for unlimited tracking, Pause Plan, 12-month forecast & cut simulator, batch screenshot imports, and email drafts whenever you add subscriptions."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يبقى حسابك جاهزًا للتتبّع غير المحدود وخطة الإيقاف وتوقّعات اثني عشر شهرًا ومحاكاة الإلغاء واستيراد لقطات الشاشة دفعة واحدة ومسودات الرسائل متى أضفت اشتراكات."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ihr Konto bleibt für unbegrenzte Abos, Pausenplan, 12-Monats-Prognose & Kündigungs-Simulator, Mehrfach-Screenshot-Import und E-Mail-Entwürfe bereit, sobald Sie Abos hinzufügen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu cuenta sigue lista para seguimiento ilimitado, Plan de Pausa, previsión a 12 meses y simulador de recortes, importación múltiple de capturas y borradores de correo cuando añadas suscripciones."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre compte reste prêt pour le suivi illimité, le plan de pause, les prévisions sur 12 mois et le simulateur de coupes, l’import multiple de captures et les modèles d’e-mails dès que vous ajoutez des abonnements."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サブスクを追加すれば、無制限管理・一時停止プラン・12か月予測と解約シミュレーター・スクリーンショット一括取り込み・メール下書きがいつでも使えます。"
-          }
-        }
-      }
-    },
     "Open Pause Plan": {
       "localizations": {
         "en": {
@@ -51138,40 +50956,6 @@
         }
       }
     },
-    "The free plan reads one at a time.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الخطة المجانية تقرأ لقطة واحدة في كل مرة."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der kostenlose Plan liest jeweils einen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El plan gratuito lee una a la vez."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le forfait gratuit en lit une à la fois."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無料プランは1枚ずつ読み取ります。"
-          }
-        }
-      }
-    },
     "Couldn't read that image": {
       "localizations": {
         "fr": {
@@ -54910,6 +54694,426 @@
           "stringUnit": {
             "state": "translated",
             "value": "12か月の更新予測を確認し、いつでもスクリーンショットを読み込んで値上げを見つけられます。"
+          }
+        }
+      }
+    },
+    "Unlimited screenshot imports (up to 10 at once)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد غير محدود من لقطات الشاشة (حتى عشر دفعة واحدة)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbegrenzte Screenshot-Importe (bis zu 10 auf einmal)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importaciones ilimitadas desde capturas (hasta 10 a la vez)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imports illimités depuis des captures (jusqu’à 10 à la fois)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無制限のスクリーンショット読み込み（一度に最大10枚）"
+          }
+        }
+      }
+    },
+    "Unlimited screenshot imports (up to %lld at once)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد غير محدود من لقطات الشاشة (حتى %lld دفعة واحدة)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbegrenzte Screenshot-Importe (bis zu %lld auf einmal)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importaciones ilimitadas desde capturas (hasta %lld a la vez)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imports illimités depuis des captures (jusqu’à %lld à la fois)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無制限のスクリーンショット読み込み（一度に最大%lld枚）"
+          }
+        }
+      }
+    },
+    "The free plan includes %lld screenshot import.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتضمن الخطة المجانية %lld عملية استيراد من لقطة شاشة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der kostenlose Plan enthält %lld Screenshot-Import."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plan gratuito incluye %lld importación desde captura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’offre gratuite inclut %lld import depuis une capture."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料プランはスクリーンショット読み込み%lld回を含みます。"
+          }
+        }
+      }
+    },
+    "The free plan includes %lld screenshot import. Go Pro for unlimited imports.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتضمن الخطة المجانية %lld عملية استيراد من لقطة شاشة. اشترك في Pro لاستيراد غير محدود."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der kostenlose Plan enthält %lld Screenshot-Import. Holen Sie sich Pro für unbegrenzte Importe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plan gratuito incluye %lld importación desde captura. Pásate a Pro para importaciones ilimitadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’offre gratuite inclut %lld import depuis une capture. Passez à Pro pour des imports illimités."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料プランはスクリーンショット読み込み%lld回まで。Proで無制限に読み込めます。"
+          }
+        }
+      }
+    },
+    "Import unlimited screenshots, up to %lld at once.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استورد عددًا غير محدود من لقطات الشاشة، حتى %lld دفعة واحدة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren Sie unbegrenzt Screenshots, bis zu %lld auf einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa capturas ilimitadas, hasta %lld a la vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importez un nombre illimité de captures, jusqu’à %lld à la fois."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットを無制限に、一度に最大%lld枚まで読み込めます。"
+          }
+        }
+      }
+    },
+    "You've used your %lld free screenshot import. Pausely Pro unlocks unlimited screenshot imports, up to %lld at once.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد استخدمت %1$lld عملية استيراد مجانية من لقطة شاشة. يفتح P⁠a⁠u⁠s⁠e⁠l⁠y Pro استيرادًا غير محدود من لقطات الشاشة، حتى %2$lld دفعة واحدة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie haben Ihren %1$lld kostenlosen Screenshot-Import genutzt. P⁠a⁠u⁠s⁠e⁠l⁠y Pro schaltet unbegrenzte Screenshot-Importe frei, bis zu %2$lld auf einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has usado tu %1$lld importación gratuita desde captura. P⁠a⁠u⁠s⁠e⁠l⁠y Pro desbloquea importaciones ilimitadas, hasta %2$lld a la vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez utilisé votre %1$lld import gratuit depuis une capture. P⁠a⁠u⁠s⁠e⁠l⁠y Pro débloque les imports illimités, jusqu’à %2$lld à la fois."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料のスクリーンショット読み込み（%1$lld回）を使い切りました。P⁠a⁠u⁠s⁠e⁠l⁠y Proなら無制限に、一度に最大%2$lld枚まで読み込めます。"
+          }
+        }
+      }
+    },
+    "You can still import from email or add subscriptions by hand for free.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزال بإمكانك الاستيراد من البريد الإلكتروني أو إضافة الاشتراكات يدويًا مجانًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie können weiterhin kostenlos aus E-Mails importieren oder Abos von Hand hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún puedes importar desde tu correo o añadir suscripciones a mano gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez toujours importer depuis vos e-mails ou ajouter des abonnements à la main gratuitement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールからの読み込みや手動での追加は、引き続き無料で使えます。"
+          }
+        }
+      }
+    },
+    "You can still add subscriptions by hand for free.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يزال بإمكانك إضافة الاشتراكات يدويًا مجانًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie können weiterhin kostenlos Abos von Hand hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún puedes añadir suscripciones a mano gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez toujours ajouter des abonnements à la main gratuitement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動でのサブスク追加は、引き続き無料で使えます。"
+          }
+        }
+      }
+    },
+    "Unlock with Pausely Pro": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الميزة مع P⁠a⁠u⁠s⁠e⁠l⁠y Pro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit P⁠a⁠u⁠s⁠e⁠l⁠y Pro freischalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear con P⁠a⁠u⁠s⁠e⁠l⁠y Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer avec P⁠a⁠u⁠s⁠e⁠l⁠y Pro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y Proでロックを解除"
+          }
+        }
+      }
+    },
+    "Read more with Pro": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقرأ المزيد مع Pro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr lesen mit Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer más con Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En lire plus avec Pro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proでもっと読み込む"
+          }
+        }
+      }
+    },
+    "Unlimited tracking, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot imports, and email drafts are now unlocked.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited tracking, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot imports, and email drafts are now unlocked."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصبح التتبّع غير المحدود وخطة الإيقاف وتوقّعات اثني عشر شهرًا ومحاكاة الإلغاء والاستيراد غير المحدود من لقطات الشاشة ومسودات الرسائل متاحة الآن."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbegrenzte Abos, Pausenplan, 12-Monats-Prognose & Kündigungs-Simulator, unbegrenzte Screenshot-Importe und E-Mail-Entwürfe sind jetzt freigeschaltet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El seguimiento ilimitado, el Plan de Pausa, la previsión a 12 meses con simulador de recortes, las importaciones ilimitadas desde capturas y los borradores de correos ya están desbloqueados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le suivi illimité, le plan de pause, les prévisions sur 12 mois avec simulateur de coupes, les imports illimités depuis des captures et les modèles d’e-mails sont désormais débloqués."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無制限のサブスク管理、一時停止プラン、12か月予測と解約シミュレーター、無制限のスクリーンショット読み込み、解約・返金メールの下書きが使えるようになりました。"
+          }
+        }
+      }
+    },
+    "Your account stays ready for unlimited tracking, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot imports, and email drafts whenever you add subscriptions.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account stays ready for unlimited tracking, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot imports, and email drafts whenever you add subscriptions."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبقى حسابك جاهزًا للتتبّع غير المحدود وخطة الإيقاف وتوقّعات اثني عشر شهرًا ومحاكاة الإلغاء والاستيراد غير المحدود من لقطات الشاشة ومسودات الرسائل متى أضفت اشتراكات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr Konto bleibt für unbegrenzte Abos, Pausenplan, 12-Monats-Prognose & Kündigungs-Simulator, unbegrenzte Screenshot-Importe und E-Mail-Entwürfe bereit, sobald Sie Abos hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta sigue lista para seguimiento ilimitado, Plan de Pausa, previsión a 12 meses y simulador de recortes, importaciones ilimitadas desde capturas y borradores de correos en cuanto añadas suscripciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre compte reste prêt pour le suivi illimité, le plan de pause, les prévisions sur 12 mois et le simulateur de coupes, les imports illimités depuis des captures et les modèles d’e-mails dès que vous ajoutez des abonnements."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サブスクを追加すれば、無制限の管理、一時停止プラン、12か月予測と解約シミュレーター、無制限のスクリーンショット読み込み、解約・返金メールの下書きがいつでも使えます。"
           }
         }
       }

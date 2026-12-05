@@ -78,4 +78,74 @@ final class IMAPClientLimitsTests: XCTestCase {
         XCTAssertEqual(folders.map(\.name), (0..<10).map { "Folder \($0)" })
         await client.cancel()
     }
+
+    /// Multiple raw bodies in one folder are fetched in a single batched read-only `UID FETCH` round-trip.
+    @MainActor
+    func testBatchedRawMessagesFetchesMultipleBodiesInOneRoundTrip() async throws {
+        let body1 = "From: a@netflix.com\r\nSubject: Receipt 1\r\n\r\n$15.49"
+        let body2 = "From: b@spotify.com\r\nSubject: Receipt 2\r\n\r\n$11.99"
+        let body3 = "From: c@apple.com\r\nSubject: Receipt 3\r\n\r\n$2.99"
+        let server = try IMAPStandInServer { tag, command in
+            if command.hasPrefix("LOGIN") { return .lines(["\(tag) OK LOGIN"]) }
+            if command.hasPrefix("LIST") { return .lines(["* LIST (\\HasNoChildren) \"/\" \"INBOX\"", "\(tag) OK LIST"]) }
+            if command.hasPrefix("EXAMINE") { return .lines(["* 3 EXISTS", "* OK [UIDVALIDITY 1]", "* OK [UIDNEXT 4]", "\(tag) OK EXAMINE"]) }
+            if command.hasPrefix("UID FETCH 1:3") {
+                return .lines([
+                    "* 1 FETCH (UID 1 BODY[] {\(body1.utf8.count)}\r\n\(body1))",
+                    "* 2 FETCH (UID 2 BODY[] {\(body2.utf8.count)}\r\n\(body2))",
+                    "* 3 FETCH (UID 3 BODY[] {\(body3.utf8.count)}\r\n\(body3))",
+                    "\(tag) OK FETCH"
+                ])
+            }
+            if command.hasPrefix("LOGOUT") { return .lines(["* BYE", "\(tag) OK LOGOUT"]) }
+            return .lines(["\(tag) NO unexpected \(command)"])
+        }
+        self.server = server
+        try await server.start()
+
+        let account = MailboxAccount(id: "batch-test", kind: .imap, address: "u@example.test",
+                                     presetID: nil, host: "127.0.0.1", port: Int(server.port), addedAt: Date())
+        let provider = IMAPMailboxProvider(account: account, password: "pw", allowsInsecureLocalhost: true)
+        try await provider.open()
+        let refs = [MessageRef(id: "1", folder: "INBOX"), MessageRef(id: "2", folder: "INBOX"), MessageRef(id: "3", folder: "INBOX")]
+        let fetched = try await provider.rawMessages(refs)
+        await provider.close()
+
+        XCTAssertEqual(fetched[refs[0]], Data(body1.utf8))
+        XCTAssertEqual(fetched[refs[1]], Data(body2.utf8))
+        XCTAssertEqual(fetched[refs[2]], Data(body3.utf8))
+        let fetchCommands = server.commands.filter { $0.hasPrefix("UID FETCH") }
+        XCTAssertEqual(fetchCommands.count, 1, "all three bodies fetched in one IMAP round-trip")
+        XCTAssertTrue(fetchCommands[0].contains("BODY.PEEK[]"))
+    }
+
+    /// If a server refuses a multi-UID body fetch, the provider falls back to one-by-one fetches and loses nothing.
+    @MainActor
+    func testBatchedRawMessagesFallsBackToSingleFetchWhenServerRefusesBatch() async throws {
+        let body1 = "From: a@netflix.com\r\nSubject: Receipt 1\r\n\r\n$15.49"
+        let body2 = "From: b@spotify.com\r\nSubject: Receipt 2\r\n\r\n$11.99"
+        let server = try IMAPStandInServer { tag, command in
+            if command.hasPrefix("LOGIN") { return .lines(["\(tag) OK LOGIN"]) }
+            if command.hasPrefix("LIST") { return .lines(["* LIST (\\HasNoChildren) \"/\" \"INBOX\"", "\(tag) OK LIST"]) }
+            if command.hasPrefix("EXAMINE") { return .lines(["* 2 EXISTS", "* OK [UIDVALIDITY 1]", "* OK [UIDNEXT 3]", "\(tag) OK EXAMINE"]) }
+            if command.hasPrefix("UID FETCH 1:2") { return .lines(["\(tag) NO multi-fetch unsupported"]) }
+            if command.hasPrefix("UID FETCH 1 ") { return .lines(["* 1 FETCH (UID 1 BODY[] {\(body1.utf8.count)}\r\n\(body1))", "\(tag) OK FETCH"]) }
+            if command.hasPrefix("UID FETCH 2 ") { return .lines(["* 2 FETCH (UID 2 BODY[] {\(body2.utf8.count)}\r\n\(body2))", "\(tag) OK FETCH"]) }
+            if command.hasPrefix("LOGOUT") { return .lines(["* BYE", "\(tag) OK LOGOUT"]) }
+            return .lines(["\(tag) NO unexpected \(command)"])
+        }
+        self.server = server
+        try await server.start()
+
+        let account = MailboxAccount(id: "fallback-test", kind: .imap, address: "u@example.test",
+                                     presetID: nil, host: "127.0.0.1", port: Int(server.port), addedAt: Date())
+        let provider = IMAPMailboxProvider(account: account, password: "pw", allowsInsecureLocalhost: true)
+        try await provider.open()
+        let refs = [MessageRef(id: "1", folder: "INBOX"), MessageRef(id: "2", folder: "INBOX")]
+        let fetched = try await provider.rawMessages(refs)
+        await provider.close()
+
+        XCTAssertEqual(fetched[refs[0]], Data(body1.utf8))
+        XCTAssertEqual(fetched[refs[1]], Data(body2.utf8))
+    }
 }

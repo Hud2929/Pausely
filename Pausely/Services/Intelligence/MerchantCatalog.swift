@@ -2,8 +2,8 @@ import Foundation
 
 // MARK: - Merchant Profile
 
-struct MerchantProfile: Equatable {
-    enum Kind: Equatable {
+struct MerchantProfile: Equatable, Sendable {
+    enum Kind: Equatable, Sendable {
         /// The brand sells subscriptions (Netflix, Spotify). A receipt from it is a strong signal.
         case pureSubscription
         /// The brand mostly sells one-off things (Amazon, DoorDash, Uber). Needs proof of recurrence.
@@ -33,7 +33,7 @@ struct ResolvedMerchant: Equatable {
 
 // MARK: - Catalog
 
-struct MerchantCatalog {
+struct MerchantCatalog: Sendable {
     private(set) var profiles: [MerchantProfile]
     private var domainIndex: [String: Int] = [:]
     private var nameIndex: [String: Int] = [:]

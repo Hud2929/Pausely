@@ -223,7 +223,10 @@ struct StoreKitUpgradeView: View {
                 return L10n.string("See every renewal spike across the next 12 months.")
             }
         case .batchScreenshotImport:
-            return L10n.string("Import up to \(ScreenshotImportReadyView.proBatch) screenshots at once.")
+            if context.screenshotLimitReached {
+                return L10n.string("The free plan includes \(FreeTier.screenshotImportLimit) screenshot import. Go Pro for unlimited imports.")
+            }
+            return L10n.string("Import unlimited screenshots, up to \(ScreenshotImportReadyView.proBatch) at once.")
         case .cancelConcierge:
             if let name = context.serviceName, !name.isEmpty {
                 return L10n.string("Send a ready-to-go email for \(name).")
@@ -453,7 +456,7 @@ struct StoreKitUpgradeView: View {
                     Text("Added \(importedWaitingNames.formatted(.list(type: .and).locale(L10n.locale))) to your list. Turn on notifications for your trial reminder.")
                 }
             } else if importedWaitingNames.isEmpty {
-                Text("Unlimited tracking, Pause Plan, 12-month forecast & cut simulator, batch screenshot import, and email drafts are now unlocked.")
+                Text("Unlimited tracking, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot imports, and email drafts are now unlocked.")
             } else {
                 Text("Added \(importedWaitingNames.formatted(.list(type: .and).locale(L10n.locale))) to your list. All Pausely Pro features are now unlocked.")
             }

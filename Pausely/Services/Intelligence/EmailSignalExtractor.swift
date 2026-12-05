@@ -28,7 +28,7 @@ protocol AmbiguousReceiptClassifier {
     func classify(merchantGuess: String?, subject: String, excerpt: String) async -> ReceiptVerdict
 }
 
-struct ExtractionResult {
+struct ExtractionResult: Sendable {
     var signal: ReceiptSignal
     /// Present only when the rules could not tell recurring from one-time. Trimmed text for the on-device classifier.
     var ambiguousExcerpt: String?
@@ -293,6 +293,45 @@ enum HTMLText {
 /// Reduces ONE email to a compact `ReceiptSignal`. Pure and deterministic: the same input always gives the same output,
 /// which is what makes the whole detection pipeline testable without touching a real mailbox.
 enum EmailSignalExtractor {
+
+    struct RawBatchItem: Sendable {
+        let id: String
+        let raw: Data
+        let receivedDate: Date?
+        let labelIds: [String]
+    }
+
+    /// Parses and extracts a fetched batch of raw MIME messages off the main actor in parallel,
+    /// returning results in the exact original order of `items`.
+    nonisolated static func extractBatch(_ items: [RawBatchItem], catalog: MerchantCatalog) async -> [[ExtractionResult]] {
+        guard !items.isEmpty else { return [] }
+        if items.count == 1, let first = items.first {
+            let parsed = await Task.detached(priority: .userInitiated) {
+                guard let email = MIMEParser.parse(first.raw, id: first.id, receivedDate: first.receivedDate, labelIds: first.labelIds) else {
+                    return [ExtractionResult]()
+                }
+                return extractAll(email, catalog: catalog)
+            }.value
+            return [parsed]
+        }
+        return await Task.detached(priority: .userInitiated) {
+            await withTaskGroup(of: (Int, [ExtractionResult]).self) { group in
+                for (index, item) in items.enumerated() {
+                    group.addTask {
+                        guard let email = MIMEParser.parse(item.raw, id: item.id, receivedDate: item.receivedDate, labelIds: item.labelIds) else {
+                            return (index, [])
+                        }
+                        return (index, extractAll(email, catalog: catalog))
+                    }
+                }
+                var ordered = Array(repeating: [ExtractionResult](), count: items.count)
+                for await (index, results) in group {
+                    ordered[index] = results
+                }
+                return ordered
+            }
+        }.value
+    }
 
     /// Every fact an email holds. Almost always one; an App Store receipt lists each subscription with
     /// its own price and renewal line, and yields one per subscription (and none for one-off purchases).

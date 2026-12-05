@@ -32,6 +32,7 @@ actor IMAPClient {
     let configuration: Configuration
     private var connection: NWConnection?
     private var buffer: [UInt8] = []
+    private var bufferOffset = 0
     private var tagCounter = 0
     private var busy = false
     private(set) var capabilities: Set<String> = []
@@ -44,13 +45,15 @@ actor IMAPClient {
     // MARK: - Session
 
     func connect() async throws {
+        let tcp = NWProtocolTCP.Options()
+        tcp.noDelay = true
         let parameters: NWParameters
         if configuration.usesPlainTCP {
-            parameters = .tcp
+            parameters = NWParameters(tls: nil, tcp: tcp)
         } else {
             let tls = NWProtocolTLS.Options()
             sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv12)
-            parameters = NWParameters(tls: tls, tcp: NWProtocolTCP.Options())
+            parameters = NWParameters(tls: tls, tcp: tcp)
         }
         guard let port = NWEndpoint.Port(rawValue: configuration.port) else { throw MailboxError.notConfigured(L10n.string("That port number isn't valid.")) }
         let connection = NWConnection(host: NWEndpoint.Host(configuration.host), port: port, using: parameters)
@@ -159,6 +162,7 @@ actor IMAPClient {
         connection?.cancel()
         connection = nil
         buffer.removeAll()
+        bufferOffset = 0
         selectedFolder = nil
     }
 
@@ -270,14 +274,21 @@ actor IMAPClient {
     /// that follows does not wait on that server again.
     private func readResponse(until deadline: Date, counting received: inout Int) async throws -> IMAPResponse {
         while true {
-            if let length = try IMAPFraming.completeResponseLength(in: buffer) {
+            if let length = try IMAPFraming.completeResponseLength(in: buffer, from: bufferOffset) {
                 received += length
                 guard received <= configuration.maxCommandBytes else {
                     cancel()
                     throw MailboxError.server(L10n.string("The server sent more data than expected."))
                 }
-                let bytes = Array(buffer[0..<length])
-                buffer.removeFirst(length)
+                let bytes = Array(buffer[bufferOffset..<(bufferOffset + length)])
+                bufferOffset += length
+                if bufferOffset == buffer.count {
+                    buffer.removeAll(keepingCapacity: true)
+                    bufferOffset = 0
+                } else if bufferOffset >= 64 * 1024 && bufferOffset * 2 >= buffer.count {
+                    buffer.removeFirst(bufferOffset)
+                    bufferOffset = 0
+                }
                 return try IMAPParser.parseResponse(bytes)
             }
             guard let connection else { throw MailboxError.network(L10n.string("Not connected.")) }
@@ -305,7 +316,7 @@ actor IMAPClient {
             }
             if chunk.isEmpty { throw MailboxError.network(L10n.string("The connection closed.")) }
             buffer.append(contentsOf: chunk)
-            if buffer.count > IMAPFraming.maxLiteral + 64 * 1024 {
+            if buffer.count - bufferOffset > IMAPFraming.maxLiteral + 64 * 1024 {
                 throw MailboxError.server(L10n.string("The server sent more data than expected."))
             }
         }

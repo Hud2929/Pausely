@@ -49,6 +49,7 @@ struct ProOfferRow: View {
 /// Intro instructions and outcome slip for `ScreenshotImportView`.
 struct ScreenshotImportReadyView: View {
     let canBatchImport: Bool
+    var canScanScreenshot: Bool = true
     var onSeeBatchPro: (() -> Void)? = nil
     /// How many screenshots Pausely Pro reads at once.
     static let proBatch = 10
@@ -62,48 +63,70 @@ struct ScreenshotImportReadyView: View {
                 .padding(.top, 8)
                 .accessibilityAddTraits(.isHeader)
 
-            Text("Pausely reads your screenshot on this iPhone. The image is never uploaded.")
-                .font(.body)
-                .foregroundStyle(Color.inkTextMuted)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 10)
+            if canScanScreenshot {
+                Text("Pausely reads your screenshot on this iPhone. The image is never uploaded.")
+                    .font(.body)
+                    .foregroundStyle(Color.inkTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 10)
 
-            // On ink between hairlines: paper is for money decided or proven, and these are instructions
-            // (the rating of 2026-11-23).
-            VStack(alignment: .leading, spacing: 0) {
-                Hairline()
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("How it works")
-                        .font(.headline)
-                        .foregroundStyle(Color.inkText)
-                        .accessibilityAddTraits(.isHeader)
-                    stepLine(1, L10n.string("Open Apple Subscriptions, or your bank's transactions or statement."))
-                    stepLine(2, canBatchImport
-                             ? L10n.string("Take one or more screenshots of the list.")
-                             : L10n.string("Take a screenshot of the list."))
-                    stepLine(3, canBatchImport
-                             ? L10n.string("Pick them here and check what Pausely found before adding.")
-                             : L10n.string("Pick it here and check what Pausely found before adding."))
-                }
-                .padding(.vertical, 16)
-                Hairline()
-            }
-            .padding(.top, 24)
-
-            if !canBatchImport {
-                if let onSeeBatchPro {
-                    ProOfferRow(title: L10n.string("Import up to \(Self.proBatch) screenshots at once"),
-                                detail: L10n.string("The free plan reads one at a time."), action: onSeeBatchPro)
-                        .accessibilityIdentifier("batchScreenshotProRow")
-                        .padding(.top, 8)
+                // On ink between hairlines: paper is for money decided or proven, and these are instructions
+                // (the rating of 2026-11-23).
+                VStack(alignment: .leading, spacing: 0) {
                     Hairline()
-                } else {
-                    Text("The free plan reads one at a time.")
-                        .font(.footnote)
-                        .foregroundStyle(Color.inkTextFaint)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 16)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("How it works")
+                            .font(.headline)
+                            .foregroundStyle(Color.inkText)
+                            .accessibilityAddTraits(.isHeader)
+                        stepLine(1, L10n.string("Open Apple Subscriptions, or your bank's transactions or statement."))
+                        stepLine(2, canBatchImport
+                                 ? L10n.string("Take one or more screenshots of the list.")
+                                 : L10n.string("Take a screenshot of the list."))
+                        stepLine(3, canBatchImport
+                                 ? L10n.string("Pick them here and check what Pausely found before adding.")
+                                 : L10n.string("Pick it here and check what Pausely found before adding."))
+                    }
+                    .padding(.vertical, 16)
+                    Hairline()
                 }
+                .padding(.top, 24)
+
+                if !canBatchImport {
+                    if let onSeeBatchPro {
+                        ProOfferRow(title: L10n.string("Unlimited screenshot imports (up to \(Self.proBatch) at once)"),
+                                    detail: L10n.string("The free plan includes \(FreeTier.screenshotImportLimit) screenshot import."), action: onSeeBatchPro)
+                            .accessibilityIdentifier("batchScreenshotProRow")
+                            .padding(.top, 8)
+                        Hairline()
+                    } else {
+                        Text("The free plan includes \(FreeTier.screenshotImportLimit) screenshot import.")
+                            .font(.footnote)
+                            .foregroundStyle(Color.inkTextFaint)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 16)
+                    }
+                }
+            } else {
+                Text("You've used your \(FreeTier.screenshotImportLimit) free screenshot import. Pausely Pro unlocks unlimited screenshot imports, up to \(Self.proBatch) at once.")
+                    .font(.body)
+                    .foregroundStyle(Color.inkTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 10)
+                    .accessibilityIdentifier("screenshotFreeLimitMessage")
+
+                VStack(alignment: .leading, spacing: 0) {
+                    Hairline()
+                    Text(FeatureFlags.inboxImportEnabled
+                         ? L10n.string("You can still import from email or add subscriptions by hand for free.")
+                         : L10n.string("You can still add subscriptions by hand for free."))
+                        .font(.subheadline)
+                        .foregroundStyle(Color.inkTextMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.vertical, 16)
+                    Hairline()
+                }
+                .padding(.top, 24)
             }
         }
     }

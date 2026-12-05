@@ -245,6 +245,13 @@ enum ScreenshotImportSupport {
         images == 1 ? L10n.string("Nothing new in that screenshot.") : L10n.string("Nothing new in those screenshots.")
     }
 
+    /// Whether a completed screenshot scan counts against the free screenshot import limit:
+    /// only when at least one active likely subscription was detected (never wasted on unreadable
+    /// photos, empty images, or bank screenshots with only one-time purchases).
+    static func consumesFreeImport(_ parsed: [Item]) -> Bool {
+        parsed.contains { !$0.isCancelled && isLikely($0) }
+    }
+
     // MARK: - The paywall
 
     static func paywallContext(trigger: ProFeature,
@@ -252,9 +259,10 @@ enum ScreenshotImportSupport {
                                existingCharging: [Subscription],
                                outcome: TallyImporter.Outcome?,
                                displayCurrency: String,
-                               rates: CurrencyRates) -> PaywallContext {
+                               rates: CurrencyRates,
+                               screenshotLimitReached: Bool = false) -> PaywallContext {
         guard trigger == .unlimitedSubscriptions, outcome == nil else {
-            return PaywallContext(trigger: trigger)
+            return PaywallContext(trigger: trigger, screenshotLimitReached: screenshotLimitReached)
         }
         let newLines = chosenItems.compactMap { $0.tallyLine() }.filter { line in
             !existingCharging.contains { ServiceName.same($0.name, line.name) }

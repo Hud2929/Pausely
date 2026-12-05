@@ -407,13 +407,17 @@ final class InboxScanner: ObservableObject {
                 for batch in InboxSearchPlan.batches(wanted, size: max(1, provider.parallelReads)) {
                     if Task.isCancelled { stopped = true; break }
                     let raws = try await provider.rawMessages(batch.map(\.ref))
-                    for summary in batch {
-                        offset += 1
-                        guard let raw = raws[summary.ref] else { continue }
-                        accountStats.read += 1
+                    let inputs = batch.compactMap { summary -> EmailSignalExtractor.RawBatchItem? in
+                        guard let raw = raws[summary.ref] else { return nil }
                         let id = summary.messageID ?? "\(account.id):\(summary.ref.folder ?? ""):\(summary.ref.id)"
-                        guard let email = MIMEParser.parse(raw, id: id, receivedDate: summary.receivedDate, labelIds: summary.labelIds) else { continue }
-                        for result in EmailSignalExtractor.extractAll(email, catalog: catalog) {
+                        return EmailSignalExtractor.RawBatchItem(id: id, raw: raw, receivedDate: summary.receivedDate, labelIds: summary.labelIds)
+                    }
+                    let extracted = await EmailSignalExtractor.extractBatch(inputs, catalog: catalog)
+                    var extractedIndex = 0
+                    for summary in batch {
+                        offset += 1; guard raws[summary.ref] != nil else { continue }
+                        accountStats.read += 1; defer { extractedIndex += 1 }
+                        for result in extracted[extractedIndex] {
                             var signal = result.signal
                             if let excerpt = result.ambiguousExcerpt, let classifier, aiBudget > 0 {
                                 aiBudget -= 1
@@ -689,7 +693,6 @@ private final class BackgroundTime {
     }
     func end() {
         guard id != .invalid else { return }
-        UIApplication.shared.endBackgroundTask(id)
-        id = .invalid
+        UIApplication.shared.endBackgroundTask(id); id = .invalid
     }
 }

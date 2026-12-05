@@ -24,6 +24,7 @@ final class LocalDataGuardTests: XCTestCase {
         "pendingFirstRunPlan": "first run just finished and should present curation + plan once on arrival",
         "import_invite_seen": "the import page after the setup questions was shown once on this iPhone",
         "import_invite_imported": "screenshots were read into this iPhone's first-run slip, so the import page is not offered",
+        "free_screenshot_imports_used": "how many free screenshot imports have been used on this iPhone",
         "lastSeenVersion": "What's New was shown for this version",
         "install_marker": "tells a fresh install from a relaunch",
         "review_requests_this_year": "how often this iPhone was asked for a review",

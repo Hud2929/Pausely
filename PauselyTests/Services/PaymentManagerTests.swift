@@ -30,7 +30,7 @@ final class PaymentManagerTests: XCTestCase {
             "Unlimited subscriptions",
             "Pause Plan: rotate your streaming",
             "12-month forecast & cut simulator",
-            "Batch screenshot import (up to 10 at once)",
+            "Unlimited screenshot imports (up to 10 at once)",
             "Cancel & refund email drafts",
         ])
     }
@@ -39,6 +39,12 @@ final class PaymentManagerTests: XCTestCase {
         let limit = FreeTier.subscriptionLimit
         XCTAssertTrue(ProFeature.canAddSubscription(currentCount: limit - 1, isPro: false))
         XCTAssertFalse(ProFeature.canAddSubscription(currentCount: limit, isPro: false))
+        XCTAssertEqual(FreeTier.screenshotImportLimit, 1)
+        XCTAssertTrue(ProFeature.canUseScreenshotImport(usedCount: 0, isPro: false))
+        XCTAssertFalse(ProFeature.canUseScreenshotImport(usedCount: FreeTier.screenshotImportLimit, isPro: false))
+        XCTAssertEqual(FreeTier.screenshotImportsRemaining(isPro: false, used: 0), 1)
+        XCTAssertEqual(FreeTier.screenshotImportsRemaining(isPro: false, used: 1), 0)
+        XCTAssertEqual(FreeTier.screenshotImportsRemaining(isPro: false, used: 4), 0)
         for feature in ProFeature.allCases {
             XCTAssertFalse(feature.isUnlocked(isPro: false), "\(feature) should be locked on the free tier")
         }
@@ -46,9 +52,29 @@ final class PaymentManagerTests: XCTestCase {
 
     func testPro_unlocksEveryFeatureAndHasNoLimit() {
         XCTAssertTrue(ProFeature.canAddSubscription(currentCount: 500, isPro: true))
+        XCTAssertTrue(ProFeature.canUseScreenshotImport(usedCount: 500, isPro: true))
+        XCTAssertNil(FreeTier.screenshotImportsRemaining(isPro: true, used: 500))
         for feature in ProFeature.allCases {
             XCTAssertTrue(feature.isUnlocked(isPro: true), "\(feature) should be unlocked for Pro")
         }
+    }
+
+    func testFreeScreenshotImportCounterPersistsAndResetsCleanly() throws {
+        let suite = "PaymentManagerTests.screenshotAllowance"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defaults.removePersistentDomain(forName: suite)
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        XCTAssertEqual(FreeTier.screenshotImportsUsed(defaults: defaults), 0)
+        XCTAssertTrue(ProFeature.canUseScreenshotImport(usedCount: FreeTier.screenshotImportsUsed(defaults: defaults), isPro: false))
+
+        FreeTier.recordScreenshotImportUse(defaults: defaults)
+        XCTAssertEqual(FreeTier.screenshotImportsUsed(defaults: defaults), 1)
+        XCTAssertFalse(ProFeature.canUseScreenshotImport(usedCount: FreeTier.screenshotImportsUsed(defaults: defaults), isPro: false))
+        XCTAssertTrue(ProFeature.canUseScreenshotImport(usedCount: FreeTier.screenshotImportsUsed(defaults: defaults), isPro: true))
+
+        FreeTier.resetScreenshotImportsUsed(defaults: defaults)
+        XCTAssertEqual(FreeTier.screenshotImportsUsed(defaults: defaults), 0)
     }
 
     @MainActor

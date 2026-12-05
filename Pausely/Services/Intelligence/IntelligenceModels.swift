@@ -3,7 +3,7 @@ import Foundation
 // MARK: - Receipt Signal
 /// Compact, privacy-preserving facts extracted from ONE email on-device.
 /// It deliberately contains no subject line and no body text — only what the engine needs.
-struct ReceiptSignal: Codable, Equatable, Identifiable {
+struct ReceiptSignal: Codable, Equatable, Identifiable, Sendable {
     var id: String                       // Message-ID header when known (same receipt in two inboxes = one), else provider id
     var date: Date
     var senderDomain: String

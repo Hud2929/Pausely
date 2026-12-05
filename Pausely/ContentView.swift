@@ -41,6 +41,7 @@ struct PauselyApp: App {
             UserDefaults.standard.removeObject(forKey: "pendingFirstRunPlan")
             UserDefaults.standard.removeObject(forKey: ImportInvite.seenKey)
             UserDefaults.standard.removeObject(forKey: ImportInvite.importedKey)
+            FreeTier.resetScreenshotImportsUsed()
             MailboxAccountStore.removeAll()
             PendingTally.clear()
             TallyImporter.clearWaiting()
@@ -49,6 +50,7 @@ struct PauselyApp: App {
         // run left waiting: an "empty" capture once opened on a Netflix from a first-run test.
         if LaunchFlag.isSet("--fresh-demo-data") || LaunchFlag.isSet("--empty-demo-data") || LaunchFlag.isSet("--varied-demo-data")
             || LaunchFlag.isSet("--quiet-demo-data") || LaunchFlag.isSet("--large-demo-data") {
+            FreeTier.resetScreenshotImportsUsed()
             PendingTally.clear()
             TallyImporter.clearWaiting()
         }

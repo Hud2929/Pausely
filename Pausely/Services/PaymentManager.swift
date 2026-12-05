@@ -11,6 +11,9 @@ import Foundation
 /// The free tier. One value, used by the store limit, the paywall and the copy in the listing.
 enum FreeTier {
     static let subscriptionLimit = 5
+    /// Total on-device screenshot imports included on the free plan.
+    static let screenshotImportLimit = 1
+    static let screenshotImportsUsedKey = "free_screenshot_imports_used"
 
     /// How many of the free plan's places a list takes: the subscriptions that are charging. A
     /// cancelled one is history and takes none, so cancelling (which is what the app is for) makes
@@ -28,6 +31,27 @@ enum FreeTier {
     /// can say so before the account is made (it used to be learnt on Home, afterwards).
     static func isExceeded(by subscriptions: [Subscription]) -> Bool {
         used(by: subscriptions) > subscriptionLimit
+    }
+
+    /// How many free screenshot imports have been used on this device.
+    static func screenshotImportsUsed(defaults: UserDefaults = .standard) -> Int {
+        max(0, defaults.integer(forKey: screenshotImportsUsedKey))
+    }
+
+    /// Free screenshot imports remaining on this device (`nil` for Pro, which is unlimited).
+    static func screenshotImportsRemaining(isPro: Bool, used: Int) -> Int? {
+        isPro ? nil : max(0, screenshotImportLimit - max(0, used))
+    }
+
+    /// Records one completed free screenshot import on this device.
+    static func recordScreenshotImportUse(defaults: UserDefaults = .standard) {
+        let next = screenshotImportsUsed(defaults: defaults) + 1
+        defaults.set(next, forKey: screenshotImportsUsedKey)
+    }
+
+    /// Clears the recorded free screenshot import count (used by UI-test state resets and tests).
+    static func resetScreenshotImportsUsed(defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: screenshotImportsUsedKey)
     }
 }
 

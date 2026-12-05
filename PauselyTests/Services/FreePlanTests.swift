@@ -81,13 +81,15 @@ final class FreePlanTests: XCTestCase {
             let text = try String(contentsOf: file, encoding: .utf8)
             for (index, line) in text.components(separatedBy: "\n").enumerated() {
                 // In a sentence ("Free tracks \(FreeTier.subscriptionLimit)") the number is only shown.
-                let outsideSentences = line.replacingOccurrences(of: "\\(FreeTier.subscriptionLimit)", with: "")
-                if outsideSentences.contains("FreeTier.subscriptionLimit") {
+                let outsideSentences = line
+                    .replacingOccurrences(of: "\\(FreeTier.subscriptionLimit)", with: "")
+                    .replacingOccurrences(of: "\\(FreeTier.screenshotImportLimit)", with: "")
+                if outsideSentences.contains("FreeTier.subscriptionLimit") || outsideSentences.contains("FreeTier.screenshotImportLimit") {
                     offenders.append("\(file.path.dropFirst(root.path.count + 1)):\(index + 1)")
                 }
             }
         }
-        XCTAssertEqual(offenders, [], "Ask FreeTier.used, FreeTier.room or PaymentManager.hasRoom")
+        XCTAssertEqual(offenders, [], "Ask FreeTier.used, FreeTier.room, PaymentManager.hasRoom, or ProFeature.canUseScreenshotImport")
     }
 }
 

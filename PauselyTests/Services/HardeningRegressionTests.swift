@@ -110,11 +110,15 @@ final class HardeningRegressionTests: XCTestCase {
         XCTAssertTrue(csv.contains("2026-12-01"), "CSV export should include trial end date")
 
         let store = SubscriptionStore.shared
-        _ = try await store.addSubscription(huluTrial)
-        await store.updateSubscriptionStatus(id: huluTrial.id, status: .cancelled)
-        let restored = await store.startAgain(id: huluTrial.id, on: now, calendar: cal)
+        let undoNow = Date()
+        let liveTrial = Subscription(name: "Hulu", category: "Entertainment", amount: 18, currency: "USD",
+                                     billingFrequency: .monthly, nextBillingDate: nil,
+                                     trialEndsAt: cal.date(byAdding: .day, value: 7, to: undoNow), status: .trial)
+        _ = try await store.addSubscription(liveTrial)
+        await store.updateSubscriptionStatus(id: liveTrial.id, status: .cancelled)
+        let restored = await store.startAgain(id: liveTrial.id, on: undoNow, calendar: cal)
         XCTAssertTrue(restored)
-        XCTAssertEqual(store.subscriptions.first { $0.id == huluTrial.id }?.status, .trial)
+        XCTAssertEqual(store.subscriptions.first { $0.id == liveTrial.id }?.status, .trial)
     }
 
     // Bug #12 + #14: Trial ending today after noon stays `.trial`; cancelled sub doesn't block re-import;
