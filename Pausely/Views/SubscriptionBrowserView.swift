@@ -50,20 +50,29 @@ struct SubscriptionBrowserView: View {
         searchText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    var filteredEntries: [CatalogEntry] {
-        var entries = catalogService.catalog
-        if let cat = selectedCategory {
-            entries = entries.filter { $0.category == cat }
+    /// Services matching the chosen category and search text, automatically sorted A–Z.
+    nonisolated static func filtered(catalog: [CatalogEntry], category: SubscriptionCategory?,
+                                     query: String, locale: Locale = L10n.locale) -> [CatalogEntry] {
+        var entries = catalog
+        if let category {
+            entries = entries.filter { $0.category == category }
         }
-        let query = trimmedSearch
         if !query.isEmpty {
             let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
             entries = entries.filter {
-                $0.name.range(of: query, options: options, locale: L10n.locale) != nil
-                    || $0.category.localizedName.range(of: query, options: options, locale: L10n.locale) != nil
+                $0.name.range(of: query, options: options, locale: locale) != nil
+                    || $0.category.localizedName.range(of: query, options: options, locale: locale) != nil
             }
         }
-        return entries
+        return entries.sorted {
+            SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name,
+                                                      tieBreaker: $0.id, $1.id,
+                                                      locale: locale)
+        }
+    }
+
+    var filteredEntries: [CatalogEntry] {
+        Self.filtered(catalog: catalogService.catalog, category: selectedCategory, query: trimmedSearch)
     }
 
     private var popularEntries: [CatalogEntry] {
@@ -134,7 +143,8 @@ struct SubscriptionBrowserView: View {
             SearchableScroll {
                 if typeSize.isAccessibilitySize { top }
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    if filteredEntries.isEmpty {
+                    let entries = filteredEntries
+                    if entries.isEmpty {
                         noResultsView
                     } else {
                         if showFeatured {
@@ -145,7 +155,7 @@ struct SubscriptionBrowserView: View {
                             ForEach(popularEntries, id: \.popularRowID) { entry in row(entry) }
                             sectionTitle(L10n.string("All services"))
                         }
-                        ForEach(filteredEntries) { entry in row(entry) }
+                        ForEach(entries) { entry in row(entry) }
                     }
                 }
                 .padding(.horizontal, Layout.margin)

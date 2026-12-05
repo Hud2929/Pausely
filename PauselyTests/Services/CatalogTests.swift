@@ -35,6 +35,32 @@ final class CatalogTests: XCTestCase {
         XCTAssertNil(SubscriptionCatalogService.shared.entry(named: "Net"))
     }
 
+    func testCatalogAndFilteredViewsAreSortedAlphabetically() {
+        let english = Locale(identifier: "en_US")
+        let all = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: nil, query: "", locale: english)
+        XCTAssertEqual(all.count, catalog.count)
+        for pair in zip(all, all.dropFirst()) {
+            XCTAssertTrue(
+                SubscriptionGroups.areInAlphabeticalOrder(pair.0.name, pair.1.name,
+                                                          tieBreaker: pair.0.id, pair.1.id,
+                                                          locale: english),
+                "\(pair.0.name) should come before \(pair.1.name)"
+            )
+        }
+
+        let music = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: .music, query: "", locale: english)
+        XCTAssertFalse(music.isEmpty)
+        XCTAssertEqual(Array(music.map(\.name).prefix(5)), [
+            "Adobe Audition", "Amazon Music Prime", "Amazon Music Unlimited", "Anghami", "Apple Music"
+        ])
+
+        let search = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: nil, query: "apple", locale: english)
+        XCTAssertEqual(search.map(\.name), search.map(\.name).sorted {
+            SubscriptionGroups.areInAlphabeticalOrder($0, $1, locale: english)
+        })
+        XCTAssertTrue(search.contains { $0.name == "Apple Music" })
+    }
+
     // MARK: Logos
 
     // MARK: - The icon a service's own front page names

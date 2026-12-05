@@ -1,3 +1,6 @@
 placeSubviews  # SwiftUI calls it on a Layout (LineOrStack)
 mailComposeController  # UIKit MFMailComposeViewControllerDelegate callback (MailComposeSheet)
 urlSession  # URLSessionTaskDelegate redirect policy callback (OwnSiteRedirectDelegate)
+textFieldDidBeginEditing  # UIKit UITextFieldDelegate callback (PasswordInputField)
+textFieldDidEndEditing  # UIKit UITextFieldDelegate callback (PasswordInputField)
+textFieldShouldReturn  # UIKit UITextFieldDelegate callback (PasswordInputField)

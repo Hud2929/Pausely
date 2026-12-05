@@ -17,7 +17,9 @@ final class SubscriptionCatalogService: ObservableObject {
     private let entryByName: [String: CatalogEntry]
 
     private init() {
-        catalog = CatalogData.entries
+        catalog = CatalogData.entries.sorted {
+            SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name, tieBreaker: $0.id, $1.id)
+        }
         entryByName = Dictionary(CatalogData.entries.map { (Self.key($0.name), $0) }, uniquingKeysWith: { first, _ in first })
     }
 

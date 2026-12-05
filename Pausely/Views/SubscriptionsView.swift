@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The list of everything the person pays for, grouped by when each one next charges.
+/// The list of everything the person pays for, grouped by state and sorted A–Z.
 struct SubscriptionsView: View {
     @ObservedObject private var store = SubscriptionStore.shared
     @ObservedObject private var currencyManager = CurrencyManager.shared
@@ -60,7 +60,7 @@ struct SubscriptionsView: View {
                     || sub.status.displayName.range(of: query, options: options, locale: L10n.locale) != nil
             }
         let pending = Set(VerdictCenter.shared.pendingDecisions(rotating: pausePlanStore.activePlan).map(\.subscriptionId))
-        return SubscriptionGroups.sections(shown, pending: pending, now: Date())
+        return SubscriptionGroups.sections(shown, pending: pending)
     }
 
     var body: some View {
@@ -330,11 +330,7 @@ struct SubscriptionsView: View {
     static func title(for group: SubscriptionGroups.Group) -> String {
         switch group {
         case .decide: return L10n.string("Needs a decision")
-        // What the groups are: renewals within 7 and 30 days. "This month" headed December's on Nov 23 (2026-11-23).
-        case .thisWeek: return L10n.string("In the next 7 days")
-        case .thisMonth: return L10n.string("In the next 30 days")
-        case .later: return L10n.string("Later")
-        case .undated: return L10n.string("No renewal date")
+        case .active: return L10n.string("Active")
         case .cancelled: return L10n.string("Cancelled")
         }
     }
@@ -343,7 +339,7 @@ struct SubscriptionsView: View {
         switch group {
         case .decide: return .decide
         case .cancelled: return .kept
-        case .thisWeek, .thisMonth, .later, .undated: return nil
+        case .active: return nil
         }
     }
 
@@ -425,27 +421,25 @@ private struct SubscriptionRow: View {
     }
 
     private var detailColor: Color {
-        guard group == .decide || group == .thisWeek,
+        guard group != .cancelled,
               let charge = RenewalDecisions.upcomingCharge(for: subscription, now: Date()),
               Calendar.billing.calendarDays(from: Date(), to: charge.date) <= 1 else { return Color.inkTextMuted }
         return Color.due
     }
 
     private var detail: String {
-        switch group {
-        case .cancelled:
+        if group == .cancelled {
             return L10n.string("Cancelled")
-        case .undated:
+        }
+        guard let charge = RenewalDecisions.upcomingCharge(for: subscription, now: Date()) else {
             return subscription.status == .trial
                 ? L10n.string("Add when the free trial ends")
                 : L10n.string("Add its renewal date")
-        case .decide, .thisWeek, .thisMonth, .later:
-            guard let charge = RenewalDecisions.upcomingCharge(for: subscription, now: Date()) else { return "" }
-            let days = Calendar.billing.calendarDays(from: Date(), to: charge.date)
-            let day = L10n.day(charge.date)
-            let relative = L10n.whole(L10n.relativeDay(days, capitalized: true))
-            return L10n.breakingAfterDots(charge.isTrialEnd ? L10n.string("Trial ends \(day) · \(relative)") : "\(day) · \(relative)")
         }
+        let days = Calendar.billing.calendarDays(from: Date(), to: charge.date)
+        let day = L10n.day(charge.date)
+        let relative = L10n.whole(L10n.relativeDay(days, capitalized: true))
+        return L10n.breakingAfterDots(charge.isTrialEnd ? L10n.string("Trial ends \(day) · \(relative)") : "\(day) · \(relative)")
     }
 }
 
@@ -460,6 +454,10 @@ private struct WaitingSection: View {
     let currencyManager: CurrencyManager
     let onChoose: () -> Void
     let onSeePro: () -> Void
+
+    private var sortedLines: [TallyLine] {
+        lines.sorted { SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name, tieBreaker: $0.id, $1.id) }
+    }
 
     private var subtitle: String {
         if let risk = PaywallCase.waitingRisk(lines: lines, displayCurrency: currencyManager.selectedCurrency,
@@ -486,7 +484,7 @@ private struct WaitingSection: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             VStack(spacing: 0) {
-                ForEach(lines) { line in
+                ForEach(sortedLines) { line in
                     LineOrStack(spacing: 8, lineSpacing: 2, spread: true, alignment: .firstTextBaseline) {
                         Text(verbatim: line.name)
                             .font(.body)

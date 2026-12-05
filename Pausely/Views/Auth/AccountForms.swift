@@ -143,9 +143,8 @@ struct SignUpView: View {
     @State private var showEmailConfirmation = false
     @State private var pendingEmail = ""
     @State private var legal: LegalPage?
-    @FocusState private var focus: Field?
-
-    private enum Field { case email, password }
+    @FocusState private var emailFocused: Bool
+    @State private var passwordFocusTick = 0
 
     private var trimmedEmail: String { email.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var isValid: Bool {
@@ -164,20 +163,16 @@ struct SignUpView: View {
                             InkTextField(placeholder: "", text: $email, keyboardType: .emailAddress, autocapitalization: .never, leftToRight: true)
                                 .textContentType(.username)
                                 .autocorrectionDisabled()
-                                .focused($focus, equals: .email)
+                                .focused($emailFocused)
                                 .submitLabel(.next)
-                                .onSubmit { focus = .password }
+                                .onSubmit { emailFocused = false; passwordFocusTick += 1 }
                                 .accessibilityLabel(Text("Email"))
                                 .accessibilityIdentifier("emailTextField")
                         }
                         LabelledField(label: "Password") {
-                            InkTextField(placeholder: "", text: $password, isSecure: true, leftToRight: true)
-                                .textContentType(.newPassword)
-                                .focused($focus, equals: .password)
-                                .submitLabel(.go)
-                                .onSubmit(createAccount)
-                                .accessibilityLabel(Text("Password"))
-                                .accessibilityIdentifier("passwordTextField")
+                            InkPasswordField(label: L10n.string("Password"), text: $password, identifier: "passwordTextField",
+                                             contentType: .newPassword, returnKeyType: .go,
+                                             onSubmit: createAccount, focusTick: passwordFocusTick)
                             // The rules sit under the box, where they stay while the password is
                             // typed: written inside it, they were gone at the first letter.
                             PasswordStrengthMeter(password: password)
@@ -316,9 +311,8 @@ struct SignInView: View {
     @State private var isLoading = false
     @State private var problem: String? = AccountProblem.forDemo(AccountProblem.signingIn(CancellationError()))
     @State private var showPasswordReset = false
-    @FocusState private var focus: Field?
-
-    private enum Field { case email, password }
+    @FocusState private var emailFocused: Bool
+    @State private var passwordFocusTick = 0
 
     private var trimmedEmail: String { email.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var isValid: Bool { trimmedEmail.contains("@") && !password.isEmpty }
@@ -334,20 +328,16 @@ struct SignInView: View {
                             InkTextField(placeholder: "", text: $email, keyboardType: .emailAddress, autocapitalization: .never, leftToRight: true)
                                 .textContentType(.username)
                                 .autocorrectionDisabled()
-                                .focused($focus, equals: .email)
+                                .focused($emailFocused)
                                 .submitLabel(.next)
-                                .onSubmit { focus = .password }
+                                .onSubmit { emailFocused = false; passwordFocusTick += 1 }
                                 .accessibilityLabel(Text("Email"))
                                 .accessibilityIdentifier("signInEmailTextField")
                         }
                         LabelledField(label: "Password") {
-                            InkTextField(placeholder: "", text: $password, isSecure: true, leftToRight: true)
-                                .textContentType(.password)
-                                .focused($focus, equals: .password)
-                                .submitLabel(.go)
-                                .onSubmit(signIn)
-                                .accessibilityLabel(Text("Password"))
-                                .accessibilityIdentifier("signInPasswordTextField")
+                            InkPasswordField(label: L10n.string("Password"), text: $password, identifier: "signInPasswordTextField",
+                                             contentType: .password, returnKeyType: .go,
+                                             onSubmit: signIn, focusTick: passwordFocusTick)
                         }
                         if let problem { ProblemLine(message: problem) }
                     }

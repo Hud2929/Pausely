@@ -417,10 +417,8 @@ struct NewPasswordView: View {
                     FormHeader(title: "Choose a new password")
                     VStack(alignment: .leading, spacing: 12) {
                         LabelledField(label: "New password") {
-                            InkTextField(placeholder: "", text: $password, isSecure: true, leftToRight: true)
-                                .textContentType(.newPassword)
-                                .accessibilityLabel(Text("New password"))
-                                .accessibilityIdentifier("newPasswordField")
+                            InkPasswordField(label: L10n.string("New password"), text: $password, identifier: "newPasswordField",
+                                             contentType: .newPassword, returnKeyType: .go, onSubmit: save)
                         }
                         PasswordStrengthMeter(password: password)
                         if let problem { ProblemLine(message: problem, identifier: "codeProblem") }

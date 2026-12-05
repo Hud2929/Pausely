@@ -64,4 +64,55 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertTrue(signIn.tap(until: app.buttons["signInButton"].exists, within: 10), "Sign in opens the sign-in screen")
         XCTAssertFalse(app.sliders["guessSlider"].exists, "the guess screen is gone")
     }
+
+    func testSignUpAndSignInPasswordToggleShowsAndHidesTypedPassword() {
+        for (mode, fieldID) in [("signup", "passwordTextField"), ("signin", "signInPasswordTextField")] {
+            let authApp = XCUIApplication()
+            authApp.launchArguments = ["--uitesting", "--demo-auth=\(mode)", "-AppleLanguages", "(en)"]
+            authApp.launch()
+
+            let secureField = authApp.secureTextFields[fieldID]
+            XCTAssertTrue(secureField.waitForExistence(timeout: 10), "\(mode): starts hidden as secure field")
+            XCTAssertTrue(secureField.tap(until: (secureField.value(forKey: "hasKeyboardFocus") as? Bool) == true, within: 4),
+                          "\(mode): password field takes keyboard focus")
+
+            // On a new-password box iOS may offer "Use Strong Password?" over the keyboard, swallowing keys until closed.
+            let offered = authApp.buttons["GenerateStrongPasswordButton"]
+            if mode == "signup", offered.waitForExistence(timeout: 3) {
+                let close = authApp.buttons["xmark"].firstMatch
+                XCTAssertTrue(close.tap(until: !offered.exists, within: 4), "\(mode): closes Strong Password sheet")
+                XCTAssertTrue(secureField.tap(until: (secureField.value(forKey: "hasKeyboardFocus") as? Bool) == true, within: 4),
+                              "\(mode): regains keyboard focus after closing sheet")
+            }
+
+            secureField.typeText("Pausely1!")
+
+            let toggle = authApp.buttons["\(fieldID)Toggle"]
+            XCTAssertTrue(toggle.exists, "\(mode): show/hide toggle exists")
+            XCTAssertEqual(toggle.label, "Show password")
+
+            let plainField = authApp.textFields[fieldID]
+            XCTAssertTrue(toggle.tap(until: plainField.exists, within: 5), "\(mode): toggling reveals plain text field")
+            XCTAssertEqual(plainField.value as? String, "Pausely1!", "\(mode): revealed password matches typed text")
+            XCTAssertEqual(toggle.label, "Hide password")
+
+            // Typing while revealed appends directly to the visible password.
+            if (plainField.value(forKey: "hasKeyboardFocus") as? Bool) != true {
+                XCTAssertTrue(plainField.tap(until: (plainField.value(forKey: "hasKeyboardFocus") as? Bool) == true, within: 4))
+            }
+            plainField.typeText("2")
+            XCTAssertEqual(plainField.value as? String, "Pausely1!2", "\(mode): typing while revealed updates password")
+
+            XCTAssertTrue(toggle.tap(until: secureField.exists, within: 5), "\(mode): toggling again hides password")
+            XCTAssertFalse(plainField.exists, "\(mode): plain text field is removed when hidden")
+            XCTAssertEqual(toggle.label, "Show password")
+
+            // Typing while hidden again must append instead of wiping the existing password.
+            secureField.typeText("3")
+
+            XCTAssertTrue(toggle.tap(until: plainField.exists, within: 5), "\(mode): revealing again keeps full password")
+            XCTAssertEqual(plainField.value as? String, "Pausely1!23", "\(mode): password survives hide/show round-trip and continued typing")
+            authApp.terminate()
+        }
+    }
 }

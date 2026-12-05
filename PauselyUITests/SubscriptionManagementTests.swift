@@ -30,6 +30,37 @@ final class SubscriptionManagementTests: XCTestCase {
         let add = app.buttons["addSubscriptionButton"]
         XCTAssertTrue(add.waitForExistence(timeout: 5))
         XCTAssertTrue(add.tap(until: app.textFields["catalogSearchField"].exists), "the catalog opens, ready to search")
+
+        let musicPill = app.buttons["categoryPill_music"]
+        XCTAssertTrue(musicPill.waitForExistence(timeout: 5))
+        let adobeAudition = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Adobe Audition")).firstMatch
+        let amazonPrime = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Amazon Music Prime")).firstMatch
+        let appleMusic = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Apple Music")).firstMatch
+        XCTAssertTrue(musicPill.tap(until: adobeAudition.exists), "tapping Music shows A–Z music services")
+        XCTAssertTrue(amazonPrime.waitForExistence(timeout: 5))
+        XCTAssertTrue(appleMusic.waitForExistence(timeout: 5))
+        XCTAssertLessThan(adobeAudition.frame.minY, amazonPrime.frame.minY, "Adobe Audition appears before Amazon Music Prime")
+        XCTAssertLessThan(amazonPrime.frame.minY, appleMusic.frame.minY, "Amazon Music Prime appears before Apple Music")
+    }
+
+    func testSubscriptionsTabListsNeedsDecisionThenActiveInAlphabeticalOrder() {
+        // `--fresh-demo-data` puts Apple One (+2d) in Needs a decision, and ChatGPT Plus, Netflix,
+        // Notion, Peloton, Spotify, YouTube Premium in Active.
+        let appleOne = card("Apple One")
+        let chatGPT = card("ChatGPT Plus")
+        let netflix = card("Netflix")
+        let notion = card("Notion")
+        let peloton = card("Peloton")
+        let spotify = card("Spotify")
+
+        for row in [appleOne, chatGPT, netflix, notion, peloton, spotify] {
+            XCTAssertTrue(row.waitForExistence(timeout: 10), "expected demo subscription row to exist")
+        }
+        XCTAssertLessThan(appleOne.frame.minY, chatGPT.frame.minY, "Needs a decision comes above Active")
+        XCTAssertLessThan(chatGPT.frame.minY, netflix.frame.minY, "ChatGPT Plus comes before Netflix")
+        XCTAssertLessThan(netflix.frame.minY, notion.frame.minY, "Netflix comes before Notion")
+        XCTAssertLessThan(notion.frame.minY, peloton.frame.minY, "Notion comes before Peloton")
+        XCTAssertLessThan(peloton.frame.minY, spotify.frame.minY, "Peloton comes before Spotify")
     }
 
     func testRemovingASubscriptionTakesItOffTheList() {

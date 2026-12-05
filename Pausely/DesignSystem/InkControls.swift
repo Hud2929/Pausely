@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The words a field shows before anything is typed.
 ///
@@ -64,6 +65,191 @@ struct InkTextField: View {
         .keyboardType(keyboardType)
         .textInputAutocapitalization(autocapitalization)
         .animation(Motion.unlessReduced(Motion.touch), value: isFocused)
+    }
+}
+
+/// A password field on ink with an in-place show/hide eye toggle inside the same raised tile.
+/// Uses a single `UITextField` so toggling visibility never bounces the keyboard, loses focus, or
+/// clears the password when the person keeps typing after hiding it again.
+struct InkPasswordField: View {
+    let label: String
+    @Binding var text: String
+    let identifier: String
+    var contentType: UITextContentType = .password
+    var returnKeyType: UIReturnKeyType = .done
+    var onSubmit: (() -> Void)? = nil
+    var focusTick: Int = 0
+
+    @State private var isRevealed = false
+    @State private var isFocused = false
+    @State private var internalFocusTick = 0
+
+    var body: some View {
+        HStack(spacing: 8) {
+            PasswordInputField(
+                text: $text,
+                isRevealed: isRevealed,
+                isFocused: $isFocused,
+                accessibilityLabel: label,
+                identifier: identifier,
+                contentType: contentType,
+                returnKeyType: returnKeyType,
+                focusTick: focusTick + internalFocusTick,
+                onSubmit: onSubmit
+            )
+            .padding(.leading, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+
+            Button {
+                Feel.selection()
+                isRevealed.toggle()
+            } label: {
+                Image(systemName: isRevealed ? "eye.slash" : "eye")
+                    .font(.body)
+                    .foregroundStyle(Color.inkTextMuted)
+                    .tapArea()
+            }
+            .buttonStyle(.plain)
+            .contentShape(Rectangle())
+            .padding(.trailing, 4)
+            .accessibilityLabel(isRevealed ? Text("Hide password") : Text("Show password"))
+            .accessibilityIdentifier("\(identifier)Toggle")
+        }
+        .frame(minHeight: 52)
+        .background(
+            RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous)
+                .fill(Color.inkRaised)
+                .onTapGesture { internalFocusTick += 1 }
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous)
+                .stroke(isFocused ? Color.inkText : Color.fieldEdge, lineWidth: isFocused ? 1.5 : 1)
+                .allowsHitTesting(false)
+        )
+        .animation(Motion.unlessReduced(Motion.touch), value: isFocused)
+    }
+}
+
+private struct PasswordInputField: UIViewRepresentable {
+    @Binding var text: String
+    let isRevealed: Bool
+    @Binding var isFocused: Bool
+    let accessibilityLabel: String
+    let identifier: String
+    let contentType: UITextContentType
+    let returnKeyType: UIReturnKeyType
+    let focusTick: Int
+    let onSubmit: (() -> Void)?
+
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self, initialFocusTick: focusTick) }
+
+    func makeUIView(context: Context) -> UITextField {
+        let field = UITextField()
+        field.font = UIFont.preferredFont(forTextStyle: .body)
+        field.adjustsFontForContentSizeCategory = true
+        field.textColor = UIColor(Color.inkText)
+        field.tintColor = UIColor(Color.inkText)
+        field.backgroundColor = .clear
+        field.borderStyle = .none
+        field.autocorrectionType = .no
+        field.autocapitalizationType = .none
+        field.spellCheckingType = .no
+        field.smartQuotesType = .no
+        field.smartDashesType = .no
+        field.smartInsertDeleteType = .no
+        field.clearsOnBeginEditing = false
+        field.semanticContentAttribute = .forceLeftToRight
+        field.textAlignment = .left
+        field.textContentType = contentType
+        field.returnKeyType = returnKeyType
+        field.isSecureTextEntry = !isRevealed
+        field.text = text
+        field.accessibilityLabel = accessibilityLabel
+        field.accessibilityIdentifier = identifier
+        field.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        field.setContentHuggingPriority(.required, for: .vertical)
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.textChanged(_:)), for: .editingChanged)
+        return field
+    }
+
+    func updateUIView(_ field: UITextField, context: Context) {
+        context.coordinator.parent = self
+        field.accessibilityLabel = accessibilityLabel
+        field.accessibilityIdentifier = identifier
+        field.textContentType = contentType
+        field.returnKeyType = returnKeyType
+        if field.text != text { field.text = text }
+
+        let shouldBeSecure = !isRevealed
+        if field.isSecureTextEntry != shouldBeSecure {
+            let wasFirstResponder = field.isFirstResponder
+            let existing = field.text
+            field.isSecureTextEntry = shouldBeSecure
+            if let existing {
+                field.text = ""
+                field.text = existing
+            }
+            if wasFirstResponder {
+                let end = field.endOfDocument
+                field.selectedTextRange = field.textRange(from: end, to: end)
+            }
+        }
+
+        if context.coordinator.lastFocusTick != focusTick {
+            context.coordinator.lastFocusTick = focusTick
+            field.becomeFirstResponder()
+        }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextField, context: Context) -> CGSize? {
+        let width = proposal.width ?? .greatestFiniteMagnitude
+        let fitting = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+        return CGSize(width: proposal.width ?? fitting.width, height: max(fitting.height, 24))
+    }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: PasswordInputField
+        var lastFocusTick: Int
+
+        init(parent: PasswordInputField, initialFocusTick: Int) {
+            self.parent = parent
+            self.lastFocusTick = initialFocusTick
+        }
+
+        @objc func textChanged(_ sender: UITextField) {
+            let latest = sender.text ?? ""
+            if parent.text != latest { parent.text = latest }
+        }
+
+        func textFieldDidBeginEditing(_ textField: UITextField) {
+            DispatchQueue.main.async { self.parent.isFocused = true }
+        }
+
+        func textFieldDidEndEditing(_ textField: UITextField) {
+            DispatchQueue.main.async { self.parent.isFocused = false }
+        }
+
+        func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+            parent.onSubmit?()
+            return true
+        }
+
+        func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange,
+                       replacementString string: String) -> Bool {
+            guard textField.isSecureTextEntry else { return true }
+            let current = textField.text ?? ""
+            guard let swiftRange = Range(range, in: current) else { return true }
+            let updated = current.replacingCharacters(in: swiftRange, with: string)
+            textField.text = updated
+            parent.text = updated
+            if let pos = textField.position(from: textField.beginningOfDocument, offset: range.location + string.utf16.count) {
+                textField.selectedTextRange = textField.textRange(from: pos, to: pos)
+            }
+            return false
+        }
     }
 }
 
