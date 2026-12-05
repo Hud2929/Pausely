@@ -13,6 +13,12 @@ enum PermissionMoment {
         case notNow
     }
 
+    /// True when arriving in the app right after first sign-up should immediately ask iOS for
+    /// notification permission instead of leaving a passive button on Home.
+    static func asksOnFirstSignUp(status: UNAuthorizationStatus, alreadyPrompted: Bool) -> Bool {
+        !alreadyPrompted && status == .notDetermined
+    }
+
     /// True when this answer is the moment to show the system prompt: a lead time was chosen and iOS
     /// has never asked. Allowed or refused earlier, the step behaves as it always has; iOS shows its
     /// prompt only once, and asking again would show nothing.

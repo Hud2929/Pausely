@@ -29,7 +29,7 @@ final class PaymentManagerTests: XCTestCase {
         XCTAssertEqual(ProFeature.allCases.map(\.title), [
             "Unlimited subscriptions",
             "Pause Plan: rotate your streaming",
-            "12-month forecast & cut simulator",
+            "12-month spend forecast",
             "Unlimited screenshot imports (up to 10 at once)",
             "Cancel & refund email drafts",
         ])

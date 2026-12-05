@@ -17,7 +17,10 @@ enum CheckInCenter {
             displayCurrency: currencies.selectedCurrency,
             rates: currencies.rates,
             minutesLogged: UsageLog.shared.minutesLogged(for: store.subscriptions, inMonthOf: month),
-            overlaps: OverlapDetector.groups(in: store.subscriptions, currency: currencies.selectedCurrency, rates: currencies.rates)
+            overlaps: OverlapDetector.groups(in: store.subscriptions,
+                                             currency: currencies.selectedCurrency,
+                                             rates: currencies.rates,
+                                             excluded: OverlapDismissalStore.shared.dismissedKeys)
         )
     }
 

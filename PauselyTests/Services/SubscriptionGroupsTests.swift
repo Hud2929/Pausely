@@ -106,4 +106,19 @@ final class SubscriptionGroupsTests: XCTestCase {
         let appleIDs = sections[0].subscriptions.filter { $0.name == "Apple One" }.map(\.id)
         XCTAssertEqual(appleIDs, [idEarly, idLate], "identical names break ties deterministically by id")
     }
+
+    func testHighestTotalOrderRanksConvertedMonthlySpendDescendingWithAlphabeticalTieBreaker() {
+        let rates = CurrencyRates(perUSD: ["JPY": 150, "EUR": Decimal(string: "0.5")!])
+        let yen = Subscription(name: "Yen", amount: 1_500, currency: "JPY", billingFrequency: .monthly)      // $10
+        let dollars = Subscription(name: "Dollars", amount: 50, currency: "USD", billingFrequency: .monthly) // $50
+        let alphaTie = Subscription(name: "Alpha", amount: 40, currency: "USD", billingFrequency: .monthly)  // $40
+        let euros = Subscription(name: "Euros", amount: 20, currency: "EUR", billingFrequency: .monthly)     // $40
+        let unknown = Subscription(name: "No rate", amount: 9_999, currency: "ZZZ", billingFrequency: .monthly)
+
+        let sections = SubscriptionGroups.sections([yen, unknown, euros, dollars, alphaTie],
+                                                   pending: [], order: .highestTotal,
+                                                   currency: "USD", rates: rates, locale: english)
+        XCTAssertEqual(sections.map(\.group), [.active])
+        XCTAssertEqual(sections[0].subscriptions.map(\.name), ["Dollars", "Alpha", "Euros", "Yen", "No rate"])
+    }
 }

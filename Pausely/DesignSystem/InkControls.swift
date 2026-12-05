@@ -450,10 +450,11 @@ struct ProPill: View {
     var body: some View {
         Text("Pro")
             .font(.caption.weight(.semibold))
-            .foregroundStyle(Color.inkText)
+            .foregroundStyle(Color.gold)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .overlay(Capsule().stroke(Color.outline, lineWidth: 1))
+            .background(Color.oliveShadow.opacity(0.65), in: Capsule())
+            .overlay(Capsule().stroke(Color.gold.opacity(0.65), lineWidth: 1))
     }
 }
 
@@ -474,7 +475,7 @@ struct SearchField: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(Color.inkTextFaint)
+                .foregroundStyle(Color.gold)
                 .accessibilityHidden(true)
             TextField(text: $text, prompt: Hint.text(L10n.string("Search"))) { Text("Search") }
                 .font(.body)
@@ -498,6 +499,11 @@ struct SearchField: View {
         .padding(.horizontal, 14)
         .frame(minHeight: 48)
         .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous)
+                .stroke(typing ? Color.gold : Color.oliveShadow, lineWidth: typing ? 1.5 : 1)
+                .allowsHitTesting(false)
+        )
         .id(identifier)
         .onChange(of: typing) { _, isTyping in
             if isTyping, Self.movesToTheTopWhenTypedIn(largeText: typeSize.isAccessibilitySize) { bringToTop?(identifier) }

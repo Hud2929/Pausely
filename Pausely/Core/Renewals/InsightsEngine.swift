@@ -1,8 +1,7 @@
 import Foundation
 
 /// Pure deterministic analytics powering the Insights tab: overview metrics, 12-month renewal
-/// cash-flow forecast, flexible-vs-committed spend breakdown, actionable audit counts, and
-/// interactive "what if I cut…" savings simulations.
+/// cash-flow forecast, and flexible-vs-committed spend breakdown.
 ///
 /// Every monetary total converts through `CurrencyRates.convert` in `Decimal` first; unknown
 /// currencies are never silently mixed into sums (`ENGINEERING_RULES.md`).
@@ -333,112 +332,4 @@ enum InsightsEngine {
         )
     }
 
-    // MARK: - Interactive Cut Simulator
-
-    enum CutReason: Equatable {
-        case unused
-        case priceIncreased
-        case overlapping
-
-        var label: String {
-            switch self {
-            case .unused: return L10n.string("Not used")
-            case .priceIncreased: return L10n.string("Price went up")
-            case .overlapping: return L10n.string("Overlaps")
-            }
-        }
-
-        var priority: Int {
-            switch self {
-            case .unused: return 0
-            case .priceIncreased: return 1
-            case .overlapping: return 2
-            }
-        }
-    }
-
-    struct CutCandidate: Identifiable, Equatable {
-        let subscription: Subscription
-        let yearlyInDisplay: Decimal
-        let isConverted: Bool
-        let reason: CutReason?
-
-        var id: UUID { subscription.id }
-    }
-
-    struct CutSimulation: Equatable {
-        let selectedCount: Int
-        let monthlySaved: Decimal
-        let yearlySaved: Decimal
-        let fiveYearSaved: Decimal
-        let remainingMonthly: Decimal
-        let remainingYearly: Decimal
-        let savedIsConverted: Bool
-        let remainingIsConverted: Bool
-    }
-
-    /// Ranks active non-Pausely subscriptions for the Cut Simulator: flagged waste signals first
-    /// (unused, price hiked, overlapping), then highest yearly cost first.
-    static func cutCandidates(in subscriptions: [Subscription],
-                              events: [LifecycleEvent],
-                              minutesThisMonth: (Subscription) -> Int?,
-                              currency: String,
-                              rates: CurrencyRates) -> [CutCandidate] {
-        let overlapIDs = Set(
-            OverlapDetector.groups(in: subscriptions, currency: currency, rates: rates)
-                .flatMap { $0.subscriptions.map(\.id) }
-        )
-        let display = MoneyFormat.normalizedCode(currency)
-
-        return subscriptions.charging
-            .filter { !$0.isPausely }
-            .compactMap { sub -> CutCandidate? in
-                guard let yearly = rates.convert(sub.annualCost, from: sub.currency, to: currency), yearly > 0 else { return nil }
-                let reason: CutReason? = {
-                    if let mins = minutesThisMonth(sub), mins == 0 { return .unused }
-                    if let change = PriceHistory.latestChange(for: sub, events: events), change.isIncrease { return .priceIncreased }
-                    if overlapIDs.contains(sub.id) { return .overlapping }
-                    return nil
-                }()
-                return CutCandidate(
-                    subscription: sub,
-                    yearlyInDisplay: yearly,
-                    isConverted: MoneyFormat.normalizedCode(sub.currency) != display,
-                    reason: reason
-                )
-            }
-            .sorted { lhs, rhs in
-                let lp = lhs.reason?.priority ?? 99
-                let rp = rhs.reason?.priority ?? 99
-                if lp != rp { return lp < rp }
-                if lhs.yearlyInDisplay != rhs.yearlyInDisplay { return lhs.yearlyInDisplay > rhs.yearlyInDisplay }
-                return lhs.subscription.name.localizedCaseInsensitiveCompare(rhs.subscription.name) == .orderedAscending
-            }
-    }
-
-    /// Pure deterministic arithmetic for selected cut toggles: exact 1-year and 5-year cash saved
-    /// plus remaining monthly and yearly totals, tracking FX conversion independently for saved
-    /// vs. remaining subsets.
-    static func simulateCuts(selectedIDs: Set<UUID>,
-                             in subscriptions: [Subscription],
-                             currency: String,
-                             rates: CurrencyRates) -> CutSimulation {
-        let active = subscriptions.charging
-        let totalMonthly = active.monthlyTotal(in: currency, rates: rates)
-        let totalYearly = active.annualTotal(in: currency, rates: rates)
-        let selected = active.filter { selectedIDs.contains($0.id) }
-        let remaining = active.filter { !selectedIDs.contains($0.id) }
-        let monthlySaved = selected.monthlyTotal(in: currency, rates: rates)
-        let yearlySaved = selected.annualTotal(in: currency, rates: rates)
-        return CutSimulation(
-            selectedCount: selected.count,
-            monthlySaved: monthlySaved,
-            yearlySaved: yearlySaved,
-            fiveYearSaved: yearlySaved * Decimal(5),
-            remainingMonthly: max(Decimal(0), totalMonthly - monthlySaved),
-            remainingYearly: max(Decimal(0), totalYearly - yearlySaved),
-            savedIsConverted: selected.isConverted(to: currency),
-            remainingIsConverted: remaining.isConverted(to: currency)
-        )
-    }
 }

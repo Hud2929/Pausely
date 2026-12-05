@@ -281,7 +281,7 @@ final class OneLocaleTests: XCTestCase {
         guard !shortcutTitles.contains(key), key.rangeOfCharacter(from: CharacterSet(charactersIn: ".,:")) == nil else { return false }
         var label = key
         for name in ["Pausely Pro", "Pause Plan", "Savings Receipt", "Pausely Promise", "Find in Email", "Privacy Policy",
-                     "Terms of Service", "App Store", "Apple Account", "Screen Time", "Google Play", "Amazon Channels"] {
+                     "Terms of Service", "App Store", "Apple Account", "Screen Time", "Google Play", "Amazon Channels", "A–Z"] {
             label = label.replacingOccurrences(of: name, with: " ")
         }
         let names: Set = ["Pausely", "Apple", "Google", "Microsoft", "Gmail", "Outlook", "IMAP", "Pro", "OK", "AI", "GMX",

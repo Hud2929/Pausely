@@ -22,6 +22,7 @@ final class LocalDataGuardTests: XCTestCase {
         "hasCompletedOnboarding": "the first-run screens were seen on this iPhone",
         "hasSeenFirstRunPaywall": "the optional day-zero Pro offer after first run was shown at most once on this iPhone",
         "pendingFirstRunPlan": "first run just finished and should present curation + plan once on arrival",
+        "hasPromptedNotificationsAfterSignUp": "the first sign-up notification prompt was shown once on this iPhone",
         "import_invite_seen": "the import page after the setup questions was shown once on this iPhone",
         "import_invite_imported": "screenshots were read into this iPhone's first-run slip, so the import page is not offered",
         "free_screenshot_imports_used": "how many free screenshot imports have been used on this iPhone",

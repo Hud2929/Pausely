@@ -29,18 +29,24 @@ final class SubscriptionManagementTests: XCTestCase {
     func testAddOpensTheCatalog() {
         let add = app.buttons["addSubscriptionButton"]
         XCTAssertTrue(add.waitForExistence(timeout: 5))
-        XCTAssertTrue(add.tap(until: app.textFields["catalogSearchField"].exists), "the catalog opens, ready to search")
+        let search = app.textFields["catalogSearchField"]
+        XCTAssertTrue(add.tap(until: search.exists), "the catalog opens, ready to search")
 
-        let musicPill = app.buttons["categoryPill_music"]
-        XCTAssertTrue(musicPill.waitForExistence(timeout: 5))
-        let adobeAudition = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Adobe Audition")).firstMatch
-        let amazonPrime = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Amazon Music Prime")).firstMatch
-        let appleMusic = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Apple Music")).firstMatch
-        XCTAssertTrue(musicPill.tap(until: adobeAudition.exists), "tapping Music shows A–Z music services")
-        XCTAssertTrue(amazonPrime.waitForExistence(timeout: 5))
-        XCTAssertTrue(appleMusic.waitForExistence(timeout: 5))
-        XCTAssertLessThan(adobeAudition.frame.minY, amazonPrime.frame.minY, "Adobe Audition appears before Amazon Music Prime")
-        XCTAssertLessThan(amazonPrime.frame.minY, appleMusic.frame.minY, "Amazon Music Prime appears before Apple Music")
+        // Category pills are sorted A–Z (AI Tools before Cloud Storage).
+        let aiPill = app.buttons["categoryPill_aiTools"]
+        let cloudPill = app.buttons["categoryPill_cloudStorage"]
+        XCTAssertTrue(aiPill.waitForExistence(timeout: 5))
+        XCTAssertTrue(cloudPill.waitForExistence(timeout: 5))
+        XCTAssertLessThan(aiPill.frame.minX, cloudPill.frame.minX, "AI Tools pill comes before Cloud Storage pill")
+
+        let backblaze = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Backblaze Personal Backup")).firstMatch
+        let box = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Box")).firstMatch
+        let carbonite = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Carbonite Safe")).firstMatch
+        XCTAssertTrue(cloudPill.tap(until: backblaze.exists), "tapping Cloud Storage shows A–Z cloud services")
+        XCTAssertTrue(box.waitForExistence(timeout: 5))
+        XCTAssertTrue(carbonite.waitForExistence(timeout: 5))
+        XCTAssertLessThan(backblaze.frame.minY, box.frame.minY, "Backblaze Personal Backup appears before Box")
+        XCTAssertLessThan(box.frame.minY, carbonite.frame.minY, "Box appears before Carbonite Safe")
     }
 
     func testSubscriptionsTabListsNeedsDecisionThenActiveInAlphabeticalOrder() {
@@ -61,6 +67,40 @@ final class SubscriptionManagementTests: XCTestCase {
         XCTAssertLessThan(netflix.frame.minY, notion.frame.minY, "Netflix comes before Notion")
         XCTAssertLessThan(notion.frame.minY, peloton.frame.minY, "Notion comes before Peloton")
         XCTAssertLessThan(peloton.frame.minY, spotify.frame.minY, "Peloton comes before Spotify")
+    }
+
+    func testSortModesAndNeedsDecisionList() {
+        // Tapping "Needs a decision" opens the focused list of pending items with direct Decide actions.
+        let header = app.buttons["needsDecisionHeaderButton"]
+        XCTAssertTrue(header.waitForExistence(timeout: 10), "Needs a decision header is tappable")
+        let appleOneRow = app.buttons["needsDecisionRow_Apple One"]
+        XCTAssertTrue(header.tap(until: appleOneRow.exists, within: 8), "tapping Needs a decision opens the pending list")
+        let done = app.buttons["needsDecisionDoneButton"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        XCTAssertTrue(done.tap(until: !done.exists, within: 5), "Done closes the Needs a decision sheet")
+
+        // By total sorts highest monthly cost first (Peloton $44 before ChatGPT Plus $20 before Netflix $15.49).
+        let byTotal = app.buttons["listModeByTotal"]
+        XCTAssertTrue(byTotal.waitForExistence(timeout: 5))
+        byTotal.tap()
+        let peloton = card("Peloton")
+        let chatGPT = card("ChatGPT Plus")
+        let netflix = card("Netflix")
+        XCTAssertTrue(peloton.waitForExistence(timeout: 5))
+        XCTAssertTrue(chatGPT.waitForExistence(timeout: 5))
+        XCTAssertTrue(netflix.waitForExistence(timeout: 5))
+        XCTAssertLessThan(peloton.frame.minY, chatGPT.frame.minY, "Peloton ($44) comes before ChatGPT Plus ($20)")
+        XCTAssertLessThan(chatGPT.frame.minY, netflix.frame.minY, "ChatGPT Plus ($20) comes before Netflix ($15.49)")
+
+        // By card & By cycle both keep a tappable Needs a decision banner on top.
+        let byCard = app.buttons["listModeByCard"]
+        XCTAssertTrue(byCard.waitForExistence(timeout: 5))
+        let banner = app.buttons["needsDecisionBannerButton"]
+        XCTAssertTrue(byCard.tap(until: banner.exists, within: 6), "By card surfaces the tappable Needs a decision banner")
+        let byCycle = app.buttons["listModeByCycle"]
+        XCTAssertTrue(byCycle.waitForExistence(timeout: 5))
+        byCycle.tap()
+        XCTAssertTrue(banner.waitForExistence(timeout: 5), "By cycle keeps the tappable Needs a decision banner")
     }
 
     func testRemovingASubscriptionTakesItOffTheList() {

@@ -25,11 +25,12 @@ struct IMAPConnectView: View {
     @State private var connecting = false
     @State private var connectTask: Task<Void, Never>?
     @State private var error: String?
+    @State private var passwordFocusTick = 0
     @FocusState private var focused: Field?
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var portWidth: CGFloat = 88
 
-    private enum Field { case address, password, host, port }
+    private enum Field { case address, host, port }
 
     /// What Microsoft's sign-in, started from this page, came back with when it connected nothing.
     @State private var microsoftProblem: String?
@@ -170,7 +171,9 @@ struct IMAPConnectView: View {
                 if address.isEmpty, !startAddress.isEmpty { address = startAddress }
                 // Not at the accessibility sizes: the keyboard scrolled the page past its own title and
                 // steps, so the form opened on "Email" with the explanation out of sight (2026-11-22).
-                if !typeSize.isAccessibilitySize { focused = startAddress.isEmpty ? .address : .password }
+                if !typeSize.isAccessibilitySize {
+                    if startAddress.isEmpty { focused = .address } else { passwordFocusTick += 1 }
+                }
             }
         }
     }
@@ -246,20 +249,20 @@ struct IMAPConnectView: View {
                     .autocorrectionDisabled()
                     .focused($focused, equals: .address)
                     .submitLabel(.next)
-                    .onSubmit { focused = isMicrosoftInbox ? nil : .password }
+                    .onSubmit {
+                        focused = nil
+                        if !isMicrosoftInbox { passwordFocusTick += 1 }
+                    }
                     .accessibilityLabel(Text("Email address"))
                     .accessibilityIdentifier("imapAddress")
             }
             if !isMicrosoftInbox {
             LabelledField(label: passwordLabel) {
                 HStack(spacing: 10) {
-                    InkTextField(placeholder: "", text: $password, isSecure: true, autocapitalization: .never, leftToRight: true)
-                        .autocorrectionDisabled()
-                        .focused($focused, equals: .password)
-                        .submitLabel(.go)
-                        .onSubmit { if canConnect { connect() } }
-                        .accessibilityLabel(Text(passwordLabel))
-                        .accessibilityIdentifier("imapPassword")
+                    InkPasswordField(label: effectivePreset?.takesMainPassword == true ? L10n.string("Password") : L10n.string("App password"),
+                                     text: $password, identifier: "imapPassword", contentType: .password,
+                                     returnKeyType: .go, onSubmit: { if canConnect { connect() } },
+                                     focusTick: passwordFocusTick)
                     // The system's own paste control: one tap after copying the password, and no permission prompt.
                     PasteButton(payloadType: String.self) { strings in
                         if let pasted = strings.first { password = pasted.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -295,7 +298,9 @@ struct IMAPConnectView: View {
                         InkTextField(placeholder: "993", text: $customPort, keyboardType: .numberPad, leftToRight: true)
                             .focused($focused, equals: .port)
                             .submitLabel(.go)
-                            .onSubmit { if canConnect { connect() } else if password.isEmpty { focused = .password } }
+                            .onSubmit {
+                                if canConnect { connect() } else if password.isEmpty { focused = nil; passwordFocusTick += 1 }
+                            }
                             .accessibilityLabel(Text("Port"))
                             .accessibilityIdentifier("imapPort")
                     }

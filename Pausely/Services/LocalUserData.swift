@@ -47,6 +47,7 @@ enum LocalUserData {
         "gmail_connected_email", "gmail_last_history_id", "mailbox_accounts_v1",
         "auth_reset_requested_at", "auth_link_requested_email", "auth_link_requested_at",
         "subscription_price_history", DecideLaterLog.storageKey, CheckInCenter.openedKey, InboxScanner.assumedDollarKey, InboxScanner.lastSearchKey, InboxScanner.selectionKey,
+        PaymentMethodStore.storageKey, CustomCategoryStore.storageKey, OverlapDismissalStore.storageKey,
     ]
 
     /// Saved once per subscription, under its name (the hours a person typed in), once per account,
@@ -72,6 +73,9 @@ enum LocalUserData {
         DecideLaterLog.shared.removeAll()
         SubscriptionStore.shared.removeAllLocalData()
         CancelDifficultyService.shared.reset()
+        PaymentMethodStore.shared.reset()
+        CustomCategoryStore.shared.reset()
+        OverlapDismissalStore.shared.reset()
         PendingTally.clear()
         TallyImporter.clearWaiting()
         await InboxScanner.shared.disconnectAll()

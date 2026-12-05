@@ -9,18 +9,22 @@ import UIKit
 // See REDESIGN_PLAN.md, section 3.
 
 extension Color {
-    /// The background of the app.
+    /// The background of the app (Jet Black #0C0C0C).
     static let ink = Color(hex: Palette.ink)
-    /// The few remaining cards and grouped rows.
+    /// The few remaining cards and grouped rows (warm Olive-Noir).
     static let inkRaised = Color(hex: Palette.inkRaised)
     /// Controls that sit on a raised surface.
     static let inkLifted = Color(hex: Palette.inkLifted)
-    /// Hairlines, in place of card borders.
-    static let line = Color.white.opacity(0.08)
+    /// Olive Shadow (#3D3B30): warm luxury shadow for pills, cards, borders, and subtle highlights.
+    static let oliveShadow = Color(hex: Palette.oliveShadow)
+    /// Soft Gold (#BFA15A): Luxury Noir accent for primary CTAs, active tabs, selected chips, and Pro marks.
+    static let gold = Color(hex: Palette.gold)
+    /// Hairlines, tinted warmly in Olive Shadow instead of cold grey.
+    static let line = Color(hex: Palette.oliveShadow).opacity(0.65)
     /// The unfilled part of a bar or a time line, and the faint disc behind a small symbol.
-    static let track = Color.white.opacity(0.12)
+    static let track = Color(hex: Palette.oliveShadow).opacity(0.9)
     /// The edge of a control that has no fill of its own: a quiet button, a chip, a round "+".
-    static let outline = Color.white.opacity(0.22)
+    static let outline = Color(hex: Palette.gold).opacity(0.45)
     /// The edge of a field waiting to be typed in. With nothing in it the edge is all that shows
     /// where a field is, so it is solid and 3 to 1 or more against the page and against the
     /// field's own tile (it was a hairline at about 1.3 to 1). The field being typed in takes
@@ -457,7 +461,7 @@ struct InkButtonStyle: ButtonStyle {
 
     private var foreground: Color {
         switch kind {
-        case .main: .paperInk
+        case .main: .ink
         case .keep: .ink
         case .quiet: .inkText
         case .onPaper: .paper
@@ -467,9 +471,9 @@ struct InkButtonStyle: ButtonStyle {
 
     private var fill: Color {
         switch kind {
-        case .main: .paper
+        case .main: .gold
         case .keep: .kept
-        case .quiet: .clear
+        case .quiet: .oliveShadow.opacity(0.45)
         case .onPaper: .paperInk
         case .destructive: .due
         }

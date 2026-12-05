@@ -36,6 +36,15 @@ final class PermissionMomentTests: XCTestCase {
         }
     }
 
+    func testFirstSignUpAsksImmediatelyOnceWhenNeverAsked() {
+        XCTAssertTrue(PermissionMoment.asksOnFirstSignUp(status: .notDetermined, alreadyPrompted: false))
+        XCTAssertFalse(PermissionMoment.asksOnFirstSignUp(status: .notDetermined, alreadyPrompted: true))
+        for status in everyStatus where status != .notDetermined {
+            XCTAssertFalse(PermissionMoment.asksOnFirstSignUp(status: status, alreadyPrompted: false),
+                           "status \(status.rawValue)")
+        }
+    }
+
     func testTheCaptionSaysItWillAskOnlyWhenItWill() {
         XCTAssertTrue(PermissionMoment.captionSaysItWillAsk(status: .notDetermined))
         for status in everyStatus where status != .notDetermined {

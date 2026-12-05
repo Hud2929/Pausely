@@ -15,7 +15,7 @@ struct SubscriptionBrowserView: View {
 
     private enum ActiveSheet: Identifiable {
         case tier(CatalogEntry)
-        case custom
+        case custom(String)
         case inbox
         case screenshotImport
         case paywall(CatalogEntry?, reopenTier: Bool)
@@ -23,7 +23,7 @@ struct SubscriptionBrowserView: View {
         var id: String {
             switch self {
             case .tier(let entry): return "tier-\(entry.id)"
-            case .custom: return "custom"
+            case .custom(let name): return "custom-\(name)"
             case .inbox: return "inbox"
             case .screenshotImport: return "screenshotImport"
             case .paywall(let entry, let reopen): return "paywall-\(entry?.id ?? "none")-\(reopen)"
@@ -50,25 +50,56 @@ struct SubscriptionBrowserView: View {
         searchText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// Services matching the chosen category and search text, automatically sorted A–Z.
+    /// Services matching the chosen category and search text, ranked prefix-first and sorted A–Z.
+    /// Typing a single character (e.g. "g") shows services starting with that character first;
+    /// longer queries rank name-prefix → word-prefix → substring → category, A–Z within each tier.
     nonisolated static func filtered(catalog: [CatalogEntry], category: SubscriptionCategory?,
                                      query: String, locale: Locale = L10n.locale) -> [CatalogEntry] {
         var entries = catalog
         if let category {
             entries = entries.filter { $0.category == category }
         }
-        if !query.isEmpty {
-            let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
-            entries = entries.filter {
-                $0.name.range(of: query, options: options, locale: locale) != nil
-                    || $0.category.localizedName.range(of: query, options: options, locale: locale) != nil
+        guard !query.isEmpty else {
+            return entries.sorted {
+                SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name,
+                                                          tieBreaker: $0.id, $1.id,
+                                                          locale: locale)
             }
         }
-        return entries.sorted {
-            SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name,
-                                                      tieBreaker: $0.id, $1.id,
-                                                      locale: locale)
+
+        let baseOptions: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
+        let prefixOptions: String.CompareOptions = [.anchored, .caseInsensitive, .diacriticInsensitive, .widthInsensitive]
+        let singleCharacter = query.count == 1
+
+        func matchRank(for entry: CatalogEntry) -> Int? {
+            if entry.name.range(of: query, options: prefixOptions, locale: locale) != nil {
+                return 0
+            }
+            if singleCharacter {
+                return nil
+            }
+            let words = entry.name.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+            if words.dropFirst().contains(where: { $0.range(of: query, options: prefixOptions, locale: locale) != nil }) {
+                return 1
+            }
+            if entry.name.range(of: query, options: baseOptions, locale: locale) != nil {
+                return 2
+            }
+            if entry.category.localizedName.range(of: query, options: baseOptions, locale: locale) != nil {
+                return 3
+            }
+            return nil
         }
+
+        let ranked: [(entry: CatalogEntry, rank: Int)] = entries.compactMap { entry in
+            matchRank(for: entry).map { (entry, $0) }
+        }
+        return ranked.sorted { lhs, rhs in
+            if lhs.rank != rhs.rank { return lhs.rank < rhs.rank }
+            return SubscriptionGroups.areInAlphabeticalOrder(lhs.entry.name, rhs.entry.name,
+                                                             tieBreaker: lhs.entry.id, rhs.entry.id,
+                                                             locale: locale)
+        }.map(\.entry)
     }
 
     var filteredEntries: [CatalogEntry] {
@@ -87,14 +118,15 @@ struct SubscriptionBrowserView: View {
     }
 
     private var addYourOwnButton: some View {
-        Button { activeSheet = .custom } label: {
+        Button { activeSheet = .custom("") } label: {
             Text("Add your own")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.inkText)
+                .foregroundStyle(Color.gold)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
                 .frame(minHeight: 34)
-                .overlay(Capsule().stroke(Color.outline, lineWidth: 1))
+                .background(Color.oliveShadow.opacity(0.6), in: Capsule())
+                .overlay(Capsule().stroke(Color.gold.opacity(0.65), lineWidth: 1))
                 .tapArea()
         }
         .accessibilityIdentifier("customAddButton")
@@ -182,8 +214,8 @@ struct SubscriptionBrowserView: View {
                     addSubscription(entry: entry, billingFrequency: frequency, amount: amount,
                                     nextBillingDate: billingDate, trialEndDate: trialDate, extras: extras)
                 }
-            case .custom:
-                AddSubscriptionView()
+            case .custom(let startName):
+                AddSubscriptionView(startName: startName)
             case .inbox:
                 // "Done" after adding closes the catalog too: its outcome says the new ones are on Home.
                 InboxImportView(onFinished: { dismiss() })
@@ -241,7 +273,7 @@ struct SubscriptionBrowserView: View {
                         } else {
                             Image(systemName: "plus")
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(Color.inkText)
+                                .foregroundStyle(Color.gold)
                                 .accessibilityHidden(true)
                         }
                     }
@@ -265,11 +297,16 @@ struct SubscriptionBrowserView: View {
         SearchField(text: $searchText, identifier: "catalogSearchField")
     }
 
-    /// The categories that hold at least one service, in their usual order. A category with none
+    /// The categories that hold at least one service, sorted A–Z. A category with none
     /// is not offered: chosen, it showed "No results for """ under an empty search field.
-    nonisolated static func offeredCategories(in catalog: [CatalogEntry]) -> [SubscriptionCategory] {
+    nonisolated static func offeredCategories(in catalog: [CatalogEntry], locale: Locale = L10n.locale) -> [SubscriptionCategory] {
         let present = Set(catalog.map(\.category))
-        return SubscriptionCategory.allCases.filter(present.contains)
+        return SubscriptionCategory.allCases
+            .filter(present.contains)
+            .sorted {
+                SubscriptionGroups.areInAlphabeticalOrder($0.localizedName, $1.localizedName,
+                                                          tieBreaker: $0.rawValue, $1.rawValue, locale: locale)
+            }
     }
 
     private var categoryPills: some View {
@@ -290,12 +327,12 @@ struct SubscriptionBrowserView: View {
             withAnimation(Motion.unlessReduced(Motion.touch)) { action() }
         } label: {
             Text(title)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(isOn ? Color.paperInk : Color.inkText)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(isOn ? Color.ink : Color.inkText)
                 .padding(.horizontal, 14)
                 .frame(minHeight: 36)
-                .background(isOn ? Color.paper : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(isOn ? Color.clear : Color.outline, lineWidth: 1))
+                .background(isOn ? Color.gold : Color.inkRaised, in: Capsule())
+                .overlay(Capsule().stroke(isOn ? Color.clear : Color.oliveShadow, lineWidth: 1))
                 .tapArea()
         }
         .buttonStyle(.plain)
@@ -324,7 +361,9 @@ struct SubscriptionBrowserView: View {
                 .buttonStyle(.ink(.quiet))
                 .padding(.top, 4)
             }
-            Button { activeSheet = .custom } label: { Text("Add your own") }
+            Button { activeSheet = .custom(trimmedSearch) } label: {
+                Text(trimmedSearch.isEmpty ? L10n.string("Add your own") : L10n.string("Add \"\(trimmedSearch)\""))
+            }
                 .buttonStyle(.ink)
                 .padding(.top, 8)
         }

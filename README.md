@@ -21,7 +21,7 @@ renewal and asks one question each time: keep it or cancel it.
 
 Free: up to five subscriptions (you choose which five), with reminders, verdicts, cancel help,
 1 free screenshot import, email import and the Savings Receipt.
-Pausely Pro: unlimited subscriptions, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot
+Pausely Pro: unlimited subscriptions, Pause Plan, 12-month spend forecast, unlimited screenshot
 imports (up to 10 at once), and cancellation & refund email drafts. The single list of what Pro unlocks is `Pausely/Services/ProFeature.swift`.
 
 Pausely has no ads, does not sell data and does not connect to bank accounts.

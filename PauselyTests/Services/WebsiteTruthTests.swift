@@ -61,7 +61,7 @@ final class WebsiteTruthTests: XCTestCase {
         XCTAssertTrue(terms.contains("Track up to \(FreeTier.subscriptionLimit) subscriptions"))
         XCTAssertTrue(terms.contains("\(FreeTier.screenshotImportLimit) free screenshot import"))
         XCTAssertEqual(ProFeature.allCases, [.unlimitedSubscriptions, .pausePlan, .spendForecast, .batchScreenshotImport, .cancelConcierge])
-        XCTAssertTrue(terms.contains("Tracks all of your subscriptions, adds Pause Plan, 12-month forecast and cut simulator, unlimited screenshot imports (up to 10 at once), and pre-drafted cancellation and refund emails"))
+        XCTAssertTrue(terms.contains("Tracks all of your subscriptions, adds Pause Plan, 12-month spend forecast, unlimited screenshot imports (up to 10 at once), and pre-drafted cancellation and refund emails"))
     }
 
     /// Everyone the app or the website sends anything to is named in the policy.

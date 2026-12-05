@@ -63,22 +63,21 @@ final class FirstRunPlanTests: XCTestCase {
         XCTAssertTrue(reachTheLeadQuestion(app).hasSuffix(Self.willAsk))
         XCTAssertTrue(element(app, "planLead_3").tap(until: self.element(app, "planMilestonesOn").exists, within: 8),
                       "after a refusal the questions go on")
-        let row = homeReminderRow(app, afterClosingWith: element(app, "curateCloseButton"))
-        XCTAssertEqual(row?.hasPrefix("Reminders are off"), true, "Home says what was answered: \(row ?? "no row")")
+        XCTAssertNil(homeReminderRow(app, afterClosingWith: element(app, "curateCloseButton")),
+                     "Home does not show a passive notification button after sign-up")
     }
 
     func testNotNowAtTheLeadStepAsksNothing() {
         let app = launch(["--demo-reminders=ask"])
         _ = reachTheLeadQuestion(app)
-        let row = homeReminderRow(app, afterClosingWith: element(app, "curateCloseButton"))
-        XCTAssertEqual(row?.hasPrefix("Get a heads-up before you're charged"), true, "still never asked: \(row ?? "no row")")
+        XCTAssertNil(homeReminderRow(app, afterClosingWith: element(app, "curateCloseButton")),
+                     "Home does not nag with a passive turn-on button")
     }
 
     func testRefusedEarlierTheStepIsAsItWas() {
         let app = launch(["--demo-reminders=denied"])
         XCTAssertEqual(reachTheLeadQuestion(app), "Sets your default reminder window across all subscriptions.")
         XCTAssertTrue(element(app, "planLead_3").tap(until: self.element(app, "planMilestonesOn").exists, within: 8))
-        let row = homeReminderRow(app, afterClosingWith: element(app, "curateCloseButton"))
-        XCTAssertEqual(row?.hasPrefix("Reminders are off"), true, "\(row ?? "no row")")
+        XCTAssertNil(homeReminderRow(app, afterClosingWith: element(app, "curateCloseButton")))
     }
 }

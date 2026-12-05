@@ -158,7 +158,7 @@ struct InsightsForecastCard: View {
             .frame(maxWidth: .infinity, minHeight: Layout.tapTarget, alignment: .leading)
             .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
-                .stroke(isSelected ? Color.paper : Color.line, lineWidth: 1))
+                .stroke(isSelected ? Color.gold : Color.oliveShadow, lineWidth: 1))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -183,7 +183,7 @@ struct InsightsForecastCard: View {
             }
         }
         .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Color.line, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Color.oliveShadow, lineWidth: 1))
     }
 
     private func barsStrip(maxTotal: Decimal, barAreaHeight: CGFloat, scrollable: Bool) -> some View {
@@ -246,7 +246,7 @@ struct InsightsForecastCard: View {
 
     private func barFill(bucket: InsightsEngine.MonthBucket, isSelected: Bool, locked: Bool) -> Color {
         if locked { return bucket.isPeak ? Color.due : Color.inkTextFaint }
-        if isSelected { return Color.paper }
+        if isSelected { return Color.gold }
         if bucket.isPeak { return Color.due }
         return Color.inkTextMuted
     }
@@ -277,7 +277,7 @@ struct InsightsForecastCard: View {
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Color.outline, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Color.gold.opacity(0.45), lineWidth: 1))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

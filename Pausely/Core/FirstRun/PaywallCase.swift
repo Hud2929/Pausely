@@ -25,12 +25,11 @@ struct PaywallContext: Equatable, Sendable {
     var fromFirstRunReveal: Bool = false
     /// True when opened directly from SavingsReceiptView so proven savings keep headline priority.
     var fromSavingsReceipt: Bool = false
-    /// Peak month and yearly savings context when triggered from the Insights 12-month forecast or cut simulator.
+    /// Peak month context when triggered from the Insights 12-month forecast.
     var forecastPeakMonth: String? = nil
     var forecastPeakAmount: Decimal? = nil
     var forecastCurrency: String? = nil
     var forecastIsConverted: Bool = false
-    var simulatorYearlySavings: Decimal? = nil
     /// True when the person already used their free screenshot import and hit the screenshot limit.
     var screenshotLimitReached: Bool = false
 
@@ -51,7 +50,6 @@ struct PaywallContext: Equatable, Sendable {
          forecastPeakAmount: Decimal? = nil,
          forecastCurrency: String? = nil,
          forecastIsConverted: Bool = false,
-         simulatorYearlySavings: Decimal? = nil,
          screenshotLimitReached: Bool = false) {
         self.trigger = trigger
         self.serviceName = serviceName
@@ -70,7 +68,6 @@ struct PaywallContext: Equatable, Sendable {
         self.forecastPeakAmount = forecastPeakAmount
         self.forecastCurrency = forecastCurrency
         self.forecastIsConverted = forecastIsConverted
-        self.simulatorYearlySavings = simulatorYearlySavings
         self.screenshotLimitReached = screenshotLimitReached
     }
 }

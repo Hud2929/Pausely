@@ -7,6 +7,7 @@ struct SubscriptionsView: View {
     @ObservedObject private var eventLog = LifecycleEventLog.shared
     @ObservedObject private var pausePlanStore = PausePlanStore.shared
     @State private var searchText = ""
+    @State private var listMode: ListMode = .alphabetical
     @State private var activeSheet: ActiveSheet?
     @State private var pendingRemoval: UUID?
     @State private var pendingPaywallFromPicker = false
@@ -21,6 +22,8 @@ struct SubscriptionsView: View {
         self._deepLinkedSubscription = deepLinkedSubscription
     }
 
+    private enum ListMode { case alphabetical, byCard, byCycle, byTotal }
+
     enum ActiveSheet: Identifiable {
         case browser
         case screenshotImport
@@ -28,6 +31,8 @@ struct SubscriptionsView: View {
         case detail(Subscription)
         case choose
         case paywall
+        case cards
+        case pendingDecisions
 
         var id: String {
             switch self {
@@ -37,6 +42,8 @@ struct SubscriptionsView: View {
             case .detail(let sub): return "detail-\(sub.id)"
             case .choose: return "choose"
             case .paywall: return "paywall"
+            case .cards: return "cards"
+            case .pendingDecisions: return "pendingDecisions"
             }
         }
     }
@@ -45,22 +52,43 @@ struct SubscriptionsView: View {
         searchText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private var sections: [SubscriptionGroups.Section] {
+    private var filteredSubscriptions: [Subscription] {
         let query = trimmedSearch
+        guard !query.isEmpty else { return store.subscriptions }
         let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
-        let shown = query.isEmpty
-            ? store.subscriptions
-            : store.subscriptions.filter { sub in
-                sub.name.range(of: query, options: options, locale: L10n.locale) != nil
-                    || (sub.paymentMethod?.range(of: query, options: options, locale: L10n.locale) != nil)
-                    || (sub.notes?.range(of: query, options: options, locale: L10n.locale) != nil)
-                    || SubscriptionCategory.localizedLabel(for: sub.category).range(of: query, options: options, locale: L10n.locale) != nil
-                    || sub.currency.range(of: query, options: options, locale: L10n.locale) != nil
-                    || sub.billingFrequency.displayName.range(of: query, options: options, locale: L10n.locale) != nil
-                    || sub.status.displayName.range(of: query, options: options, locale: L10n.locale) != nil
-            }
+        return store.subscriptions.filter { sub in
+            sub.name.range(of: query, options: options, locale: L10n.locale) != nil
+                || (sub.paymentMethod?.range(of: query, options: options, locale: L10n.locale) != nil)
+                || (sub.notes?.range(of: query, options: options, locale: L10n.locale) != nil)
+                || SubscriptionCategory.localizedLabel(for: sub.category).range(of: query, options: options, locale: L10n.locale) != nil
+                || sub.currency.range(of: query, options: options, locale: L10n.locale) != nil
+                || sub.billingFrequency.displayName.range(of: query, options: options, locale: L10n.locale) != nil
+                || sub.status.displayName.range(of: query, options: options, locale: L10n.locale) != nil
+        }
+    }
+
+    private var pendingDecisionCount: Int {
+        _ = eventLog.events.count
+        return VerdictCenter.shared.pendingDecisions(rotating: pausePlanStore.activePlan).count
+    }
+
+    private var sections: [SubscriptionGroups.Section] {
         let pending = Set(VerdictCenter.shared.pendingDecisions(rotating: pausePlanStore.activePlan).map(\.subscriptionId))
-        return SubscriptionGroups.sections(shown, pending: pending)
+        let order: SubscriptionGroups.SortOrder = listMode == .byTotal ? .highestTotal : .alphabetical
+        return SubscriptionGroups.sections(filteredSubscriptions, pending: pending, order: order,
+                                           currency: currencyManager.selectedCurrency, rates: currencyManager.rates)
+    }
+
+    private var cardSections: [PaymentMethodGrouping.CardSection] {
+        PaymentMethodGrouping.sections(for: filteredSubscriptions,
+                                       currency: currencyManager.selectedCurrency,
+                                       rates: currencyManager.rates)
+    }
+
+    private var cycleSections: [PaymentMethodGrouping.CardSection] {
+        PaymentMethodGrouping.cycleSections(for: filteredSubscriptions,
+                                            currency: currencyManager.selectedCurrency,
+                                            rates: currencyManager.rates)
     }
 
     var body: some View {
@@ -129,6 +157,12 @@ struct SubscriptionsView: View {
                     .presentationSizing(.page)
             case .paywall:
                 StoreKitUpgradeView(trigger: .unlimitedSubscriptions)
+            case .cards:
+                PaymentCardsView()
+                    .presentationSizing(.page)
+            case .pendingDecisions:
+                NeedsDecisionSheet()
+                    .presentationSizing(.page)
             }
         }
         // A widget, a search result or a link asked for one subscription. The request can be set before
@@ -151,9 +185,10 @@ struct SubscriptionsView: View {
                     let size = min(addButtonSize, 68)
                     Image(systemName: "plus")
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(Color.inkText)
+                        .foregroundStyle(Color.gold)
                         .frame(width: size, height: size)
-                        .overlay(Circle().stroke(Color.outline, lineWidth: 1))
+                        .background(Color.oliveShadow.opacity(0.6), in: Circle())
+                        .overlay(Circle().stroke(Color.gold.opacity(0.65), lineWidth: 1))
                         .contentShape(Circle())
                 }
                 .accessibilityLabel(Text("Add subscription"))
@@ -184,8 +219,44 @@ struct SubscriptionsView: View {
                         .foregroundStyle(Color.inkTextMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        modePill(L10n.string("A–Z"), selected: listMode == .alphabetical, id: "listModeAZ") {
+                            listMode = .alphabetical
+                        }
+                        modePill(L10n.string("By card"), selected: listMode == .byCard, id: "listModeByCard") {
+                            listMode = .byCard
+                        }
+                        modePill(L10n.string("By cycle"), selected: listMode == .byCycle, id: "listModeByCycle") {
+                            listMode = .byCycle
+                        }
+                        modePill(L10n.string("By total"), selected: listMode == .byTotal, id: "listModeByTotal") {
+                            listMode = .byTotal
+                        }
+                    }
+                }
+                .padding(.top, 10)
             }
         }
+    }
+
+    private func modePill(_ title: String, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
+        Button {
+            Feel.selection()
+            withAnimation(Motion.unlessReduced(Motion.touch)) { action() }
+        } label: {
+            Text(verbatim: title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(selected ? Color.ink : Color.inkTextMuted)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 36)
+                .background(selected ? Color.gold : Color.inkRaised, in: Capsule())
+                .overlay(Capsule().stroke(selected ? Color.clear : Color.oliveShadow, lineWidth: 1))
+                .tapArea(.leading)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? [.isSelected] : [])
+        .accessibilityIdentifier(id)
     }
 
     // MARK: - List
@@ -231,6 +302,54 @@ struct SubscriptionsView: View {
                 .listRowSeparator(.hidden)
             }
 
+            if listMode == .byCard || listMode == .byCycle {
+                if pendingDecisionCount > 0 {
+                    Section {
+                        needsDecisionRow(count: pendingDecisionCount, id: "needsDecisionBannerButton")
+                            .listRowInsets(EdgeInsets(top: 12, leading: Layout.margin, bottom: 4, trailing: Layout.margin))
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                    }
+                }
+                let grouped = listMode == .byCard ? cardSections : cycleSections
+                if grouped.isEmpty {
+                    Text("No active subscriptions match.")
+                        .font(.body)
+                        .foregroundStyle(Color.inkTextMuted)
+                        .listRowInsets(EdgeInsets(top: 12, leading: Layout.margin, bottom: 12, trailing: Layout.margin))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                } else {
+                    Section {
+                        PaymentCardSectionsList(sections: grouped,
+                                                currency: currencyManager.selectedCurrency,
+                                                symbol: listMode == .byCard ? "creditcard.fill" : "arrow.trianglehead.2.clockwise") { sub in
+                            activeSheet = .detail(sub)
+                        }
+                        .listRowInsets(EdgeInsets(top: 12, leading: Layout.margin, bottom: 8, trailing: Layout.margin))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+
+                        if listMode == .byCard {
+                            Button { activeSheet = .cards } label: {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "creditcard")
+                                        .foregroundStyle(Color.gold)
+                                    Text("Manage saved cards")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(Color.gold)
+                                }
+                                .tapArea(.leading)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("manageSavedCardsButton")
+                            .listRowInsets(EdgeInsets(top: 4, leading: Layout.margin, bottom: 12, trailing: Layout.margin))
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                        }
+                    }
+                }
+            } else {
             ForEach(sections) { section in
                 Section {
                     // The group's title is its first row and scrolls with it. As a section header
@@ -269,6 +388,7 @@ struct SubscriptionsView: View {
                     }
                 }
             }
+            }
 
             // What was kept for later has a place on the list: it was listed nowhere, and Home's row about
             // it came and went (the rating of 2026-11-23).
@@ -299,8 +419,37 @@ struct SubscriptionsView: View {
         Binding(get: { pendingRemoval == subscription.id }, set: { if !$0 { pendingRemoval = nil } })
     }
 
+    private func needsDecisionRow(count: Int, id: String) -> some View {
+        Button {
+            Feel.selection()
+            activeSheet = .pendingDecisions
+        } label: {
+            HStack(spacing: 8) {
+                StateMark(state: .decide)
+                Text("Needs a decision")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.decide)
+                Spacer()
+                Text(verbatim: L10n.number(count))
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(Color.inkTextMuted)
+                RowChevron()
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
+                .stroke(Color.gold.opacity(0.45), lineWidth: 1))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(id)
+    }
+
+    @ViewBuilder
     private func sectionTitle(_ section: SubscriptionGroups.Section, first: Bool) -> some View {
-        HStack(spacing: 8) {
+        let row = HStack(spacing: 8) {
             if let state = Self.state(for: section.group) { StateMark(state: state) }
             Text(verbatim: Self.title(for: section.group))
                 .font(.subheadline.weight(.semibold))
@@ -309,19 +458,37 @@ struct SubscriptionsView: View {
             Text(verbatim: L10n.number(section.subscriptions.count))
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(Color.inkTextFaint)
+            if section.group == .decide { RowChevron() }
         }
         // The gap between two groups is larger than the gap inside one.
         .padding(.top, Self.titleTopPadding(first: first))
         .padding(.bottom, 4)
         .padding(.horizontal, Layout.margin)
         .frame(maxWidth: .infinity)
-        .listRowInsets(EdgeInsets())
-        .listRowBackground(Color.clear)
-        // The line under the title is the first row's; none above it.
-        .listRowSeparator(.hidden, edges: .top)
-        .listRowSeparatorTint(Color.line)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        .contentShape(Rectangle())
+
+        if section.group == .decide {
+            Button {
+                Feel.selection()
+                activeSheet = .pendingDecisions
+            } label: { row }
+            .buttonStyle(.plain)
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden, edges: .top)
+            .listRowSeparatorTint(Color.line)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("needsDecisionHeaderButton")
+        } else {
+            row
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                // The line under the title is the first row's; none above it.
+                .listRowSeparator(.hidden, edges: .top)
+                .listRowSeparatorTint(Color.line)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+        }
     }
 
     /// Above a group's title: what the list gave a section header, so the page reads as it did.

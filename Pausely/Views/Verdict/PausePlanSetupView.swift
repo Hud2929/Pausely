@@ -27,11 +27,17 @@ struct PausePlanSetupView: View {
     }
 
     private var eligibleStreaming: [Subscription] {
-        store.subscriptions.filter(PausePlanSchedule.isEligible).sorted { $0.name < $1.name }
+        store.subscriptions.filter(PausePlanSchedule.isEligible).sorted {
+            SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name,
+                                                      tieBreaker: $0.id.uuidString, $1.id.uuidString)
+        }
     }
 
     private var optInMonthly: [Subscription] {
-        store.subscriptions.filter(PausePlanSchedule.isOptInEligible).sorted { $0.name < $1.name }
+        store.subscriptions.filter(PausePlanSchedule.isOptInEligible).sorted {
+            SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name,
+                                                      tieBreaker: $0.id.uuidString, $1.id.uuidString)
+        }
     }
 
     private var totalCandidateCount: Int {

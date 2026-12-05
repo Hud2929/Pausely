@@ -12,6 +12,7 @@ final class ScreenshotImportUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Import from screenshots"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["chooseScreenshotsButton"].exists)
+        XCTAssertTrue(app.buttons["takePhotoButton"].exists)
         XCTAssertTrue(app.buttons["openAppleSubscriptionsButton"].exists)
     }
 

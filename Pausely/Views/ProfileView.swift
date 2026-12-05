@@ -26,7 +26,7 @@ struct ProfileView: View {
     @State private var eligibleWinBack: StoreKitManager.FreeExtensionOffer?
 
     private enum Sheet: String, Identifiable {
-        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language, checkIn
+        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language, checkIn, cards
         var id: String { rawValue }
     }
 
@@ -39,6 +39,10 @@ struct ProfileView: View {
 
                 group(nil) {
                     row("doc.text", L10n.string("Savings Receipt"), id: "savingsReceiptButton") { sheet = .receipt }
+                    let cardCount = PaymentMethodGrouping.cardCount(in: store.subscriptions)
+                    row("creditcard", L10n.string("By card"),
+                        value: cardCount > 0 ? L10n.number(cardCount) : nil,
+                        id: "paymentCardsButton") { sheet = .cards }
                     row("calendar", L10n.string("Your year in subscriptions"), id: "wrappedButton") { sheet = .wrapped }
                     if CheckInCenter.lastMonth() != nil {
                         row("doc.text.magnifyingglass", L10n.string("Monthly check-in"), id: "checkInButton") { sheet = .checkIn }
@@ -138,6 +142,7 @@ struct ProfileView: View {
             case .screenshots: ScreenshotImportView()
             case .language: LanguageSettingsView()
             case .checkIn: MonthlyCheckInView()
+            case .cards: PaymentCardsView().presentationSizing(.page)
             }
         }
         .sheet(item: $legalPage) { $0.view }
@@ -237,8 +242,8 @@ struct ProfileView: View {
                     .accessibilityLabel(Text(verbatim: email))
             }
             Text(isPro ? L10n.string("Pausely Pro") : freePlanStatusLine)
-                .font(.subheadline)
-                .foregroundStyle(Color.inkTextMuted)
+                .font(.subheadline.weight(isPro ? .semibold : .regular))
+                .foregroundStyle(isPro ? Color.gold : Color.inkTextMuted)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)
             if !isPro {
@@ -304,7 +309,7 @@ struct ProfileView: View {
             if let title {
                 Text(verbatim: title)
                     .font(.headline)
-                    .foregroundStyle(Color.inkText)
+                    .foregroundStyle(Color.gold)
                     .padding(.bottom, 4)
                     .accessibilityAddTraits(.isHeader)
             }
@@ -341,7 +346,7 @@ struct ProfileView: View {
                     MarkedWords(alignment: .center, spacing: 14) {
                         Image(systemName: icon)
                             .font(.body)
-                            .foregroundStyle(Color.inkTextMuted)
+                            .foregroundStyle(Color.gold)
                             .frame(width: MarkPlacement.sitsAbove(largeText: typeSize.isAccessibilitySize) ? nil : iconWidth)
                             .accessibilityHidden(true)
                     } words: {

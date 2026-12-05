@@ -4,3 +4,5 @@ urlSession  # URLSessionTaskDelegate redirect policy callback (OwnSiteRedirectDe
 textFieldDidBeginEditing  # UIKit UITextFieldDelegate callback (PasswordInputField)
 textFieldDidEndEditing  # UIKit UITextFieldDelegate callback (PasswordInputField)
 textFieldShouldReturn  # UIKit UITextFieldDelegate callback (PasswordInputField)
+imagePickerController  # UIKit UIImagePickerControllerDelegate callback (CameraCaptureView)
+imagePickerControllerDidCancel  # UIKit UIImagePickerControllerDelegate callback (CameraCaptureView)

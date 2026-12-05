@@ -20,6 +20,8 @@ struct DashboardView: View {
         case inbox
         case screenshotImport
         case freePicker
+        case cards
+        case pendingDecisions
         case detail(Subscription)
 
         var id: String {
@@ -31,6 +33,8 @@ struct DashboardView: View {
             case .inbox: return "inbox"
             case .screenshotImport: return "screenshotImport"
             case .freePicker: return "freePicker"
+            case .cards: return "cards"
+            case .pendingDecisions: return "pendingDecisions"
             case .detail(let sub): return "detail-\(sub.id.uuidString)"
             }
         }
@@ -93,11 +97,15 @@ struct DashboardView: View {
                                                if let sub = store.subscriptions.first(where: { $0.id == id }) {
                                                    activeSheet = .detail(sub)
                                                }
-                                           })
+                                           },
+                                           onShowPendingDecisions: { activeSheet = .pendingDecisions })
                                 .padding(.top, 32)
                         }
                     }
                     if !hasKept { keptSection.padding(.top, 28) }
+                    if PaymentMethodGrouping.cardCount(in: store.subscriptions) > 0 {
+                        cardsRow.padding(.top, 20)
+                    }
                     if showPausePlan && !elevatePausePlan {
                         VStack(spacing: 0) { Hairline(); PausePlanCard() }
                             .padding(.top, 20)
@@ -132,6 +140,12 @@ struct DashboardView: View {
             case .freePicker:
                 FreeLimitPickerSheet(store: store, currencyManager: currencyManager,
                                      onSeePro: { pendingPaywallFromPicker = true })
+                    .presentationSizing(.page)
+            case .cards:
+                PaymentCardsView()
+                    .presentationSizing(.page)
+            case .pendingDecisions:
+                NeedsDecisionSheet()
                     .presentationSizing(.page)
             case .detail(let sub):
                 SubscriptionManagementView(subscription: sub)
@@ -227,6 +241,7 @@ struct DashboardView: View {
                     .minimumScaleFactor(0.7)
                 if !store.subscriptions.isEmpty {
                     Image(systemName: "arrow.up.arrow.down").font(.caption2.weight(.semibold))
+                        .foregroundStyle(Color.gold)
                         .accessibilityHidden(true)
                 }
             }
@@ -285,9 +300,10 @@ struct DashboardView: View {
         return Button { activeSheet = .add } label: {
             Image(systemName: "plus")
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(Color.inkText)
+                .foregroundStyle(Color.gold)
                 .frame(width: size, height: size)
-                .overlay(Circle().stroke(Color.outline, lineWidth: 1))
+                .background(Color.oliveShadow.opacity(0.6), in: Circle())
+                .overlay(Circle().stroke(Color.gold.opacity(0.65), lineWidth: 1))
                 .contentShape(Circle())
         }
         .accessibilityLabel(Text("Add subscription"))
@@ -309,7 +325,7 @@ struct DashboardView: View {
         let undated = profile.goal == .catchTrials
             ? rawUndated.sorted { ($0.status == .trial) && ($1.status != .trial) }
             : rawUndated
-        let showReminderAsk = (!NotificationManager.shared.isAuthorized || NotificationManager.shared.delivery != .shown) && !DemoSavings.isScreenshotRun
+        let showReminderAsk = NotificationManager.shared.isAuthorized && NotificationManager.shared.delivery != .shown && !DemoSavings.isScreenshotRun
 
         VStack(spacing: 0) {
             if let first = undated.first {
@@ -327,6 +343,31 @@ struct DashboardView: View {
                 Hairline()
             }
 
+            if !pending.isEmpty {
+                Button {
+                    Feel.selection()
+                    activeSheet = .pendingDecisions
+                } label: {
+                    HStack(spacing: 8) {
+                        StateMark(state: .decide)
+                        Text("Needs a decision")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.decide)
+                        Spacer()
+                        Text(verbatim: L10n.number(pending.count))
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(Color.inkTextMuted)
+                        RowChevron()
+                    }
+                    .padding(.vertical, 8)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("homeNeedsDecisionHeader")
+                Hairline()
+            }
+
             ForEach(pending) { item in
                 if let sub = store.subscriptions.first(where: { $0.id == item.subscriptionId }) {
                     AttentionRow(state: .decide,
@@ -341,7 +382,7 @@ struct DashboardView: View {
             }
 
             if showReminderAsk {
-                ReminderAskRow(nextCharge: charges.first)
+                ReminderAskRow()
                 Hairline()
             }
 
@@ -397,6 +438,44 @@ struct DashboardView: View {
         let days = Calendar.billing.calendarDays(from: Date(), to: item.date)
         let relative = L10n.relativeDay(days)
         return item.isTrialEnd ? L10n.string("Trial ends \(relative)") : L10n.string("Renews \(relative)")
+    }
+
+    // MARK: - By card
+
+    private var cardsRow: some View {
+        let count = PaymentMethodGrouping.cardCount(in: store.subscriptions)
+        return VStack(spacing: 0) {
+            Hairline()
+            Button {
+                Feel.selection()
+                activeSheet = .cards
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "creditcard")
+                        .font(.body)
+                        .foregroundStyle(Color.gold)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("By card")
+                            .font(.headline)
+                            .foregroundStyle(Color.inkText)
+                        Text(count == 1
+                             ? L10n.string("1 card tracked — tap to see subscriptions by card")
+                             : L10n.string("\(count) cards tracked — tap to see subscriptions by card"))
+                            .font(.subheadline)
+                            .foregroundStyle(Color.inkTextMuted)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 8)
+                    RowChevron()
+                }
+                .padding(.vertical, 14)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("homeByCardButton")
+        }
     }
 
     // MARK: - Kept

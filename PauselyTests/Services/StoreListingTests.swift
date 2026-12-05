@@ -122,10 +122,10 @@ final class StoreListingTests: XCTestCase {
     /// Pro is exactly what `ProFeature` unlocks, and the listing names nothing else as paid.
     func testProIsWhatTheAppUnlocks() throws {
         XCTAssertEqual(ProFeature.allCases, [.unlimitedSubscriptions, .pausePlan, .spendForecast, .batchScreenshotImport, .cancelConcierge])
-        XCTAssertTrue(try english().description.contains("Pausely Pro tracks all of them and adds Pause Plan, 12-month forecast and cut simulator, unlimited screenshot imports (up to 10 at once), and cancellation and refund email drafts."))
+        XCTAssertTrue(try english().description.contains("Pausely Pro tracks all of them and adds Pause Plan, 12-month spend forecast, unlimited screenshot imports (up to 10 at once), and cancellation and refund email drafts."))
         // The repository's front page says the same. It used to add "the full savings analysis".
         let readme = try String(contentsOf: root.appendingPathComponent("README.md"), encoding: .utf8)
-        XCTAssertTrue(readme.contains("Pausely Pro: unlimited subscriptions, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot\nimports (up to 10 at once), and cancellation & refund email drafts."))
+        XCTAssertTrue(readme.contains("Pausely Pro: unlimited subscriptions, Pause Plan, 12-month spend forecast, unlimited screenshot\nimports (up to 10 at once), and cancellation & refund email drafts."))
     }
 
     /// What a release build switches on (`FeatureFlags`), read from its source: a debug test run has every

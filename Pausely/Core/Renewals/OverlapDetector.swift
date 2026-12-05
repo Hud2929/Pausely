@@ -1,8 +1,9 @@
 import Foundation
 
-/// Pure factual detector for overlapping active subscriptions in the same everyday category
-/// (video streaming, music, AI assistants, cloud storage). Never guesses or recommends alternatives;
-/// only states what you are paying simultaneously and what those overlapping services add up to.
+/// Pure factual detector for overlapping active subscriptions that do the same everyday job
+/// (video streaming, music, AI assistants, cloud storage, VPNs, password managers, antivirus,
+/// home security, gyms, meditation, news). Never lumps unrelated tools in the same broad category
+/// (like a VPN and home alarm monitoring), and respects per-item user dismissals.
 enum OverlapDetector {
 
     enum Cluster: String, CaseIterable, Identifiable, Equatable {
@@ -11,8 +12,12 @@ enum OverlapDetector {
         case aiAssistants
         case cloudStorage
         case fitness
+        case meditation
         case newsReading
-        case securityVPN
+        case vpn
+        case passwordManager
+        case antivirus
+        case homeSecurity
 
         var id: String { rawValue }
 
@@ -22,9 +27,13 @@ enum OverlapDetector {
             case .musicStreaming: return L10n.string("Music streaming")
             case .aiAssistants: return L10n.string("AI tools")
             case .cloudStorage: return L10n.string("Cloud storage")
-            case .fitness: return L10n.string("Fitness & wellness")
+            case .fitness: return L10n.string("Fitness & gyms")
+            case .meditation: return L10n.string("Meditation & sleep")
             case .newsReading: return L10n.string("News & reading")
-            case .securityVPN: return L10n.string("VPN & security")
+            case .vpn: return L10n.string("VPN")
+            case .passwordManager: return L10n.string("Password managers")
+            case .antivirus: return L10n.string("Antivirus")
+            case .homeSecurity: return L10n.string("Home security")
             }
         }
     }
@@ -66,8 +75,13 @@ enum OverlapDetector {
     private static let exactCloudNames: Set<String> = ["box"]
 
     private static let fitnessNames: [String] = [
-        "peloton", "apple fitness", "strava", "calm", "headspace", "myfitnesspal",
-        "fitbod", "centr", "freeletics", "whoop", "oura", "planet fitness", "equinox", "classpass"
+        "peloton", "apple fitness", "strava", "fitbod", "centr", "freeletics",
+        "whoop", "oura", "planet fitness", "equinox", "classpass", "anytime fitness",
+        "la fitness", "24 hour fitness", "goodlife", "orangetheory", "crunch fitness", "gold's gym"
+    ]
+
+    private static let meditationNames: [String] = [
+        "calm", "headspace", "waking up", "ten percent happier", "insight timer", "better sleep", "bettersleep"
     ]
 
     private static let newsNames: [String] = [
@@ -76,12 +90,34 @@ enum OverlapDetector {
     ]
     private static let exactNewsNames: Set<String> = ["medium", "medium membership"]
 
-    private static let securityNames: [String] = [
-        "1password", "bitwarden", "dashlane", "lastpass", "nordvpn", "expressvpn",
-        "surfshark", "proton vpn", "protonvpn", "mullvad", "norton", "malwarebytes", "mcafee"
+    private static let vpnNames: [String] = [
+        "nordvpn", "expressvpn", "surfshark", "proton vpn", "protonvpn", "mullvad",
+        "cyberghost", "private internet access", "pia vpn", "windscribe", "tunnelbear",
+        "mozilla vpn", "ipvanish", "astrill", "vpn"
     ]
 
-    /// Classifies an active subscription into an overlap cluster, or nil if it doesn't belong to one.
+    private static let passwordManagerNames: [String] = [
+        "1password", "bitwarden", "dashlane", "lastpass", "keeper", "nordpass",
+        "proton pass", "roboform", "enpass", "password manager"
+    ]
+
+    private static let antivirusNames: [String] = [
+        "norton", "malwarebytes", "mcafee", "bitdefender", "avast", "kaspersky", "eset", "antivirus"
+    ]
+
+    private static let homeSecurityNames: [String] = [
+        "ring protect", "ring alarm", "simplisafe", "alarm.com", "vivint", "abode",
+        "arlo secure", "nest aware", "brinks home", "cove security", "telus smarthome",
+        "home security", "alarm monitoring", "alarm", "adt"
+    ]
+    private static let exactHomeSecurityNames: Set<String> = ["ring", "arlo"]
+
+    /// Stable per-item exclusion key persisted by `OverlapDismissalStore`.
+    static func exclusionKey(subscriptionId: UUID, cluster: Cluster) -> String {
+        "\(cluster.rawValue)|\(subscriptionId.uuidString)"
+    }
+
+    /// Classifies an active subscription into a functional overlap cluster, or nil if it doesn't belong to one.
     static func cluster(for subscription: Subscription) -> Cluster? {
         guard !subscription.isPausely else { return nil }
         let lower = subscription.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
@@ -99,29 +135,37 @@ enum OverlapDetector {
         if matches(aiNames, exact: exactAINames) { return .aiAssistants }
         if matches(cloudNames, exact: exactCloudNames) { return .cloudStorage }
         if matches(videoNames, exact: exactVideoNames) || PausePlanSchedule.isStreamingService(named: subscription.name) { return .videoStreaming }
-        if matches(securityNames) { return .securityVPN }
+        if matches(homeSecurityNames, exact: exactHomeSecurityNames) { return .homeSecurity }
+        if matches(vpnNames) { return .vpn }
+        if matches(passwordManagerNames) { return .passwordManager }
+        if matches(antivirusNames) { return .antivirus }
         if matches(newsNames, exact: exactNewsNames) { return .newsReading }
+        if matches(meditationNames) { return .meditation }
         if matches(fitnessNames) { return .fitness }
 
+        // Only fall back on narrow categories whose services genuinely do the same job.
+        // Broad categories like Security (VPN vs. alarm monitoring vs. password manager) or
+        // Health & Fitness (gym vs. meditation vs. nutrition) are never lumped together blindly.
         switch SubscriptionCategory.matching(subscription.category) {
         case .music: return .musicStreaming
         case .aiTools: return .aiAssistants
         case .cloudStorage: return .cloudStorage
-        case .healthFitness, .gym: return .fitness
+        case .gym: return .fitness
         case .news: return .newsReading
-        case .security: return .securityVPN
         default: return nil
         }
     }
 
-    /// Returns every cluster where 2 or more active subscriptions are currently charging, sorted by
-    /// highest combined monthly cost first (deterministic tie-break by cluster identifier).
+    /// Returns every cluster where 2 or more non-excluded active subscriptions are currently charging,
+    /// sorted by highest combined monthly cost first (deterministic tie-break by cluster identifier).
     static func groups(in subscriptions: [Subscription],
                        currency: String,
-                       rates: CurrencyRates) -> [Group] {
+                       rates: CurrencyRates,
+                       excluded: Set<String> = []) -> [Group] {
         var buckets: [Cluster: [Subscription]] = [:]
         for sub in subscriptions.charging {
             guard let kind = cluster(for: sub) else { continue }
+            guard !excluded.contains(exclusionKey(subscriptionId: sub.id, cluster: kind)) else { continue }
             buckets[kind, default: []].append(sub)
         }
 
@@ -132,7 +176,8 @@ enum OverlapDetector {
                 let l = rates.convert(lhs.monthlyCost, from: lhs.currency, to: currency) ?? 0
                 let r = rates.convert(rhs.monthlyCost, from: rhs.currency, to: currency) ?? 0
                 if l != r { return l > r }
-                return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+                return SubscriptionGroups.areInAlphabeticalOrder(lhs.name, rhs.name,
+                                                                 tieBreaker: lhs.id.uuidString, rhs.id.uuidString)
             }
             let monthly = ordered.monthlyTotal(in: currency, rates: rates)
             let yearly = ordered.annualTotal(in: currency, rates: rates)

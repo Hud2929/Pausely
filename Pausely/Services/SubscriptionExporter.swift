@@ -29,7 +29,12 @@ final class SubscriptionExporter {
     private init() {}
 
     func export(subscriptions: [Subscription], options: ExportOptions = ExportOptions()) -> URL? {
-        let filtered = subscriptions.filter { options.includeCancelled || $0.status != .cancelled }
+        let filtered = subscriptions
+            .filter { options.includeCancelled || $0.status != .cancelled }
+            .sorted {
+                SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name,
+                                                          tieBreaker: $0.id.uuidString, $1.id.uuidString)
+            }
 
         switch options.format {
         case .csv:

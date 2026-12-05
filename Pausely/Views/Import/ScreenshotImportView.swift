@@ -32,6 +32,8 @@ struct ScreenshotImportView: View {
     @State private var unreadable: ScreenshotImportSupport.UnreadablePage?
     @State private var paywallTrigger: ProFeature?
     @State private var showingManualAdd = false
+    @State private var showingCamera = false
+    @State private var cameraNotice: String?
     @State private var showingFreePicker = false
     @State private var pendingPaywallFromPicker = false
     @State private var isAdding = false
@@ -171,6 +173,21 @@ struct ScreenshotImportView: View {
             }
         }
         .sheet(isPresented: $showingManualAdd) { AddSubscriptionView() }
+        .sheet(isPresented: $showingCamera) {
+            CameraCaptureView { image in
+                scanTask?.cancel()
+                scanTask = Task { await processCapturedPhoto(image) }
+            }
+            .ignoresSafeArea()
+        }
+        .alert(Text("Camera unavailable"), isPresented: Binding(get: { cameraNotice != nil }, set: { if !$0 { cameraNotice = nil } })) {
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+                Button("Open Settings") { openURL(url) }
+            }
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(verbatim: cameraNotice ?? "")
+        }
         .sheet(isPresented: $showingFreePicker, onDismiss: {
             if pendingPaywallFromPicker {
                 pendingPaywallFromPicker = false
@@ -313,6 +330,12 @@ struct ScreenshotImportView: View {
                         .buttonStyle(.ink)
                         .accessibilityIdentifier("chooseScreenshotsButton")
 
+                        Button { openCamera() } label: {
+                            Label("Take a photo", systemImage: "camera")
+                        }
+                        .buttonStyle(.ink(.quiet))
+                        .accessibilityIdentifier("takePhotoButton")
+
                         Button {
                             if let url = CancelHelp.applesSubscriptions { openURL(url) }
                         } label: {
@@ -353,11 +376,14 @@ struct ScreenshotImportView: View {
                         .accessibilityIdentifier("confirmScreenshotImportButton")
 
                         if canScanScreenshot {
-                            PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
-                                Text(verbatim: scanTitle)
+                            HStack(spacing: 10) {
+                                PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
+                                    Text(verbatim: scanTitle)
+                                }
+                                .buttonStyle(.ink(.quiet))
+                                .disabled(isAdding)
+                                CameraIconButton(disabled: isAdding) { openCamera() }
                             }
-                            .buttonStyle(.ink(.quiet))
-                            .disabled(isAdding)
                         } else {
                             Button { paywallTrigger = .batchScreenshotImport } label: {
                                 Text("Read more with Pro")
@@ -388,6 +414,11 @@ struct ScreenshotImportView: View {
                             Text("Try another screenshot")
                         }
                         .buttonStyle(.ink)
+                        Button { openCamera() } label: {
+                            Label("Take a photo", systemImage: "camera")
+                        }
+                        .buttonStyle(.ink(.quiet))
+                        .accessibilityIdentifier("takePhotoButton")
                     } else {
                         Button { paywallTrigger = .batchScreenshotImport } label: {
                             Text("Unlock with Pausely Pro")
@@ -479,55 +510,56 @@ struct ScreenshotImportView: View {
         phase = .reading(count: items.count)
         scanNote = nil
         unreadable = nil
-        let currency = currencyManager.selectedCurrency
-        var pagesByIndex: [Int: [ScreenshotParser.TextObservation]] = [:]
-        var failedCount = 0
+        let batch = await ScreenshotBatchReader.read(items)
+        if Task.isCancelled { return }
+        pickerItems = []
+        finishOCR(pages: batch.pages, attemptedCount: items.count, failedCount: batch.failed)
+    }
 
-        let maxConcurrent = min(3, max(1, items.count))
-        await withTaskGroup(of: (Int, Result<[ScreenshotParser.TextObservation], Error>).self) { group in
-            var nextIndex = 0
-            func enqueue() {
-                guard nextIndex < items.count else { return }
-                let idx = nextIndex
-                let item = items[idx]
-                nextIndex += 1
-                group.addTask {
-                    do {
-                        try Task.checkCancellation()
-                        guard let data = try await item.loadTransferable(type: Data.self) else {
-                            return (idx, .failure(ScreenshotOCR.Failure.unreadableImage))
-                        }
-                        return (idx, .success(try await ScreenshotOCR.recognizeText(in: data)))
-                    } catch {
-                        return (idx, .failure(error))
-                    }
-                }
-            }
-            for _ in 0..<maxConcurrent { enqueue() }
-            for await (idx, result) in group {
-                switch result {
-                case .success(let observations):
-                    pagesByIndex[idx] = observations
-                case .failure(let error):
-                    if !(error is CancellationError) { failedCount += 1 }
-                }
-                if !Task.isCancelled { enqueue() }
+    private func openCamera() {
+        guard canScanScreenshot else {
+            paywallTrigger = .batchScreenshotImport
+            return
+        }
+        Task {
+            switch await CameraAccess.request() {
+            case .ready: showingCamera = true
+            case .denied: cameraNotice = L10n.string("Camera access is off. Allow Pausely in Settings to take a photo.")
+            case .unavailable: cameraNotice = L10n.string("Camera isn't available on this device.")
             }
         }
-        if Task.isCancelled { return }
-        let pages = (0..<items.count).compactMap { pagesByIndex[$0] }
+    }
 
+    private func processCapturedPhoto(_ image: UIImage) async {
+        guard canScanScreenshot else {
+            paywallTrigger = .batchScreenshotImport
+            return
+        }
+        phase = .reading(count: 1)
+        scanNote = nil
+        unreadable = nil
+        do {
+            let observations = try await ScreenshotOCR.recognizeText(in: image)
+            if Task.isCancelled { return }
+            finishOCR(pages: [observations], attemptedCount: 1, failedCount: 0)
+        } catch {
+            if Task.isCancelled { return }
+            finishOCR(pages: [], attemptedCount: 1, failedCount: 1)
+        }
+    }
+
+    private func finishOCR(pages: [[ScreenshotParser.TextObservation]], attemptedCount: Int, failedCount: Int) {
+        let currency = currencyManager.selectedCurrency
         let parsed = ScreenshotParser.parse(pages: pages, defaultCurrency: currency, rates: currencyManager.rates)
-        pickerItems = []
         let failureNote = ScreenshotImportSupport.unreadableNote(failed: failedCount)
 
         if parsed.isEmpty {
             if detected.isEmpty {
-                unreadable = ScreenshotImportSupport.unreadablePage(failed: failedCount, total: items.count)
+                unreadable = ScreenshotImportSupport.unreadablePage(failed: failedCount, total: attemptedCount)
                 scanNote = unreadable == nil ? failureNote : nil
                 phase = .nothingFound
             } else {
-                scanNote = failureNote ?? (items.count == 1
+                scanNote = failureNote ?? (attemptedCount == 1
                     ? L10n.string("No more subscriptions found in that screenshot.")
                     : L10n.string("No more subscriptions found in those screenshots."))
                 phase = .review
@@ -539,13 +571,12 @@ struct ScreenshotImportView: View {
             recordFreeImportUse()
         }
 
-        // Merge with any earlier batch scanned in this sheet session without losing user edits or ticks.
         var combined = detected
         let addedIDs = ScreenshotParser.mergeBatch(parsed, into: &combined, defaultCurrency: currency, rates: currencyManager.rates)
         let nothingNew = !detected.isEmpty && ScreenshotImportSupport.addsNothing(before: detected, after: combined)
         detected = combined
         tickWhatStartsTicked(combined.filter { addedIDs.contains($0.id) })
-        scanNote = failureNote ?? (nothingNew ? ScreenshotImportSupport.nothingNewNote(images: items.count) : nil)
+        scanNote = failureNote ?? (nothingNew ? ScreenshotImportSupport.nothingNewNote(images: attemptedCount) : nil)
         phase = .review
         Feel.landed()
     }

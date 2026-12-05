@@ -178,23 +178,8 @@ struct CatalogAddSheet: View {
                 }
 
                 VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Billed to")
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(Color.inkTextMuted)
-                            .accessibilityHidden(true)
-                        InkTextField(placeholder: "", text: $paymentMethod, autocapitalization: .words)
-                            .accessibilityLabel("Billed to")
-                        Text("For example: Apple, Visa ending in 4242, or PayPal.")
-                            .font(.footnote)
-                            .foregroundStyle(Color.inkTextFaint)
-                            .fixedSize(horizontal: false, vertical: true)
-                        LineOrStack(spacing: 8, lineSpacing: 8) {
-                            billingPreset("Apple")
-                            billingPreset("Google Play")
-                            billingPreset("Amazon")
-                        }
-                    }
+                    BilledToField(paymentMethod: $paymentMethod, identifier: "catalogPaymentMethodField",
+                                  onPickChip: { amountFocused = false })
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Notes")
                             .font(.subheadline.weight(.medium))
@@ -219,6 +204,7 @@ struct CatalogAddSheet: View {
                 Feel.tick()
                 let trimmedPayment = paymentMethod.trimmingCharacters(in: .whitespacesAndNewlines)
                 let trimmedNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+                PaymentMethodStore.shared.record(trimmedPayment)
                 let extras = Extras(
                     reminderDays: reminderDays,
                     paymentMethod: trimmedPayment.isEmpty ? nil : trimmedPayment,
@@ -307,25 +293,6 @@ struct CatalogAddSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-
-    private func billingPreset(_ label: String) -> some View {
-        let selected = paymentMethod.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare(label) == .orderedSame
-        return Button {
-            Feel.selection()
-            paymentMethod = selected ? "" : label
-        } label: {
-            Text(verbatim: label)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(selected ? Color.paperInk : Color.inkTextMuted)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(selected ? Color.paper : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(selected ? Color.paper : Color.outline, lineWidth: 1))
-                .tapArea(.leading)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
 
     private func row<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {

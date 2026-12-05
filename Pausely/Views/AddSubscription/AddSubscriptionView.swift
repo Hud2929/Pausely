@@ -9,7 +9,7 @@ struct AddSubscriptionView: View {
     @State private var amount = ""
     @State private var currency: String = CurrencyManager.shared.selectedCurrency
     @State private var frequency: BillingFrequency = .monthly
-    @State private var category: SubscriptionCategory = .other
+    @State private var categoryName = ""
     /// Nil until the person picks a day. A date is never filled in for them.
     @State private var nextPayment: Date?
     @State private var hasFreeTrial = false
@@ -174,16 +174,7 @@ struct AddSubscriptionView: View {
                         }
                     }
                     Hairline()
-                    row(L10n.string("Category")) {
-                        Picker("Category", selection: $category) {
-                            ForEach(SubscriptionCategory.allCases, id: \.self) { cat in
-                                Text(verbatim: cat.localizedName).tag(cat)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(Color.inkText)
-                        .tapArea(.trailing)
-                    }
+                    CategoryPickerRow(selectedCategory: $categoryName, onPick: { focusedField = nil })
                     Hairline()
                     row(L10n.string("Remind me")) {
                         Picker(L10n.string("Remind me"), selection: $reminderDays) {
@@ -198,24 +189,8 @@ struct AddSubscriptionView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Billed to")
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(Color.inkTextMuted)
-                            .accessibilityHidden(true)
-                        InkTextField(placeholder: "", text: $paymentMethod, autocapitalization: .words)
-                            .accessibilityLabel("Billed to")
-                            .accessibilityIdentifier("addPaymentMethodField")
-                        Text("For example: Apple, Visa ending in 4242, or PayPal.")
-                            .font(.footnote)
-                            .foregroundStyle(Color.inkTextFaint)
-                            .fixedSize(horizontal: false, vertical: true)
-                        LineOrStack(spacing: 8, lineSpacing: 8) {
-                            billingPreset("Apple")
-                            billingPreset("Google Play")
-                            billingPreset("Amazon")
-                        }
-                    }
+                    BilledToField(paymentMethod: $paymentMethod, identifier: "addPaymentMethodField",
+                                  onPickChip: { focusedField = nil })
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Notes")
                             .font(.subheadline.weight(.medium))
@@ -328,23 +303,9 @@ struct AddSubscriptionView: View {
         .frame(minHeight: 54)
     }
 
-    private func billingPreset(_ label: String) -> some View {
-        let selected = paymentMethod.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare(label) == .orderedSame
-        return Button {
-            Feel.selection()
-            paymentMethod = selected ? "" : label
-        } label: {
-            Text(verbatim: label)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(selected ? Color.paperInk : Color.inkTextMuted)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(selected ? Color.paper : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(selected ? Color.paper : Color.outline, lineWidth: 1))
-                .tapArea(.leading)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? [.isSelected] : [])
+    private var resolvedCategory: String {
+        let trimmed = categoryName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? SubscriptionCategory.other.displayName : trimmed
     }
 
     func saveSubscription() {
@@ -352,9 +313,11 @@ struct AddSubscriptionView: View {
         guard let price = validatedAmount() else { return }
         let trimmedPayment = paymentMethod.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        PaymentMethodStore.shared.record(trimmedPayment)
+        CustomCategoryStore.shared.save(resolvedCategory)
         let newSub = Subscription(
             name: trimmedName,
-            category: category.rawValue,
+            category: resolvedCategory,
             amount: price,
             currency: currency,
             billingFrequency: frequency,
@@ -386,7 +349,9 @@ struct AddSubscriptionView: View {
         guard let price = validatedAmount() else { return }
         let trimmedPayment = paymentMethod.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
-        let line = TallyLine(name: trimmedName, category: category.rawValue, amount: price,
+        PaymentMethodStore.shared.record(trimmedPayment)
+        CustomCategoryStore.shared.save(resolvedCategory)
+        let line = TallyLine(name: trimmedName, category: resolvedCategory, amount: price,
                              currency: currency, isConfirmed: true, frequency: frequency,
                              anchor: hasFreeTrial ? nil : nextPayment,
                              trialEndsAt: hasFreeTrial ? trialEndsAt : nil,

@@ -8,6 +8,11 @@ enum SubscriptionGroups {
         var id: Int { rawValue }
     }
 
+    enum SortOrder: Equatable {
+        case alphabetical
+        case highestTotal
+    }
+
     struct Section: Identifiable, Equatable {
         let group: Group
         let subscriptions: [Subscription]
@@ -39,8 +44,12 @@ enum SubscriptionGroups {
     }
 
     /// Sections in display order (`Needs a decision`, `Active`, `Cancelled`), empty ones left out.
-    /// Every section is sorted automatically in A–Z order by name.
+    /// Defaults to automatic A–Z ordering; `.highestTotal` ranks highest monthly cost first in one
+    /// currency (`currency`/`rates`) with A–Z tie-breaking.
     static func sections(_ subscriptions: [Subscription], pending: Set<UUID>,
+                         order: SortOrder = .alphabetical,
+                         currency: String = CurrencyManager.shared.selectedCurrency,
+                         rates: CurrencyRates = CurrencyManager.shared.rates,
                          locale: Locale = L10n.locale) -> [Section] {
         var buckets: [Group: [Subscription]] = [:]
         for sub in subscriptions {
@@ -48,10 +57,23 @@ enum SubscriptionGroups {
         }
         return Group.allCases.compactMap { group in
             guard let items = buckets[group], !items.isEmpty else { return nil }
-            let sorted = items.sorted {
-                areInAlphabeticalOrder($0.name, $1.name,
-                                       tieBreaker: $0.id.uuidString, $1.id.uuidString,
-                                       locale: locale)
+            let sorted: [Subscription]
+            switch order {
+            case .alphabetical:
+                sorted = items.sorted {
+                    areInAlphabeticalOrder($0.name, $1.name,
+                                           tieBreaker: $0.id.uuidString, $1.id.uuidString,
+                                           locale: locale)
+                }
+            case .highestTotal:
+                func cost(_ sub: Subscription) -> Decimal { sub.monthlyCost(in: currency, rates: rates) ?? -1 }
+                sorted = items.sorted { lhs, rhs in
+                    let lc = cost(lhs), rc = cost(rhs)
+                    if lc != rc { return lc > rc }
+                    return areInAlphabeticalOrder(lhs.name, rhs.name,
+                                                  tieBreaker: lhs.id.uuidString, rhs.id.uuidString,
+                                                  locale: locale)
+                }
             }
             return Section(group: group, subscriptions: sorted)
         }

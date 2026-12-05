@@ -39,7 +39,7 @@ struct AttentionRow: View {
         } else {
             Image(systemName: symbol ?? "circle")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(state?.color ?? Color.inkTextMuted)
+                .foregroundStyle(state?.color ?? Color.gold)
                 .frame(width: symbolSide, height: symbolSide)
                 .accessibilityHidden(true)
         }
@@ -65,61 +65,26 @@ struct AttentionRow: View {
             .foregroundStyle(Color.inkText)
             .padding(.horizontal, 14)
             .frame(minHeight: 34)
-            .overlay(Capsule().stroke(Color.outline, lineWidth: 1))
+            .background(Color.oliveShadow.opacity(0.6), in: Capsule())
+            .overlay(Capsule().stroke(Color.gold.opacity(0.65), lineWidth: 1))
     }
 }
 
-/// Asks for notifications in context, naming the charge the first reminder would be about.
+/// Warns on Home when notifications are allowed but hidden or delayed in Scheduled Summary.
 struct ReminderAskRow: View {
-    let nextCharge: Horizon.Charge?
     private var notifications = NotificationManager.shared
-    @State private var isAsking = false
-
-    init(nextCharge: Horizon.Charge?) { self.nextCharge = nextCharge }
 
     var body: some View {
-        let denied = notifications.status == .denied
-        let hidden = notifications.isAuthorized && notifications.delivery == .hidden
-        let late = notifications.isAuthorized && notifications.delivery == .late
-        let needsSettings = denied || hidden || late
-        let symbol = (denied || hidden) ? "bell.slash" : (late ? "clock.badge.exclamationmark" : "bell")
-        let title: String = {
-            if denied { return L10n.string("Reminders are off") }
-            if hidden { return L10n.string("Reminders are hidden") }
-            if late { return L10n.string("Reminders may arrive late") }
-            return L10n.string("Get a heads-up before you're charged")
-        }()
-        let subtitle: String = {
-            if denied { return L10n.string("Turn on notifications for Pausely in Settings so renewals don't surprise you.") }
-            if hidden { return L10n.string("Notifications are allowed, but banners, Lock Screen and Notification Center are all off in Settings.") }
-            if late { return L10n.string("Pausely is in Scheduled Summary. Switch it to Immediate Delivery in Settings so renewals arrive on time.") }
-            return detail
-        }()
-        AttentionRow(state: nil, symbol: symbol,
-                     title: title,
-                     detail: subtitle,
-                     action: needsSettings ? L10n.string("Open Settings") : L10n.string("Turn on")) {
-            if needsSettings {
-                notifications.openSystemSettings()
-            } else if !isAsking {
-                isAsking = true
-                Task {
-                    await notifications.requestPermission()
-                    isAsking = false
-                }
-            }
+        let late = notifications.delivery == .late
+        AttentionRow(state: nil, symbol: late ? "clock.badge.exclamationmark" : "bell.slash",
+                     title: late ? L10n.string("Reminders may arrive late") : L10n.string("Reminders are hidden"),
+                     detail: late
+                        ? L10n.string("Pausely is in Scheduled Summary. Switch it to Immediate Delivery in Settings so renewals arrive on time.")
+                        : L10n.string("Notifications are allowed, but banners, Lock Screen and Notification Center are all off in Settings."),
+                     action: L10n.string("Open Settings")) {
+            notifications.openSystemSettings()
         }
         .accessibilityIdentifier("turnOnRemindersButton")
-    }
-
-    /// Names the charge the first reminder would be about, so the request is concrete.
-    private var detail: String {
-        guard let charge = nextCharge else {
-            return L10n.string("Pausely reminds you before each renewal so you can keep it or cancel it.")
-        }
-        let price = MoneyFormat.string(charge.amount, charge.currency, locale: L10n.locale)
-        let day = DayText.date(charge.date, locale: L10n.locale)
-        return L10n.string("First up: \(charge.name), \(price) on \(day).")
     }
 }
 
@@ -135,6 +100,7 @@ struct HorizonSection: View {
     let rates: CurrencyRates
     let pendingKeys: Set<String>
     var onSelectCharge: ((UUID) -> Void)? = nil
+    var onShowPendingDecisions: (() -> Void)? = nil
 
     @GestureState private var selectedDay: Int?
     @State private var spokenDay: Int?
@@ -206,12 +172,10 @@ struct HorizonSection: View {
 
                 let awaiting = charges.count - listedCharges.count
                 if awaiting > 0 && !listedCharges.isEmpty {
-                    Text(awaiting == 1
-                         ? L10n.string("Includes 1 awaiting a decision above.")
-                         : L10n.string("Includes \(awaiting) awaiting a decision above."))
-                        .font(.footnote)
-                        .foregroundStyle(Color.inkTextMuted)
-                        .fixedSize(horizontal: false, vertical: true)
+                    let text = awaiting == 1
+                        ? L10n.string("Includes 1 awaiting a decision above.")
+                        : L10n.string("Includes \(awaiting) awaiting a decision above.")
+                    pendingLinkRow(text)
                         .padding(.bottom, 6)
                 }
 
@@ -238,15 +202,35 @@ struct HorizonSection: View {
                     }
                     .buttonStyle(.plain)
                 } else if listedCharges.isEmpty {
-                    Text("Everything due in the next month is waiting for a decision above.")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.inkTextMuted)
-                        .fixedSize(horizontal: false, vertical: true)
+                    pendingLinkRow(L10n.string("Everything due in the next month is waiting for a decision above."))
                         .padding(.vertical, 8)
                 }
             }
         }
         .animation(Motion.unlessReduced(Motion.touch), value: pickedDay)
+    }
+
+    private func pendingLinkRow(_ message: String) -> some View {
+        Button {
+            Feel.selection()
+            onShowPendingDecisions?()
+        } label: {
+            HStack(spacing: 8) {
+                StateMark(state: .decide)
+                Text(verbatim: message)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.gold)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                RowChevron()
+            }
+            .tapArea(.leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("awaitingDecisionButton")
     }
 
     private func state(for charge: Horizon.Charge) -> MoneyState? {

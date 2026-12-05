@@ -208,11 +208,6 @@ struct StoreKitUpgradeView: View {
             }
             return L10n.string("Rotate streaming with Pause Plan.")
         case .spendForecast:
-            if let saved = context.simulatorYearlySavings, let currency = context.forecastCurrency, saved > 0 {
-                let formatted = MoneyFormat.total(saved, currency, converted: context.forecastIsConverted,
-                                                  locale: L10n.locale, wholeUnits: true)
-                return L10n.string("Test cuts worth about \(formatted) a year before your next charge.")
-            }
             if let month = context.forecastPeakMonth, let peak = context.forecastPeakAmount,
                let currency = context.forecastCurrency, peak > 0 {
                 let formatted = MoneyFormat.total(peak, currency, converted: context.forecastIsConverted,
@@ -306,18 +301,6 @@ struct StoreKitUpgradeView: View {
             }
             if roi.coversPro {
                 return L10n.sentences([price, L10n.string("Pause Plan can return more than a full year of Pro.")])
-            }
-        }
-        if context.trigger == .spendForecast,
-           let saved = context.simulatorYearlySavings, let currency = context.forecastCurrency,
-           let roi = PaywallCase.pausePlanROI(yearlySavings: saved, savingsCurrency: currency, serviceNames: [],
-                                              proYearly: pro.amount, proCurrency: pro.currency,
-                                              rates: currencyManager.rates) {
-            if let multiple = roi.wholeMultiple {
-                return L10n.sentences([price, L10n.string("Those cuts keep about \(multiple)× what Pro costs a year.")])
-            }
-            if roi.coversPro {
-                return L10n.sentences([price, L10n.string("Those cuts keep more than a full year of Pro.")])
             }
         }
         if context.trigger == .cancelConcierge,
@@ -456,7 +439,7 @@ struct StoreKitUpgradeView: View {
                     Text("Added \(importedWaitingNames.formatted(.list(type: .and).locale(L10n.locale))) to your list. Turn on notifications for your trial reminder.")
                 }
             } else if importedWaitingNames.isEmpty {
-                Text("Unlimited tracking, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot imports, and email drafts are now unlocked.")
+                Text("Unlimited tracking, Pause Plan, 12-month spend forecast, unlimited screenshot imports, and email drafts are now unlocked.")
             } else {
                 Text("Added \(importedWaitingNames.formatted(.list(type: .and).locale(L10n.locale))) to your list. All Pausely Pro features are now unlocked.")
             }

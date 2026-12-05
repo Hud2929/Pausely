@@ -18,6 +18,7 @@ struct MainTabView: View {
     @State private var hasOpenedDemoPlan = false
     @AppStorage("hasSeenFirstRunPaywall") private var hasSeenFirstRunPaywall = false
     @AppStorage("pendingFirstRunPlan") private var pendingFirstRunPlan = false
+    @AppStorage("hasPromptedNotificationsAfterSignUp") private var hasPromptedNotificationsAfterSignUp = false
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var subscriptionStore = SubscriptionStore.shared
     @ObservedObject private var verdictCenter = VerdictCenter.shared
@@ -57,7 +58,7 @@ struct MainTabView: View {
             }
             .accessibilityIdentifier("tabProfile")
         }
-        .tint(Color.inkText)
+        .tint(Color.gold)
         .notice($subscriptionStore.lastErrorMessage)
         .onReceive(NotificationCenter.default.publisher(for: .switchToProfileTab)) { _ in
             withAnimation(Motion.unlessReduced(Motion.touch)) { selectedTab = 3 }
@@ -84,6 +85,12 @@ struct MainTabView: View {
             // Upgrading from guest mode adopts local data and queues it for cloud sync.
             await LocalUserData.claim(for: authManager.currentUser?.id)
             await NotificationManager.shared.refreshStatus()
+            if PermissionMoment.asksOnFirstSignUp(status: NotificationManager.shared.status,
+                                                  alreadyPrompted: hasPromptedNotificationsAfterSignUp),
+               !LaunchFlag.uiTesting.isSet, !LaunchFlag.demoMode.isSet, !LaunchFlag.screenshots.isSet {
+                hasPromptedNotificationsAfterSignUp = true
+                await NotificationManager.shared.requestPermission()
+            }
             subscriptionStore.showList()
             await subscriptionStore.fetchSubscriptions()
             await LifecycleSync.shared.sync()

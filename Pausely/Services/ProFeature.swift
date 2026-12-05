@@ -10,7 +10,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
     case unlimitedSubscriptions
     /// Rotating streaming services one month at a time (Pause Plan).
     case pausePlan
-    /// Full 12-month renewal cash-flow forecast and multi-subscription cut simulator in Insights.
+    /// Full 12-month renewal cash-flow forecast in Insights.
     case spendForecast
     /// Unlimited screenshot imports and reading up to 10 at once on-device (Free includes 1).
     case batchScreenshotImport
@@ -23,7 +23,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
         switch self {
         case .unlimitedSubscriptions: return L10n.string("Unlimited subscriptions")
         case .pausePlan: return L10n.string("Pause Plan: rotate your streaming")
-        case .spendForecast: return L10n.string("12-month forecast & cut simulator")
+        case .spendForecast: return L10n.string("12-month spend forecast")
         case .batchScreenshotImport: return L10n.string("Unlimited screenshot imports (up to 10 at once)")
         case .cancelConcierge: return L10n.string("Cancel & refund email drafts")
         }

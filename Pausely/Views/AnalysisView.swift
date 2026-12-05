@@ -2,7 +2,7 @@
 //  AnalysisView.swift
 //  Pausely
 //
-//  Insights: key spend metrics, 12-month renewal cash-flow forecast, interactive cut simulator,
+//  Insights: key spend metrics, 12-month renewal cash-flow forecast,
 //  flexible-vs-committed spend mix, overlaps, price hikes, and hourly cost of use.
 //
 
@@ -15,6 +15,7 @@ struct AnalysisView: View {
     @ObservedObject private var pausePlanStore = PausePlanStore.shared
     @ObservedObject private var usageLog = UsageLog.shared
     @ObservedObject private var paymentManager = PaymentManager.shared
+    @ObservedObject private var overlapDismissals = OverlapDismissalStore.shared
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private struct PaywallPresentation: Identifiable {
@@ -22,13 +23,11 @@ struct AnalysisView: View {
         let context: PaywallContext
     }
 
-    @State private var selectedOverlap: OverlapDetector.Group?
+    @State private var selectedOverlap: OverlapDetector.Cluster?
     @State private var pendingOverlapSubscription: UUID?
     @State private var pendingPausePlanFromOverlap = false
     @State private var showingPausePlan = false
     @State private var showingDates = false
-    @State private var showingSimulator = false
-    @State private var pendingSimulatorSubscription: UUID?
     @State private var paywallPresentation: PaywallPresentation?
     @State private var loggingUsageFor: Subscription?
     @State private var profile = OnboardingProfile.load()
@@ -65,14 +64,6 @@ struct AnalysisView: View {
                                        rates: currencyManager.rates)
     }
 
-    private var cutCandidates: [InsightsEngine.CutCandidate] {
-        InsightsEngine.cutCandidates(in: store.subscriptions,
-                                     events: eventLog.events,
-                                     minutesThisMonth: { usageLog.getUsage(for: $0)?.minutesUsed },
-                                     currency: currencyManager.selectedCurrency,
-                                     rates: currencyManager.rates)
-    }
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -106,13 +97,11 @@ struct AnalysisView: View {
                         laterLargeSection
                         increasesSection
                         commitmentSection
-                        simulatorSection
                         whatCostsMostSection
                         whereItGoesSection
                         overlapsSection
                         usageSection
                     case .cutUnused:
-                        simulatorSection
                         overlapsSection
                         usageSection
                         forecastSection
@@ -122,7 +111,6 @@ struct AnalysisView: View {
                         laterLargeSection
                         whereItGoesSection
                     case .rotateStreaming:
-                        simulatorSection
                         forecastSection
                         overlapsSection
                         whatCostsMostSection
@@ -135,7 +123,6 @@ struct AnalysisView: View {
                         forecastSection
                         whatCostsMostSection
                         commitmentSection
-                        simulatorSection
                         whereItGoesSection
                         increasesSection
                         overlapsSection
@@ -160,20 +147,6 @@ struct AnalysisView: View {
         .sheet(item: $paywallPresentation) { item in
             StoreKitUpgradeView(context: item.context)
         }
-        .sheet(isPresented: $showingSimulator, onDismiss: {
-            if let id = pendingSimulatorSubscription {
-                pendingSimulatorSubscription = nil
-                VerdictCenter.shared.showSubscription(id)
-            }
-        }) {
-            CutSimulatorSheet(
-                subscriptions: store.subscriptions,
-                candidates: cutCandidates,
-                currency: currencyManager.selectedCurrency,
-                rates: currencyManager.rates,
-                onReviewSubscription: { id in pendingSimulatorSubscription = id }
-            )
-        }
         .sheet(item: $selectedOverlap, onDismiss: {
             if pendingPausePlanFromOverlap {
                 pendingPausePlanFromOverlap = false
@@ -182,15 +155,13 @@ struct AnalysisView: View {
                 pendingOverlapSubscription = nil
                 VerdictCenter.shared.showSubscription(id)
             }
-        }) { group in
-            let monthlyCount = group.subscriptions.filter { $0.billingFrequency == .monthly && !$0.isPausely }.count
-            let canRotate = monthlyCount >= 2
+        }) { cluster in
             OverlapDetailSheet(
-                group: group,
-                currency: currencyManager.selectedCurrency,
+                cluster: cluster,
                 onSelect: { id in pendingOverlapSubscription = id },
-                onRotateWithPausePlan: canRotate ? { pendingPausePlanFromOverlap = true } : nil
+                onRotateWithPausePlan: { pendingPausePlanFromOverlap = true }
             )
+            .presentationSizing(.page)
         }
         .sheet(item: $loggingUsageFor) { sub in
             UsageInputSheet(subscriptionName: sub.name, currentMinutes: usageLog.getCurrentMonthUsage(for: sub),
@@ -233,7 +204,7 @@ struct AnalysisView: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.inkRaised, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Color.line, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Color.oliveShadow, lineWidth: 1))
     }
 
     private func metricCell(label: String, value: String) -> some View {
@@ -267,19 +238,6 @@ struct AnalysisView: View {
         .padding(.top, 20)
     }
 
-    @ViewBuilder private var simulatorSection: some View {
-        if let top = cutCandidates.first {
-            CutSimulatorCard(
-                topCandidate: top,
-                currency: currencyManager.selectedCurrency,
-                isUnlocked: paymentManager.isUnlocked(.spendForecast),
-                canCombineMultiple: cutCandidates.count >= 2,
-                onOpen: { showingSimulator = true }
-            )
-            .padding(.top, 24)
-        }
-    }
-
     @ViewBuilder private var commitmentSection: some View {
         if let mix = InsightsEngine.commitmentMix(for: store.subscriptions,
                                                   currency: currencyManager.selectedCurrency,
@@ -296,10 +254,10 @@ struct AnalysisView: View {
                         let leadWidth = min(max(6, usable * mix.flexibleShare), usable - 6)
                         HStack(spacing: 4) {
                             RoundedRectangle(cornerRadius: Layout.markRadius, style: .continuous)
-                                .fill(Color.inkText)
+                                .fill(Color.gold)
                                 .frame(width: leadWidth)
                             RoundedRectangle(cornerRadius: Layout.markRadius, style: .continuous)
-                                .fill(Color.decide)
+                                .fill(Color.oliveShadow)
                                 .frame(maxWidth: .infinity)
                         }
                     }
@@ -458,14 +416,21 @@ struct AnalysisView: View {
     @ViewBuilder private var overlapsSection: some View {
         let overlaps = OverlapDetector.groups(in: store.subscriptions,
                                               currency: currencyManager.selectedCurrency,
-                                              rates: currencyManager.rates)
-        if !overlaps.isEmpty {
+                                              rates: currencyManager.rates,
+                                              excluded: overlapDismissals.dismissedKeys)
+        let allOverlaps = OverlapDetector.groups(in: store.subscriptions,
+                                                 currency: currencyManager.selectedCurrency,
+                                                 rates: currencyManager.rates)
+        let visibleCount = overlaps.reduce(0) { $0 + $1.subscriptions.count }
+        let totalCount = allOverlaps.reduce(0) { $0 + $1.subscriptions.count }
+        let hasHiddenOverlaps = overlapDismissals.excludedCount > 0 && totalCount > visibleCount
+        if !overlaps.isEmpty || hasHiddenOverlaps {
             section(L10n.string("Overlapping services")) {
                 ForEach(Array(overlaps.enumerated()), id: \.element.id) { index, group in
                     if index > 0 { Hairline() }
                     Button {
                         Feel.selection()
-                        selectedOverlap = group
+                        selectedOverlap = group.cluster
                     } label: {
                         HStack(spacing: 10) {
                             AdaptiveRow {
@@ -512,6 +477,23 @@ struct AnalysisView: View {
                     .buttonStyle(.plain)
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("overlapRow_\(group.cluster.rawValue)")
+                }
+                if hasHiddenOverlaps {
+                    if !overlaps.isEmpty { Hairline() }
+                    Button {
+                        Feel.selection()
+                        withAnimation(Motion.unlessReduced(Motion.touch)) {
+                            overlapDismissals.restoreAll()
+                        }
+                    } label: {
+                        Text("Show hidden overlaps")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Color.gold)
+                            .tapArea(.leading)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 4)
+                    .accessibilityIdentifier("restoreHiddenOverlapsButton")
                 }
             }
         }

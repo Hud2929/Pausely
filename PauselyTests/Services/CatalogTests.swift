@@ -54,10 +54,22 @@ final class CatalogTests: XCTestCase {
             "Adobe Audition", "Amazon Music Prime", "Amazon Music Unlimited", "Anghami", "Apple Music"
         ])
 
-        let search = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: nil, query: "apple", locale: english)
-        XCTAssertEqual(search.map(\.name), search.map(\.name).sorted {
+        let gOnly = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: nil, query: "g", locale: english)
+        XCTAssertFalse(gOnly.isEmpty)
+        XCTAssertTrue(gOnly.allSatisfy { $0.name.lowercased().hasPrefix("g") },
+                      "single-letter search 'g' should show G-subscriptions only: \(gOnly.prefix(5).map(\.name))")
+        XCTAssertEqual(gOnly.map(\.name), gOnly.map(\.name).sorted {
             SubscriptionGroups.areInAlphabeticalOrder($0, $1, locale: english)
         })
+
+        let goQuery = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: nil, query: "go", locale: english)
+        XCTAssertTrue(goQuery.first?.name.lowercased().hasPrefix("go") == true)
+        let firstNonGoPrefix = goQuery.firstIndex { !$0.name.lowercased().hasPrefix("go") } ?? goQuery.endIndex
+        XCTAssertGreaterThan(firstNonGoPrefix, 0)
+        XCTAssertTrue(goQuery[..<firstNonGoPrefix].allSatisfy { $0.name.lowercased().hasPrefix("go") })
+
+        let search = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: nil, query: "apple", locale: english)
+        XCTAssertTrue(search.first?.name.lowercased().hasPrefix("apple") == true)
         XCTAssertTrue(search.contains { $0.name == "Apple Music" })
     }
 

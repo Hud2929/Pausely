@@ -88,6 +88,6 @@ final class SpotlightManager {
         SpotlightEntry(id: subscription.id.uuidString,
                        title: subscription.name,
                        detail: subscription.billingFrequency.priced(subscription.chargeText),
-                       keywords: [SubscriptionCategory.matching(subscription.category).localizedName, L10n.string("Subscriptions")])
+                       keywords: [SubscriptionCategory.localizedLabel(for: subscription.category), L10n.string("Subscriptions")])
     }
 }

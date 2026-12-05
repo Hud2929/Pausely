@@ -1170,7 +1170,7 @@ final class ScreenRulesTests: XCTestCase {
             XCTAssertNil(source.range(of: "PausePlanStore\\.shared\\.(contains|activePlan|plan)\\b", options: .regularExpression),
                          "\(name) asks the Pause Plan without watching it")
         }
-        XCTAssertEqual(workOutWhatIsWaiting.sorted(), ["DashboardView.swift", "SubscriptionsView.swift"])
+        XCTAssertEqual(workOutWhatIsWaiting.sorted(), ["DashboardView.swift", "NeedsDecisionSheet.swift", "SubscriptionsView.swift"])
     }
 
     /// An amount sits beside its currency in every language. In Arabic the row starts at the right
@@ -1274,8 +1274,11 @@ final class ScreenRulesTests: XCTestCase {
         let two = [CatalogEntry("Netflix", .entertainment, nil), CatalogEntry("Spotify", .music, nil)]
         XCTAssertEqual(Set(SubscriptionBrowserView.offeredCategories(in: two)), [.entertainment, .music])
         XCTAssertEqual(SubscriptionBrowserView.offeredCategories(in: []), [])
-        // In the usual order, whatever order the catalog is in.
-        let order = SubscriptionCategory.allCases.filter { [.entertainment, .music].contains($0) }
+        // Sorted A–Z by localized name, whatever order the catalog is in.
+        let order = [SubscriptionCategory.entertainment, .music].sorted {
+            SubscriptionGroups.areInAlphabeticalOrder($0.localizedName, $1.localizedName,
+                                                      tieBreaker: $0.rawValue, $1.rawValue)
+        }
         XCTAssertEqual(SubscriptionBrowserView.offeredCategories(in: two.reversed()), order)
     }
 

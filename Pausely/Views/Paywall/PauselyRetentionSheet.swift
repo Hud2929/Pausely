@@ -224,7 +224,7 @@ struct PauselyRetentionSheet: View {
                                   emphasised: true)
                     }
                 } else {
-                    Text("Your account stays ready for unlimited tracking, Pause Plan, 12-month forecast & cut simulator, unlimited screenshot imports, and email drafts whenever you add subscriptions.")
+                    Text("Your account stays ready for unlimited tracking, Pause Plan, 12-month spend forecast, unlimited screenshot imports, and email drafts whenever you add subscriptions.")
                         .font(.footnote)
                         .foregroundStyle(Color.paperMuted)
                         .fixedSize(horizontal: false, vertical: true)

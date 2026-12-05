@@ -27,12 +27,6 @@ struct SubscriptionEditView: View {
 
     private var isDirty: Bool { draft.isDirty(comparedTo: original) }
 
-    private var categoryOptions: [String] {
-        var options = SubscriptionCategory.allCases.map(\.displayName)
-        if let current = draft.category, !options.contains(SubscriptionCategory.label(for: current)) { options.insert(current, at: 0) }
-        return options
-    }
-
     /// The symbol in front of the amount field, as this person's locale writes it ("$", "US$", "€").
     private var amountPrefix: String {
         MoneyFormat.symbol(for: draft.currency)
@@ -245,24 +239,13 @@ struct SubscriptionEditView: View {
 
             divider
 
-            row("Category") {
-                Menu {
-                    ForEach(categoryOptions, id: \.self) { option in
-                        Button {
-                            draft.category = option
-                        } label: {
-                            if option == SubscriptionCategory.label(for: draft.category) {
-                                Label(SubscriptionCategory.localizedLabel(for: option), systemImage: "checkmark")
-                            } else {
-                                Text(verbatim: SubscriptionCategory.localizedLabel(for: option))
-                            }
-                        }
-                    }
-                } label: {
-                    valueLabel(SubscriptionCategory.localizedLabel(for: draft.category))
-                }
-                .accessibilityLabel("Category, \(SubscriptionCategory.localizedLabel(for: draft.category))")
-            }
+            CategoryPickerRow(
+                selectedCategory: Binding(
+                    get: { draft.category ?? "" },
+                    set: { draft.category = $0.isEmpty ? nil : $0 }
+                ),
+                onPick: { focus = nil }
+            )
 
             if original.status != .cancelled {
                 divider
@@ -291,24 +274,8 @@ struct SubscriptionEditView: View {
 
     private var extraFields: some View {
         VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Billed to")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Color.inkTextMuted)
-                    .accessibilityHidden(true)
-                InkTextField(placeholder: "", text: $draft.paymentMethod, autocapitalization: .words)
-                    .accessibilityLabel("Billed to")
-                    .accessibilityIdentifier("editPaymentMethodField")
-                Text("For example: Apple, Visa ending in 4242, or PayPal.")
-                    .font(.footnote)
-                    .foregroundStyle(Color.inkTextFaint)
-                    .fixedSize(horizontal: false, vertical: true)
-                LineOrStack(spacing: 8, lineSpacing: 8) {
-                    billingPreset("Apple")
-                    billingPreset("Google Play")
-                    billingPreset("Amazon")
-                }
-            }
+            BilledToField(paymentMethod: $draft.paymentMethod, identifier: "editPaymentMethodField",
+                          onPickChip: { focus = nil })
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Notes")
@@ -325,25 +292,6 @@ struct SubscriptionEditView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-
-    private func billingPreset(_ label: String) -> some View {
-        let selected = draft.paymentMethod.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare(label) == .orderedSame
-        return Button {
-            Feel.selection()
-            draft.paymentMethod = selected ? "" : label
-        } label: {
-            Text(verbatim: label)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(selected ? Color.paperInk : Color.inkTextMuted)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(selected ? Color.paper : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(selected ? Color.paper : Color.outline, lineWidth: 1))
-                .tapArea(.leading)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
 
     @ViewBuilder
@@ -413,6 +361,8 @@ struct SubscriptionEditView: View {
         }
         isSaving = true
         defer { isSaving = false }
+        PaymentMethodStore.shared.record(updated.paymentMethod)
+        if let cat = updated.category { CustomCategoryStore.shared.save(cat) }
         await SubscriptionStore.shared.updateSubscription(updated)
         finishSaving(updated)
     }

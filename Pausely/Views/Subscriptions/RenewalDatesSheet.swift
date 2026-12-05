@@ -81,7 +81,10 @@ struct RenewalDatesSheet: View {
                 }
                 .padding(.bottom, 12)
 
-                ForEach(Array(subscriptions.enumerated()), id: \.element.id) { index, subscription in
+                let ordered = subscriptions.sorted {
+                    SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name, tieBreaker: $0.id.uuidString, $1.id.uuidString)
+                }
+                ForEach(Array(ordered.enumerated()), id: \.element.id) { index, subscription in
                     if index > 0 { Hairline() }
                     row(subscription)
                 }

@@ -4,7 +4,7 @@ import XCTest
 /// Verifies every pure deterministic calculation in `InsightsEngine`: overview daily burn (including
 /// 3-decimal currencies) and top-3 concentration, lossless 12-month renewal cash-flow projection
 /// across partial months, trailing annual renewals, free trials without `nextBillingDate`, DST
-/// boundaries, undated/unconvertible safety, flexible-vs-committed spend mix, and cut simulator math
+/// boundaries, undated/unconvertible safety, and flexible-vs-committed spend mix.
 /// with independent saved/remaining FX conversion flags.
 final class InsightsEngineTests: XCTestCase {
 
@@ -162,53 +162,6 @@ final class InsightsEngineTests: XCTestCase {
         XCTAssertEqual(mix?.flexibleShare ?? 0, 1.0 / 3.0, accuracy: 0.001)
     }
 
-    func testCutSimulatorPrioritizesWasteSignalsAndSplitsSavedVsRemainingFXFlags() {
-        let now = day(2026, 11, 26)
-        let netflix = Subscription(name: "Netflix", amount: 20, currency: "USD", billingFrequency: .monthly)
-        let hulu = Subscription(name: "Hulu", amount: 15, currency: "USD", billingFrequency: .monthly)
-        let crave = Subscription(name: "Crave", amount: 20, currency: "CAD", billingFrequency: .monthly)
-        let gym = Subscription(name: "Gym", amount: 50, currency: "USD", billingFrequency: .monthly)
-        let pausely = Subscription(name: PaymentManager.ownName, amount: 29.99, currency: "USD", billingFrequency: .yearly)
-
-        let events = [
-            LifecycleEvent(id: UUID(), kind: .added, subscriptionId: hulu.id, subscriptionName: hulu.name,
-                           date: day(2026, 9, 1), amount: 10, currency: "USD", frequency: .monthly),
-            LifecycleEvent(id: UUID(), kind: .priceChanged, subscriptionId: hulu.id, subscriptionName: hulu.name,
-                           date: now, amount: 15, currency: "USD", frequency: .monthly, previousAmount: 10),
-        ]
-
-        let candidates = InsightsEngine.cutCandidates(
-            in: [netflix, hulu, gym, pausely],
-            events: events,
-            minutesThisMonth: { $0.id == gym.id ? 0 : 120 },
-            currency: "USD",
-            rates: rates
-        )
-        XCTAssertEqual(candidates.map(\.subscription.name), ["Gym", "Hulu", "Netflix"])
-        XCTAssertEqual(candidates[0].reason, .unused)
-        XCTAssertEqual(candidates[1].reason, .priceIncreased)
-        XCTAssertEqual(candidates[2].reason, .overlapping)
-
-        // Selecting USD-only Gym in a mixed USD+CAD portfolio: saved is NOT converted, remaining IS converted.
-        let usdOnlyCut = InsightsEngine.simulateCuts(selectedIDs: [gym.id], in: [gym, crave], currency: "USD", rates: rates)
-        XCTAssertEqual(usdOnlyCut.yearlySaved, Decimal(600))
-        XCTAssertEqual(usdOnlyCut.fiveYearSaved, Decimal(3000))
-        XCTAssertEqual(usdOnlyCut.remainingMonthly, Decimal(10))
-        XCTAssertFalse(usdOnlyCut.savedIsConverted)
-        XCTAssertTrue(usdOnlyCut.remainingIsConverted)
-
-        // Selecting CAD-only Crave: saved IS converted, remaining USD Gym is NOT converted.
-        let cadOnlyCut = InsightsEngine.simulateCuts(selectedIDs: [crave.id], in: [gym, crave], currency: "USD", rates: rates)
-        XCTAssertTrue(cadOnlyCut.savedIsConverted)
-        XCTAssertFalse(cadOnlyCut.remainingIsConverted)
-
-        // Empty selection ("Clear"): saved is never marked converted.
-        let emptyCut = InsightsEngine.simulateCuts(selectedIDs: [], in: [gym, crave], currency: "USD", rates: rates)
-        XCTAssertEqual(emptyCut.yearlySaved, Decimal(0))
-        XCTAssertFalse(emptyCut.savedIsConverted)
-        XCTAssertTrue(emptyCut.remainingIsConverted)
-    }
-
     func testSpendForecastPaywallContextAndGoalTriggerWiring() {
         var profile = OnboardingProfile()
         profile.goal = .watchAnnualAndHikes
@@ -219,11 +172,10 @@ final class InsightsEngineTests: XCTestCase {
             forecastPeakMonth: "March",
             forecastPeakAmount: Decimal(170),
             forecastCurrency: "USD",
-            forecastIsConverted: false,
-            simulatorYearlySavings: Decimal(840)
+            forecastIsConverted: false
         )
         XCTAssertEqual(ctx.trigger, .spendForecast)
         XCTAssertEqual(ctx.forecastPeakMonth, "March")
-        XCTAssertEqual(ctx.simulatorYearlySavings, Decimal(840))
+        XCTAssertEqual(ctx.forecastPeakAmount, Decimal(170))
     }
 }

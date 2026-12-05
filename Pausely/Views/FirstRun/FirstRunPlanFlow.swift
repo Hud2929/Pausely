@@ -107,7 +107,7 @@ struct FirstRunPlanFlow: View {
         HStack(spacing: 6) {
             ForEach(0..<totalSteps, id: \.self) { index in
                 RoundedRectangle(cornerRadius: Layout.markRadius, style: .continuous)
-                    .fill(index <= step ? Color.inkText : Color.line)
+                    .fill(index <= step ? Color.gold : Color.oliveShadow)
                     .frame(height: 3)
             }
         }
@@ -211,11 +211,11 @@ struct FirstRunPlanFlow: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, minHeight: Layout.tapTarget, alignment: .leading)
-            .background(selected ? Color.inkLifted : Color.inkRaised,
+            .background(selected ? Color.oliveShadow.opacity(0.6) : Color.inkRaised,
                         in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
-                    .stroke(selected ? Color.inkText : Color.line, lineWidth: selected ? 1.5 : 1)
+                    .stroke(selected ? Color.gold : Color.oliveShadow, lineWidth: selected ? 1.5 : 1)
             }
             .contentShape(Rectangle())
         }

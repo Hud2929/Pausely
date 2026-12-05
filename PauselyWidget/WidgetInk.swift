@@ -13,11 +13,11 @@ extension Color {
     static let widgetInk = Color(palette: Palette.ink)
     static let widgetText = Color(palette: Palette.text)
     static let widgetMuted = Color(palette: Palette.textMuted)
-    static let widgetLine = Color.white.opacity(0.1)
+    static let widgetLine = Color(palette: Palette.oliveShadow).opacity(0.7)
     /// Charged today or tomorrow.
     static let widgetDue = Color(palette: Palette.due)
     /// A few days away.
-    static let widgetDecide = Color(palette: Palette.decide)
+    static let widgetDecide = Color(palette: Palette.gold)
     /// Money kept by cancelling.
     static let widgetKept = Color(palette: Palette.kept)
 }

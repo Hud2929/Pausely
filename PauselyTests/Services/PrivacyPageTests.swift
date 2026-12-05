@@ -143,7 +143,7 @@ final class PrivacyPageTests: XCTestCase {
                 imported.formUnion(try captures("(?m)^(?:@preconcurrency )?import (?:struct |class |enum |func )?([A-Za-z_]+)", in: source))
             }
         }
-        XCTAssertEqual(imported.sorted(), ["AppIntents", "Auth", "AuthenticationServices", "Combine", "CoreGraphics",
+        XCTAssertEqual(imported.sorted(), ["AVFoundation", "AppIntents", "Auth", "AuthenticationServices", "Combine", "CoreGraphics",
                                            "CoreSpotlight", "CryptoKit", "Dispatch", "Foundation", "FoundationModels",
                                            "ImageIO", "MessageUI", "Network", "PhotosUI", "PostgREST",
                                            "SafariServices", "Security", "StoreKit", "Supabase", "SwiftUI", "TipKit",

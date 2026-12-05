@@ -14,11 +14,12 @@ final class InkPaperContrastTests: XCTestCase {
 
     func testTextOnInkMeetsAA() {
         for background in [Palette.ink, Palette.inkRaised, Palette.inkLifted] {
-            for text in [Palette.text, Palette.textMuted, Palette.textFaint,
+            for text in [Palette.text, Palette.textMuted, Palette.textFaint, Palette.gold,
                          Palette.kept, Palette.decide, Palette.due, Palette.paused] {
                 XCTAssertGreaterThanOrEqual(Contrast.ratio(text, background), 4.5, "\(text) on \(background)")
             }
         }
+        XCTAssertGreaterThanOrEqual(Contrast.ratio(Palette.text, Palette.oliveShadow), 4.5, "off-white text on olive shadow")
     }
 
     /// A field's hint. The system's placeholder grey, as it was drawn in every empty field of the
@@ -58,7 +59,8 @@ final class InkPaperContrastTests: XCTestCase {
     }
 
     func testButtonLabelsMeetAA() {
-        XCTAssertGreaterThanOrEqual(Contrast.ratio(Palette.paperInk, Palette.paper), 4.5)   // main
+        XCTAssertGreaterThanOrEqual(Contrast.ratio(Palette.ink, Palette.gold), 4.5)         // main (Soft Gold)
+        XCTAssertGreaterThanOrEqual(Contrast.ratio(Palette.paperInk, Palette.paper), 4.5)   // slip
         XCTAssertGreaterThanOrEqual(Contrast.ratio(Palette.ink, Palette.kept), 4.5)         // keep
         XCTAssertGreaterThanOrEqual(Contrast.ratio(Palette.ink, Palette.due), 4.5)          // destructive
         XCTAssertGreaterThanOrEqual(Contrast.ratio(Palette.paper, Palette.paperInk), 4.5)   // on paper
