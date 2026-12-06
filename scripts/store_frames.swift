@@ -75,10 +75,10 @@ func color(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
 
 struct Theme { let ground, headline, emphasis, eyebrow: CGColor; let shadow: CGFloat }
 let themes: [String: Theme] = [
-    "paper": Theme(ground: color(0xECE7DC), headline: color(0x1A1A17), emphasis: color(0x0B6245),
-                   eyebrow: color(0x5A574E), shadow: 0.34),
-    "ink": Theme(ground: color(0x0A0B0D), headline: color(0xF5F4F0), emphasis: color(0x34D399),
-                 eyebrow: color(0xB4B6BC), shadow: 0),
+    "paper": Theme(ground: color(0xF5F5F5), headline: color(0x0C0C0C), emphasis: color(0x7A5E1E),
+                   eyebrow: color(0x59574B), shadow: 0.34),
+    "ink": Theme(ground: color(0x0C0C0C), headline: color(0xF5F5F5), emphasis: color(0xBFA15A),
+                 eyebrow: color(0xC8C3B3), shadow: 0),
 ]
 
 // MARK: - Type
