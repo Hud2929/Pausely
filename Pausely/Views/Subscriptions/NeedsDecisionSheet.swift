@@ -51,8 +51,8 @@ struct NeedsDecisionSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 6) {
-                        ScreenTitle(text: L10n.string("Needs a decision"))
-                        Text("Choose what to keep or cancel before your next charge.")
+                        ScreenTitle(text: L10n.string("Upcoming payments"))
+                        Text("Payments coming up soon. Tap any to see its details or cancel before you're charged.")
                             .font(.subheadline)
                             .foregroundStyle(Color.inkTextMuted)
                             .fixedSize(horizontal: false, vertical: true)
@@ -79,7 +79,7 @@ struct NeedsDecisionSheet: View {
                             Text("All caught up.")
                                 .font(.headline)
                                 .foregroundStyle(Color.inkText)
-                            Text("Nothing needs a decision right now.")
+                            Text("No upcoming payments right now.")
                                 .font(.subheadline)
                                 .foregroundStyle(Color.inkTextMuted)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -168,7 +168,7 @@ struct NeedsDecisionSheet: View {
     }
 
     private var decidePill: some View {
-        Text("Decide")
+        Text("View")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Color.inkText)
             .padding(.horizontal, 14)

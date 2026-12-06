@@ -11684,40 +11684,6 @@
         }
       }
     },
-    "Cancel it": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ألغِه"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kündigen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Résilier"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解約する"
-          }
-        }
-      }
-    },
     "Cancel subscription": {
       "localizations": {
         "ar": {
@@ -14250,40 +14216,6 @@
         }
       }
     },
-    "Choose what to keep or cancel before your next charge.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر ما تريد الاحتفاظ به أو إلغاءه قبل الخصم التالي."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wählen Sie vor der nächsten Abbuchung, was Sie behalten oder kündigen möchten."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige qué mantener o cancelar antes del próximo cobro."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez quoi garder ou résilier avant votre prochain prélèvement."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "次回の請求前に、続けるか解約するかを選べます。"
-          }
-        }
-      }
-    },
     "Choose which %lld": {
       "localizations": {
         "ar": {
@@ -16502,74 +16434,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "残り日数"
-          }
-        }
-      }
-    },
-    "Decide": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قرّر"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entscheiden"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Decidir"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Décider"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "決める"
-          }
-        }
-      }
-    },
-    "Decide later": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قرّر لاحقًا"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Später entscheiden"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Decidir más tarde"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Décider plus tard"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あとで決める"
           }
         }
       }
@@ -19067,6 +18931,40 @@
         }
       }
     },
+    "Every payment due in the next month is listed above.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جميع المدفوعات المستحقة خلال الشهر القادم مدرجة أعلاه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle im nächsten Monat fälligen Zahlungen sind oben aufgeführt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los pagos del próximo mes aparecen arriba."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les paiements prévus le mois prochain sont indiqués ci-dessus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来月予定の支払いはすべて上に表示されています。"
+          }
+        }
+      }
+    },
     "Every renewal, before it hits": {
       "localizations": {
         "ar": {
@@ -19097,40 +18995,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべての更新を、請求される前に"
-          }
-        }
-      }
-    },
-    "Everything due in the next month is waiting for a decision above.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كل ما يستحق خلال الشهر القادم بانتظار قرارك أعلاه."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles, was im nächsten Monat fällig ist, wartet oben auf Ihre Entscheidung."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo lo que vence el próximo mes espera tu decisión arriba."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout ce qui arrive à échéance le mois prochain attend votre décision ci-dessus."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "来月までの請求はすべて上の確認欄にあります。"
           }
         }
       }
@@ -21459,6 +21323,40 @@
         }
       }
     },
+    "Got it": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسنًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstanden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entendido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compris"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "了解"
+          }
+        }
+      }
+    },
     "Guessed %@. About %@.": {
       "localizations": {
         "ar": {
@@ -23644,7 +23542,7 @@
         }
       }
     },
-    "Includes %lld awaiting a decision above.": {
+    "Includes %lld upcoming payments above.": {
       "localizations": {
         "ar": {
           "variations": {
@@ -23652,152 +23550,98 @@
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يشمل %lld اشتراكات تنتظر قرارك أعلاه."
+                  "value": "يشمل %lld دفعات قادمة أعلاه."
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يشمل %lld اشتراكًا تنتظر قرارك أعلاه."
+                  "value": "يشمل %lld دفعة قادمة أعلاه."
                 }
               },
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يشمل اشتراكًا واحدًا ينتظر قرارك أعلاه."
+                  "value": "يشمل دفعة قادمة واحدة أعلاه."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يشمل %lld اشتراك تنتظر قرارك أعلاه."
+                  "value": "يشمل %lld دفعة قادمة أعلاه."
                 }
               },
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يشمل اشتراكين ينتظران قرارك أعلاه."
+                  "value": "يشمل دفعتين قادمتين أعلاه."
                 }
               },
               "zero": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لا يشمل أي اشتراك ينتظر قرارك أعلاه."
+                  "value": "لا يشمل مدفوعات قادمة أعلاه."
                 }
               }
             }
           }
         },
         "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Enthält 1, das oben auf eine Entscheidung wartet."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Enthält %lld, die oben auf eine Entscheidung warten."
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Includes 1 awaiting a decision above."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Includes %lld awaiting a decision above."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enthält %lld anstehende Zahlungen oben."
           }
         },
         "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Incluye 1 pendiente de decisión arriba."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Incluye %lld pendientes de decisión arriba."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye %lld próximos pagos arriba."
           }
         },
         "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Inclut 1 en attente de décision ci-dessus."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Inclut %lld en attente de décision ci-dessus."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclut %lld paiements à venir ci-dessus."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "上の判断待ち%lld件を含みます。"
+            "value": "上に表示中の%lld件の支払いを含みます。"
           }
         }
       }
     },
-    "Includes 1 awaiting a decision above.": {
+    "Includes 1 upcoming payment above.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتضمن اشتراكًا واحدًا بانتظار قرارك أعلاه."
+            "value": "يشمل دفعة قادمة واحدة أعلاه."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enthält 1 Abo, das oben auf Ihre Entscheidung wartet."
+            "value": "Enthält 1 anstehende Zahlung oben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Incluye 1 pendiente de decisión arriba."
+            "value": "Incluye 1 próximo pago arriba."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inclut 1 abonnement en attente de décision ci-dessus."
+            "value": "Inclut 1 paiement à venir ci-dessus."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "上で判断待ちの1件を含みます。"
+            "value": "上に表示中の1件の支払いを含みます。"
           }
         }
       }
@@ -24558,40 +24402,6 @@
         }
       }
     },
-    "Keep it or cancel it?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أتبقيه أم تلغيه؟"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behalten oder kündigen?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Mantener o cancelar?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le garder ou le résilier ?"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "継続しますか、解約しますか？"
-          }
-        }
-      }
-    },
     "Keep my list": {
       "localizations": {
         "ar": {
@@ -24768,40 +24578,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "毎回の更新前に継続か解約かを確認"
-          }
-        }
-      }
-    },
-    "Keeping…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ الإبقاء…"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wird behalten…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manteniendo…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En cours…"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "処理中…"
           }
         }
       }
@@ -26716,40 +26492,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "名前、金額、請求サイクル、日付"
-          }
-        }
-      }
-    },
-    "Needs a decision": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بحاجة إلى قرار"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entscheidung nötig"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Necesita una decisión"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Décision à prendre"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "判断が必要"
           }
         }
       }
@@ -28789,6 +28531,40 @@
         }
       }
     },
+    "No upcoming payments right now.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مدفوعات قادمة الآن."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derzeit stehen keine Zahlungen an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay próximos pagos ahora mismo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun paiement à venir pour le moment."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いま予定されている支払いはありません。"
+          }
+        }
+      }
+    },
     "None of these": {
       "localizations": {
         "ar": {
@@ -29431,40 +29207,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@に残りの更新はありません。"
-          }
-        }
-      }
-    },
-    "Nothing needs a decision right now.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا شيء يحتاج إلى قرار الآن."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Derzeit steht keine Entscheidung an."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay nada que requiera una decisión ahora mismo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune décision n’est attendue pour le moment."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "いま判断が必要なものはありません。"
           }
         }
       }
@@ -34325,6 +34067,40 @@
         }
       }
     },
+    "Payments coming up soon. Tap any to see its details or cancel before you're charged.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدفوعات قادمة قريبًا. اضغط على أي منها لعرض تفاصيلها أو إلغائها قبل الخصم."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bald fällige Zahlungen. Tippen Sie auf eine, um Details zu sehen oder vor der Abbuchung zu kündigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagos que se acercan. Toca cualquiera para ver sus detalles o cancelarlo antes del cobro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paiements bientôt prélevés. Touchez-en un pour voir les détails ou résilier avant le débit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まもなく予定の支払いです。タップして詳細の確認や請求前の解約ができます。"
+          }
+        }
+      }
+    },
     "Peak month: %@ (%@) — about %@ above your monthly average.": {
       "localizations": {
         "ar": {
@@ -37031,6 +36807,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "リマインド"
+          }
+        }
+      }
+    },
+    "Remind me later": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني لاحقًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später erinnern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuérdamelo más tarde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me rappeler plus tard"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あとで通知"
           }
         }
       }
@@ -49278,6 +49088,74 @@
         }
       }
     },
+    "Upcoming payment": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة قادمة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anstehende Zahlung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo pago"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paiement à venir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予定の支払い"
+          }
+        }
+      }
+    },
+    "Upcoming payments": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدفوعات القادمة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anstehende Zahlungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximos pagos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paiements à venir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予定の支払い"
+          }
+        }
+      }
+    },
     "Update %lld prices": {
       "localizations": {
         "ar": {
@@ -50068,6 +49946,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "動画ストリーミング"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "見る"
           }
         }
       }

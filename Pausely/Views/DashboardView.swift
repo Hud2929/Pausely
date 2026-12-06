@@ -350,7 +350,7 @@ struct DashboardView: View {
                 } label: {
                     HStack(spacing: 8) {
                         StateMark(state: .decide)
-                        Text("Needs a decision")
+                        Text("Upcoming payments")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color.decide)
                         Spacer()
@@ -371,9 +371,9 @@ struct DashboardView: View {
             ForEach(pending) { item in
                 if let sub = store.subscriptions.first(where: { $0.id == item.subscriptionId }) {
                     AttentionRow(state: .decide,
-                                 title: L10n.string("Keep \(sub.name)?"),
+                                 title: sub.name,
                                  detail: whenText(item) + " · " + sub.chargeText,
-                                 action: L10n.string("Decide")) {
+                                 action: L10n.string("View")) {
                         VerdictCenter.shared.open(subscriptionId: sub.id)
                     }
                     .accessibilityIdentifier("decideRow")

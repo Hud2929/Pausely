@@ -272,8 +272,8 @@ struct SubscriptionManagementView: View {
             let days = Calendar.billing.calendarDays(from: Date(), to: pending.date)
             let when = L10n.relativeDay(days)
             VStack(spacing: 0) {
-                toolRow(icon: "questionmark.circle", state: .decide,
-                        title: L10n.string("Keep it or cancel it?"),
+                toolRow(icon: "calendar.badge.clock", state: .decide,
+                        title: L10n.string("Upcoming payment"),
                         subtitle: pending.isTrialEnd ? L10n.string("Free trial ends \(when)") : L10n.string("Renews \(when)")) {
                     route = .verdict
                 }

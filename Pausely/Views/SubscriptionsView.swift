@@ -404,7 +404,7 @@ struct SubscriptionsView: View {
         } label: {
             HStack(spacing: 8) {
                 StateMark(state: .decide)
-                Text("Needs a decision")
+                Text("Upcoming payments")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.decide)
                 Spacer()
@@ -474,7 +474,7 @@ struct SubscriptionsView: View {
 
     static func title(for group: SubscriptionGroups.Group) -> String {
         switch group {
-        case .decide: return L10n.string("Needs a decision")
+        case .decide: return L10n.string("Upcoming payments")
         case .active: return L10n.string("Active")
         case .cancelled: return L10n.string("Cancelled")
         }

@@ -170,8 +170,8 @@ struct RenewalVerdictView: View {
             }
             // Drawn smaller before a name is broken: at the largest size Arabic split "Paramoun" from "t+؟"
             // and English hyphenated "Para-mount+?" (the reach rating of 2026-11-23).
-            Text("Keep \(sub.name)?")
-                .wholeWords(L10n.string("Keep \(sub.name)?"), font: .question(.largeTitle, weight: .bold),
+            Text(verbatim: sub.name)
+                .wholeWords(sub.name, font: .question(.largeTitle, weight: .bold),
                             measuredIn: .largeTitle, weight: .bold, serif: true)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -310,7 +310,7 @@ struct RenewalVerdictView: View {
                 Button {
                     Task { await keep(sub) }
                 } label: {
-                    Text(isKeeping ? L10n.string("Keeping…") : L10n.string("Keep it"))
+                    Text(isKeeping ? L10n.string("Saving…") : L10n.string("Got it"))
                 }
                 .buttonStyle(.ink(.keep))
                 .disabled(isKeeping)
@@ -330,7 +330,7 @@ struct RenewalVerdictView: View {
                     showCancelFlow = true
                 }
             } label: {
-                Text("Cancel it")
+                Text("Cancel subscription")
             }
             .buttonStyle(.ink(.quiet))
             .accessibilityIdentifier("verdictCancelButton")
@@ -343,7 +343,7 @@ struct RenewalVerdictView: View {
                     withAnimation(Motion.unlessReduced(Motion.arrive)) { laterChoices = choices }
                 }
             } label: {
-                Text("Decide later")
+                Text("Remind me later")
                     .font(.subheadline)
                     .foregroundStyle(Color.inkTextMuted)
                     .frame(maxWidth: .infinity, minHeight: Layout.tapTarget)

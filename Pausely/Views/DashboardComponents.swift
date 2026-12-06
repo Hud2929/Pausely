@@ -173,8 +173,8 @@ struct HorizonSection: View {
                 let awaiting = charges.count - listedCharges.count
                 if awaiting > 0 && !listedCharges.isEmpty {
                     let text = awaiting == 1
-                        ? L10n.string("Includes 1 awaiting a decision above.")
-                        : L10n.string("Includes \(awaiting) awaiting a decision above.")
+                        ? L10n.string("Includes 1 upcoming payment above.")
+                        : L10n.string("Includes \(awaiting) upcoming payments above.")
                     pendingLinkRow(text)
                         .padding(.bottom, 6)
                 }
@@ -202,7 +202,7 @@ struct HorizonSection: View {
                     }
                     .buttonStyle(.plain)
                 } else if listedCharges.isEmpty {
-                    pendingLinkRow(L10n.string("Everything due in the next month is waiting for a decision above."))
+                    pendingLinkRow(L10n.string("Every payment due in the next month is listed above."))
                         .padding(.vertical, 8)
                 }
             }
