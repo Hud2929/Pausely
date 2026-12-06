@@ -47,8 +47,6 @@ struct SubscriptionManagementView: View {
                     CancelTimingCard(subscription: current)
                 }
                 toolsGroup
-                // What it will cost over the years is a question about something still being paid for.
-                if current.status != .cancelled { LifetimeCostCard(subscription: current) }
                 actions
             }
             .padding(.horizontal, Layout.margin)
