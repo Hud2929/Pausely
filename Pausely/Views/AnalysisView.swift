@@ -91,6 +91,7 @@ struct AnalysisView: View {
                     }
 
                     // Order Insights around the person's stated focus (editable anytime in Settings → Notifications).
+                    businessMixSection
                     switch profile.goal {
                     case .watchAnnualAndHikes:
                         forecastSection
@@ -236,6 +237,68 @@ struct AnalysisView: View {
             onSelectSubscription: { id in VerdictCenter.shared.showSubscription(id) }
         )
         .padding(.top, 20)
+    }
+
+    @ViewBuilder private var businessMixSection: some View {
+        if let mix = InsightsEngine.businessMix(for: store.subscriptions,
+                                                currency: currencyManager.selectedCurrency,
+                                                rates: currencyManager.rates) {
+            let bizYear = MoneyFormat.total(mix.businessYearly, currencyManager.selectedCurrency,
+                                            converted: mix.isConverted, locale: L10n.locale, wholeUnits: true)
+            let bizMonth = MoneyFormat.total(mix.businessMonthly, currencyManager.selectedCurrency,
+                                             converted: mix.isConverted, locale: L10n.locale)
+            let perYear = MoneyFormat.total(mix.personalYearly, currencyManager.selectedCurrency,
+                                            converted: mix.isConverted, locale: L10n.locale, wholeUnits: true)
+            section(L10n.string("Business vs. personal")) {
+                VStack(alignment: .leading, spacing: 10) {
+                    if mix.personalCount > 0 {
+                        GeometryReader { geo in
+                            let usable = max(12, geo.size.width - 4)
+                            let leadWidth = min(max(6, usable * mix.businessShare), usable - 6)
+                            HStack(spacing: 4) {
+                                RoundedRectangle(cornerRadius: Layout.markRadius, style: .continuous)
+                                    .fill(Color.gold)
+                                    .frame(width: leadWidth)
+                                RoundedRectangle(cornerRadius: Layout.markRadius, style: .continuous)
+                                    .fill(Color.oliveShadow)
+                                    .frame(maxWidth: .infinity)
+                            }
+                        }
+                        .frame(height: 6)
+                        .accessibilityHidden(true)
+                    }
+
+                    SideBySide(spacing: 12) {
+                        Text(L10n.string("Business (\(mix.businessCount))"))
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Color.gold)
+                    } trailing: {
+                        Text(L10n.string("\(bizYear) a year"))
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(Color.inkText)
+                    }
+                    .accessibilityElement(children: .combine)
+
+                    Text(L10n.string("\(bizMonth) a month"))
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(Color.inkTextMuted)
+
+                    if mix.personalCount > 0 {
+                        SideBySide(spacing: 12) {
+                            Text(L10n.string("Personal (\(mix.personalCount))"))
+                                .font(.subheadline)
+                                .foregroundStyle(Color.inkTextMuted)
+                        } trailing: {
+                            Text(L10n.string("\(perYear) a year"))
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(Color.inkTextMuted)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(.vertical, 8)
+            }
+        }
     }
 
     @ViewBuilder private var commitmentSection: some View {

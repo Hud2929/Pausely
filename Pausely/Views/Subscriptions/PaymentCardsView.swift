@@ -192,7 +192,17 @@ struct PaymentCardSectionsList: View {
     let sections: [PaymentMethodGrouping.CardSection]
     let currency: String
     var symbol: String = "creditcard.fill"
+    var showsAnnualForYearly: Bool = false
     let onSelect: (Subscription) -> Void
+
+    private func headerTotal(for section: PaymentMethodGrouping.CardSection) -> String {
+        if showsAnnualForYearly, section.cardName == L10n.string("Annual") {
+            let yearly = MoneyFormat.total(section.annualTotal, currency, converted: section.isConverted)
+            return BillingFrequency.yearly.pricedShort(yearly)
+        }
+        let monthly = MoneyFormat.total(section.monthlyTotal, currency, converted: section.isConverted)
+        return BillingFrequency.monthly.pricedShort(monthly)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -208,7 +218,7 @@ struct PaymentCardSectionsList: View {
                             .foregroundStyle(Color.inkText)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
-                        Text(verbatim: MoneyFormat.total(section.monthlyTotal, currency, converted: section.isConverted))
+                        Text(verbatim: headerTotal(for: section))
                             .font(.subheadline.weight(.semibold).monospacedDigit())
                             .foregroundStyle(Color.gold)
                     }

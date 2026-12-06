@@ -37,13 +37,21 @@ enum SubscriptionCategory: String, Codable, CaseIterable, Identifiable {
         case "food & delivery": return .food
         case "transportation": return .travel
         case "design": return .productivity
+        case "saas", "b2b", "company", "work", "enterprise", "operations", "payroll", "crm", "accounting", "bookkeeping":
+            return .business
         default: return nil
         }
+    }
+
+    /// True when the stored category refers to the built-in Business category.
+    static func isBusiness(_ stored: String?) -> Bool {
+        matching(stored) == .business
     }
 
     case entertainment
     case music
     case productivity
+    case business
     case healthFitness
     case cloudStorage
     case education
@@ -78,6 +86,7 @@ enum SubscriptionCategory: String, Codable, CaseIterable, Identifiable {
         case .entertainment: return "Entertainment"
         case .music: return "Music"
         case .productivity: return "Productivity"
+        case .business: return "Business"
         case .healthFitness: return "Health & Fitness"
         case .cloudStorage: return "Cloud Storage"
         case .education: return "Education"
@@ -113,6 +122,7 @@ enum SubscriptionCategory: String, Codable, CaseIterable, Identifiable {
         case .entertainment: return L10n.string("Entertainment")
         case .music: return L10n.string("Music")
         case .productivity: return L10n.string("Productivity")
+        case .business: return L10n.string("Business")
         case .healthFitness: return L10n.string("Health & fitness")
         case .cloudStorage: return L10n.string("Cloud storage")
         case .education: return L10n.string("Education")

@@ -17,13 +17,20 @@ struct ExportDataView: View {
     }
 
     @State private var selectedFormat: ExportFormat = .csv
+    @State private var selectedScope: ExportScope = .all
     @State private var includeCancelled = false
     @State private var isExporting = false
     @State private var exportedFile: ExportFile?
     @State private var exportError: String?
 
+    private var hasBusinessSubscriptions: Bool {
+        store.subscriptions.contains { SubscriptionCategory.isBusiness($0.category) }
+    }
+
     var filteredCount: Int {
-        store.subscriptions.filter { includeCancelled || $0.status != .cancelled }.count
+        store.subscriptions.filter {
+            (includeCancelled || $0.status != .cancelled) && selectedScope.matches($0)
+        }.count
     }
 
     var body: some View {
@@ -34,6 +41,17 @@ struct ExportDataView: View {
                         selectedFormat = format
                     }
                     .accessibilityIdentifier("exportFormat-\(format.rawValue)")
+                }
+            }
+
+            if hasBusinessSubscriptions {
+                SettingsSection(title: "Subscriptions") {
+                    ForEach(ExportScope.allCases, id: \.self) { scope in
+                        ChoiceRow(title: scope.label, detail: nil, isChosen: selectedScope == scope) {
+                            selectedScope = scope
+                        }
+                        .accessibilityIdentifier("exportScope-\(scope.rawValue)")
+                    }
                 }
             }
 
@@ -87,7 +105,7 @@ struct ExportDataView: View {
         isExporting = true
         exportError = nil
 
-        let options = ExportOptions(includeCancelled: includeCancelled, format: selectedFormat)
+        let options = ExportOptions(includeCancelled: includeCancelled, format: selectedFormat, scope: selectedScope)
 
         // On the main thread, where the list, the history and the Pause Plan live: the export reads all
         // three. It is a few hundred rows at most; the pause lets the button show that it is working.

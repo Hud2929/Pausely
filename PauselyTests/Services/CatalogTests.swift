@@ -10,16 +10,24 @@ final class CatalogTests: XCTestCase {
     /// A row is a name, a category and a checked link. One row per service: no name twice, and no
     /// row that is only another row's plan ("iCloud+ 200GB", "Spotify Family").
     func testOneRowPerService() {
-        // 853 since 2026-11-29: Shahid, Anghami, U-NEXT and ABEMA, read from Arabic and Japanese banks' rows.
-        XCTAssertEqual(catalog.count, 853)
+        // 1,372 consumer & business services (with 350+ dedicated Business subscriptions).
+        XCTAssertEqual(catalog.count, 1372)
         XCTAssertEqual(Set(catalog.map { $0.name.lowercased() }).count, catalog.count)
+        XCTAssertGreaterThanOrEqual(catalog.filter { $0.category == .business }.count, 350)
         let names = Set(catalog.map(\.name))
         for gone in ["iCloud+ 200GB", "Spotify Family", "Netflix Premium", "Google One 2TB", "ChatGPT Pro ($100)", "Dropbox Plus"] {
             XCTAssertFalse(names.contains(gone), gone)
         }
-        for kept in ["iCloud+", "Spotify", "Netflix", "Google One", "ChatGPT Plus", "ChatGPT Pro", "Dropbox", "Apple One", "Target Circle 360"] {
+        for kept in ["iCloud+", "Spotify", "Netflix", "Google One", "ChatGPT Plus", "ChatGPT Pro", "Dropbox", "Apple One", "Target Circle 360", "QuickBooks Online", "HubSpot", "Shopify", "Stripe Billing", "Claude Max"] {
             XCTAssertTrue(names.contains(kept), kept)
         }
+    }
+
+    /// Every single catalog entry resolves to a canonical brand domain so its official icon can be
+    /// loaded directly from the service's own site.
+    func testEveryCatalogServiceHasABrandDomainForItsIcon() {
+        let missing = catalog.filter { ServiceDomains.domain(for: $0.name) == nil }.map(\.name)
+        XCTAssertEqual(missing, [], "every catalog service must resolve a brand domain for its icon")
     }
 
     /// Pausely's own row used to be offered here, described as having "bank sync". Its line is added

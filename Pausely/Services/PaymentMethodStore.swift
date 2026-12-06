@@ -87,11 +87,18 @@ enum PaymentMethodGrouping {
         case highestTotal
     }
 
+    enum CadenceFilter: Equatable {
+        case all
+        case annual
+        case monthly
+    }
+
     struct CardSection: Identifiable, Equatable {
-        /// Display name of the card/account (or billing cycle), or nil for subscriptions with no card set yet.
+        /// Display name of the card/account (or billing cycle / category), or nil for subscriptions with no card set yet.
         let cardName: String?
         let subscriptions: [Subscription]
         let monthlyTotal: Decimal
+        var annualTotal: Decimal = 0
         let isConverted: Bool
         let unconvertibleCount: Int
 
@@ -134,30 +141,64 @@ enum PaymentMethodGrouping {
         return sections
     }
 
-    /// Groups active subscriptions by billing cycle (Weekly, Monthly, Quarterly, Yearly, etc.) with
-    /// exact converted monthly totals and A–Z or highest-total sorting inside each group.
-    static func cycleSections(for subscriptions: [Subscription],
-                              order: SortOrder = .alphabetical,
-                              currency: String = CurrencyManager.shared.selectedCurrency,
-                              rates: CurrencyRates = CurrencyManager.shared.rates,
-                              locale: Locale = L10n.locale) -> [CardSection] {
-        var buckets: [BillingFrequency: [Subscription]] = [:]
-        for sub in subscriptions.charging {
-            buckets[sub.billingFrequency, default: []].append(sub)
+    /// True for multi-month committed plans (yearly, semi-annual, quarterly) vs. monthly/shorter plans.
+    static func isAnnualCadence(_ frequency: BillingFrequency) -> Bool {
+        switch frequency {
+        case .yearly, .semiannual, .quarterly: return true
+        case .monthly, .biweekly, .weekly: return false
         }
-        let sections = BillingFrequency.allCases.compactMap { freq -> CardSection? in
-            guard let items = buckets[freq], !items.isEmpty else { return nil }
-            return makeSection(cardName: freq.displayName, items: items, order: order,
-                               currency: currency, rates: rates, locale: locale)
+    }
+
+    /// Groups active subscriptions into Annual (yearly / semi-annual / quarterly) vs. Monthly
+    /// (monthly / biweekly / weekly), optionally filtered to Annual-only or Monthly-only.
+    static func annualVsMonthlySections(for subscriptions: [Subscription],
+                                        filter: CadenceFilter = .all,
+                                        order: SortOrder = .alphabetical,
+                                        currency: String = CurrencyManager.shared.selectedCurrency,
+                                        rates: CurrencyRates = CurrencyManager.shared.rates,
+                                        locale: Locale = L10n.locale) -> [CardSection] {
+        let active = subscriptions.charging
+        let annualItems = active.filter { isAnnualCadence($0.billingFrequency) }
+        let monthlyItems = active.filter { !isAnnualCadence($0.billingFrequency) }
+        var result: [CardSection] = []
+        if (filter == .all || filter == .annual), !annualItems.isEmpty {
+            result.append(makeSection(cardName: L10n.string("Annual"), items: annualItems, order: order,
+                                      currency: currency, rates: rates, locale: locale))
+        }
+        if (filter == .all || filter == .monthly), !monthlyItems.isEmpty {
+            result.append(makeSection(cardName: L10n.string("Monthly"), items: monthlyItems, order: order,
+                                      currency: currency, rates: rates, locale: locale))
         }
         if order == .highestTotal {
-            return sections.sorted { lhs, rhs in
-                if lhs.monthlyTotal != rhs.monthlyTotal { return lhs.monthlyTotal > rhs.monthlyTotal }
-                return SubscriptionGroups.areInAlphabeticalOrder(lhs.cardName ?? "", rhs.cardName ?? "", locale: locale)
-            }
+            return result.sorted { $0.monthlyTotal > $1.monthlyTotal }
         }
-        return sections.sorted {
-            SubscriptionGroups.areInAlphabeticalOrder($0.cardName ?? "", $1.cardName ?? "", locale: locale)
+        return result
+    }
+
+    /// Groups active subscriptions by category (built-in, Business, and personal custom categories)
+    /// with exact converted monthly totals, sorted A–Z or highest-cost first.
+    static func categorySections(for subscriptions: [Subscription],
+                                 order: SortOrder = .alphabetical,
+                                 currency: String = CurrencyManager.shared.selectedCurrency,
+                                 rates: CurrencyRates = CurrencyManager.shared.rates,
+                                 locale: Locale = L10n.locale) -> [CardSection] {
+        var displayNameByKey: [String: String] = [:]
+        var buckets: [String: [Subscription]] = [:]
+        for sub in subscriptions.charging {
+            let label = SubscriptionCategory.localizedLabel(for: sub.category)
+            let key = label.lowercased()
+            if displayNameByKey[key] == nil { displayNameByKey[key] = label }
+            buckets[key, default: []].append(sub)
+        }
+        return buckets.keys.compactMap { key -> CardSection? in
+            guard let name = displayNameByKey[key], let items = buckets[key] else { return nil }
+            return makeSection(cardName: name, items: items, order: order,
+                               currency: currency, rates: rates, locale: locale)
+        }.sorted { lhs, rhs in
+            if order == .highestTotal, lhs.monthlyTotal != rhs.monthlyTotal {
+                return lhs.monthlyTotal > rhs.monthlyTotal
+            }
+            return SubscriptionGroups.areInAlphabeticalOrder(lhs.cardName ?? "", rhs.cardName ?? "", locale: locale)
         }
     }
 
@@ -182,9 +223,10 @@ enum PaymentMethodGrouping {
             }
         }
         let total = sorted.monthlyTotal(in: currency, rates: rates)
+        let annual = sorted.annualTotal(in: currency, rates: rates)
         let converted = sorted.isConverted(to: currency)
         let unconvertible = sorted.filter { $0.monthlyCost(in: currency, rates: rates) == nil }.count
-        return CardSection(cardName: cardName, subscriptions: sorted, monthlyTotal: total,
+        return CardSection(cardName: cardName, subscriptions: sorted, monthlyTotal: total, annualTotal: annual,
                            isConverted: converted, unconvertibleCount: unconvertible)
     }
 

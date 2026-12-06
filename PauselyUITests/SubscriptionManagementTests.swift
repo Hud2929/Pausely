@@ -32,21 +32,21 @@ final class SubscriptionManagementTests: XCTestCase {
         let search = app.textFields["catalogSearchField"]
         XCTAssertTrue(add.tap(until: search.exists), "the catalog opens, ready to search")
 
-        // Category pills are sorted A–Z (AI Tools before Cloud Storage).
+        // Category pills are sorted A–Z (AI & creativity before Business).
         let aiPill = app.buttons["categoryPill_aiTools"]
-        let cloudPill = app.buttons["categoryPill_cloudStorage"]
+        let businessPill = app.buttons["categoryPill_business"]
         XCTAssertTrue(aiPill.waitForExistence(timeout: 5))
-        XCTAssertTrue(cloudPill.waitForExistence(timeout: 5))
-        XCTAssertLessThan(aiPill.frame.minX, cloudPill.frame.minX, "AI Tools pill comes before Cloud Storage pill")
+        XCTAssertTrue(businessPill.waitForExistence(timeout: 5))
+        XCTAssertLessThan(aiPill.frame.minX, businessPill.frame.minX, "AI & creativity pill comes before Business pill")
 
-        let backblaze = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Backblaze Personal Backup")).firstMatch
-        let box = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Box")).firstMatch
-        let carbonite = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Carbonite Safe")).firstMatch
-        XCTAssertTrue(cloudPill.tap(until: backblaze.exists), "tapping Cloud Storage shows A–Z cloud services")
-        XCTAssertTrue(box.waitForExistence(timeout: 5))
-        XCTAssertTrue(carbonite.waitForExistence(timeout: 5))
-        XCTAssertLessThan(backblaze.frame.minY, box.frame.minY, "Backblaze Personal Backup appears before Box")
-        XCTAssertLessThan(box.frame.minY, carbonite.frame.minY, "Box appears before Carbonite Safe")
+        let onePass = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "1Password Business")).firstMatch
+        let eightByEight = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "8x8")).firstMatch
+        let activeCampaign = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "ActiveCampaign")).firstMatch
+        XCTAssertTrue(businessPill.tap(until: onePass.exists), "tapping Business shows A–Z business services")
+        XCTAssertTrue(eightByEight.waitForExistence(timeout: 5))
+        XCTAssertTrue(activeCampaign.waitForExistence(timeout: 5))
+        XCTAssertLessThan(onePass.frame.minY, eightByEight.frame.minY, "1Password Business appears before 8x8")
+        XCTAssertLessThan(eightByEight.frame.minY, activeCampaign.frame.minY, "8x8 appears before ActiveCampaign")
     }
 
     func testSubscriptionsTabListsNeedsDecisionThenActiveInAlphabeticalOrder() {
@@ -79,10 +79,10 @@ final class SubscriptionManagementTests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         XCTAssertTrue(done.tap(until: !done.exists, within: 5), "Done closes the Needs a decision sheet")
 
-        // By total sorts highest monthly cost first (Peloton $44 before ChatGPT Plus $20 before Netflix $15.49).
-        let byTotal = app.buttons["listModeByTotal"]
-        XCTAssertTrue(byTotal.waitForExistence(timeout: 5))
-        byTotal.tap()
+        // By cost sorts highest monthly cost first (Peloton $44 before ChatGPT Plus $20 before Netflix $15.49).
+        let byCost = app.buttons["listModeByCost"]
+        XCTAssertTrue(byCost.waitForExistence(timeout: 5))
+        byCost.tap()
         let peloton = card("Peloton")
         let chatGPT = card("ChatGPT Plus")
         let netflix = card("Netflix")
@@ -92,15 +92,24 @@ final class SubscriptionManagementTests: XCTestCase {
         XCTAssertLessThan(peloton.frame.minY, chatGPT.frame.minY, "Peloton ($44) comes before ChatGPT Plus ($20)")
         XCTAssertLessThan(chatGPT.frame.minY, netflix.frame.minY, "ChatGPT Plus ($20) comes before Netflix ($15.49)")
 
-        // By card & By cycle both keep a tappable Needs a decision banner on top.
+        // Annual vs. monthly, By category, and By card each have dedicated sort buttons and keep the
+        // tappable Needs a decision banner on top.
+        let annualMonthly = app.buttons["listModeAnnualMonthly"]
+        XCTAssertTrue(annualMonthly.waitForExistence(timeout: 5))
+        let banner = app.buttons["needsDecisionBannerButton"]
+        XCTAssertTrue(annualMonthly.tap(until: banner.exists, within: 6), "Annual vs. monthly surfaces the Needs a decision banner")
+        XCTAssertTrue(app.buttons["cadenceAnnual"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["cadenceMonthly"].waitForExistence(timeout: 5))
+
+        let byCategory = app.buttons["listModeByCategory"]
+        XCTAssertTrue(byCategory.waitForExistence(timeout: 5))
+        byCategory.tap()
+        XCTAssertTrue(banner.waitForExistence(timeout: 5), "By category keeps the Needs a decision banner")
+
         let byCard = app.buttons["listModeByCard"]
         XCTAssertTrue(byCard.waitForExistence(timeout: 5))
-        let banner = app.buttons["needsDecisionBannerButton"]
-        XCTAssertTrue(byCard.tap(until: banner.exists, within: 6), "By card surfaces the tappable Needs a decision banner")
-        let byCycle = app.buttons["listModeByCycle"]
-        XCTAssertTrue(byCycle.waitForExistence(timeout: 5))
-        byCycle.tap()
-        XCTAssertTrue(banner.waitForExistence(timeout: 5), "By cycle keeps the tappable Needs a decision banner")
+        byCard.tap()
+        XCTAssertTrue(banner.waitForExistence(timeout: 5), "By card keeps the Needs a decision banner")
     }
 
     func testRemovingASubscriptionTakesItOffTheList() {

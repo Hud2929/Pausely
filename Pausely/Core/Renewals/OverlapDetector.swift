@@ -1,9 +1,10 @@
 import Foundation
 
 /// Pure factual detector for overlapping active subscriptions that do the same everyday job
-/// (video streaming, music, AI assistants, cloud storage, VPNs, password managers, antivirus,
-/// home security, gyms, meditation, news). Never lumps unrelated tools in the same broad category
-/// (like a VPN and home alarm monitoring), and respects per-item user dismissals.
+/// (consumer: video, music, AI, cloud storage, VPN, password managers, antivirus, home security,
+/// gyms, meditation, news; business: CRM, accounting/payroll, email marketing, project management,
+/// team chat/meetings, websites/e-commerce, design tools, cloud/hosting). Never lumps unrelated tools
+/// in the same broad category, and respects per-item user dismissals.
 enum OverlapDetector {
 
     enum Cluster: String, CaseIterable, Identifiable, Equatable {
@@ -18,6 +19,14 @@ enum OverlapDetector {
         case passwordManager
         case antivirus
         case homeSecurity
+        case crm
+        case accounting
+        case emailMarketing
+        case projectManagement
+        case teamChat
+        case websiteBuilder
+        case designTools
+        case cloudHosting
 
         var id: String { rawValue }
 
@@ -34,6 +43,14 @@ enum OverlapDetector {
             case .passwordManager: return L10n.string("Password managers")
             case .antivirus: return L10n.string("Antivirus")
             case .homeSecurity: return L10n.string("Home security")
+            case .crm: return L10n.string("CRM & sales")
+            case .accounting: return L10n.string("Accounting & payroll")
+            case .emailMarketing: return L10n.string("Email marketing")
+            case .projectManagement: return L10n.string("Project management")
+            case .teamChat: return L10n.string("Team chat & meetings")
+            case .websiteBuilder: return L10n.string("Websites & e-commerce")
+            case .designTools: return L10n.string("Design tools")
+            case .cloudHosting: return L10n.string("Cloud & hosting")
             }
         }
     }
@@ -112,6 +129,42 @@ enum OverlapDetector {
     ]
     private static let exactHomeSecurityNames: Set<String> = ["ring", "arlo"]
 
+    private static let crmNames: [String] = [
+        "salesforce", "hubspot", "pipedrive", "zoho crm", "freshsales", "highlevel",
+        "copper crm", "attio", "close crm", "keap"
+    ]
+
+    private static let accountingNames: [String] = [
+        "quickbooks", "freshbooks", "zoho books", "sage business", "gusto", "rippling",
+        "paychex", "justworks", "xero", "deel", "adp"
+    ]
+
+    private static let emailMarketingNames: [String] = [
+        "mailchimp", "klaviyo", "convertkit", "activecampaign", "beehiiv", "constant contact",
+        "campaign monitor", "flodesk", "mailerlite", "omnisend", "brevo"
+    ]
+
+    private static let projectManagementNames: [String] = [
+        "asana", "monday.com", "clickup", "trello", "basecamp", "smartsheet", "wrike", "jira", "linear"
+    ]
+
+    private static let teamChatNames: [String] = [
+        "slack", "microsoft teams", "zoom", "webex", "ringcentral", "dialpad", "openphone"
+    ]
+
+    private static let websiteBuilderNames: [String] = [
+        "shopify", "squarespace", "webflow", "bigcommerce", "wordpress.com", "kajabi", "wix", "framer"
+    ]
+
+    private static let designToolNames: [String] = [
+        "figma", "adobe creative cloud", "canva", "sketch", "miro", "lucidchart"
+    ]
+
+    private static let cloudHostingNames: [String] = [
+        "amazon web services", "google cloud", "microsoft azure", "digitalocean", "vercel",
+        "netlify", "heroku", "render", "railway", "fly.io", "supabase", "hetzner", "vultr", "aws"
+    ]
+
     /// Stable per-item exclusion key persisted by `OverlapDismissalStore`.
     static func exclusionKey(subscriptionId: UUID, cluster: Cluster) -> String {
         "\(cluster.rawValue)|\(subscriptionId.uuidString)"
@@ -142,10 +195,17 @@ enum OverlapDetector {
         if matches(newsNames, exact: exactNewsNames) { return .newsReading }
         if matches(meditationNames) { return .meditation }
         if matches(fitnessNames) { return .fitness }
+        if matches(crmNames) { return .crm }
+        if matches(accountingNames) { return .accounting }
+        if matches(emailMarketingNames) { return .emailMarketing }
+        if matches(projectManagementNames) { return .projectManagement }
+        if matches(teamChatNames) { return .teamChat }
+        if matches(websiteBuilderNames) { return .websiteBuilder }
+        if matches(designToolNames) { return .designTools }
+        if matches(cloudHostingNames) { return .cloudHosting }
 
         // Only fall back on narrow categories whose services genuinely do the same job.
-        // Broad categories like Security (VPN vs. alarm monitoring vs. password manager) or
-        // Health & Fitness (gym vs. meditation vs. nutrition) are never lumped together blindly.
+        // Broad categories like Business, Security, or Health & Fitness are never lumped blindly.
         switch SubscriptionCategory.matching(subscription.category) {
         case .music: return .musicStreaming
         case .aiTools: return .aiAssistants

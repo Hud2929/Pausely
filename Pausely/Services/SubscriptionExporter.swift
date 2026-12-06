@@ -17,9 +17,32 @@ enum ExportFormat: String, CaseIterable {
 
 }
 
+enum ExportScope: String, CaseIterable {
+    case all
+    case business
+    case personal
+
+    var label: String {
+        switch self {
+        case .all: return L10n.string("All subscriptions")
+        case .business: return L10n.string("Business only")
+        case .personal: return L10n.string("Personal only")
+        }
+    }
+
+    func matches(_ subscription: Subscription) -> Bool {
+        switch self {
+        case .all: return true
+        case .business: return SubscriptionCategory.isBusiness(subscription.category)
+        case .personal: return !SubscriptionCategory.isBusiness(subscription.category)
+        }
+    }
+}
+
 struct ExportOptions {
     var includeCancelled: Bool = false
     var format: ExportFormat = .csv
+    var scope: ExportScope = .all
 }
 
 @MainActor
@@ -30,7 +53,7 @@ final class SubscriptionExporter {
 
     func export(subscriptions: [Subscription], options: ExportOptions = ExportOptions()) -> URL? {
         let filtered = subscriptions
-            .filter { options.includeCancelled || $0.status != .cancelled }
+            .filter { (options.includeCancelled || $0.status != .cancelled) && options.scope.matches($0) }
             .sorted {
                 SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name,
                                                           tieBreaker: $0.id.uuidString, $1.id.uuidString)

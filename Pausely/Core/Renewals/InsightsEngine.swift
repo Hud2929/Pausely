@@ -332,4 +332,64 @@ enum InsightsEngine {
         )
     }
 
+    // MARK: - Business vs. Personal Spend Mix
+
+    struct BusinessMix: Equatable {
+        let businessMonthly: Decimal
+        let businessYearly: Decimal
+        let personalMonthly: Decimal
+        let personalYearly: Decimal
+        let businessCount: Int
+        let personalCount: Int
+        let isConverted: Bool
+
+        var totalYearly: Decimal { businessYearly + personalYearly }
+
+        var businessShare: Double {
+            guard totalYearly > 0 else { return 0 }
+            return min(max(NSDecimalNumber(decimal: businessYearly / totalYearly).doubleValue, 0), 1)
+        }
+    }
+
+    /// Splits active spend into Business (`.business` category) vs. Personal so freelancers and
+    /// small business owners can track deductible spend separately. Returns nil when no Business
+    /// subscriptions are tracked.
+    static func businessMix(for subscriptions: [Subscription],
+                            currency: String,
+                            rates: CurrencyRates) -> BusinessMix? {
+        var bizMonthly: Decimal = 0
+        var bizYearly: Decimal = 0
+        var perMonthly: Decimal = 0
+        var perYearly: Decimal = 0
+        var bizCount = 0
+        var perCount = 0
+        var convertedAny = false
+        let display = MoneyFormat.normalizedCode(currency)
+
+        for sub in subscriptions.charging {
+            guard let monthly = rates.convert(sub.monthlyCost, from: sub.currency, to: currency),
+                  let yearly = rates.convert(sub.annualCost, from: sub.currency, to: currency) else { continue }
+            if MoneyFormat.normalizedCode(sub.currency) != display { convertedAny = true }
+            if SubscriptionCategory.isBusiness(sub.category) {
+                bizMonthly += monthly
+                bizYearly += yearly
+                bizCount += 1
+            } else {
+                perMonthly += monthly
+                perYearly += yearly
+                perCount += 1
+            }
+        }
+        guard bizCount > 0 else { return nil }
+        return BusinessMix(
+            businessMonthly: bizMonthly,
+            businessYearly: bizYearly,
+            personalMonthly: perMonthly,
+            personalYearly: perYearly,
+            businessCount: bizCount,
+            personalCount: perCount,
+            isConverted: convertedAny
+        )
+    }
+
 }

@@ -1,101 +1,344 @@
 {
   "locales": {
-    "en-US": { "capture": "en_US", "language": "en" },
-    "en-CA": { "capture": "en_CA", "language": "en" },
-    "en-GB": { "capture": "en_GB", "language": "en" },
-    "en-AU": { "capture": "en_AU", "language": "en" },
-    "fr-CA": { "capture": "fr_CA", "language": "fr" },
-    "fr-FR": { "capture": "fr_FR", "language": "fr" },
-    "es-MX": { "capture": "es_MX", "language": "es" },
-    "es-ES": { "capture": "es_ES", "language": "es" },
-    "de-DE": { "capture": "de_DE", "language": "de" },
-    "ja": { "capture": "ja_JP", "language": "ja" },
-    "ar-SA": { "capture": "ar_SA", "language": "ar" }
+    "en-US": {
+      "capture": "en_US",
+      "language": "en"
+    },
+    "en-CA": {
+      "capture": "en_CA",
+      "language": "en"
+    },
+    "en-GB": {
+      "capture": "en_GB",
+      "language": "en"
+    },
+    "en-AU": {
+      "capture": "en_AU",
+      "language": "en"
+    },
+    "fr-CA": {
+      "capture": "fr_CA",
+      "language": "fr"
+    },
+    "fr-FR": {
+      "capture": "fr_FR",
+      "language": "fr"
+    },
+    "es-MX": {
+      "capture": "es_MX",
+      "language": "es"
+    },
+    "es-ES": {
+      "capture": "es_ES",
+      "language": "es"
+    },
+    "de-DE": {
+      "capture": "de_DE",
+      "language": "de"
+    },
+    "ja": {
+      "capture": "ja_JP",
+      "language": "ja"
+    },
+    "ar-SA": {
+      "capture": "ar_SA",
+      "language": "ar"
+    }
   },
   "frames": [
-    { "file": "01_verdict", "theme": "paper" },
-    { "file": "02_screenshots", "theme": "ink" },
-    { "file": "03_email_results", "theme": "paper" },
-    { "file": "04_email", "theme": "ink" },
-    { "file": "05_dashboard", "theme": "paper" },
-    { "file": "06_receipt", "theme": "ink" },
-    { "file": "07_pauseplan", "theme": "paper" },
-    { "file": "08_subscription", "theme": "ink" },
-    { "file": "09_analysis", "theme": "paper" },
-    { "file": "10_catalog", "theme": "ink" }
+    {
+      "file": "01_verdict",
+      "theme": "paper"
+    },
+    {
+      "file": "02_screenshots",
+      "theme": "ink"
+    },
+    {
+      "file": "03_email_results",
+      "theme": "paper"
+    },
+    {
+      "file": "04_email",
+      "theme": "ink"
+    },
+    {
+      "file": "05_dashboard",
+      "theme": "paper"
+    },
+    {
+      "file": "06_receipt",
+      "theme": "ink"
+    },
+    {
+      "file": "07_pauseplan",
+      "theme": "paper"
+    },
+    {
+      "file": "08_subscription",
+      "theme": "ink"
+    },
+    {
+      "file": "09_analysis",
+      "theme": "paper"
+    },
+    {
+      "file": "10_catalog",
+      "theme": "ink"
+    }
   ],
   "captions": {
     "en": {
-      "01_verdict": { "eyebrow": "Before every renewal", "headline": "Keep it or cancel it?\n*Decide before you pay.*" },
-      "02_screenshots": { "eyebrow": "Import from screenshots", "headline": "Read on your iPhone.\n*You check every row.*" },
-      "03_email_results": { "eyebrow": "Import from email", "headline": "Found in your receipts.\n*You tick what to add.*" },
-      "04_email": { "eyebrow": "Private by design", "headline": "Read-only, on your iPhone.\n*Your email never leaves it.*" },
-      "05_dashboard": { "eyebrow": "Every subscription", "headline": "See what you *really*\npay each month." },
-      "06_receipt": { "eyebrow": "Savings Receipt", "headline": "See exactly\n*what you saved.*" },
-      "07_pauseplan": { "eyebrow": "Pause Plan · Pausely Pro", "headline": "Rotate your streaming.\n*Pay for one at a time.*" },
-      "08_subscription": { "eyebrow": "The real cost", "headline": "What it costs a year,\n*and when to cancel.*" },
-      "09_analysis": { "eyebrow": "Insights", "headline": "Spot the overlaps.\n*See what an hour costs.*" },
-      "10_catalog": { "eyebrow": "800+ services", "headline": "Add a subscription\n*in seconds.*" }
+      "01_verdict": {
+        "eyebrow": "Before every renewal",
+        "headline": "Keep it or cancel it?\n*Decide before you pay.*"
+      },
+      "02_screenshots": {
+        "eyebrow": "Import from screenshots",
+        "headline": "Read on your iPhone.\n*You check every row.*"
+      },
+      "03_email_results": {
+        "eyebrow": "Import from email",
+        "headline": "Found in your receipts.\n*You tick what to add.*"
+      },
+      "04_email": {
+        "eyebrow": "Private by design",
+        "headline": "Read-only, on your iPhone.\n*Your email never leaves it.*"
+      },
+      "05_dashboard": {
+        "eyebrow": "Every subscription",
+        "headline": "See what you *really*\npay each month."
+      },
+      "06_receipt": {
+        "eyebrow": "Savings Receipt",
+        "headline": "See exactly\n*what you saved.*"
+      },
+      "07_pauseplan": {
+        "eyebrow": "Pause Plan · Pausely Pro",
+        "headline": "Rotate your streaming.\n*Pay for one at a time.*"
+      },
+      "08_subscription": {
+        "eyebrow": "The real cost",
+        "headline": "What it costs a year,\n*and when to cancel.*"
+      },
+      "09_analysis": {
+        "eyebrow": "Insights",
+        "headline": "Spot the overlaps.\n*See what an hour costs.*"
+      },
+      "10_catalog": {
+        "eyebrow": "1300+ services",
+        "headline": "Add a subscription\n*in seconds.*"
+      }
     },
     "fr": {
-      "01_verdict": { "eyebrow": "Avant chaque renouvellement", "headline": "Garder ou résilier ?\n*Décidez avant de payer.*" },
-      "02_screenshots": { "eyebrow": "Importer depuis des captures", "headline": "Lu sur votre iPhone.\n*Vous vérifiez chaque ligne.*" },
-      "03_email_results": { "eyebrow": "Importer depuis les e-mails", "headline": "Trouvé dans vos reçus.\n*Vous cochez ce qui est ajouté.*" },
-      "04_email": { "eyebrow": "Confidentialité dès la conception", "headline": "En lecture seule, sur votre iPhone.\n*Vos e-mails ne le quittent jamais.*" },
-      "05_dashboard": { "eyebrow": "Tous vos abonnements", "headline": "Voyez ce que vous payez\n*vraiment* chaque mois." },
-      "06_receipt": { "eyebrow": "Reçu d'économies", "headline": "Voyez exactement\n*vos économies.*" },
-      "07_pauseplan": { "eyebrow": "Plan de pause · Pausely Pro", "headline": "Le streaming,\n*un service à la fois.*" },
-      "08_subscription": { "eyebrow": "Le vrai coût", "headline": "Ce qu'il coûte par an,\n*et quand résilier.*" },
-      "09_analysis": { "eyebrow": "Analyses", "headline": "Repérez les doublons.\n*Et le coût de chaque heure.*" },
-      "10_catalog": { "eyebrow": "Plus de 800 services", "headline": "Ajoutez un abonnement\n*en quelques secondes.*" }
+      "01_verdict": {
+        "eyebrow": "Avant chaque renouvellement",
+        "headline": "Garder ou résilier ?\n*Décidez avant de payer.*"
+      },
+      "02_screenshots": {
+        "eyebrow": "Importer depuis des captures",
+        "headline": "Lu sur votre iPhone.\n*Vous vérifiez chaque ligne.*"
+      },
+      "03_email_results": {
+        "eyebrow": "Importer depuis les e-mails",
+        "headline": "Trouvé dans vos reçus.\n*Vous cochez ce qui est ajouté.*"
+      },
+      "04_email": {
+        "eyebrow": "Confidentialité dès la conception",
+        "headline": "En lecture seule, sur votre iPhone.\n*Vos e-mails ne le quittent jamais.*"
+      },
+      "05_dashboard": {
+        "eyebrow": "Tous vos abonnements",
+        "headline": "Voyez ce que vous payez\n*vraiment* chaque mois."
+      },
+      "06_receipt": {
+        "eyebrow": "Reçu d'économies",
+        "headline": "Voyez exactement\n*vos économies.*"
+      },
+      "07_pauseplan": {
+        "eyebrow": "Plan de pause · Pausely Pro",
+        "headline": "Le streaming,\n*un service à la fois.*"
+      },
+      "08_subscription": {
+        "eyebrow": "Le vrai coût",
+        "headline": "Ce qu'il coûte par an,\n*et quand résilier.*"
+      },
+      "09_analysis": {
+        "eyebrow": "Analyses",
+        "headline": "Repérez les doublons.\n*Et le coût de chaque heure.*"
+      },
+      "10_catalog": {
+        "eyebrow": "Plus de 1300 services",
+        "headline": "Ajoutez un abonnement\n*en quelques secondes.*"
+      }
     },
     "es": {
-      "01_verdict": { "eyebrow": "Antes de cada renovación", "headline": "¿Mantener o cancelar?\n*Decide antes de pagar.*" },
-      "02_screenshots": { "eyebrow": "Importar desde capturas", "headline": "Se lee en tu iPhone.\n*Tú revisas cada fila.*" },
-      "03_email_results": { "eyebrow": "Importar desde el correo", "headline": "Encontrado en tus recibos.\n*Tú marcas qué añadir.*" },
-      "04_email": { "eyebrow": "Privacidad desde el diseño", "headline": "Solo lectura, en tu iPhone.\n*Tu correo nunca sale de él.*" },
-      "05_dashboard": { "eyebrow": "Todas tus suscripciones", "headline": "Mira lo que *de verdad*\npagas cada mes." },
-      "06_receipt": { "eyebrow": "Recibo de ahorro", "headline": "Mira exactamente\n*cuánto ahorraste.*" },
-      "07_pauseplan": { "eyebrow": "Plan de Pausa · Pausely Pro", "headline": "Streaming, un servicio\n*a la vez.*" },
-      "08_subscription": { "eyebrow": "Lo que cuesta de verdad", "headline": "Lo que cuesta al año,\n*y cuándo cancelar.*" },
-      "09_analysis": { "eyebrow": "Análisis", "headline": "Servicios solapados,\n*y el precio de cada hora.*" },
-      "10_catalog": { "eyebrow": "Más de 800 servicios", "headline": "Añade una suscripción\n*en segundos.*" }
+      "01_verdict": {
+        "eyebrow": "Antes de cada renovación",
+        "headline": "¿Mantener o cancelar?\n*Decide antes de pagar.*"
+      },
+      "02_screenshots": {
+        "eyebrow": "Importar desde capturas",
+        "headline": "Se lee en tu iPhone.\n*Tú revisas cada fila.*"
+      },
+      "03_email_results": {
+        "eyebrow": "Importar desde el correo",
+        "headline": "Encontrado en tus recibos.\n*Tú marcas qué añadir.*"
+      },
+      "04_email": {
+        "eyebrow": "Privacidad desde el diseño",
+        "headline": "Solo lectura, en tu iPhone.\n*Tu correo nunca sale de él.*"
+      },
+      "05_dashboard": {
+        "eyebrow": "Todas tus suscripciones",
+        "headline": "Mira lo que *de verdad*\npagas cada mes."
+      },
+      "06_receipt": {
+        "eyebrow": "Recibo de ahorro",
+        "headline": "Mira exactamente\n*cuánto ahorraste.*"
+      },
+      "07_pauseplan": {
+        "eyebrow": "Plan de Pausa · Pausely Pro",
+        "headline": "Streaming, un servicio\n*a la vez.*"
+      },
+      "08_subscription": {
+        "eyebrow": "Lo que cuesta de verdad",
+        "headline": "Lo que cuesta al año,\n*y cuándo cancelar.*"
+      },
+      "09_analysis": {
+        "eyebrow": "Análisis",
+        "headline": "Servicios solapados,\n*y el precio de cada hora.*"
+      },
+      "10_catalog": {
+        "eyebrow": "Más de 1300 servicios",
+        "headline": "Añade una suscripción\n*en segundos.*"
+      }
     },
     "de": {
-      "01_verdict": { "eyebrow": "Vor jeder Verlängerung", "headline": "Behalten oder kündigen?\n*Sie entscheiden vorher.*" },
-      "02_screenshots": { "eyebrow": "Aus Screenshots importieren", "headline": "Auf Ihrem iPhone gelesen.\n*Sie prüfen jede Zeile.*" },
-      "03_email_results": { "eyebrow": "Aus E-Mails importieren", "headline": "In Ihren Belegen gefunden.\n*Sie wählen, was dazukommt.*" },
-      "04_email": { "eyebrow": "Datenschutz von Anfang an", "headline": "Nur lesend, auf Ihrem iPhone.\n*Ihre E-Mails verlassen es nie.*" },
-      "05_dashboard": { "eyebrow": "Alle Ihre Abos", "headline": "Was Sie *wirklich*\njeden Monat zahlen." },
-      "06_receipt": { "eyebrow": "Sparbeleg", "headline": "Sehen Sie genau,\n*was Sie gespart haben.*" },
-      "07_pauseplan": { "eyebrow": "Pausenplan · Pausely Pro", "headline": "Streaming: ein Dienst\n*nach dem anderen.*" },
-      "08_subscription": { "eyebrow": "Die wahren Kosten", "headline": "Was es im Jahr kostet\n*und wann Sie kündigen.*" },
-      "09_analysis": { "eyebrow": "Einblicke", "headline": "Überschneidungen erkennen.\n*Und was eine Stunde kostet.*" },
-      "10_catalog": { "eyebrow": "Über 800 Dienste", "headline": "Ein Abo hinzufügen\n*in Sekunden.*" }
+      "01_verdict": {
+        "eyebrow": "Vor jeder Verlängerung",
+        "headline": "Behalten oder kündigen?\n*Sie entscheiden vorher.*"
+      },
+      "02_screenshots": {
+        "eyebrow": "Aus Screenshots importieren",
+        "headline": "Auf Ihrem iPhone gelesen.\n*Sie prüfen jede Zeile.*"
+      },
+      "03_email_results": {
+        "eyebrow": "Aus E-Mails importieren",
+        "headline": "In Ihren Belegen gefunden.\n*Sie wählen, was dazukommt.*"
+      },
+      "04_email": {
+        "eyebrow": "Datenschutz von Anfang an",
+        "headline": "Nur lesend, auf Ihrem iPhone.\n*Ihre E-Mails verlassen es nie.*"
+      },
+      "05_dashboard": {
+        "eyebrow": "Alle Ihre Abos",
+        "headline": "Was Sie *wirklich*\njeden Monat zahlen."
+      },
+      "06_receipt": {
+        "eyebrow": "Sparbeleg",
+        "headline": "Sehen Sie genau,\n*was Sie gespart haben.*"
+      },
+      "07_pauseplan": {
+        "eyebrow": "Pausenplan · Pausely Pro",
+        "headline": "Streaming: ein Dienst\n*nach dem anderen.*"
+      },
+      "08_subscription": {
+        "eyebrow": "Die wahren Kosten",
+        "headline": "Was es im Jahr kostet\n*und wann Sie kündigen.*"
+      },
+      "09_analysis": {
+        "eyebrow": "Einblicke",
+        "headline": "Überschneidungen erkennen.\n*Und was eine Stunde kostet.*"
+      },
+      "10_catalog": {
+        "eyebrow": "Über 1300 Dienste",
+        "headline": "Ein Abo hinzufügen\n*in Sekunden.*"
+      }
     },
     "ja": {
-      "01_verdict": { "eyebrow": "更新のたびに", "headline": "継続か、解約か。\n*請求の前に決められる。*" },
-      "02_screenshots": { "eyebrow": "スクリーンショットから読み込む", "headline": "iPhoneの中で読み取り。\n*すべての行を確認できます。*" },
-      "03_email_results": { "eyebrow": "メールから読み込む", "headline": "レシートから見つけました。\n*追加するものは自分で選択。*" },
-      "04_email": { "eyebrow": "プライバシー重視", "headline": "読み取り専用、iPhoneの中で。\n*メールが外に出ることはありません。*" },
-      "05_dashboard": { "eyebrow": "すべてのサブスク", "headline": "毎月*本当に*払っている\n金額がわかる。" },
-      "06_receipt": { "eyebrow": "節約レシート", "headline": "いくら節約できたか、\n*正確にわかる。*" },
-      "07_pauseplan": { "eyebrow": "一時停止プラン · Pausely Pro", "headline": "ストリーミングは\n*1つずつ、順番に。*" },
-      "08_subscription": { "eyebrow": "本当のコスト", "headline": "年間いくらかかるか、\n*いつ解約すべきか。*" },
-      "09_analysis": { "eyebrow": "インサイト", "headline": "重なっているサービスも、\n*1時間あたりのコストも。*" },
-      "10_catalog": { "eyebrow": "800以上のサービス", "headline": "サブスクの追加は\n*数秒で完了。*" }
+      "01_verdict": {
+        "eyebrow": "更新のたびに",
+        "headline": "継続か、解約か。\n*請求の前に決められる。*"
+      },
+      "02_screenshots": {
+        "eyebrow": "スクリーンショットから読み込む",
+        "headline": "iPhoneの中で読み取り。\n*すべての行を確認できます。*"
+      },
+      "03_email_results": {
+        "eyebrow": "メールから読み込む",
+        "headline": "レシートから見つけました。\n*追加するものは自分で選択。*"
+      },
+      "04_email": {
+        "eyebrow": "プライバシー重視",
+        "headline": "読み取り専用、iPhoneの中で。\n*メールが外に出ることはありません。*"
+      },
+      "05_dashboard": {
+        "eyebrow": "すべてのサブスク",
+        "headline": "毎月*本当に*払っている\n金額がわかる。"
+      },
+      "06_receipt": {
+        "eyebrow": "節約レシート",
+        "headline": "いくら節約できたか、\n*正確にわかる。*"
+      },
+      "07_pauseplan": {
+        "eyebrow": "一時停止プラン · Pausely Pro",
+        "headline": "ストリーミングは\n*1つずつ、順番に。*"
+      },
+      "08_subscription": {
+        "eyebrow": "本当のコスト",
+        "headline": "年間いくらかかるか、\n*いつ解約すべきか。*"
+      },
+      "09_analysis": {
+        "eyebrow": "インサイト",
+        "headline": "重なっているサービスも、\n*1時間あたりのコストも。*"
+      },
+      "10_catalog": {
+        "eyebrow": "1300以上のサービス",
+        "headline": "サブスクの追加は\n*数秒で完了。*"
+      }
     },
     "ar": {
-      "01_verdict": { "eyebrow": "قبل كل تجديد", "headline": "أتبقيه أم تلغيه؟\n*قرّر قبل أن تدفع.*" },
-      "02_screenshots": { "eyebrow": "استيراد من لقطات الشاشة", "headline": "تُقرأ على جهاز iPhone.\n*وتراجع كل سطر بنفسك.*" },
-      "03_email_results": { "eyebrow": "استيراد من البريد الإلكتروني", "headline": "وُجدت في إيصالاتك.\n*وتختار ما يُضاف.*" },
-      "04_email": { "eyebrow": "الخصوصية أولًا", "headline": "للقراءة فقط، على جهاز iPhone.\n*وبريدك لا يغادره أبدًا.*" },
-      "05_dashboard": { "eyebrow": "جميع اشتراكاتك", "headline": "اعرف ما تدفعه *فعلًا*\nكل شهر." },
-      "06_receipt": { "eyebrow": "إيصال التوفير", "headline": "شاهد بدقة\n*كم وفّرت.*" },
-      "07_pauseplan": { "eyebrow": "خطة الإيقاف · Pausely Pro", "headline": "خدمات البث،\n*واحدة في كل مرة.*" },
-      "08_subscription": { "eyebrow": "التكلفة الحقيقية", "headline": "كم يكلّفك في السنة،\n*ومتى تلغيه.*" },
-      "09_analysis": { "eyebrow": "تحليلات", "headline": "اكتشف الخدمات المتداخلة،\n*وكم تكلّف ساعة الاستخدام.*" },
-      "10_catalog": { "eyebrow": "أكثر من 800 خدمة", "headline": "أضف اشتراكًا\n*في ثوانٍ.*" }
+      "01_verdict": {
+        "eyebrow": "قبل كل تجديد",
+        "headline": "أتبقيه أم تلغيه؟\n*قرّر قبل أن تدفع.*"
+      },
+      "02_screenshots": {
+        "eyebrow": "استيراد من لقطات الشاشة",
+        "headline": "تُقرأ على جهاز iPhone.\n*وتراجع كل سطر بنفسك.*"
+      },
+      "03_email_results": {
+        "eyebrow": "استيراد من البريد الإلكتروني",
+        "headline": "وُجدت في إيصالاتك.\n*وتختار ما يُضاف.*"
+      },
+      "04_email": {
+        "eyebrow": "الخصوصية أولًا",
+        "headline": "للقراءة فقط، على جهاز iPhone.\n*وبريدك لا يغادره أبدًا.*"
+      },
+      "05_dashboard": {
+        "eyebrow": "جميع اشتراكاتك",
+        "headline": "اعرف ما تدفعه *فعلًا*\nكل شهر."
+      },
+      "06_receipt": {
+        "eyebrow": "إيصال التوفير",
+        "headline": "شاهد بدقة\n*كم وفّرت.*"
+      },
+      "07_pauseplan": {
+        "eyebrow": "خطة الإيقاف · Pausely Pro",
+        "headline": "خدمات البث،\n*واحدة في كل مرة.*"
+      },
+      "08_subscription": {
+        "eyebrow": "التكلفة الحقيقية",
+        "headline": "كم يكلّفك في السنة،\n*ومتى تلغيه.*"
+      },
+      "09_analysis": {
+        "eyebrow": "تحليلات",
+        "headline": "اكتشف الخدمات المتداخلة،\n*وكم تكلّف ساعة الاستخدام.*"
+      },
+      "10_catalog": {
+        "eyebrow": "أكثر من 1300 خدمة",
+        "headline": "أضف اشتراكًا\n*في ثوانٍ.*"
+      }
     }
   }
 }

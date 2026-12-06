@@ -7,7 +7,9 @@ struct SubscriptionsView: View {
     @ObservedObject private var eventLog = LifecycleEventLog.shared
     @ObservedObject private var pausePlanStore = PausePlanStore.shared
     @State private var searchText = ""
-    @State private var listMode: ListMode = .alphabetical
+    @State private var listMode: SubscriptionListMode = .alphabetical
+    @State private var cadenceFilter: PaymentMethodGrouping.CadenceFilter = .all
+    @State private var groupSort: PaymentMethodGrouping.SortOrder = .alphabetical
     @State private var activeSheet: ActiveSheet?
     @State private var pendingRemoval: UUID?
     @State private var pendingPaywallFromPicker = false
@@ -21,8 +23,6 @@ struct SubscriptionsView: View {
     init(deepLinkedSubscription: Binding<Subscription?> = .constant(nil)) {
         self._deepLinkedSubscription = deepLinkedSubscription
     }
-
-    private enum ListMode { case alphabetical, byCard, byCycle, byTotal }
 
     enum ActiveSheet: Identifiable {
         case browser
@@ -74,21 +74,32 @@ struct SubscriptionsView: View {
 
     private var sections: [SubscriptionGroups.Section] {
         let pending = Set(VerdictCenter.shared.pendingDecisions(rotating: pausePlanStore.activePlan).map(\.subscriptionId))
-        let order: SubscriptionGroups.SortOrder = listMode == .byTotal ? .highestTotal : .alphabetical
+        let order: SubscriptionGroups.SortOrder = listMode == .byCost ? .highestTotal : .alphabetical
         return SubscriptionGroups.sections(filteredSubscriptions, pending: pending, order: order,
                                            currency: currencyManager.selectedCurrency, rates: currencyManager.rates)
     }
 
-    private var cardSections: [PaymentMethodGrouping.CardSection] {
-        PaymentMethodGrouping.sections(for: filteredSubscriptions,
-                                       currency: currencyManager.selectedCurrency,
-                                       rates: currencyManager.rates)
-    }
-
-    private var cycleSections: [PaymentMethodGrouping.CardSection] {
-        PaymentMethodGrouping.cycleSections(for: filteredSubscriptions,
-                                            currency: currencyManager.selectedCurrency,
-                                            rates: currencyManager.rates)
+    private var groupedSections: [PaymentMethodGrouping.CardSection] {
+        switch listMode {
+        case .annualVsMonthly:
+            return PaymentMethodGrouping.annualVsMonthlySections(for: filteredSubscriptions,
+                                                                 filter: cadenceFilter,
+                                                                 order: groupSort,
+                                                                 currency: currencyManager.selectedCurrency,
+                                                                 rates: currencyManager.rates)
+        case .byCategory:
+            return PaymentMethodGrouping.categorySections(for: filteredSubscriptions,
+                                                          order: groupSort,
+                                                          currency: currencyManager.selectedCurrency,
+                                                          rates: currencyManager.rates)
+        case .byCard:
+            return PaymentMethodGrouping.sections(for: filteredSubscriptions,
+                                                  order: groupSort,
+                                                  currency: currencyManager.selectedCurrency,
+                                                  rates: currencyManager.rates)
+        case .alphabetical, .byCost:
+            return []
+        }
     }
 
     var body: some View {
@@ -219,44 +230,10 @@ struct SubscriptionsView: View {
                         .foregroundStyle(Color.inkTextMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        modePill(L10n.string("A–Z"), selected: listMode == .alphabetical, id: "listModeAZ") {
-                            listMode = .alphabetical
-                        }
-                        modePill(L10n.string("By card"), selected: listMode == .byCard, id: "listModeByCard") {
-                            listMode = .byCard
-                        }
-                        modePill(L10n.string("By cycle"), selected: listMode == .byCycle, id: "listModeByCycle") {
-                            listMode = .byCycle
-                        }
-                        modePill(L10n.string("By total"), selected: listMode == .byTotal, id: "listModeByTotal") {
-                            listMode = .byTotal
-                        }
-                    }
-                }
-                .padding(.top, 10)
+                SubscriptionSortBar(mode: $listMode, cadenceFilter: $cadenceFilter, groupSort: $groupSort)
+                    .padding(.top, 10)
             }
         }
-    }
-
-    private func modePill(_ title: String, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
-        Button {
-            Feel.selection()
-            withAnimation(Motion.unlessReduced(Motion.touch)) { action() }
-        } label: {
-            Text(verbatim: title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(selected ? Color.ink : Color.inkTextMuted)
-                .padding(.horizontal, 14)
-                .frame(minHeight: 36)
-                .background(selected ? Color.gold : Color.inkRaised, in: Capsule())
-                .overlay(Capsule().stroke(selected ? Color.clear : Color.oliveShadow, lineWidth: 1))
-                .tapArea(.leading)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? [.isSelected] : [])
-        .accessibilityIdentifier(id)
     }
 
     // MARK: - List
@@ -302,7 +279,7 @@ struct SubscriptionsView: View {
                 .listRowSeparator(.hidden)
             }
 
-            if listMode == .byCard || listMode == .byCycle {
+            if listMode.isGrouped {
                 if pendingDecisionCount > 0 {
                     Section {
                         needsDecisionRow(count: pendingDecisionCount, id: "needsDecisionBannerButton")
@@ -311,7 +288,7 @@ struct SubscriptionsView: View {
                             .listRowSeparator(.hidden)
                     }
                 }
-                let grouped = listMode == .byCard ? cardSections : cycleSections
+                let grouped = groupedSections
                 if grouped.isEmpty {
                     Text("No active subscriptions match.")
                         .font(.body)
@@ -323,7 +300,8 @@ struct SubscriptionsView: View {
                     Section {
                         PaymentCardSectionsList(sections: grouped,
                                                 currency: currencyManager.selectedCurrency,
-                                                symbol: listMode == .byCard ? "creditcard.fill" : "arrow.trianglehead.2.clockwise") { sub in
+                                                symbol: listMode.sectionSymbol,
+                                                showsAnnualForYearly: listMode == .annualVsMonthly) { sub in
                             activeSheet = .detail(sub)
                         }
                         .listRowInsets(EdgeInsets(top: 12, leading: Layout.margin, bottom: 8, trailing: Layout.margin))

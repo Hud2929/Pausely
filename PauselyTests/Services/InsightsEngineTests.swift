@@ -178,4 +178,27 @@ final class InsightsEngineTests: XCTestCase {
         XCTAssertEqual(ctx.forecastPeakMonth, "March")
         XCTAssertEqual(ctx.forecastPeakAmount, Decimal(170))
     }
+
+    func testBusinessMixSeparatesBusinessAndPersonalSpendAndExportScope() {
+        let personal = Subscription(name: "Netflix", category: "Entertainment", amount: 15, currency: "USD", billingFrequency: .monthly)
+        let biz = Subscription(name: "Shopify", category: "Business", amount: 30, currency: "USD", billingFrequency: .monthly)
+        let bizAnnual = Subscription(name: "QuickBooks Online", category: "Business", amount: 360, currency: "USD", billingFrequency: .yearly)
+
+        XCTAssertNil(InsightsEngine.businessMix(for: [personal], currency: "USD", rates: rates),
+                     "hidden when user has no Business subscriptions")
+
+        let mix = InsightsEngine.businessMix(for: [personal, biz, bizAnnual], currency: "USD", rates: rates)
+        XCTAssertEqual(mix?.businessCount, 2)
+        XCTAssertEqual(mix?.personalCount, 1)
+        XCTAssertEqual(mix?.businessMonthly, Decimal(60))
+        XCTAssertEqual(mix?.businessYearly, Decimal(720))
+        XCTAssertEqual(mix?.personalYearly, Decimal(180))
+        XCTAssertEqual(mix?.businessShare ?? 0, 0.8, accuracy: 0.001)
+
+        XCTAssertTrue(ExportScope.business.matches(biz))
+        XCTAssertFalse(ExportScope.business.matches(personal))
+        XCTAssertTrue(ExportScope.personal.matches(personal))
+        XCTAssertFalse(ExportScope.personal.matches(biz))
+        XCTAssertTrue(ExportScope.all.matches(biz) && ExportScope.all.matches(personal))
+    }
 }

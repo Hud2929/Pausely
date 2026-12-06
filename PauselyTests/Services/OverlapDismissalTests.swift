@@ -86,4 +86,22 @@ final class OverlapDismissalTests: XCTestCase {
         groups = OverlapDetector.groups(in: all, currency: "USD", rates: .fallback, excluded: store.dismissedKeys)
         XCTAssertEqual(groups.first?.subscriptions.count, 3)
     }
+
+    func testBusinessToolsOnlyOverlapWithinSameFunctionalCluster() {
+        let shopify = Subscription(name: "Shopify", category: "Business", amount: 39, currency: "USD")
+        let gusto = Subscription(name: "Gusto", category: "Business", amount: 46, currency: "USD")
+        let hubspot = Subscription(name: "HubSpot", category: "Business", amount: 50, currency: "USD")
+        let salesforce = Subscription(name: "Salesforce", category: "Business", amount: 75, currency: "USD")
+        let xero = Subscription(name: "Xero", category: "Business", amount: 42, currency: "USD")
+        let vanta = Subscription(name: "Vanta", category: "Business", amount: 200, currency: "USD")
+
+        // Distinct business tools (Shopify + Gusto + HubSpot + Vanta) must NEVER false-overlap.
+        let distinct = OverlapDetector.groups(in: [shopify, gusto, hubspot, vanta], currency: "USD", rates: .fallback)
+        XCTAssertTrue(distinct.isEmpty)
+
+        // Genuine business overlaps (CRM: HubSpot+Salesforce, Accounting/Payroll: Gusto+Xero) ARE grouped.
+        let overlapping = OverlapDetector.groups(in: [shopify, gusto, hubspot, salesforce, xero, vanta],
+                                                 currency: "USD", rates: .fallback)
+        XCTAssertEqual(Set(overlapping.map(\.cluster)), [.crm, .accounting])
+    }
 }

@@ -80,12 +80,37 @@ final class PaymentMethodStoreTests: XCTestCase {
                                                      locale: Locale(identifier: "en_US"))
         XCTAssertEqual(byTotal.map(\.cardName), ["Visa 4242", "Amex Gold", nil])
 
-        // Cycle grouping groups active subscriptions by billing frequency with A–Z order inside.
-        let yearly = Subscription(name: "1Password", amount: 36, currency: "USD", billingFrequency: .yearly)
-        let cycles = PaymentMethodGrouping.cycleSections(for: subs + [yearly], currency: "USD", rates: rates,
-                                                         locale: Locale(identifier: "en_US"))
-        XCTAssertEqual(cycles.map(\.cardName), ["Monthly", "Yearly"])
-        XCTAssertEqual(cycles[0].subscriptions.map(\.name), ["Apple Music", "iCloud+", "Netflix", "Spotify"])
-        XCTAssertEqual(cycles[1].subscriptions.map(\.name), ["1Password"])
+        // Annual vs. monthly grouping separates committed annual/quarterly plans from monthly plans
+        // with exact annual & monthly totals and optional Annual-only / Monthly-only filtering.
+        let yearly = Subscription(name: "1Password", category: "Security", amount: 36, currency: "USD", billingFrequency: .yearly)
+        let business = Subscription(name: "Shopify", category: "Business", amount: 39, currency: "USD", billingFrequency: .monthly)
+        let combined = subs + [yearly, business]
+
+        let bothCadences = PaymentMethodGrouping.annualVsMonthlySections(for: combined, filter: .all, currency: "USD", rates: rates,
+                                                                         locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(bothCadences.map(\.cardName), ["Annual", "Monthly"])
+        XCTAssertEqual(bothCadences[0].subscriptions.map(\.name), ["1Password"])
+        XCTAssertEqual(bothCadences[0].annualTotal, Decimal(36))
+        XCTAssertEqual(bothCadences[1].subscriptions.map(\.name), ["Apple Music", "iCloud+", "Netflix", "Shopify", "Spotify"])
+
+        let annualOnly = PaymentMethodGrouping.annualVsMonthlySections(for: combined, filter: .annual, currency: "USD", rates: rates,
+                                                                       locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(annualOnly.map(\.cardName), ["Annual"])
+
+        let monthlyOnly = PaymentMethodGrouping.annualVsMonthlySections(for: combined, filter: .monthly, currency: "USD", rates: rates,
+                                                                        locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(monthlyOnly.map(\.cardName), ["Monthly"])
+
+        // By category groups built-in, Business, and custom categories A–Z or By cost.
+        let custom = Subscription(name: "Local Car Wash", category: "Car Care", amount: 25, currency: "USD", billingFrequency: .monthly)
+        let byCategoryAZ = PaymentMethodGrouping.categorySections(for: [yearly, business, custom], order: .alphabetical,
+                                                                  currency: "USD", rates: rates,
+                                                                  locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(byCategoryAZ.map(\.cardName), ["Business", "Car Care", "Security"])
+
+        let byCategoryCost = PaymentMethodGrouping.categorySections(for: [yearly, business, custom], order: .highestTotal,
+                                                                    currency: "USD", rates: rates,
+                                                                    locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(byCategoryCost.map(\.cardName), ["Business", "Car Care", "Security"])
     }
 }
