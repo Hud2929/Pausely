@@ -1,11 +1,31 @@
 {
+  "https://18birdies.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://1password.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://6sense.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://aaptiv.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://aardvarkbookclub.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ably.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -174,6 +194,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://addigy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://adguard.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -209,7 +234,17 @@
     "result": "ok",
     "status": 200
   },
+  "https://agencyanalytics.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://ahrefs.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ai.glossika.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -229,6 +264,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://akiflow.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://alarm.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -239,6 +279,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://allurebeautybox.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://analytics.amplitude.com/org/settings/billing": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -246,6 +291,11 @@
   },
   "https://analyze.intezer.com/account/billing": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://apify.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -839,6 +889,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://axiom.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://badoo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://balanceapp.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -846,6 +906,11 @@
   },
   "https://basecamp.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://baserow.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -865,6 +930,11 @@
     "status": 200
   },
   "https://bear.app/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://betterproposals.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -889,7 +959,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://bitetoothpastebits.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://bitwarden.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://bizee.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://blinkcharging.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -904,7 +989,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://bluebottlecoffee.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://boldsign.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://bombbomb.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://boo.world/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://booksy.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -914,7 +1019,37 @@
     "result": "ok",
     "status": 200
   },
+  "https://botpress.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://brainly.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://branchbasics.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://brand24.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://breethe.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://breezy.hr/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://brightdata.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -949,12 +1084,32 @@
     "result": "ok",
     "status": 200
   },
+  "https://builtwith.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://bullymake.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://bumble.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
   "https://bunny.net/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://bunpro.jp/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://business.amazon.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -974,6 +1129,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://buzzsumo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://c2.synology.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://cal.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -981,6 +1146,21 @@
   },
   "https://calendly.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://caltopo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://canny.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://capsulecrm.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -993,6 +1173,11 @@
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://castos.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://castro.fm/": {
     "checked": "2026-12-05",
@@ -1029,6 +1214,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://checkr.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://chordify.net/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://circle.so/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -1049,7 +1244,22 @@
     "result": "walled",
     "status": 403
   },
+  "https://cleanshot.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://clerk.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://clevertap.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://clickhouse.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1058,6 +1268,11 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://clockify.me/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://cloud.boosteroid.com/dashboard": {
     "checked": "2026-11-11",
@@ -1104,13 +1319,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://clubcarwash.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://coda.io/account": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://codeium.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://codeium.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://codesandbox.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1124,8 +1354,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://concepts.app/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://configcat.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://connect.garmin.com/modern/subscription": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://connecteam.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1154,12 +1399,37 @@
     "result": "ok",
     "status": 200
   },
+  "https://contentsquare.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://contractable.ai/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://contractbook.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://controld.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://coralogix.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://corp.narvar.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://counterculturecoffee.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1174,7 +1444,17 @@
     "result": "ok",
     "status": 200
   },
+  "https://cronitor.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://cronometer.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://culturedcode.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1194,8 +1474,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://dagster.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://dailyburn.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://darkroom.co/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1229,6 +1519,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://dashthis.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://databox.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://daylio.net/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1239,12 +1539,32 @@
     "result": "ok",
     "status": 200
   },
+  "https://deepnote.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://delighted.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://deliveroo.co.uk/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://desktime.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://developer.apple.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://dify.ai/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1259,10 +1579,45 @@
     "result": "ok",
     "status": 200
   },
+  "https://distrokid.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://document360.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://dollarflightclub.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://doodle.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://dovetail.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://drafthouse.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://drata.com/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://driftaway.coffee/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://drinkag1.com/": {
     "checked": "2026-12-05",
@@ -1270,6 +1625,21 @@
     "status": 429
   },
   "https://drinklmnt.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://dust.tt/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://echelonfit.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ee.co.uk/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1294,18 +1664,48 @@
     "result": "ok",
     "status": 200
   },
+  "https://elsaspeak.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://emailoctopus.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://employ.remote.com/settings/billing": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://en.dragonpass.com.cn/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://endel.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://ergatta.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://erosnow.com/account/subscription": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://everhour.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://excalidraw.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1325,6 +1725,11 @@
     "status": 200
   },
   "https://fabfitfun.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://fastspring.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1354,12 +1759,22 @@
     "result": "walled",
     "status": 308
   },
+  "https://figopetinsurance.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://filen.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://finance.yahoo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://financial-cents.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1374,12 +1789,47 @@
     "result": "ok",
     "status": 200
   },
+  "https://firehydrant.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://fireworks.ai/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://fizz.ca/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://flat.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://flaviar.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://flexibits.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://flo.health/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://flodesk.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://flourish.studio/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1399,8 +1849,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://frontegg.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://frontendmasters.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://frontier.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1409,15 +1869,40 @@
     "result": "walled",
     "status": 403
   },
+  "https://funnel.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://furbo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://gamma.app/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
   },
+  "https://gem.cbc.ca/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://genially.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://get.mem.ai/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://get.popmenu.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://getflywheel.com/": {
     "checked": "2026-12-05",
@@ -1435,6 +1920,11 @@
     "status": 200
   },
   "https://getrecharge.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://getslopes.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1469,6 +1959,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://glossgenius.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://glovoapp.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -1476,6 +1971,21 @@
   },
   "https://goabode.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://gocardless.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://gomotive.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://gorilladesk.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1514,6 +2024,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://halide.cam/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://hallow.com/account": {
     "checked": "2026-11-11",
     "result": "unclear",
@@ -1529,6 +2044,11 @@
     "result": "unclear",
     "status": "[Errno 61] Connection refused"
   },
+  "https://healthchecks.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://heapanalytics.com/app/billing": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1539,6 +2059,26 @@
     "result": "unclear",
     "status": "[Errno 54] Connection reset by peer"
   },
+  "https://hello.pricelabs.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://hellobello.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://helloclue.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://hellowisp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://help.salesforce.com/s/articleView?id=billing.htm": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1546,6 +2086,16 @@
   },
   "https://help.tubitv.com/subscription": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://hex.tech/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://hightouch.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1559,13 +2109,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://hive.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://home.personalcapital.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://homecinema.curzon.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://hootsuite.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://hospitable.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1579,6 +2144,11 @@
     "result": "walled",
     "status": 302
   },
+  "https://hubstaff.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://huel.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -1589,12 +2159,37 @@
     "result": "ok",
     "status": 200
   },
+  "https://hungryharvest.net/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://hunter.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://hydrow.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 429
+  },
   "https://hypefury.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://hyperproof.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://icedrive.net/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ici.tou.tv/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1606,6 +2201,16 @@
   },
   "https://id.avast.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://illumicrate.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://incident.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1639,12 +2244,32 @@
     "result": "ok",
     "status": 200
   },
+  "https://instatus.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://internxt.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://ironclad.ai/contact/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
   "https://ironcladapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://iterable.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://jacksflightclub.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1659,6 +2284,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://joinfightcamp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://jottacloud.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://judge.me/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -1669,7 +2304,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://junip.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://juro.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://justcall.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://kagi.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://karbonhq.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1714,6 +2369,31 @@
     "result": "walled",
     "status": 403
   },
+  "https://koofr.eu/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://lambdalabs.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://langfuse.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://languagedrops.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://laracasts.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://lastpass.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1739,8 +2419,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://leetcode.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://lemino.docomo.ne.jp/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://libro.fm/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://libsyn.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://lifesum.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1764,6 +2464,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://lingopie.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://linksquares.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://linktr.ee/admin/settings": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1773,6 +2483,11 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://livekit.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://liveone.com/": {
     "checked": "2026-11-11",
@@ -1789,6 +2504,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://logrocket.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://logz.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://lookerstudio.google.com/settings/billing": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1799,12 +2524,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://loox.app/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://loungebuddy.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
   "https://lovevery.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://luma-touch.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1825,6 +2560,16 @@
     "status": 200
   },
   "https://macrofactorapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://mailshake.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://mailtrap.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1854,12 +2599,27 @@
     "result": "walled",
     "status": 403
   },
+  "https://mangools.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://manychat.com/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
   },
   "https://marleyspoon.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://matterport.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://maze.co/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1879,7 +2639,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://mega.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://meliopayments.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://melscience.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://memberful.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -1891,6 +2666,16 @@
   },
   "https://members.wework.com": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://mention.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://meowbox.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1919,8 +2704,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://mintlify.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://miro.com/app/settings/billing/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://missiveapp.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1929,8 +2724,38 @@
     "result": "ok",
     "status": 200
   },
+  "https://mobile.free.fr/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://modal.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://mode.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://moises.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://molekule.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://moosend.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://motherduck.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -1959,6 +2784,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://muckrack.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://mudwtr.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://mullvad.net/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1969,6 +2804,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://musescore.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://music.amazon.com/settings": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -1976,6 +2816,11 @@
   },
   "https://music.youtube.com/account_settings": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://muzz.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2194,6 +3039,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://network.mobile.rakuten.co.jp/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://neverbounce.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://nextdns.io/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2204,13 +3059,28 @@
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
+  "https://nocodb.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://nordpass.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
   },
+  "https://notability.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://obsidian.md/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ohdear.app/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2229,13 +3099,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://onesignal.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://openai.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://optinmonster.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://opus.pro/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ortto.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://osnplus.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2249,7 +3139,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://output.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://outschool.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://overcast.fm/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://owletcare.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -2259,8 +3164,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://parkmobile.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://parsec.app/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://pasteapp.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2274,6 +3189,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://phantombuster.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://pi.ai/account": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -2283,6 +3203,11 @@
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://piktochart.com/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
   "https://pilot.com/": {
     "checked": "2026-12-05",
@@ -2319,10 +3244,25 @@
     "result": "ok",
     "status": 200
   },
+  "https://player.bfi.org.uk/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://plus.espn.com/": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://plus.rtl.de/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://plushcare.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://pluto.tv/account": {
     "checked": "2026-11-11",
@@ -2349,6 +3289,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://polar.sh/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://porch.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2364,12 +3309,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://porterroad.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://pos.toasttab.com/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
   },
   "https://postmarkapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://postscript.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -2381,6 +3336,11 @@
   },
   "https://preply.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://prezi.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2399,6 +3359,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://productive.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://prose.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2409,7 +3374,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://prowly.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://pulley.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://pupbox.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://pusher.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -2423,6 +3403,21 @@
     "checked": "2026-12-05",
     "result": "unclear",
     "status": "The read operation timed out"
+  },
+  "https://quillbot.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://quizlet.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://qwilr.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://railway.app/account/billing": {
     "checked": "2026-11-11",
@@ -2444,8 +3439,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://readme.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://readwise.io/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://reclaim.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://recruitee.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2464,6 +3474,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://relevanceai.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://remote.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2474,12 +3489,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://replit.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://replit.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://reply.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://resend.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://resourceguruapp.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -2489,8 +3519,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://resy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://retool.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ridewithgps.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2529,13 +3569,38 @@
     "result": "ok",
     "status": 200
   },
+  "https://rocketreach.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://rollbar.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://rootly.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://rouvy.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://rumble.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://runwayml.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://sakura.co/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2554,7 +3619,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://screen.studio/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://scrimba.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://seamless.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://seats.aero/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -2609,6 +3689,16 @@
     "result": "walled",
     "status": 403
   },
+  "https://seismic.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://semgrep.dev/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://sensortower.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2619,6 +3709,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://seranking.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://services.wyze.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2626,6 +3721,11 @@
   },
   "https://setapp.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://sevenrooms.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2649,6 +3749,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://simpletexting.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://simplifi.quicken.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2659,8 +3764,43 @@
     "result": "ok",
     "status": 200
   },
+  "https://skio.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://skylum.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://skyslope.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://slab.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://slack.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://slite.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://smolproducts.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://snov.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2689,7 +3829,17 @@
     "result": "ok",
     "status": 200
   },
+  "https://soylent.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://sparkmailapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://sparktoro.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -2714,6 +3864,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://sprig.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://sprinto.com/": {
     "checked": "2026-12-05",
     "result": "walled",
@@ -2734,8 +3889,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://stackblitz.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://stamped.io/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
+  },
   "https://statuspage.io/manage/billing": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://stonly.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2794,6 +3964,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://sucuri.net/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://sunbasket.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -2819,6 +3994,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://supermetrics.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://superwall.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2836,6 +4016,11 @@
   },
   "https://surfshark.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://swapfiets.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2859,6 +4044,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://taxdome.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://teachable.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2879,8 +4069,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://tempo.fit/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://termly.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://textexpander.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://thistle.co/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://thoropass.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://thriftytraveler.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2894,6 +4109,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://timeleft.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://timelyapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://todoist.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2904,12 +4129,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://toggl.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://tokyotreat.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://tommys-express.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://tractive.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://transistor.fm/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -2934,15 +4174,35 @@
     "result": "ok",
     "status": 200
   },
+  "https://tryhackme.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://tubitv.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://turno.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://turo.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://turo.com/us/en/account/subscription": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://turso.tech/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://tv.apple.com/settings": {
     "checked": "2026-11-11",
@@ -2956,6 +4216,11 @@
   },
   "https://tv.youtube.com/settings/membership": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://tver.jp/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -2989,12 +4254,42 @@
     "result": "ok",
     "status": 200
   },
+  "https://unitedmasters.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://unity.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://upcloud.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://upstash.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://uptimerobot.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://us.foursigmatic.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://us.nakedwines.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://us.whogivesacrap.org/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3009,8 +4304,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://userpilot.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://vault.bitwarden.com/#/settings/subscription": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://venngage.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3023,6 +4328,11 @@
     "checked": "2026-11-11",
     "result": "unclear",
     "status": "timed out"
+  },
+  "https://viaplay.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://vimeo.com/": {
     "checked": "2026-12-05",
@@ -3046,6 +4356,11 @@
   },
   "https://watch.sling.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://weareher.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3089,6 +4404,21 @@
     "result": "ok",
     "status": 200
   },
+  "https://wetv.vip/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://whatagraph.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://wheniwork.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://whereby.com/user/profile/subscription": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -3104,6 +4434,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://wildalaskancompany.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://windscribe.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -3111,6 +4446,11 @@
   },
   "https://windscribe.com/myaccount": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://wise.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3130,6 +4470,11 @@
     "status": 200
   },
   "https://woocommerce.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://woodpecker.co/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3174,6 +4519,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.7shifts.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.8x8.com/": {
     "checked": "2026-12-05",
     "result": "walled",
@@ -3184,8 +4534,38 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.abtasty.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.acast.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.accelo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.acronis.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.activecampaign.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ada.cx/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.adalo.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3193,6 +4573,11 @@
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://www.adoreme.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.adp.com/": {
     "checked": "2026-12-05",
@@ -3209,13 +4594,48 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.adyen.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.affinity.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.aftership.com/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
   },
+  "https://www.agora.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.aha.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ahs.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.airbase.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.airwallex.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.albertsons.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3294,6 +4714,21 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amctheatres.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.amtrak.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.amuse.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ancestry.com/": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -3304,8 +4739,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.angellist.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.angi.com/": {
     "checked": "2026-11-11",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.anrok.com/": {
+    "checked": "2026-12-05",
     "result": "walled",
     "status": 403
   },
@@ -3316,6 +4761,11 @@
   },
   "https://www.antstream.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.any.do/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3339,8 +4789,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.appcues.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.appfolio.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.apple.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.appsmith.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.arccosgolf.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.armoire.style/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3348,6 +4823,36 @@
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.ashbyhq.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.astronomer.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.asurion.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.atera.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.athenaclub.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.athenahealth.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.atlassian.com/software/confluence": {
     "checked": "2026-11-11",
@@ -3359,8 +4864,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.atresplayer.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.att.com/support/article/wireless/KM1218200/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.attentive.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3374,6 +4889,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.audiusa.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.aura.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -3381,6 +4901,21 @@
   },
   "https://www.autocheck.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.autodesk.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.avail.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.avalara.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3393,6 +4928,21 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 307
+  },
+  "https://www.bahn.de/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.bandlab.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.banfield.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.bark.us/": {
     "checked": "2026-12-05",
@@ -3414,6 +4964,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.baselane.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.baseten.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.basic-fit.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -3425,6 +4985,11 @@
     "status": 403
   },
   "https://www.beautiful.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.beinsports.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3464,6 +5029,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.biggerpockets.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.bilibili.tv/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.bill.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -3471,6 +5046,16 @@
   },
   "https://www.birchbox.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.bitdefender.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.bitrix24.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3514,6 +5099,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.bloomreach.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.blueapron.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -3524,15 +5114,30 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.bluebeam.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.bluehost.com/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
   },
+  "https://www.blueland.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.bmwusa.com/": {
     "checked": "2026-12-05",
     "result": "unclear",
     "status": "The read operation timed out"
+  },
+  "https://www.bokksu.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.bookbeat.com/": {
     "checked": "2026-12-05",
@@ -3549,8 +5154,18 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.boot.dev/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.borrowlenses.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.bouyguestelecom.fr/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3564,7 +5179,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.braintreepayments.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.braintrust.dev/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.brandwatch.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.braze.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.breezeway.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3575,6 +5210,11 @@
     "status": 200
   },
   "https://www.brex.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.brightcellars.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3594,8 +5234,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.browserbase.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.bt.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.bugsnag.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.buildium.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.busuu.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3629,10 +5289,20 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.cambly.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.campaignmonitor.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://www.canalplus.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.canva.com/account": {
     "checked": "2026-11-11",
@@ -3651,6 +5321,11 @@
   },
   "https://www.capcut.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.captureone.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3674,6 +5349,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.celigo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.centr.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -3684,12 +5364,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.chameleon.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.channel4.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://www.chargebee.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.chatbase.co/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3719,8 +5409,18 @@
     "result": "walled",
     "status": 429
   },
+  "https://www.chilipiper.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.choicehomewarranty.com/homeowners/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.chownow.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3739,7 +5439,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.cinemark.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.cineplex.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.cineworld.co.uk/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.claap.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.clari.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3754,12 +5474,32 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.clerky.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.clickfunnels.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://www.cliniko.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.close.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.cloudbeds.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.cloudtalk.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3770,6 +5510,11 @@
     "status": 403
   },
   "https://www.clover.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.clozemaster.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3789,6 +5534,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.codacy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.codecademy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.codecademy.com/account/billing": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -3796,6 +5551,16 @@
   },
   "https://www.codemonkey.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.cognism.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.confluent.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3808,6 +5573,16 @@
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://www.convex.dev/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.cookiebot.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.cookunity.com/": {
     "checked": "2026-11-11",
@@ -3824,6 +5599,21 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.coreweave.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.cosmolex.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.costar.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.costarastrology.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -3834,10 +5624,30 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.coterie.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.couchsurfing.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://www.coupa.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.coupler.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.coursehero.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.coursera.org/": {
     "checked": "2026-11-11",
@@ -3846,6 +5656,11 @@
   },
   "https://www.coursera.org/my-purchases": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.covenanteyes.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3859,7 +5674,17 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.crashplan.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.crave.ca/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.crazyegg.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3868,6 +5693,11 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://www.crexi.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.cricketwireless.com/": {
     "checked": "2026-11-11",
@@ -3884,7 +5714,17 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.crowdstrike.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.crunch.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.crunchlabs.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -3919,6 +5759,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.daily.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.dailyharvest.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -3933,6 +5778,11 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.datawrapper.de/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.davidlloyd.co.uk/": {
     "checked": "2026-12-05",
@@ -3954,6 +5804,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.dealmachine.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.deepl.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.deezer.com/account/subscription": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -3966,6 +5826,21 @@
   },
   "https://www.deltadental.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.demandbase.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.deputy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.descope.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -3983,6 +5858,11 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.discourse.org/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.discoveryplus.com/account": {
     "checked": "2026-11-11",
@@ -4004,10 +5884,30 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.dixa.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.docker.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.docomo.ne.jp/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.docplay.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.docsend.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.docusign.com/": {
     "checked": "2026-12-05",
@@ -4016,6 +5916,21 @@
   },
   "https://www.dollarshaveclub.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.domo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.dontdrivedirty.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.doola.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4033,6 +5948,16 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.doorloop.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.dotloop.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.downdogapp.com/": {
     "checked": "2026-12-05",
@@ -4064,6 +5989,21 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.dropps.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.drumeo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.du.ae/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.dubsado.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -4076,6 +6016,16 @@
   },
   "https://www.duolingo.com/settings/plus": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.dutch.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.dynatrace.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4114,6 +6064,16 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.educative.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.edx.org/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.egnyte.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -4129,8 +6089,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.elastic.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.electrifyamerica.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.embracepetinsurance.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.empower.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.enpass.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4138,6 +6118,11 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.epicpass.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.epidemicsound.com/": {
     "checked": "2026-11-11",
@@ -4159,13 +6144,43 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.eset.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.espn.com/account/subscription": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 406
   },
+  "https://www.ethoslife.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ethoslife.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.etisalat.ae/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.eurail.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.eurosport.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.eurostar.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4184,10 +6199,20 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.everydaydose.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.everyplate.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://www.evgo.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 429
   },
   "https://www.expensify.com/": {
     "checked": "2026-11-11",
@@ -4204,6 +6229,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.eztexting.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.fabletics.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.factor75.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -4214,8 +6249,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.fairyloot.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.fandor.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.fashionpass.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4229,7 +6274,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.fastnedcharging.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.featurebase.app/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.fender.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.fetchpet.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.fido.ca/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4239,8 +6304,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.fieldwire.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.figma.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.filevine.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4248,6 +6323,11 @@
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.filmin.es/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.finalfantasyxiv.com/": {
     "checked": "2026-12-05",
@@ -4259,8 +6339,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.firecrawl.dev/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.firstbase.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.firstleaf.club/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.fishbowlinventory.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4274,7 +6369,42 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.five9.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.fivetran.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.flagsmith.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.fleetio.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.flexport.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.flo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.float.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.floatplane.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4284,7 +6414,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.flowkey.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.flutterflow.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.folk.app/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.followupboss.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4309,6 +6454,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.foxtel.com.au/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.framer.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -4316,6 +6466,11 @@
   },
   "https://www.freckle.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.freedommobile.ca/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4399,12 +6554,47 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.gasbuddy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.geckoboard.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.geico.com/manageyourpolicy/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.gelato.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.geoguessr.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.geotab.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.getbento.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.getcensus.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.getclockwise.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4424,8 +6614,58 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.getguru.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.getharvest.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.getquip.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.getresponse.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.getweave.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.giffgaff.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.git-tower.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.gitbook.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.gitpod.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.gladly.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.glean.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4435,6 +6675,11 @@
     "status": 200
   },
   "https://www.glo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.glossybox.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4459,6 +6704,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.goldbelly.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.goldbelly.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -4466,6 +6716,11 @@
   },
   "https://www.goldsgym.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.golfpass.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4484,6 +6739,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.goodnotes.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.gopuff.com/": {
     "checked": "2026-12-05",
     "result": "walled",
@@ -4498,6 +6758,11 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://www.goto.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.gousto.co.uk/account": {
     "checked": "2026-11-11",
@@ -4524,10 +6789,20 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.groovehq.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.grove.co/account": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 429
+  },
+  "https://www.growthbook.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.grubhub.com/": {
     "checked": "2026-11-11",
@@ -4539,7 +6814,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.guesty.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.hackthebox.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.hallmarkplus.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.halocollar.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4549,8 +6839,38 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.happiestbaby.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.happn.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.happyfox.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.harborcompliance.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.harrys.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.harvey.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.hatch.co/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4574,6 +6894,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.heap.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.helicone.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.hellobonsai.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -4589,6 +6919,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.hellosimply.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.helpscout.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -4599,12 +6934,32 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.hevyapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.hexnode.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.hey.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://www.hibob.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.hidive.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.highspot.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4619,6 +6974,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.hippo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.hiscox.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -4628,6 +6988,16 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.homeexchange.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.honest.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.honeybook.com/": {
     "checked": "2026-12-05",
@@ -4644,6 +7014,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.hostaway.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.hostinger.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -4655,6 +7030,11 @@
     "status": 200
   },
   "https://www.housecallpro.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.houzz.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4684,6 +7064,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.huntress.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.hyundaiusa.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.idrive.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -4699,13 +7089,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.ifit.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ifit.com/account/subscription": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.ignitionapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.iheart.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ikonpass.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4724,10 +7129,25 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.inflowinventory.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.infobip.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.insidetracker.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.insightly.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.instacart.com/": {
     "checked": "2026-11-11",
@@ -4749,8 +7169,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.ionity.eu/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ipsy.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ipvanish.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.iq.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4764,7 +7199,27 @@
     "result": "unclear",
     "status": "The read operation timed out"
   },
+  "https://www.iubenda.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ivpn.net/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ixl.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.jamf.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.jefit.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4779,8 +7234,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.joinblvd.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.joinhello.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.joinhomebase.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4804,6 +7269,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.joyn.de/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.jump.gg/": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -4814,12 +7284,22 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.kachava.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.kandji.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://www.kanopy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.kaspr.io/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4839,8 +7319,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.kia.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.kidsacademy.mobi/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.kin.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4854,6 +7344,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.klipfolio.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.kobo.com/": {
     "checked": "2026-12-05",
     "result": "walled",
@@ -4864,12 +7359,37 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.kolide.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.kommo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.komoot.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://www.koodomobile.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.koyfin.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.kroger.com/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "The read operation timed out"
+  },
+  "https://www.kustomer.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4881,6 +7401,11 @@
   },
   "https://www.lafitness.com/Pages/EmailUsForm.aspx": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.landr.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4904,8 +7429,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.learnworlds.com/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
+  },
+  "https://www.lebara.co.uk/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.legalshield.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.legalzoom.com/account/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.lemlist.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -4924,6 +7469,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.lessannoyingcrm.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.libertymutual.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.life360.com/": {
     "checked": "2026-12-05",
     "result": "walled",
@@ -4935,6 +7490,21 @@
     "status": 200
   },
   "https://www.lightspeedhq.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.lindy.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.lingoda.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.lingq.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4954,7 +7524,17 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.linnworks.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.liquid-iv.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.liquidtext.net/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4964,7 +7544,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.litmus.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.litter-robot.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.littlepassports.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.liveagent.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -4973,6 +7568,11 @@
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.lodgify.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.loom.com/": {
     "checked": "2026-12-05",
@@ -4983,6 +7583,11 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://www.loopnet.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.loopreturns.com/": {
     "checked": "2026-12-05",
@@ -5014,7 +7619,27 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.luckyorange.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.luminskin.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.lusha.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.lycamobile.co.uk/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.lyft.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5024,7 +7649,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.mailjet.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.make.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.manscaped.com/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
+  },
+  "https://www.manual.co/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 429
+  },
+  "https://www.marginedge.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5064,6 +7709,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.mbusa.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.mcafee.com/myaccount": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -5079,6 +7729,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.meistertask.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.meltwater.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.memberspace.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -5089,15 +7749,35 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.memrise.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.meta.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.metabase.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.metrobyt-mobile.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.metromile.com/account/": {
     "checked": "2026-11-11",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
+  },
+  "https://www.meundies.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 429
   },
   "https://www.mgmplus.com/": {
     "checked": "2026-11-11",
@@ -5129,6 +7809,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.mindmeister.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.mintmobile.com/help/": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -5154,8 +7839,43 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.mixmax.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.mlb.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.mobily.com.sa/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.moengage.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.molotov.tv/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.mondly.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.moo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.morgen.so/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5164,7 +7884,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.movistar.es/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.mozilla.org/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.mural.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.musely.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5224,6 +7959,21 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.nanit.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.native-instruments.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.naturalcycles.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.nba.com/": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -5244,8 +7994,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.netnanny.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.netsuite.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.newyorker.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.nexhealth.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5284,8 +8049,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.nicovideo.jp/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.nike.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ninjaone.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5344,7 +8119,27 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.nuclino.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.numan.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.numeralhq.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.nurx.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.nutshell.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5364,20 +8159,50 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.o2.co.uk/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.obefitness.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.odeon.co.uk/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.odoo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.okcupid.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.okcupid.com/settings": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
   },
+  "https://www.okendo.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.okta.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.omahasteaks.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
   },
   "https://www.omnigroup.com/": {
     "checked": "2026-11-11",
@@ -5394,6 +8219,11 @@
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
+  "https://www.onemedical.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.onepeloton.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -5401,6 +8231,16 @@
   },
   "https://www.onepeloton.com/profile/overview": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.onetrust.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.onshape.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5414,12 +8254,37 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.ooma.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.openphone.com/": {
     "checked": "2026-12-05",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
+  "https://www.opentable.com/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "The read operation timed out"
+  },
   "https://www.optimizely.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.optimum.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.optus.com.au/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.orange.fr/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5434,6 +8299,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.osano.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ourtime.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -5444,8 +8314,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.overleaf.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ovhcloud.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ovid.tv/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.owlcrate.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.owner.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ownerrez.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5484,6 +8379,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.papermark.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.paramountplus.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -5499,13 +8399,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.parsleyhealth.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.patreon.com/settings/memberships": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.paybyphone.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.paychex.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.paymoapp.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.payoneer.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5529,8 +8449,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.peets.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.pendo.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.perplexity.ai/settings": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.personio.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 429
+  },
+  "https://www.petsbest.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5574,6 +8514,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.pitneybowes.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.planetfitness.com/": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -5584,10 +8529,20 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.pleo.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.plex.tv/subscription": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.plivo.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.pluralsight.com/": {
     "checked": "2026-11-11",
@@ -5609,8 +8564,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.pof.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.pof.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.point.me/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.polaranalytics.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5621,6 +8591,16 @@
   },
   "https://www.pond5.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.porsche.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.prefect.io/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5659,6 +8639,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.privy.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.procore.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -5669,8 +8654,43 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.productboard.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.progressive.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.proofhub.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.proposify.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.propstream.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.publicmobile.ca/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.pubnub.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.pumpkin.care/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5689,15 +8709,35 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.purevpn.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.purplecarrot.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
   },
+  "https://www.qlik.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.qobuz.com/": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.qualified.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.qualtrics.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.quicken.com/": {
     "checked": "2026-11-11",
@@ -5709,7 +8749,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.raddishkids.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.raycast.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.reamaze.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.reasonstudios.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5719,6 +8774,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.redpanda.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.regmovies.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.remove.bg/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -5726,6 +8791,11 @@
   },
   "https://www.renttherunway.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.restaurant365.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5739,10 +8809,30 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.revenuehero.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.reviews.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.revolut.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.rewind.ai/account/billing": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.richpanel.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.ringcentral.com/": {
     "checked": "2026-12-05",
@@ -5774,6 +8864,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.roland.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.rosettastone.com/profile": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -5784,12 +8879,32 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.rudderstack.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.runescape.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://www.runn.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.runna.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.runpod.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ryzesuperfoods.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5819,6 +8934,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.samsara.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.samsclub.com/account/subscription": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -5829,15 +8949,50 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.sap.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sastrify.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.satorireader.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.savagex.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.scaleway.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.scentbird.com/": {
     "checked": "2026-12-05",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
+  "https://www.scoro.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.scoutalarm.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 429
+  },
+  "https://www.scrapingbee.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.screamingfrog.co.uk/": {
     "checked": "2026-12-05",
@@ -5864,7 +9019,32 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.sendspark.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sentinelone.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 429
+  },
+  "https://www.servicem8.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.servicenow.com/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "The read operation timed out"
+  },
   "https://www.servicetitan.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sfr.fr/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5874,10 +9054,25 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.shipbob.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.shipmonk.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.shipstation.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.shipt.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 406
   },
   "https://www.shipt.com/account": {
     "checked": "2026-11-11",
@@ -5919,7 +9114,22 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.sigmacomputing.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.signnow.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.similarweb.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.simplecast.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5929,8 +9139,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.simprogroup.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.sinch.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.siriusxm.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sisense.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5939,8 +9164,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.sixflags.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.sketch.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sketchup.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -5964,12 +9199,32 @@
     "result": "ok",
     "status": 202
   },
+  "https://www.skoove.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sky.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.skyshowtime.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://www.skysports.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.sleepcycle.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.slicktext.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -5989,6 +9244,31 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.smartlook.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.smartsuite.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.smartvault.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.smokeball.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.snackcrate.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.snapfitness.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -5999,7 +9279,17 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.softbank.jp/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.softr.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.soldo.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -6014,8 +9304,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.songsterr.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 103
+  },
+  "https://www.sonic.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sophos.com/": {
+    "checked": "2026-12-05",
+    "result": "unclear",
+    "status": "The read operation timed out"
+  },
   "https://www.soul-cycle.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.soundtrap.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.speak.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6029,8 +9344,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.spellbook.legal/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.spendesk.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.splunk.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sportsnet.ca/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.spotangels.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.spotdraft.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6044,12 +9384,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.spoton.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.spyfu.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://www.squarespace.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.stamps.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -6084,6 +9434,26 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.statuscake.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.stc.com.sa/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.stessa.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.stickermule.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.stitchfix.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -6099,6 +9469,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.straighttalk.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.strava.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -6109,6 +9484,41 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.streak.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.strong.app/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.stumptowncoffee.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.subaru.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sugarcrm.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sumologic.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sumup.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.sundancenow.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -6116,6 +9526,11 @@
   },
   "https://www.sunrun.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.sunsama.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6144,17 +9559,37 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.tableau.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.tableau.com/account/billing": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.tabnine.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.tabnine.com/account": {
     "checked": "2026-11-11",
     "result": "unclear",
     "status": 502
   },
+  "https://www.tailorbrands.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.take5.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.talkdesk.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -6179,8 +9614,23 @@
     "result": "walled",
     "status": 302
   },
+  "https://www.tavour.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.taxjar.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.teamwork.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.tebra.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6189,8 +9639,23 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.teladochealth.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.telekom.de/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.telestream.net/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.telstra.com.au/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6229,6 +9694,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.textmagic.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.theatlantic.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
@@ -6254,6 +9724,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.therapynotes.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.thesill.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -6264,10 +9739,25 @@
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
+  "https://www.thoughtspot.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.threadbeast.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.thredup.com/account": {
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.three.co.uk/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.thumbtack.com/": {
     "checked": "2026-11-11",
@@ -6279,12 +9769,57 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.tiege.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.timedoctor.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.tinder.com/settings": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.tinybird.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.tntsports.co.uk/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.tod.tv/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.together.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.tonal.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.topazlabs.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.totalwireless.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.touchbistro.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -6294,13 +9829,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.toyota.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.tradifyhq.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.tradingview.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.trailforks.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
   "https://www.trainerroad.com/app/profile/subscription": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.travelers.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6334,18 +9889,43 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.tropicapp.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.trupanion.com/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://www.trustedhousesitters.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.tsn.ca/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.tumblr.com/settings/account": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.tunecore.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.tunnelbear.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.turbotenant.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6374,6 +9954,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.udacity.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.udacity.com/account#!/settings": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -6399,6 +9984,46 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.ultimate-guitar.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.ultrahuman.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.universalyums.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.usaa.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.usemotion.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.usertesting.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.uservoice.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.usewheelhouse.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.usmobile.com/": {
     "checked": "2026-12-05",
     "result": "walled",
@@ -6419,12 +10044,42 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.vellum.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.vendr.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.verizon.com/support/manage-account/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.vervecoffee.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.videotron.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.vidyard.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.viki.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.vimcal.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -6439,6 +10094,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.virginmedia.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.virginplus.ca/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.virustotal.com/gui/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -6446,6 +10111,21 @@
   },
   "https://www.visible.com/help": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.visme.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.vistaprint.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.viu.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6459,18 +10139,58 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.vodafone.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.voiceflow.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.vonage.com/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://www.vsco.co/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.vyprvpn.com/": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
+  "https://www.walkme.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.walmart.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.wanikani.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.wantable.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.warmly.ai/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.warp.dev/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6483,6 +10203,11 @@
     "checked": "2026-11-11",
     "result": "unclear",
     "status": "The read operation timed out"
+  },
+  "https://www.waves.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.waze.com/account": {
     "checked": "2026-11-11",
@@ -6534,7 +10259,22 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.wiz.io/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.wolframalpha.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.wondrium.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.workable.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -6549,8 +10289,18 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.workiz.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.worldnomads.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.wowtv.de/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
@@ -6583,6 +10333,21 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 403
+  },
+  "https://www.yardi.com/": {
+    "checked": "2026-12-05",
+    "result": "walled",
+    "status": 403
+  },
+  "https://www.yazio.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.yesware.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://www.yext.com/": {
     "checked": "2026-12-05",
@@ -6619,6 +10384,26 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.zenoti.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.zerobounce.net/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.zipcar.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.zipscarwash.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.zoho.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -6634,10 +10419,20 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.zotero.org/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://x.ai/": {
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://xmind.app/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
   },
   "https://you.23andme.com/settings/membership/": {
     "checked": "2026-11-11",
@@ -6654,13 +10449,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://yousician.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
   "https://zapier.com/": {
+    "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://zencastr.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
   "https://zerotomastery.io/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ziphq.com/": {
+    "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },

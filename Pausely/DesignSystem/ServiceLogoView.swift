@@ -25,16 +25,20 @@ struct ServiceLogoView: View {
 
     private var domain: String? { ServiceDomains.domain(for: name) }
 
-    /// The service's own icon in an app-icon shape. Without one, the first letter on a quiet tile:
-    /// no category colours, no gradients, so a list of logos doesn't turn into confetti.
+    /// The service's own icon in an app-icon shape (from the bundled icon pack instantaneously, or
+    /// cached/fetched from the service's own site). For custom user-added services with no brand icon,
+    /// renders a Luxury Noir Soft Gold category emblem so no subscription is ever iconless.
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-        ZStack {
-            shape.fill(onWhite ? Color.paper : Color.inkLifted)
+        let resolved = image ?? domain.flatMap { LogoStore.shared.cachedImage(for: $0) }
+        let needsWhite = resolved.map { image != nil ? onWhite : Self.isDarkGlyphOnClear($0) } ?? false
 
-            if let image {
-                if onWhite {
-                    Image(uiImage: image)
+        ZStack {
+            shape.fill(needsWhite ? Color.paper : (resolved == nil && category != nil ? Color.oliveShadow.opacity(0.45) : Color.inkLifted))
+
+            if let resolved {
+                if needsWhite {
+                    Image(uiImage: resolved)
                         .resizable()
                         .interpolation(.high)
                         .scaledToFit()
@@ -42,20 +46,27 @@ struct ServiceLogoView: View {
                         .frame(width: size, height: size)
                         .transition(.opacity)
                 } else {
-                    Image(uiImage: image)
+                    Image(uiImage: resolved)
                         .resizable()
                         .interpolation(.high)
                         .scaledToFill()
                         .frame(width: size, height: size)
                         .transition(.opacity)
                 }
+            } else if let symbol = Self.categorySymbol(for: category) {
+                Image(systemName: symbol)
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(Color.gold)
+                    .padding(size * 0.24)
+                    .frame(width: size, height: size)
             } else {
                 initialView
             }
         }
         .frame(width: size, height: size)
         .clipShape(shape)
-        .overlay(shape.stroke(Color.line, lineWidth: 1))
+        .overlay(shape.stroke(resolved == nil && category != nil ? Color.gold.opacity(0.35) : Color.line, lineWidth: 1))
         .accessibilityHidden(true)
         .task(id: domain) {
             guard let domain else { image = nil; onWhite = false; return }
@@ -67,6 +78,45 @@ struct ServiceLogoView: View {
             let loaded = await LogoStore.shared.image(for: domain)
             onWhite = loaded.map(Self.isDarkGlyphOnClear) ?? false
             withAnimation(Motion.fade) { image = loaded }
+        }
+    }
+
+    /// Crisp SF Symbol emblem for custom or offline subscriptions so no row is ever iconless.
+    nonisolated static func categorySymbol(for storedCategory: String?) -> String? {
+        guard let storedCategory, !storedCategory.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return nil
+        }
+        switch SubscriptionCategory.matching(storedCategory) {
+        case .entertainment: return "tv.fill"
+        case .music: return "music.note"
+        case .productivity: return "checklist"
+        case .business: return "briefcase.fill"
+        case .healthFitness: return "heart.fill"
+        case .cloudStorage: return "cloud.fill"
+        case .education: return "graduationcap.fill"
+        case .news: return "newspaper.fill"
+        case .utilities: return "bolt.fill"
+        case .social: return "bubble.left.and.bubble.right.fill"
+        case .shopping: return "bag.fill"
+        case .food: return "fork.knife"
+        case .sports: return "sportscourt.fill"
+        case .finance: return "dollarsign.circle.fill"
+        case .phone: return "phone.fill"
+        case .insurance: return "umbrella.fill"
+        case .gym: return "dumbbell.fill"
+        case .automotive: return "car.fill"
+        case .home: return "house.fill"
+        case .pet: return "pawprint.fill"
+        case .personalCare: return "sparkles"
+        case .aiTools: return "cpu.fill"
+        case .gaming: return "gamecontroller.fill"
+        case .developerTools: return "terminal.fill"
+        case .creator: return "paintbrush.fill"
+        case .travel: return "airplane"
+        case .dating: return "heart.circle.fill"
+        case .kids: return "figure.2.and.child.holdinghands"
+        case .security: return "shield.fill"
+        case .other: return "creditcard.fill"
         }
     }
 
@@ -134,9 +184,14 @@ final class LogoStore {
     private var inFlight: [String: Task<UIImage?, Never>] = [:]
 
     func cachedImage(for domain: String) -> UIImage? {
-        if let image = memory[domain] { return image }
-        if let image = Self.readDisk(domain) {
-            memory[domain] = image
+        let key = domain.lowercased().hasPrefix("www.") ? String(domain.lowercased().dropFirst(4)) : domain.lowercased()
+        if let image = memory[key] { return image }
+        if let bundled = BundledBrandIcons.shared.image(for: key) {
+            memory[key] = bundled
+            return bundled
+        }
+        if let image = Self.readDisk(key) {
+            memory[key] = image
             return image
         }
         return nil
@@ -224,7 +279,7 @@ final class LogoStore {
                   let finalURL = http.url,
                   ServiceDomains.isOwnSite(finalURL, of: host),
                   let image = UIImage(data: data),
-                  min(image.size.width * image.scale, image.size.height * image.scale) >= 48 else { return nil }
+                  min(image.size.width * image.scale, image.size.height * image.scale) >= 32 else { return nil }
             writeDisk(data, domain)
             return image
         }
@@ -328,6 +383,67 @@ final class LogoStore {
     }
 }
 
+// MARK: - Bundled Brand Icon Pack
+
+/// Memory-mapped reader for `BrandIcons.pack` bundled in the app: instantaneous offline brand icons
+/// for catalog services with zero runtime third-party network requests.
+final class BundledBrandIcons: @unchecked Sendable {
+    static let shared = BundledBrandIcons()
+
+    private let data: Data?
+    private let index: [String: Range<Int>]
+
+    private init() {
+        let bundles = [Bundle.main, Bundle(for: BundledBrandIcons.self)]
+        guard let url = bundles.compactMap({
+            $0.url(forResource: "BrandIcons", withExtension: "pack")
+                ?? $0.url(forResource: "BrandIcons", withExtension: "pack", subdirectory: "Resources")
+        }).first,
+              let blob = try? Data(contentsOf: url, options: .mappedIfSafe),
+              blob.count >= 8,
+              blob[0] == 0x50, blob[1] == 0x42, blob[2] == 0x49, blob[3] == 0x31 else { // "PBI1"
+            self.data = nil
+            self.index = [:]
+            return
+        }
+        let count = Int(Self.readUInt32(blob, at: 4))
+        var offset = 8
+        var map: [String: Range<Int>] = [:]
+        map.reserveCapacity(count)
+        for _ in 0..<count {
+            guard offset + 2 <= blob.count else { break }
+            let nameLen = Int(Self.readUInt16(blob, at: offset))
+            offset += 2
+            guard offset + nameLen + 4 <= blob.count else { break }
+            let domain = String(decoding: blob[offset..<(offset + nameLen)], as: UTF8.self)
+            offset += nameLen
+            let imgLen = Int(Self.readUInt32(blob, at: offset))
+            offset += 4
+            guard offset + imgLen <= blob.count else { break }
+            map[domain] = offset..<(offset + imgLen)
+            offset += imgLen
+        }
+        self.data = blob
+        self.index = map
+    }
+
+    func image(for domain: String) -> UIImage? {
+        guard let data, let range = index[domain] else { return nil }
+        return UIImage(data: data.subdata(in: range))
+    }
+
+    private static func readUInt16(_ data: Data, at offset: Int) -> UInt16 {
+        UInt16(data[offset]) | (UInt16(data[offset + 1]) << 8)
+    }
+
+    private static func readUInt32(_ data: Data, at offset: Int) -> UInt32 {
+        UInt32(data[offset])
+            | (UInt32(data[offset + 1]) << 8)
+            | (UInt32(data[offset + 2]) << 16)
+            | (UInt32(data[offset + 3]) << 24)
+    }
+}
+
 // MARK: - Service Domain Lookup
 
 enum ServiceDomains {
@@ -391,7 +507,7 @@ enum ServiceDomains {
         let labels = host.split(separator: ".").map(String.init)
         guard labels.count >= 2 else { return nil }
         // Two-part endings such as "co.uk" and "com.au" keep three labels.
-        let secondLevel: Set<String> = ["co", "com", "org", "net", "ac", "gov", "edu"]
+        let secondLevel: Set<String> = ["co", "com", "org", "net", "ac", "gov", "edu", "ne"]
         let keep = labels.count >= 3 && labels[labels.count - 1].count == 2 && secondLevel.contains(labels[labels.count - 2]) ? 3 : 2
         return labels.suffix(keep).joined(separator: ".")
     }

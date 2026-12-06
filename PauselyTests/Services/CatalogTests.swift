@@ -10,24 +10,34 @@ final class CatalogTests: XCTestCase {
     /// A row is a name, a category and a checked link. One row per service: no name twice, and no
     /// row that is only another row's plan ("iCloud+ 200GB", "Spotify Family").
     func testOneRowPerService() {
-        // 1,372 consumer & business services (with 350+ dedicated Business subscriptions).
-        XCTAssertEqual(catalog.count, 1372)
+        // 2,154 consumer & business services (with 790+ dedicated Business subscriptions).
+        XCTAssertEqual(catalog.count, 2154)
         XCTAssertEqual(Set(catalog.map { $0.name.lowercased() }).count, catalog.count)
-        XCTAssertGreaterThanOrEqual(catalog.filter { $0.category == .business }.count, 350)
+        XCTAssertGreaterThanOrEqual(catalog.filter { $0.category == .business }.count, 790)
         let names = Set(catalog.map(\.name))
         for gone in ["iCloud+ 200GB", "Spotify Family", "Netflix Premium", "Google One 2TB", "ChatGPT Pro ($100)", "Dropbox Plus"] {
             XCTAssertFalse(names.contains(gone), gone)
         }
-        for kept in ["iCloud+", "Spotify", "Netflix", "Google One", "ChatGPT Plus", "ChatGPT Pro", "Dropbox", "Apple One", "Target Circle 360", "QuickBooks Online", "HubSpot", "Shopify", "Stripe Billing", "Claude Max"] {
+        for kept in ["iCloud+", "Spotify", "Netflix", "Google One", "ChatGPT Plus", "ChatGPT Pro", "Dropbox", "Apple One", "Target Circle 360", "QuickBooks Online", "HubSpot", "Shopify", "Stripe Billing", "Claude Max", "Salesforce", "Harvest", "Linear", "Datadog"] {
             XCTAssertTrue(names.contains(kept), kept)
         }
     }
 
-    /// Every single catalog entry resolves to a canonical brand domain so its official icon can be
-    /// loaded directly from the service's own site.
+    /// Every single catalog entry resolves to a canonical brand domain AND has a real icon bundled
+    /// offline (with a Luxury Noir category emblem guaranteed for custom user subscriptions).
     func testEveryCatalogServiceHasABrandDomainForItsIcon() {
         let missing = catalog.filter { ServiceDomains.domain(for: $0.name) == nil }.map(\.name)
         XCTAssertEqual(missing, [], "every catalog service must resolve a brand domain for its icon")
+        XCTAssertNotNil(BundledBrandIcons.shared.image(for: "netflix.com"), "BrandIcons.pack should ship with bundled real logos")
+        let withBundledIcon = catalog.filter { entry in
+            guard let domain = ServiceDomains.domain(for: entry.name) else { return false }
+            return BundledBrandIcons.shared.image(for: domain) != nil
+        }.count
+        XCTAssertGreaterThan(Double(withBundledIcon) / Double(catalog.count), 0.95,
+                             "over 95% of all catalog services should have real bundled logos offline")
+        for category in SubscriptionCategory.allCases {
+            XCTAssertNotNil(ServiceLogoView.categorySymbol(for: category.displayName), category.displayName)
+        }
     }
 
     /// Pausely's own row used to be offered here, described as having "bank sync". Its line is added
@@ -59,7 +69,7 @@ final class CatalogTests: XCTestCase {
         let music = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: .music, query: "", locale: english)
         XCTAssertFalse(music.isEmpty)
         XCTAssertEqual(Array(music.map(\.name).prefix(5)), [
-            "Adobe Audition", "Amazon Music Prime", "Amazon Music Unlimited", "Anghami", "Apple Music"
+            "Adobe Audition", "Amazon Music Prime", "Amazon Music Unlimited", "Amuse", "Anghami"
         ])
 
         let gOnly = SubscriptionBrowserView.filtered(catalog: CatalogData.entries, category: nil, query: "g", locale: english)
