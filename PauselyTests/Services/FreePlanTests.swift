@@ -43,7 +43,7 @@ final class FreePlanTests: XCTestCase {
         // Before, a cancelled row kept its place, and the only way to make room was to delete it,
         // which also deletes it from the Savings Receipt.
         let first = try XCTUnwrap(store.subscriptions.last)
-        await store.updateSubscriptionStatus(id: first.id, status: .cancelled)
+        await store.changeStatus(id: first.id, to: .cancelled)?.value
         _ = try await store.addSubscription(sub("Fits now"))
         XCTAssertEqual(store.subscriptions.count, FreeTier.subscriptionLimit + 1)
         XCTAssertEqual(FreeTier.used(by: store.subscriptions), FreeTier.subscriptionLimit)

@@ -42,7 +42,9 @@ final class SubscriptionManagementTests: XCTestCase {
         let onePass = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "1Password Business")).firstMatch
         let eightByEight = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "8x8")).firstMatch
         let activeCampaign = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "ActiveCampaign")).firstMatch
-        XCTAssertTrue(businessPill.tap(until: onePass.exists), "tapping Business shows A–Z business services")
+        // The Business pill is half off the screen's edge on a 6.3-inch iPhone: its visible part is tapped.
+        businessPill.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap()
+        XCTAssertTrue(onePass.waitForExistence(timeout: 5), "tapping Business shows A–Z business services")
         XCTAssertTrue(eightByEight.waitForExistence(timeout: 5))
         XCTAssertTrue(activeCampaign.waitForExistence(timeout: 5))
         XCTAssertLessThan(onePass.frame.minY, eightByEight.frame.minY, "1Password Business appears before 8x8")
@@ -172,5 +174,98 @@ final class SubscriptionManagementTests: XCTestCase {
         // A short swipe shows the button; a long one opens the screen.
         if details.waitForExistence(timeout: 2) { XCTAssertTrue(details.tap(until: screen.exists, within: 8), "Details opens the screen") }
         XCTAssertTrue(screen.waitForExistence(timeout: 5), "the subscription's screen opens")
+    }
+
+    // MARK: - Editing (the owner: "edit the save button wont work", 2026-12-06)
+
+    /// Netflix's edit sheet, opened from its row as a person opens it. Returns its Save.
+    private func openNetflixsEditSheet() -> XCUIElement {
+        let netflix = card("Netflix")
+        XCTAssertTrue(netflix.waitForExistence(timeout: 10), "the demo list starts with Netflix")
+        let edit = app.buttons["editSubscriptionButton"]
+        XCTAssertTrue(netflix.tap(until: edit.exists), "a row opens the subscription's screen")
+        let save = app.buttons["editSaveButton"]
+        XCTAssertTrue(edit.tap(until: save.exists), "Edit opens the edit sheet")
+        XCTAssertFalse(save.isEnabled, "Save waits for a change")
+        return save
+    }
+
+    /// A field of the edit sheet, typed into with the keyboard: the end of what it holds is tapped, so
+    /// what is typed goes after it.
+    private func type(_ text: String, into id: String) {
+        let field = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ AND (elementType == %d OR elementType == %d)", id,
+                                                                         XCUIElement.ElementType.textField.rawValue,
+                                                                         XCUIElement.ElementType.textView.rawValue)).firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "\(id) is on the edit sheet")
+        // Clear of the bottom edge too: the note sits at the foot of the sheet, where a tap was taken
+        // by the edge and the field never took the keyboard.
+        let bottom = app.windows.firstMatch.frame.maxY - 120
+        for _ in 0..<6 where !field.isHittable || field.frame.maxY > bottom { app.swipeUp() }
+        let end = field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5))
+        end.tap()
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 3) { end.tap() }
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3), "\(id) takes the keyboard")
+        field.typeText(text)
+    }
+
+    /// Saves with the keyboard still up, and expects the sheet to close on the screen showing `shown`.
+    private func saveAndFind(_ save: XCUIElement, _ shown: String) {
+        XCTAssertTrue(save.isEnabled, "what was typed is a change, so Save can be pressed")
+        XCTAssertTrue(save.tap(until: !save.exists, within: 8), "Save closes the edit sheet")
+        let line = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", shown)).firstMatch
+        XCTAssertTrue(line.waitForExistence(timeout: 5), "the subscription's screen shows \"\(shown)\"")
+    }
+
+    func testSavingAnEditKeepsTheNoteTyped() {
+        let save = openNetflixsEditSheet()
+        type("Shared with Sam", into: "editNotesField")
+        saveAndFind(save, "Shared with Sam")
+    }
+
+    func testSavingAnEditKeepsTheCardTyped() {
+        let save = openNetflixsEditSheet()
+        type("Visa 4242", into: "editPaymentMethodField")
+        saveAndFind(save, "Visa 4242")
+    }
+
+    func testSavingAnEditKeepsTheNameTyped() {
+        let save = openNetflixsEditSheet()
+        type(" Family", into: "editNameField")
+        saveAndFind(save, "Netflix Family")
+    }
+
+    func testSavingAnEditKeepsTheAmountTyped() {
+        let save = openNetflixsEditSheet()
+        type(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "17.99", into: "editAmountField")
+        saveAndFind(save, "17.99")
+    }
+
+    /// The keyboard put away with Done first, then Save.
+    func testSavingAnEditAfterDoneKeepsTheNote() {
+        let save = openNetflixsEditSheet()
+        type("Promo ends in May", into: "editNotesField")
+        let done = app.toolbars.buttons["Done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "Done is over the keyboard")
+        XCTAssertTrue(done.tap(until: !app.keyboards.firstMatch.exists), "Done puts the keyboard away from the note")
+        saveAndFind(save, "Promo ends in May")
+    }
+
+    /// A choice from a menu, with no keyboard at all.
+    func testSavingAnEditKeepsTheBillingCycleChosen() {
+        let save = openNetflixsEditSheet()
+        let cycle = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Billing cycle")).firstMatch
+        let yearly = app.buttons["Yearly"]
+        XCTAssertTrue(cycle.tap(until: yearly.exists), "the billing cycle offers its choices")
+        XCTAssertTrue(yearly.tap(until: !yearly.exists), "Yearly is chosen")
+        saveAndFind(save, "Billing cycle, Yearly")
+    }
+
+    /// The renewal day taken off.
+    func testSavingAnEditKeepsTheRenewalDayCleared() {
+        let save = openNetflixsEditSheet()
+        let clear = app.buttons["Clear, Next renewal"]
+        XCTAssertTrue(clear.waitForExistence(timeout: 5), "Netflix's renewal day can be taken off")
+        XCTAssertTrue(clear.tap(until: save.isEnabled), "taking the day off is a change")
+        saveAndFind(save, "Next renewal, Not set")
     }
 }

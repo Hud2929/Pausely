@@ -25,7 +25,7 @@ shoot() {  # locale name args...
   xcrun simctl io "$SIM" screenshot "$OUT/${locale}-${name}.png" >/dev/null 2>&1
 }
 
-for locale in en_CA en_US de_DE ja_JP; do
+for locale in en_CA en_US de_DE ja_JP ko_KR; do
   shoot $locale dashboard --demo-mode --demo-tab=0 --demo-savings
   shoot $locale subscriptions --demo-mode --demo-tab=1
   shoot $locale analysis --demo-mode --demo-tab=2

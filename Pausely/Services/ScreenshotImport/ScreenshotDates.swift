@@ -105,16 +105,16 @@ extension ScreenshotParser {
     private static let futureDateKeywords = [
         "renews", "renew", "next bill", "next charge", "next payment", "next ", "billing date", "due ",
         "trial ends", "free trial", "se renouvelle", "renouvellement", "verlängert", "se renueva",
-        "更新日", "更新", "次回請求", "يتجدد"
+        "更新日", "更新", "次回請求", "يتجدد", "갱신", "다음 결제", "결제 예정"
     ]
 
     private static let pastDateKeywords = [
         "expired", "ended ", "cancelled", "canceled", "last charged", "charged on", "paid on",
-        "abgelaufen", "expiré", "venció", "期限切れ", "منتهي", "انتهى"
+        "abgelaufen", "expiré", "venció", "期限切れ", "منتهي", "انتهى", "만료됨", "해지됨"
     ]
 
     private static let dateKeywords: [String] = futureDateKeywords + pastDateKeywords + [
-        "expires", "ends ", "cancels ", "läuft ab", "vence", "期限", "ينتهي"
+        "expires", "ends ", "cancels ", "läuft ab", "vence", "期限", "ينتهي", "만료", "종료"
     ]
 
     static func extractDateInfo(in text: String, now: Date, calendar: Calendar) -> DateMatch {
@@ -135,9 +135,12 @@ extension ScreenshotParser {
             break
         }
 
-        // 2. Explicit Japanese date (2026年12月14日 or 12月14日)
+        // 2. Explicit Japanese or Korean date (2026年12月14日, 12月14日, 2026년 12월 14일, 12월 14일, 2026. 12. 14.)
         if let jp = parseJapaneseDate(in: normalized, now: now, calendar: calendar, preferPast: preferPast) {
             return DateMatch(date: calendar.noon(of: jp), hasKeyword: hasKeyword)
+        }
+        if let ko = parseKoreanDate(in: normalized, now: now, calendar: calendar, preferPast: preferPast) {
+            return DateMatch(date: calendar.noon(of: ko), hasKeyword: hasKeyword)
         }
 
         // 3. Explicit month-day pattern across EN/DE/FR/ES/AR ("Dec 14", "14. Dez. 2026", "14 de dic. de 2026", "14 ديسمبر 2026")
@@ -216,7 +219,8 @@ extension ScreenshotParser {
             lower = lower.replacingOccurrences(of: word, with: " ")
         }
         guard offset != nil || lower.contains(where: \.isNumber) else { return nil }
-        let words = lower.replacingOccurrences(of: "[年月日曜火水木金土()（）]", with: " ", options: .regularExpression)
+        // Korean weekdays go whole first ("월요일" holds the month's "월" and the day's "일").
+        let words = lower.replacingOccurrences(of: "[일월화수목금토]요일|[年月日曜火水木金土년월일()（）]", with: " ", options: .regularExpression)
             .split { !$0.isLetter }.map(String.init)
         guard words.allSatisfy({ monthMap[$0] != nil || dayWords.contains($0) }) else { return nil }
         let info = extractDateInfo(in: lower, now: now, calendar: calendar)
@@ -240,12 +244,13 @@ extension ScreenshotParser {
         "dimanche": 1, "lundi": 2, "mardi": 3, "mercredi": 4, "jeudi": 5, "vendredi": 6, "samedi": 7,
         "domingo": 1, "lunes": 2, "martes": 3, "miércoles": 4, "jueves": 5, "viernes": 6, "sábado": 7,
         "日曜日": 1, "月曜日": 2, "火曜日": 3, "水曜日": 4, "木曜日": 5, "金曜日": 6, "土曜日": 7,
+        "일요일": 1, "월요일": 2, "화요일": 3, "수요일": 4, "목요일": 5, "금요일": 6, "토요일": 7,
         "الأحد": 1, "الاثنين": 2, "الإثنين": 2, "الثلاثاء": 3, "الأربعاء": 4, "الخميس": 5, "الجمعة": 6, "السبت": 7]
 
-    /// A day counted from today ("in 3 days · Monthly", "dans 3 jours", "in 3 Tagen", "en 3 días", "3日後", "بعد 3 أيام"):
-    /// a renewal still to come.
+    /// A day counted from today ("in 3 days · Monthly", "dans 3 jours", "in 3 Tagen", "en 3 días", "3日後", "3일 후",
+    /// "بعد 3 أيام"): a renewal still to come.
     private static let daysAhead = try? NSRegularExpression(pattern:
-        #"(?i)(?:\bin|\bdans|\ben|بعد)\s+(\d{1,3})\s+(days?|weeks?|jours?|semaines?|tagen|tag|wochen|woche|d[ií]as?|semanas?|يوم|أيام|أسبوع|أسابيع)(?!\p{L})|(\d{1,3})\s*(日|週間)後"#)
+        #"(?i)(?:\bin|\bdans|\ben|بعد)\s+(\d{1,3})\s+(days?|weeks?|jours?|semaines?|tagen|tag|wochen|woche|d[ií]as?|semanas?|يوم|أيام|أسبوع|أسابيع)(?!\p{L})|(\d{1,3})\s*(日|週間|일|주)\s*(?:後|후)"#)
 
     static func daysFromNow(_ text: String, now: Date, calendar: Calendar) -> Date? {
         let text = ReceiptTextAnalyzer.normalizingDigits(text), ns = text as NSString
@@ -253,16 +258,19 @@ extension ScreenshotParser {
         let first = match.range(at: 1).location != NSNotFound
         guard let count = Int(ns.substring(with: match.range(at: first ? 1 : 3))) else { return nil }
         let unit = ns.substring(with: match.range(at: first ? 2 : 4)).lowercased()
-        let weeks = ["week", "semaine", "woche", "semana", "週", "أسبوع", "أسابيع"].contains { unit.hasPrefix($0) }
+        let weeks = ["week", "semaine", "woche", "semana", "週", "주", "أسبوع", "أسابيع"].contains { unit.hasPrefix($0) }
         return calendar.date(byAdding: .day, value: weeks ? count * 7 : count, to: now).map { calendar.noon(of: $0) }
     }
 
-    /// "Today", "Yesterday" and "Tomorrow" in the app's six languages, and how many days back each is (tomorrow is one
+    /// "Today", "Yesterday" and "Tomorrow" in the app's seven languages, and how many days back each is (tomorrow is one
     /// ahead, as a list of renewals to come heads its rows).
     private static let relativeDays: [(String, Int)] = [
         ("aujourd'hui", 0), ("aujourd’hui", 0), ("today", 0), ("heute", 0), ("hoy", 0), ("今日", 0), ("本日", 0), ("اليوم", 0),
+        ("오늘", 0),
         ("yesterday", 1), ("gestern", 1), ("hier", 1), ("ayer", 1), ("昨日", 1), ("الأمس", 1), ("أمس", 1), ("امس", 1),
-        ("tomorrow", -1), ("morgen", -1), ("demain", -1), ("mañana", -1), ("明日", -1), ("غدًا", -1), ("غداً", -1), ("غدا", -1)
+        ("어제", 1),
+        ("tomorrow", -1), ("morgen", -1), ("demain", -1), ("mañana", -1), ("明日", -1), ("غدًا", -1), ("غداً", -1), ("غدا", -1),
+        ("내일", -1)
     ]
 
     /// Words a date line may hold besides the month: weekdays, "de", "le", "at".
@@ -293,6 +301,9 @@ extension ScreenshotParser {
 
     private static let isoRegex = try? NSRegularExpression(pattern: #"\b(\d{4})-(\d{1,2})-(\d{1,2})\b"#)
     private static let jpRegex = try? NSRegularExpression(pattern: #"(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日"#)
+    /// Korean dates: "2026년 12월 14일", "12월 14일", and the short form the Korean locale writes, "2026. 12. 14.".
+    private static let koRegex = try? NSRegularExpression(pattern: #"(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일"#)
+    private static let koDottedRegex = try? NSRegularExpression(pattern: #"(?<![\d.])(20\d{2})\.\s?(\d{1,2})\.\s?(\d{1,2})\.?(?![\d])"#)
     private static let dotDateRegex = try? NSRegularExpression(pattern: #"(?<!\d)(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?!\d)"#)
     private static let slashDateRegex = try? NSRegularExpression(pattern: #"(?<!\d)(\d{1,2})/(\d{1,2})(?:/(\d{4}|\d{2}))?(?![\d/])"#)
     private static let nonDateRatioPattern = try? NSRegularExpression(pattern: #"^\s*(?:24/7|7/24)\s*$"#)
@@ -360,6 +371,19 @@ extension ScreenshotParser {
               let d = Int(ns.substring(with: match.range(at: 3))) else { return nil }
         let y = match.range(at: 1).location != NSNotFound ? Int(ns.substring(with: match.range(at: 1))) : nil
         return buildDate(month: m, day: d, year: y, now: now, calendar: calendar, preferPast: preferPast)
+    }
+
+    private static func parseKoreanDate(in text: String, now: Date, calendar: Calendar, preferPast: Bool) -> Date? {
+        let ns = text as NSString
+        let full = NSRange(location: 0, length: ns.length)
+        for regex in [koRegex, koDottedRegex] {
+            guard let match = regex?.firstMatch(in: text, range: full),
+                  let m = Int(ns.substring(with: match.range(at: 2))),
+                  let d = Int(ns.substring(with: match.range(at: 3))), (1...12).contains(m), (1...31).contains(d) else { continue }
+            let y = match.range(at: 1).location != NSNotFound ? Int(ns.substring(with: match.range(at: 1))) : nil
+            return buildDate(month: m, day: d, year: y, now: now, calendar: calendar, preferPast: preferPast)
+        }
+        return nil
     }
 
     /// True when the reader's locale formats slash dates day-first (DD/MM) rather than month-first (MM/DD).

@@ -1875,8 +1875,8 @@ Stage G, as it closes (each line: what, and the evidence):
   SQL, the edited listing text and review notes, Microsoft client id, the "go" for 1.0.3.
 - `pausely.pro/privacy.html` was corrected in the repository on 11-11 and is not published: it now
   names the exchange-rate service and the mail provider that sends sign-in codes, and no longer
-  names Google for logos. Publishing is a push of the site; the policy also promises 14 days' notice
-  of material changes, which is the owner's call.
+  names Google for logos. Publishing is a push of the site; the policy promises notice of material
+  changes in the app or by email on or before the day they take effect (the owner's rule since 12-07).
 - Sign in with Apple revocation (O39) is built and waits for three things only the owner has or
   decides: a "Sign in with Apple" key from the developer account (Certificates, Identifiers &
   Profiles → Keys), the function's four secrets (`APPLE_TEAM_ID`, `APPLE_KEY_ID`,

@@ -189,8 +189,8 @@ struct RevealStep: View {
             )
         }
         .sheet(item: $editing) { line in
-            PriceSheet(name: line.name, placeholder: line.amount, currency: line.currency, frequency: line.frequency ?? .monthly) { amount in
-                tally.setAmount(amount, for: line.name)
+            PriceSheet(name: line.name, placeholder: line.amount, currency: line.currency, frequency: line.frequency ?? .monthly) { answer in
+                tally.setAmount(answer.amount, for: line.name)
             }
         }
         .sheet(isPresented: $choosingTracked, onDismiss: {

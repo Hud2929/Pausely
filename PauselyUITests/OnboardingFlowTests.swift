@@ -23,19 +23,21 @@ final class OnboardingFlowTests: XCTestCase {
         let guess = app.buttons["getStartedButton"]
         XCTAssertTrue(waitUntilHittable(guess), "the first screen asks for a guess")
         XCTAssertTrue(app.staticTexts["What do you think you pay for subscriptions each month?"].exists)
-        let netflix = app.buttons["Netflix"]
-        XCTAssertTrue(guess.tap(until: netflix.exists), "the tally offers common services")
-        XCTAssertFalse(app.buttons["showTotalButton"].exists, "no total to show while the slip is empty")
+        // Two services with one plan each in US dollars: a tap puts each on the slip at its price
+        // (Netflix lists three plans, so a tap on it asks which).
         let spotify = app.buttons["Spotify"]
-        XCTAssertTrue(netflix.tap(until: netflix.isSelected), "a tapped service is ticked")
-        XCTAssertTrue(spotify.tap(until: spotify.isSelected), "and so is the next")
+        XCTAssertTrue(guess.tap(until: spotify.exists), "the tally offers common services")
+        XCTAssertFalse(app.buttons["showTotalButton"].exists, "no total to show while the slip is empty")
+        let appleMusic = app.buttons["Apple Music"]
+        XCTAssertTrue(spotify.tap(until: spotify.isSelected), "a tapped service is ticked")
+        XCTAssertTrue(appleMusic.tap(until: appleMusic.isSelected), "and so is the next")
 
         let showTotal = app.buttons["showTotalButton"]
         XCTAssertTrue(waitUntilHittable(showTotal, timeout: 5))
         let keep = app.buttons["keepListButton"]
         XCTAssertTrue(showTotal.tap(until: keep.exists, within: 8), "the reveal offers to keep the list")
         XCTAssertTrue(waitUntilHittable(keep, timeout: 8))
-        for name in ["Netflix", "Spotify"] {
+        for name in ["Spotify", "Apple Music"] {
             let line = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
             XCTAssertTrue(line.waitForExistence(timeout: 5), "\(name) is printed on the slip")
         }
@@ -50,8 +52,8 @@ final class OnboardingFlowTests: XCTestCase {
         let leave = ageCheck.exists ? app.buttons["ageGateCancelButton"] : app.buttons["cancelButton"]
         XCTAssertTrue(waitUntilHittable(leave, timeout: 5))
         XCTAssertTrue(leave.tap(until: keep.isHittable, within: 8), "closing the account step returns to the total")
-        let netflix2 = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Netflix")).firstMatch
-        XCTAssertTrue(netflix2.exists, "with the list still on it")
+        let spotify2 = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Spotify")).firstMatch
+        XCTAssertTrue(spotify2.exists, "with the list still on it")
 
         // And the button works a second time.
         XCTAssertTrue(keep.tap(until: ageCheck.exists || form.exists, within: 10),

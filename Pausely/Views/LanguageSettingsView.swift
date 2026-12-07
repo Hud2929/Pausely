@@ -8,7 +8,8 @@ struct LanguageSettingsView: View {
 
     /// The languages Pausely is translated into (`Localizable.xcstrings`).
     static let languages: [(code: String, name: String)] = [
-        ("en", "English"), ("es", "Español"), ("fr", "Français"), ("de", "Deutsch"), ("ja", "日本語"), ("ar", "العربية")
+        ("en", "English"), ("es", "Español"), ("fr", "Français"), ("de", "Deutsch"), ("ja", "日本語"), ("ko", "한국어"),
+        ("ar", "العربية")
     ]
 
     /// What the Profile row shows for the chosen language.

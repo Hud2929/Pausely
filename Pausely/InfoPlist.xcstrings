@@ -1,0 +1,54 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "comment": "Privacy - Camera Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم P⁠a⁠u⁠s⁠e⁠l⁠y الكاميرا لقراءة شاشات الاشتراكات أو الفواتير على هذا الـ iPhone. لا تغادر الصور جهازك أبدًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y nutzt die Kamera, um Abo-Bildschirme oder Rechnungen auf diesem iPhone zu lesen. Fotos verlassen Ihr Gerät nie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Pausely uses the camera to read subscription screens or bills on this iPhone. Photos never leave your device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y usa la cámara para leer pantallas de suscripciones o facturas en este iPhone. Las fotos nunca salen de tu dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y utilise l'appareil photo pour lire des écrans d'abonnement ou des factures sur cet iPhone. Les photos ne quittent jamais votre appareil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yはカメラを使って、このiPhoneでサブスクの画面や請求書を読み取ります。写真がデバイスの外に出ることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y는 카메라로 이 iPhone에서 구독 화면이나 청구서를 읽어요. 사진은 기기 밖으로 나가지 않아요."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

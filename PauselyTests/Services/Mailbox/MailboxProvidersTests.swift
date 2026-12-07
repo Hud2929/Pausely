@@ -108,6 +108,113 @@ final class MailboxProvidersTests: XCTestCase {
         XCTAssertEqual(MailboxHTTP.retryDelay(retryAfter: nil, attempt: 3), 16)
     }
 
+    /// What a pacing caller is handed as the server's Retry-After: seconds between 0 and 30, or nil when
+    /// there is no number to go by, so its own back-off applies.
+    func testRetryAfterSeconds_isANumberWithinThirtyOrNothing() {
+        XCTAssertEqual(MailboxHTTP.retryAfterSeconds("7"), 7)
+        XCTAssertEqual(MailboxHTTP.retryAfterSeconds(" 2.5 "), 2.5)
+        XCTAssertEqual(MailboxHTTP.retryAfterSeconds("-3"), 0)
+        XCTAssertEqual(MailboxHTTP.retryAfterSeconds("86400"), 30)
+        XCTAssertNil(MailboxHTTP.retryAfterSeconds(nil))
+        XCTAssertNil(MailboxHTTP.retryAfterSeconds("inf"))
+        XCTAssertNil(MailboxHTTP.retryAfterSeconds("nan"))
+        XCTAssertNil(MailboxHTTP.retryAfterSeconds("Wed, 21 Oct 2026 07:28:00 GMT"), "a date is not seconds")
+    }
+
+    // MARK: Pacing a rate-limited API (Gmail)
+
+    private let start = Date(timeIntervalSince1970: 1_800_000_000)
+    private func gmailPace() -> RequestPace {
+        RequestPace(fastestGap: GmailMailboxProvider.minimumGap, slowestGap: GmailMailboxProvider.slowestGap, stallLimit: 120)
+    }
+
+    /// Gmail's refusals of 2026-12-05 named "Units per minute per user" once a rolling minute held about
+    /// 300 header reads. The steady pace is 200 a minute, one start every 0.3 s however many ask at once.
+    func testPace_spacesStartsAtTwoHundredAMinute() {
+        var pace = gmailPace()
+        XCTAssertEqual(pace.perMinute, 200, accuracy: 0.001)
+        let starts = (0..<4).map { _ in pace.book(now: start).timeIntervalSince(start) }
+        for (got, want) in zip(starts, [0, 0.3, 0.6, 0.9]) { XCTAssertEqual(got, want, accuracy: 0.0001) }
+        XCTAssertEqual(pace.book(now: start + 10), start + 10, "a quiet stretch is not owed as a burst")
+
+        // A whole message costs about two header reads of Google's units: it takes two places, 100 a minute.
+        var whole = gmailPace()
+        XCTAssertEqual(GmailMailboxProvider.wholeMessageCost, 2)
+        let wholeStarts = (0..<3).map { _ in whole.book(now: start, cost: GmailMailboxProvider.wholeMessageCost).timeIntervalSince(start) }
+        for (got, want) in zip(wholeStarts, [0, 0.6, 1.2]) { XCTAssertEqual(got, want, accuracy: 0.0001) }
+        XCTAssertEqual(whole.book(now: start).timeIntervalSince(start), 1.8, accuracy: 0.0001, "a header read after them")
+    }
+
+    /// One refusal holds back every new start, not only the refused request's: two seconds without a
+    /// Retry-After, the server's own (at most 30) with one. A start booked before the hold waits it out too.
+    func testPace_aRefusalHoldsEveryNewStart() {
+        var pace = gmailPace()
+        _ = pace.book(now: start)
+        let bookedEarlier = pace.book(now: start)
+        XCTAssertEqual(pace.refused(now: start + 0.1, retryAfter: nil), 2, accuracy: 0.0001)
+        XCTAssertTrue(pace.isHeld(at: bookedEarlier), "booked before the hold, it waits it out")
+        XCTAssertEqual(pace.book(now: start + 0.2).timeIntervalSince(start), 2.1, accuracy: 0.0001)
+        XCTAssertFalse(pace.isHeld(at: start + 2.1))
+
+        var asked = gmailPace()
+        XCTAssertEqual(asked.refused(now: start, retryAfter: 7), 7)
+        XCTAssertEqual(asked.book(now: start + 1), start + 7)
+        var tooLong = gmailPace()
+        XCTAssertEqual(tooLong.refused(now: start, retryAfter: 600), 30, "never more than 30 seconds")
+    }
+
+    /// The requests already in flight when Google first refuses are refused too. They wait in the same
+    /// hold and slow the pace once, not once each; only a longer Retry-After lengthens the hold.
+    func testPace_refusalsInsideAHoldSlowItOnce() {
+        var pace = gmailPace()
+        pace.refused(now: start, retryAfter: nil)
+        XCTAssertEqual(pace.gap, 0.4, accuracy: 0.0001, "a quarter slower: 150 a minute")
+        for step in 1...9 { pace.refused(now: start + Double(step) * 0.05, retryAfter: nil) }
+        XCTAssertEqual(pace.gap, 0.4, accuracy: 0.0001)
+        XCTAssertEqual(pace.holdUntil, start + 2)
+        XCTAssertEqual(pace.holdsInARow, 1)
+        pace.refused(now: start + 1, retryAfter: 5)
+        XCTAssertEqual(pace.holdUntil, start + 6, "a longer Retry-After lengthens the hold")
+        XCTAssertEqual(pace.gap, 0.4, accuracy: 0.0001)
+    }
+
+    /// Holds in a row wait longer each time (2, 4, 8, 16, then 30 s) and slow the pace to two a second at
+    /// the slowest. Answers bring it back to 200 a minute, never faster, and start the back-off over.
+    func testPace_backsOffAndComesBack() {
+        var pace = gmailPace()
+        var now = start
+        var waits: [TimeInterval] = []
+        for _ in 0..<6 {
+            let wait = pace.refused(now: now, retryAfter: nil)
+            waits.append(wait)
+            now += wait
+        }
+        XCTAssertEqual(waits, [2, 4, 8, 16, 30, 30])
+        XCTAssertEqual(pace.gap, 0.5, accuracy: 0.0001, "never slower than two a second")
+        for _ in 0..<(RequestPace.answersPerStep - 1) { pace.answered(now: now) }
+        XCTAssertEqual(pace.gap, 0.5, accuracy: 0.0001, "a step back needs \(RequestPace.answersPerStep) answers")
+        for _ in 0..<(RequestPace.answersPerStep * 10) { pace.answered(now: now) }
+        XCTAssertEqual(pace.gap, 0.3, accuracy: 0.0001, "back to 200 a minute, never faster")
+        XCTAssertEqual(pace.holdsInARow, 0)
+        XCTAssertEqual(pace.refused(now: now, retryAfter: nil), 2, "answers start the back-off over")
+    }
+
+    /// A search gives up as throttled only after two minutes of refusals with nothing answered: not for one
+    /// request refused many times while others get through, and not for a quiet stretch with no refusals.
+    func testPace_givesUpOnlyAfterTwoMinutesWithNothingAnswered() {
+        var pace = gmailPace()
+        XCTAssertFalse(pace.hasStalled(now: start + 600), "quiet is not stalled")
+        pace.refused(now: start, retryAfter: nil)
+        pace.refused(now: start + 100, retryAfter: nil)
+        XCTAssertFalse(pace.hasStalled(now: start + 119))
+        XCTAssertTrue(pace.hasStalled(now: start + 120))
+        pace.answered(now: start + 110)
+        XCTAssertFalse(pace.hasStalled(now: start + 200), "an answer: the search is moving")
+        pace.refused(now: start + 215, retryAfter: nil)
+        XCTAssertFalse(pace.hasStalled(now: start + 334))
+        XCTAssertTrue(pace.hasStalled(now: start + 335), "counted from the first refusal after the last answer")
+    }
+
     // MARK: Forged senders
 
     private func email(from: String, authentication: String?) -> RawEmail {

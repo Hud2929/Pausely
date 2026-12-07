@@ -130,6 +130,7 @@ struct AnalysisView: View {
                         laterLargeSection
                         usageSection
                     }
+                    SpendBenchmarkSection()   // free for everyone; not there without an answer
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -140,6 +141,7 @@ struct AnalysisView: View {
         .readableScroll()
         .inkScreen()
         .onAppear { profile = OnboardingProfile.load() }
+        .task { await SpendBenchmarkService.shared.refreshIfDue() }
         .onReceive(NotificationCenter.default.publisher(for: .onboardingProfileDidChange)) { _ in
             profile = OnboardingProfile.load()
         }

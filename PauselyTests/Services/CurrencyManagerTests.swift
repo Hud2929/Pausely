@@ -68,6 +68,9 @@ final class CurrencyManagerTests: XCTestCase {
     }
 
     /// What Currency settings says the rates are from: the last live load, else the built-in table's day.
+    /// On the main actor, as the app sets published values: an async test runs on another thread, and the
+    /// change reached the test host's screens from there.
+    @MainActor
     func testTheDateOfTheRatesInUse() async {
         manager.lastUpdated = nil
         XCTAssertEqual(ReminderPlanner.dayStamp(manager.ratesDate, Calendar(identifier: .gregorian)).prefix(7), CurrencyRates.fallbackDate.prefix(7))
@@ -90,6 +93,9 @@ final class CurrencyManagerTests: XCTestCase {
         XCTAssertEqual(asked, 2)
     }
 
+    /// On the main actor for the same reason: setting `exchangeRates` from the test's own thread crashed the test
+    /// host now and then ("Publishing changes from background threads is not allowed").
+    @MainActor
     func testWhenLiveRatesCannotBeLoadedTheOnesHeldStay() async {
         manager.exchangeRates = ["CAD": 1.25]
         manager.loadLiveRates = { throw URLError(.notConnectedToInternet) }

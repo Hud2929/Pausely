@@ -130,6 +130,16 @@ struct ScreenshotRowEditor: View {
                 }
             }
 
+            // The screenshot showed no price (Apple's list may not): the plans the service's own page lists, to tap.
+            if let suggestion = edit.planChoices(region: PriceAdvice.deviceRegion, rates: CurrencyManager.shared.ratesTable) {
+                PriceChoices(suggestion: suggestion,
+                             chosen: PriceAdvice.chosen(in: suggestion, typed: edit.typedAmount, typedNothing: false,
+                                                        frequency: edit.frequency)) { plan in
+                    edit.pick(plan)
+                    focus = nil
+                }
+            }
+
             VStack(spacing: 0) {
                 row(L10n.string("Billing cycle")) {
                     Picker(L10n.string("Billing cycle"), selection: $edit.frequency) {

@@ -98,18 +98,20 @@ extension Font {
     /// Proof: receipt lines, amounts in a column, dates on a slip.
     static func proof(_ style: Font.TextStyle = .subheadline, weight: Font.Weight = .regular) -> Font {
         // A monospaced face pulls the letters of a joined script apart, so Arabic (and other
-        // joined scripts) keep the system face with fixed-width digits.
-        if joinedScripts.contains(L10n.locale.language.languageCode?.identifier ?? "") {
+        // joined scripts) keep the system face with fixed-width digits. So does Korean: its words
+        // are drawn in a Hangul face beside a space as wide as a typewriter's letter, and "12월 8일"
+        // read as "12월  8일" (seen on the paywall's slip, 2026-12-06).
+        if systemFaceLanguages.contains(L10n.locale.language.languageCode?.identifier ?? "") {
             return .system(style, design: .default, weight: weight).monospacedDigit()
         }
         return .system(style, design: .monospaced, weight: weight)
     }
 
-    private static let joinedScripts: Set<String> = ["ar", "fa", "ur", "ps", "ckb"]
+    private static let systemFaceLanguages: Set<String> = ["ar", "fa", "ur", "ps", "ckb", "ko"]
 
     /// Whether `proof` is the monospaced face in the app's language (not for joined scripts).
     static var proofIsMonospaced: Bool {
-        !joinedScripts.contains(L10n.locale.language.languageCode?.identifier ?? "")
+        !systemFaceLanguages.contains(L10n.locale.language.languageCode?.identifier ?? "")
     }
 }
 

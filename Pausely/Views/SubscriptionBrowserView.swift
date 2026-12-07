@@ -37,12 +37,18 @@ struct SubscriptionBrowserView: View {
     @State private var pendingSheet: ActiveSheet?
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    // Popular service names shown in the featured row (shown before any filter)
-    private let popularNames: [String] = [
-        "Netflix", "Spotify", "Apple TV+", "Disney+", "YouTube Premium",
-        "Hulu", "Amazon Prime", "Apple Music", "Notion", "Duolingo",
-        "ChatGPT Plus", "Calm", "Microsoft 365", "Slack", "GitHub Copilot"
-    ]
+    /// The services under "Popular" (shown before any search or filter), for a person whose iPhone is
+    /// set to `region`. In South Korea, Korean services join the ones known everywhere.
+    nonisolated static func popularNames(region: String?) -> [String] {
+        guard region?.uppercased() == "KR" else {
+            return ["Netflix", "Spotify", "Apple TV+", "Disney+", "YouTube Premium",
+                    "Hulu", "Amazon Prime", "Apple Music", "Notion", "Duolingo",
+                    "ChatGPT Plus", "Calm", "Microsoft 365", "Slack", "GitHub Copilot"]
+        }
+        return ["Netflix", "YouTube Premium", "Coupang Wow", "Naver Plus Membership", "TVING",
+                "Wavve", "Baemin Club", "Melon", "Genie Music", "FLO",
+                "Millie's Library", "Disney+", "Apple Music", "iCloud+", "ChatGPT Plus"]
+    }
 
     // MARK: - Computed
 
@@ -71,18 +77,20 @@ struct SubscriptionBrowserView: View {
         let prefixOptions: String.CompareOptions = [.anchored, .caseInsensitive, .diacriticInsensitive, .widthInsensitive]
         let singleCharacter = query.count == 1
 
+        // A service is found by its own name and by its other names ("티빙" finds TVING).
         func matchRank(for entry: CatalogEntry) -> Int? {
-            if entry.name.range(of: query, options: prefixOptions, locale: locale) != nil {
+            let names = [entry.name] + entry.otherNames
+            if names.contains(where: { $0.range(of: query, options: prefixOptions, locale: locale) != nil }) {
                 return 0
             }
             if singleCharacter {
                 return nil
             }
-            let words = entry.name.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
-            if words.dropFirst().contains(where: { $0.range(of: query, options: prefixOptions, locale: locale) != nil }) {
+            let words = names.flatMap { $0.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }.dropFirst() }
+            if words.contains(where: { $0.range(of: query, options: prefixOptions, locale: locale) != nil }) {
                 return 1
             }
-            if entry.name.range(of: query, options: baseOptions, locale: locale) != nil {
+            if names.contains(where: { $0.range(of: query, options: baseOptions, locale: locale) != nil }) {
                 return 2
             }
             if entry.category.localizedName.range(of: query, options: baseOptions, locale: locale) != nil {
@@ -107,7 +115,7 @@ struct SubscriptionBrowserView: View {
     }
 
     private var popularEntries: [CatalogEntry] {
-        popularNames.compactMap { name in
+        Self.popularNames(region: PriceAdvice.deviceRegion).compactMap { name in
             catalogService.catalog.first { $0.name.lowercased() == name.lowercased() }
         }
     }
@@ -132,7 +140,7 @@ struct SubscriptionBrowserView: View {
         .accessibilityIdentifier("customAddButton")
     }
 
-    /// The way out, the title, the search field and the categories.
+    /// The way out, the title, screenshot import, the search field and the categories.
     private var top: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 14) {
@@ -151,6 +159,11 @@ struct SubscriptionBrowserView: View {
                 // Beside "Close" it was cut to "Add yo…" at the largest text sizes; under the title it
                 // has the width for all three words.
                 if typeSize.isAccessibilitySize { addYourOwnButton }
+
+                // The page's first offer, above the search and whatever it finds (the owner, 2026-12-07);
+                // email import follows in the list, where browsing begins.
+                ImportChoices(onScreenshots: { activeSheet = .screenshotImport }, onEmail: nil,
+                              screenshotsID: "browserScreenshotImport", compact: true)
 
                 searchBar
             }
@@ -180,9 +193,11 @@ struct SubscriptionBrowserView: View {
                         noResultsView
                     } else {
                         if showFeatured {
-                            ImportChoices(onScreenshots: { activeSheet = .screenshotImport },
-                                          onEmail: FeatureFlags.inboxImportEnabled ? { activeSheet = .inbox } : nil,
-                                          screenshotsID: "browserScreenshotImport", emailID: "browserImportEmail")
+                            if FeatureFlags.inboxImportEnabled {
+                                // One line, as screenshots' above: three lines here outweighed the offer that leads.
+                                ImportChoices(onScreenshots: nil, onEmail: { activeSheet = .inbox },
+                                              emailID: "browserImportEmail", compact: true)
+                            }
                             sectionTitle(L10n.string("Popular"))
                             ForEach(popularEntries, id: \.popularRowID) { entry in row(entry) }
                             sectionTitle(L10n.string("All services"))
@@ -260,7 +275,9 @@ struct SubscriptionBrowserView: View {
                             .font(.body.weight(.medium))
                             .foregroundStyle(Color.inkText)
                             .multilineTextAlignment(.leading)
-                        Text(verbatim: entry.category.localizedName)
+                        // A Korean service also says its Korean name, the one on its own app.
+                        Text(verbatim: entry.otherNames.first.map { L10n.breakingAfterDots($0 + " · " + entry.category.localizedName) }
+                             ?? entry.category.localizedName)
                             .font(.subheadline)
                             .foregroundStyle(Color.inkTextMuted)
                             .multilineTextAlignment(.leading)

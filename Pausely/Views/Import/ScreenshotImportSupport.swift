@@ -101,6 +101,53 @@ enum ScreenshotImportSupport {
         return line
     }
 
+    // MARK: - A row of Apple's list without its price
+
+    /// R21 (2026-12-06): Apple's list of subscriptions may show a row with its name, plan and renewal but no price. The
+    /// row is kept, and given the usual price from the price book when the book has exactly one for the person's
+    /// currency and region at the row's period: the only plan, or the one the service's page marks as usual (for a
+    /// period read from the screenshot, the one plan at that period). Otherwise it waits for the person, whose editor
+    /// offers the plans. Only Apple's rows, and never one under "Expired" or "Inactive". Nothing but the price changes,
+    /// so `withoutUsualPrices` gives the row back as it was read.
+    static func withUsualPrices(_ items: [Item], region: String?, rates: CurrencyRates, now: Date = Date(),
+                                book: PriceBook = .shipped) -> [Item] {
+        items.map { item in
+            guard item.amount == nil, !item.isCancelled, item.paymentMethod == "Apple",
+                  let suggestion = PriceAdvice.suggestion(forServiceNamed: item.name, currency: item.currency, region: region,
+                                                          book: book, rates: rates, now: now),
+                  suggestion.kind == .exact else { return item }
+            let atPeriod = suggestion.choices.filter { $0.frequency == item.frequency }
+            let plan = suggestion.prefill.flatMap { $0.frequency == item.frequency ? $0 : nil }
+                ?? (!item.periodAssumed && atPeriod.count == 1 ? atPeriod.first : nil)
+            guard let plan else { return item }
+            var filled = item
+            filled.amount = plan.amount
+            filled.usualPriceSite = suggestion.market.sourceSite
+            return filled
+        }
+    }
+
+    /// The rows as they were read, before a scan is merged into them: a usual price gives way to one a later screenshot
+    /// shows.
+    static func withoutUsualPrices(_ items: [Item]) -> [Item] {
+        items.map { item in
+            guard item.usualPriceSite != nil else { return item }
+            var read = item
+            read.amount = nil
+            read.usualPriceSite = nil
+            return read
+        }
+    }
+
+    /// A scan merged into the rows already on the review, then usual prices filled where the screenshots showed none.
+    /// Returns the rows and the ids that are new or newly eligible (`ScreenshotParser.mergeBatch`).
+    static func merged(_ parsed: [Item], into rows: [Item], currency: String, region: String?, rates: CurrencyRates,
+                       now: Date = Date(), book: PriceBook = .shipped) -> (rows: [Item], added: Set<String>) {
+        var combined = withoutUsualPrices(rows)
+        let added = ScreenshotParser.mergeBatch(parsed, into: &combined, defaultCurrency: currency, rates: rates)
+        return (withUsualPrices(combined, region: region, rates: rates, now: now, book: book), added)
+    }
+
     // MARK: - What a row says
 
     /// Whether a row's price says how often: not for an unticked row under "Other charges" whose period nobody read
@@ -133,6 +180,8 @@ enum ScreenshotImportSupport {
         } else if let renewal = item.renewalDate {
             parts.append(renewal < Calendar.billing.startOfDay(for: Date()) ? charged(renewal) : L10n.string("Renews \(L10n.day(renewal))"))
         }
+        // A price the screenshot did not show: where the usual one comes from, so the person checks it.
+        if let site = item.usualPriceSite { parts.append(L10n.string("Usual price on \(site)")) }
         if updatesPrice, let old = existing, let newAmount = item.amount {
             let from = old.billingFrequency == item.frequency
                 ? MoneyFormat.string(old.amount, old.currency, locale: L10n.locale)
@@ -156,7 +205,9 @@ enum ScreenshotImportSupport {
         case .aBill: parts.append(L10n.string("A bill rather than a subscription"))
         case nil: break
         }
-        if item.periodAssumed, existing == nil, showsPeriod(item, otherCharge: otherCharge, ticked: ticked) {
+        // Not on a row with no price yet (Apple's list may show none): nothing is counted until it has one.
+        if item.periodAssumed, item.amount != nil, existing == nil, item.usualPriceSite == nil,
+           showsPeriod(item, otherCharge: otherCharge, ticked: ticked) {
             parts.append(L10n.string("Counted as monthly"))
         }
         return parts.isEmpty ? nil : L10n.breakingAfterDots(parts.joined(separator: " · "))
@@ -245,11 +296,12 @@ enum ScreenshotImportSupport {
         images == 1 ? L10n.string("Nothing new in that screenshot.") : L10n.string("Nothing new in those screenshots.")
     }
 
-    /// Whether a completed screenshot scan counts against the free screenshot import limit:
-    /// only when at least one active likely subscription was detected (never wasted on unreadable
-    /// photos, empty images, or bank screenshots with only one-time purchases).
-    static func consumesFreeImport(_ parsed: [Item]) -> Bool {
-        parsed.contains { !$0.isCancelled && isLikely($0) }
+    /// Whether an import used the free plan's one screenshot import: only when it put something on the slip or the list
+    /// (added, kept waiting for room, a date or a price filled). Reading a screenshot is free, and so is an import that
+    /// added nothing: closed without adding, or the free-limit picker left without choosing (2026-12-06; until then a
+    /// scan that found a subscription used it, whether or not anything was added).
+    static func usesFreeImport(_ outcome: TallyImporter.Outcome) -> Bool {
+        !outcome.added.isEmpty || !outcome.waiting.isEmpty || !outcome.datesFilled.isEmpty || !outcome.pricesUpdated.isEmpty
     }
 
     // MARK: - The paywall

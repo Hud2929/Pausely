@@ -173,6 +173,9 @@ struct CatalogEntry: Identifiable, Equatable {
 
     var id: String { name }
 
+    /// Other names it is found by in search, such as a Korean service's Korean name.
+    var otherNames: [String] { CatalogData.otherNames[name] ?? [] }
+
     /// What the row under "Popular" is called. The same service is listed again under "All
     /// services", and two rows with one name in a lazy list leave the second blank: on iPad, where
     /// both sections are on screen, "All services" had holes where Netflix and Disney+ belong.

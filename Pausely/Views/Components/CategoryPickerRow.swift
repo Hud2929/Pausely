@@ -10,6 +10,7 @@ struct CategoryPickerRow: View {
     @ObservedObject private var customStore = CustomCategoryStore.shared
     @ObservedObject private var subscriptionStore = SubscriptionStore.shared
     @State private var isCreatingCustom = false
+    @State private var isManaging = false
     @State private var draftCustomName = ""
     @FocusState private var customFieldFocused: Bool
 
@@ -61,6 +62,13 @@ struct CategoryPickerRow: View {
                                         Text(verbatim: custom)
                                     }
                                 }
+                            }
+                            Button {
+                                Feel.selection()
+                                onPick?()
+                                isManaging = true
+                            } label: {
+                                Label("Manage categories", systemImage: "slider.horizontal.3")
                             }
                         }
                     }
@@ -138,6 +146,15 @@ struct CategoryPickerRow: View {
                 .padding(.bottom, 10)
             }
         }
+        .sheet(isPresented: $isManaging) {
+            CategoriesView(onDeleted: { deleted in
+                // The form's choice was the category just deleted: it is let go of, not kept as a name
+                // that no longer exists.
+                if selectedCategory.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare(deleted) == .orderedSame {
+                    selectedCategory = ""
+                }
+            })
+        }
     }
 
     private var trimmedDraft: String {
@@ -146,6 +163,9 @@ struct CategoryPickerRow: View {
 
     private func commitCustomCategory() {
         guard let saved = customStore.save(draftCustomName) else { return }
+        // The keyboard is let go of before its field leaves the screen. Taken away with the keyboard
+        // still on it, the form never settled: a test waited a minute on every step after it (2026-12-06).
+        Keyboard.putAway()
         Feel.tick()
         selectedCategory = saved
         draftCustomName = ""

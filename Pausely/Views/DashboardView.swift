@@ -80,6 +80,10 @@ struct DashboardView: View {
                               onImportEmail: FeatureFlags.inboxImportEnabled ? { activeSheet = .inbox } : nil)
                         .padding(.top, 40)
                 } else {
+                    // Under the total and its +, where adding lives: one short row, in the words of the empty Home.
+                    ImportChoices(onScreenshots: { activeSheet = .screenshotImport }, onEmail: nil,
+                                  screenshotsID: "homeImportScreenshotsButton", compact: true)
+                        .padding(.top, 20)
                     attention.padding(.top, 28)
                     // Proof of money kept comes before the list of what is about to leave.
                     if hasKept { keptSection.padding(.top, 24) }
@@ -440,7 +444,7 @@ struct DashboardView: View {
         return item.isTrialEnd ? L10n.string("Trial ends \(relative)") : L10n.string("Renews \(relative)")
     }
 
-    // MARK: - By card
+    // MARK: - By payment type
 
     private var cardsRow: some View {
         let count = PaymentMethodGrouping.cardCount(in: store.subscriptions)
@@ -456,12 +460,12 @@ struct DashboardView: View {
                         .foregroundStyle(Color.gold)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("By card")
+                        Text("By payment type")
                             .font(.headline)
                             .foregroundStyle(Color.inkText)
                         Text(count == 1
-                             ? L10n.string("1 card tracked — tap to see subscriptions by card")
-                             : L10n.string("\(count) cards tracked — tap to see subscriptions by card"))
+                             ? L10n.string("1 payment type tracked — tap to see subscriptions by payment type")
+                             : L10n.string("\(count) payment types tracked — tap to see subscriptions by payment type"))
                             .font(.subheadline)
                             .foregroundStyle(Color.inkTextMuted)
                             .multilineTextAlignment(.leading)

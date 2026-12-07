@@ -18,10 +18,16 @@ enum PaywallPlanOption {
         }
     }
 
+    /// The plan's name on the paywall. Its own key, not the billing cycle's "Monthly" and "Annual": in English
+    /// they read the same, but Korean names a plan 월간 / 연간 where a billing cycle is 매월 / 매년.
     var title: String {
         switch self {
-        case .monthly: return L10n.string("Monthly")
-        case .annual: return L10n.string("Annual")
+        case .monthly:
+            return L10n.string(LocalizedStringResource("Monthly (Pro plan)", defaultValue: "Monthly",
+                                                       comment: "The monthly Pausely Pro plan's name on the paywall."))
+        case .annual:
+            return L10n.string(LocalizedStringResource("Annual (Pro plan)", defaultValue: "Annual",
+                                                       comment: "The annual Pausely Pro plan's name on the paywall."))
         }
     }
 

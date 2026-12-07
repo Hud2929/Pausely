@@ -21,11 +21,15 @@ struct WhatsNewSheet: View {
 
                 // Only what this build really does.
                 VStack(alignment: .leading, spacing: 0) {
-                    item("Import from screenshots", "Only the services Pausely recognizes start ticked; anything else on a subscriptions list is shown for you to select.")
+                    item("Start from a screenshot", "A guide to your Apple subscriptions page, then one screenshot. Screenshot import is now on Home and in your list.")
                     Hairline()
-                    item("Import right after setup", "After the setup questions, Pausely offers to bring in your subscriptions from screenshots or your email, or to add one by hand.")
+                    item("Suggested prices", "Plans for more than 60 popular services, in eight currencies: tap one instead of typing.")
                     Hairline()
-                    item("Import from email", "Gmail, iCloud Mail, Yahoo Mail and AOL Mail connect with an app password, Outlook and Hotmail with Microsoft's own sign-in. Read-only, on this iPhone; you tick what to add.")
+                    item("Korean, and a new icon", "Pausely now speaks Korean, with prices in won, and has a new icon.")
+                    Hairline()
+                    item("Sort and tidy your list", "Sort by spend, A–Z or payment type, and delete categories you made that nothing uses.")
+                    Hairline()
+                    item("Compared with others", "Once enough people have joined, Insights compares your monthly spending with anonymous totals from other people using Pausely.")
                 }
                 .padding(.top, 20)
             }
@@ -75,7 +79,7 @@ struct WhatsNewSheetModifier: ViewModifier {
     @State private var showSheet = false
 
     /// Identifies the current What's New content. Bump it only when the sheet's content changes.
-    private let currentVersion = "1.14"
+    private let currentVersion = "1.15"
 
     func body(content: Content) -> some View {
         content

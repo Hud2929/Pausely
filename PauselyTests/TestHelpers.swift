@@ -108,6 +108,19 @@ final class FakeSyncTransport: SyncTransport {
     var failure: Error?
     /// Runs once, after the next request has reached the account and before its answer is back.
     var whileSending: (() -> Void)?
+    /// While true, every request waits and nothing comes back: an account that is slow, or never answers.
+    /// `answer()` lets them through.
+    var holdsAnswers = false
+    private var held: [CheckedContinuation<Void, Never>] = []
+    /// How many requests are waiting for an answer.
+    var unanswered: Int { held.count }
+
+    func answer() {
+        holdsAnswers = false
+        let waiting = held
+        held = []
+        waiting.forEach { $0.resume() }
+    }
 
     /// A row that is already on the account (put there by another device, or earlier).
     func hold(_ subscription: Subscription) { rows[subscription.id] = subscription }
@@ -128,6 +141,7 @@ final class FakeSyncTransport: SyncTransport {
 
     private func request(_ call: String, _ apply: () -> Void) async throws {
         calls.append(call)
+        if holdsAnswers { await withCheckedContinuation { held.append($0) } }
         if let failure { throw failure }
         apply()
         await Task.yield()

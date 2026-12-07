@@ -37,7 +37,7 @@ final class ScreenTourTests: XCTestCase {
     // MARK: - Tours
 
     /// Extra launch arguments for a variant of the tour: `PAUSELY_TOUR_VARIANT=ar` (Arabic, right
-    /// to left), `de`, `es`, `fr`, `ja` (the other languages, each in its own country's formats) or
+    /// to left), `de`, `es`, `fr`, `ja`, `ko` (the other languages, each in its own country's formats) or
     /// `big` (the largest text size) or `xxxl` (the largest size at which rows are still side by side).
     /// Bold Text is not a variant: it is the simulator's own setting (see CLAUDE.md), switched on
     /// before a run and off after it.
@@ -48,6 +48,7 @@ final class ScreenTourTests: XCTestCase {
         case "es": return ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
         case "fr": return ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
         case "ja": return ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        case "ko": return ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
         case "big": return ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         // The largest of the ordinary sizes: rows are still side by side here, with a third more
         // text in them than at the default, so this is where a row runs out of width first.
@@ -91,6 +92,12 @@ final class ScreenTourTests: XCTestCase {
             let price = app.textFields["priceField"]
             if price.waitForExistence(timeout: 1) {
                 if !sawPriceSheet { capture(app, "firstrun-price"); sawPriceSheet = true }
+                // With plans to tap (the price book's, in won for one), the sheet leaves the keyboard down:
+                // the walk taps the field, as a person who types a price does.
+                if (price.value(forKey: "hasKeyboardFocus") as? Bool) != true {
+                    XCTAssertTrue(price.tap(until: (price.value(forKey: "hasKeyboardFocus") as? Bool) == true, within: 4),
+                                  "The price field did not take the keyboard")
+                }
                 price.typeText("10")
                 app.buttons["priceSaveButton"].tap()
                 sleep(1)

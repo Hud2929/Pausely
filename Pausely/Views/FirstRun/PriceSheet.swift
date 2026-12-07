@@ -1,28 +1,41 @@
 import SwiftUI
 
-/// Correct one price on the slip.
+/// Correct one price on the slip, or say what a service costs when the grid has no one price for it.
 struct PriceSheet: View {
+    /// What the person settled on.
+    struct Answer: Equatable {
+        let amount: Decimal
+        let frequency: BillingFrequency
+        /// True when it is an approximate price they tapped and left as it was.
+        let isApproximate: Bool
+    }
+
     let name: String
     /// The price already on the slip, shown until the person types.
     let placeholder: Decimal?
     let currency: String
-    var frequency: BillingFrequency = .monthly
-    let onSave: (Decimal) -> Void
+    /// The plans the price book has for the service, to tap instead of typing.
+    let suggestion: PriceSuggestion?
+    let onSave: (Answer) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.layoutDirection) private var direction
     @State private var text = ""
+    /// Starts at the line's own; a yearly plan tapped makes it yearly.
+    @State private var frequency: BillingFrequency
+    @State private var tappedPlan: PlanChoice?
     @State private var formHeight: CGFloat = 0
     @FocusState private var focused: Bool
 
     init(name: String, placeholder: Decimal?, currency: String, frequency: BillingFrequency = .monthly,
-         onSave: @escaping (Decimal) -> Void) {
+         suggestion: PriceSuggestion? = nil, onSave: @escaping (Answer) -> Void) {
         self.name = name
         self.placeholder = placeholder
         self.currency = currency
-        self.frequency = frequency
+        self.suggestion = suggestion
         self.onSave = onSave
+        _frequency = State(initialValue: frequency)
     }
 
     private var amount: Decimal? { AmountText.parse(text, currency: currency) }
@@ -98,8 +111,21 @@ struct PriceSheet: View {
             .frame(minHeight: 56)
             .background(Color.inkLifted, in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous))
 
+            if let suggestion {
+                PriceChoices(suggestion: suggestion,
+                             chosen: PriceAdvice.chosen(in: suggestion, typed: amount, typedNothing: text.isEmpty, frequency: frequency)) { plan in
+                    (text, frequency) = PriceAdvice.filling(with: plan)
+                    tappedPlan = plan
+                    focused = false
+                }
+            }
+
             Button {
-                if let amount { onSave(amount) }
+                if let amount {
+                    let untouched = tappedPlan.map { text == AmountText.text(for: $0.amount, currency: $0.currency) } ?? false
+                    onSave(Answer(amount: amount, frequency: frequency,
+                                  isApproximate: untouched && tappedPlan?.isApproximate == true))
+                }
                 dismiss()
             } label: { Text("Save") }
                 .buttonStyle(.ink)
@@ -109,6 +135,7 @@ struct PriceSheet: View {
         .padding(.horizontal, Layout.margin)
         .padding(.bottom, Layout.margin)
         .padding(.top, 8)
-        .onAppear { focused = true }
+        // With plans to tap, the keyboard waits: it would cover them.
+        .onAppear { focused = suggestion?.offersChoices != true }
     }
 }

@@ -127,7 +127,7 @@ final class ReminderWordingTests: XCTestCase {
         }
         for key in keys {
             let localizations = strings[key]?["localizations"] as? [String: Any] ?? [:]
-            XCTAssertEqual(Set(localizations.keys), ["ar", "de", "es", "fr", "ja"], "\(key) is translated")
+            XCTAssertEqual(Set(localizations.keys), ["ar", "de", "es", "fr", "ja", "ko"], "\(key) is translated")
             XCTAssertLessThanOrEqual(filled(key).count, 120, key)
             for (language, entry) in localizations {
                 let value = ((entry as? [String: Any])?["stringUnit"] as? [String: Any])?["value"] as? String ?? ""

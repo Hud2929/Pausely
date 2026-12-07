@@ -7,8 +7,17 @@ struct GuessStep: View {
     let onNext: () -> Void
     let onSignIn: () -> Void
 
-    /// Currencies without cents (yen, won) count in hundreds.
-    private var unit: Double { MoneyFormat.fractionDigits(for: currency) == 0 ? 100 : 1 }
+    private var unit: Double { Self.unit(for: currency) }
+
+    /// What one step of the guess counts in: the largest power of ten that a dollar buys in that money, so the
+    /// track ends near $400 or more in every currency. Yen count in hundreds and won in thousands; counting
+    /// every money without cents in hundreds put the won's end at ₩40,000+, about $28 (seen 2026-12-06).
+    static func unit(for currency: String) -> Double {
+        let perDollar = CurrencyRates.fallback.convert(1, from: "USD", to: currency)  // money-guard: sizes the guess track, shows no amount
+            .map { NSDecimalNumber(decimal: $0).doubleValue } ?? 1
+        guard perDollar > 0 else { return 1 }
+        return max(1, pow(10, log10(perDollar).rounded(.down)))
+    }
     private var step: Double { 5 * unit }
     private var top: Double { 400 * unit }
     @ScaledMetric(relativeTo: .largeTitle) private var numberSize: CGFloat = 76

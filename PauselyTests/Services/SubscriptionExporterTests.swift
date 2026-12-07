@@ -148,7 +148,8 @@ final class SubscriptionExporterTests: XCTestCase {
         let full = try file(.json, cancelled: true)
         XCTAssertEqual(full.pathExtension, "json")
         let parsed = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: full)) as? [String: Any])
-        XCTAssertEqual((parsed["subscriptions"] as? [[String: Any]])?.compactMap { $0["name"] as? String }, ["Netflix", "DAZN"])
+        // In name order, as the list reads (since 1.0.8, commit 39f2632), whatever order the list was handed in.
+        XCTAssertEqual((parsed["subscriptions"] as? [[String: Any]])?.compactMap { $0["name"] as? String }, ["DAZN", "Netflix"])
         XCTAssertNotNil(parsed["history"] as? [Any], "the history is in the file even when it is empty")
 
         let withoutCancelled = try file(.json, cancelled: false)

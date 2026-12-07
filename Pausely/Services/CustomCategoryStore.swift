@@ -51,6 +51,30 @@ final class CustomCategoryStore: ObservableObject {
         return cleaned
     }
 
+    /// How many subscriptions carry this category, whatever their state: a cancelled one keeps its category.
+    nonisolated static func useCount(of name: String, in subscriptions: [Subscription]) -> Int {
+        guard let wanted = normalized(name) else { return 0 }
+        return subscriptions.filter { normalized($0.category)?.caseInsensitiveCompare(wanted) == .orderedSame }.count
+    }
+
+    enum Deletion: Equatable {
+        case deleted
+        /// Nothing was deleted: this many subscriptions use the category.
+        case inUse(Int)
+        /// One the app comes with. Those stay.
+        case builtIn
+    }
+
+    /// Deletes a category the person made, but only once no subscription uses it (the owner, 2026-12-06:
+    /// "allow delete if the category is not used ... it won't delete until you remove them").
+    func delete(_ name: String, usedBy subscriptions: [Subscription]) -> Deletion {
+        if Self.builtInMatch(for: name) != nil { return .builtIn }
+        let uses = Self.useCount(of: name, in: subscriptions)
+        guard uses == 0 else { return .inUse(uses) }
+        remove(name)
+        return .deleted
+    }
+
     func remove(_ name: String) {
         categories.removeAll { $0.caseInsensitiveCompare(name) == .orderedSame }
         defaults.set(categories, forKey: Self.storageKey)

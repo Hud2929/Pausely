@@ -237,7 +237,7 @@ extension ScreenshotParser {
         "معلقة", "قيد المعالجة", "مكتملة"]
     private static let upcomingHeadings: Set<String> = [
         "upcoming", "scheduled", "coming up", "upcoming payments", "geplant", "anstehend", "à venir", "prochainement",
-        "próximos", "programados", "próximamente", "予定", "今後の支払い", "قادمة", "القادمة"]
+        "próximos", "programados", "próximamente", "予定", "今後の支払い", "قادمة", "القادمة", "예정", "예정된 결제", "다가오는 결제"]
 
     static func listHeading(_ text: String) -> ListHeading? {
         let key = text.trimmingCharacters(in: CharacterSet.whitespaces.union(CharacterSet(charactersIn: ":"))).lowercased()

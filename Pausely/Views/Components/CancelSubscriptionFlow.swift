@@ -360,9 +360,10 @@ struct CancelSubscriptionFlow: View {
             } else {
                 dated.nextBillingDate = noon
             }
-            await store.updateSubscription(dated)
+            store.change(dated)
         }
-        await store.updateSubscriptionStatus(id: subscription.id, status: .cancelled)
+        // On this iPhone now; the reminders and the account follow while the outcome shows.
+        store.changeStatus(id: subscription.id, to: .cancelled)
         if showsOutcome {
             withAnimation(Motion.unlessReduced(Motion.arrive)) { cancelled = true }
         } else {

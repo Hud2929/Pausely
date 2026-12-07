@@ -2079,6 +2079,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://help.laftel.net/hc/ko/articles/6011133529231": {
+    "checked": "2026-12-06",
+    "result": "walled",
+    "status": 403
+  },
   "https://help.salesforce.com/s/articleView?id=billing.htm": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2088,6 +2093,11 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://help.watcha.com/hc/ko/sections/900000399183": {
+    "checked": "2026-12-06",
+    "result": "walled",
+    "status": 403
   },
   "https://hex.tech/": {
     "checked": "2026-12-05",
@@ -2554,6 +2564,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://m.sktuniverse.co.kr/": {
+    "checked": "2026-12-06",
+    "result": "ok",
+    "status": 200
+  },
   "https://macpaw.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2623,6 +2638,11 @@
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://mc.coupang.com/ssr/desktop/contact/faq?categoryCode=WOW": {
+    "checked": "2026-12-06",
+    "result": "walled",
+    "status": 403
   },
   "https://medium.com/me/settings": {
     "checked": "2026-11-11",
@@ -2814,6 +2834,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://music.bugs.co.kr/pay/public": {
+    "checked": "2026-12-06",
+    "result": "unclear",
+    "status": "[Errno 54] Connection reset by peer"
+  },
   "https://music.youtube.com/account_settings": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2886,6 +2911,11 @@
   },
   "https://my.happify.com/hd/account/subscription": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://my.kakao.com/": {
+    "checked": "2026-12-06",
     "result": "ok",
     "status": 200
   },
@@ -3531,6 +3561,11 @@
   },
   "https://ridewithgps.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://ridihelp.ridibooks.com/support/solutions/articles/154000208053": {
+    "checked": "2026-12-06",
     "result": "ok",
     "status": 200
   },
@@ -6574,6 +6609,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.genie.co.kr/member/product/myProductCancel": {
+    "checked": "2026-12-06",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.geoguessr.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -7734,6 +7774,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.melon.com/buy/pamphlet/all.htm": {
+    "checked": "2026-12-06",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.meltwater.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -7801,6 +7846,11 @@
   },
   "https://www.mightynetworks.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.millie.co.kr/v3/customer/faq/868?type=category": {
+    "checked": "2026-12-06",
     "result": "ok",
     "status": 200
   },
@@ -7901,6 +7951,11 @@
   },
   "https://www.musely.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.music-flo.com/purchase/voucher": {
+    "checked": "2026-12-06",
     "result": "ok",
     "status": 200
   },
@@ -9929,6 +9984,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.tving.com/bill/subscription/plan": {
+    "checked": "2026-12-06",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.twilio.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -10209,6 +10269,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.wavve.com/voucher/?voucher-type=wavve": {
+    "checked": "2026-12-06",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.waze.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -10231,6 +10296,11 @@
   },
   "https://www.weightwatchers.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.welaaa.com/membership": {
+    "checked": "2026-12-06",
     "result": "ok",
     "status": 200
   },

@@ -33,6 +33,12 @@ enum FeatureFlags {
         #endif
     }
 
+    /// Insights' "Compared with others": the person's monthly total placed, on the iPhone, among anonymous
+    /// totals from people who keep their list in a Pausely account (`SpendBenchmarkService`). It shows
+    /// nothing until the server's function is installed (`supabase/APPLY_2026-12-06.sql`) and 50 accounts
+    /// qualify, so it ships on: until then the once-a-day question gets nothing to show.
+    static let spendBenchmarkEnabled = true
+
     /// Any way of finding subscriptions in email is available.
     static var inboxImportEnabled: Bool { gmailImportEnabled || microsoftImportEnabled || imapImportEnabled }
 }

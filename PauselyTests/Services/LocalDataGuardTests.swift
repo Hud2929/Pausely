@@ -37,6 +37,8 @@ final class LocalDataGuardTests: XCTestCase {
         "current_subscription_tier": "the plan the App Store confirmed for the Apple Account on this iPhone",
         "pending_first_run_tally": "made before any account exists; joins the list of whoever signs in next, then cleared",
         "age_gate_blocked_at": "an under-age answer blocks this iPhone, whoever signs in",
+        "spend_benchmark_kept": "the anonymous spending benchmark: the same figures for everyone, nothing of the person's",
+        "spend_benchmark_asked_at": "when this iPhone last asked for the anonymous benchmark (at most once a day)",
         "debug_auth_bypass": "debug builds only",
         "debug_premium_override": "debug builds only",
         "debug_free_pro": "debug builds only",
@@ -146,7 +148,7 @@ final class LocalDataGuardTests: XCTestCase {
                                    billingFrequency: .monthly,
                                    nextBillingDate: renewal)
         _ = try await store.addSubscription(netflix)
-        await store.updateSubscriptionStatus(id: netflix.id, status: .cancelled)
+        await store.changeStatus(id: netflix.id, to: .cancelled)?.value
         // Confirm Savings Receipt actually has data while signed in, so the signed-out check is meaningful.
         let signedInFeed = WidgetDataStore.feed(for: store.subscriptions, now: now, includeAccountDetails: !store.isHidden)
         XCTAssertFalse(signedInFeed.onTrackText.isEmpty)

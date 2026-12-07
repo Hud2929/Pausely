@@ -85,7 +85,7 @@ final class ConsumerJourneyTests: XCTestCase {
         guess.tap()
         XCTAssertTrue(app.buttons["Netflix"].waitForExistence(timeout: 5), "the tally offers common services")
         capture(app, "tally-empty")
-        for name in ["Netflix", "Spotify", "Apple Music", "iCloud+", "Apple TV"] {
+        for name in ["Spotify", "Apple Music", "Apple TV", "Amazon Prime"] {
             let tile = app.buttons[name]
             if tile.exists { tile.tap() }
         }
@@ -113,11 +113,11 @@ final class ConsumerJourneyTests: XCTestCase {
         capture(app, "home-after-tally")
         XCTAssertTrue(app.buttons["undatedRow"].waitForExistence(timeout: 5), "Home asks for the missing renewal dates")
         app.buttons["undatedRow"].tap()
-        let firstDate = app.buttons["addDate-Netflix"]
+        let firstDate = app.buttons["addDate-Spotify"]
         XCTAssertTrue(firstDate.waitForExistence(timeout: 5), "one screen asks for every date")
         capture(app, "dates-empty")
         firstDate.tap()
-        app.buttons["addDate-Spotify"].tap()
+        app.buttons["addDate-Apple Music"].tap()
         capture(app, "dates-two-set")
         app.buttons["saveDatesButton"].tap()
         sleep(2)

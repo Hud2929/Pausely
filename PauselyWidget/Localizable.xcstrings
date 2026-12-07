@@ -32,6 +32,12 @@
             "state": "translated",
             "value": "P⁠a⁠u⁠s⁠e⁠l⁠yで更新日を追加すると、次の請求が表示されます"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y에서 갱신일을 추가하면 다음 결제가 보여요"
+          }
         }
       }
     },
@@ -65,6 +71,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "支払っているものをP⁠a⁠u⁠s⁠e⁠l⁠yに追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제하는 구독을 P⁠a⁠u⁠s⁠e⁠l⁠y에 추가하세요"
           }
         }
       }
@@ -100,6 +112,12 @@
             "state": "translated",
             "value": "クラウドストレージ"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클라우드 저장 공간"
+          }
         }
       }
     },
@@ -133,6 +151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "毎月"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매달"
           }
         }
       }
@@ -168,6 +192,12 @@
             "state": "translated",
             "value": "無料トライアル終了"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 체험 종료"
+          }
         }
       }
     },
@@ -201,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "無料トライアル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 체험"
           }
         }
       }
@@ -236,6 +272,12 @@
             "state": "translated",
             "value": "まもなく課金が始まる無料トライアル。"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곧 결제가 시작되는 무료 체험이에요."
+          }
         }
       }
     },
@@ -269,6 +311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "音楽"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악"
           }
         }
       }
@@ -304,6 +352,12 @@
             "state": "translated",
             "value": "次の請求"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 결제"
+          }
         }
       }
     },
@@ -337,6 +391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "無料トライアルはありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 체험 없음"
           }
         }
       }
@@ -372,6 +432,12 @@
             "state": "translated",
             "value": "P⁠a⁠u⁠s⁠e⁠l⁠yを開く"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y 열기"
+          }
         }
       }
     },
@@ -402,6 +468,12 @@
           }
         },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "P⁠a⁠u⁠s⁠e⁠l⁠y"
@@ -440,6 +512,12 @@
             "state": "translated",
             "value": "ストリーミング"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스트리밍"
+          }
         }
       }
     },
@@ -473,6 +551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "その後 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이후 %@"
           }
         }
       }
@@ -508,6 +592,12 @@
             "state": "translated",
             "value": "次に請求されるものと、その日付。"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 결제와 결제일을 보여 줘요."
+          }
         }
       }
     },
@@ -541,6 +631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "サブスクを解約すると節約レシートが始まります"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구독을 해지하면 절약 영수증이 시작돼요"
           }
         }
       }
@@ -576,6 +672,12 @@
             "state": "translated",
             "value": "これまでの節約額"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금까지 아낀 금액"
+          }
         }
       }
     },
@@ -609,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "解約したサブスクで節約できた金額です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지한 구독으로 아낀 금액이에요."
           }
         }
       }
@@ -644,6 +752,12 @@
             "state": "translated",
             "value": "12か月間の節約見込み"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12개월 예상"
+          }
         }
       }
     },
@@ -677,6 +791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "見込み：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예상: %@"
           }
         }
       }
@@ -712,6 +832,12 @@
             "state": "translated",
             "value": "%@まで利用中"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@까지 이용"
+          }
         }
       }
     },
@@ -745,6 +871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "予定されている請求はありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다가오는 결제 없음"
           }
         }
       }
@@ -780,6 +912,12 @@
             "state": "translated",
             "value": "一時停止プラン"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일시정지 플랜"
+          }
         }
       }
     },
@@ -814,6 +952,12 @@
             "state": "translated",
             "value": "節約レシート"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "절약 영수증"
+          }
         }
       }
     },
@@ -847,6 +991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "解約済み：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지: %@"
           }
         }
       }
@@ -887,6 +1037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "次：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음: %@"
           }
         }
       }

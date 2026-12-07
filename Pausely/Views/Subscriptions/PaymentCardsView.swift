@@ -25,7 +25,7 @@ struct PaymentCardsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 6) {
-                        ScreenTitle(text: L10n.string("By card"))
+                        ScreenTitle(text: L10n.string("By payment type"))
                         Text("Every active subscription sorted by the card or account it bills to.")
                             .font(.subheadline)
                             .foregroundStyle(Color.inkTextMuted)
@@ -187,7 +187,7 @@ struct PaymentCardsView: View {
     }
 }
 
-/// Reusable Luxury Noir grouped list shared by `PaymentCardsView` and `SubscriptionsView` ("By card" / "By cycle").
+/// Reusable Luxury Noir grouped list shared by `PaymentCardsView` and `SubscriptionsView` ("By payment type" / "By cycle").
 struct PaymentCardSectionsList: View {
     let sections: [PaymentMethodGrouping.CardSection]
     let currency: String

@@ -242,15 +242,16 @@ final class ScreenshotImportReviewTests: XCTestCase {
 
     // MARK: - Free screenshot import allowance
 
-    func testOnlyAScanWithAnActiveLikelySubscriptionConsumesAFreeImport() {
-        XCTAssertFalse(ScreenshotImportSupport.consumesFreeImport([]), "empty image never burns the free import")
-        var cancelled = row("Hulu", "17.99")
-        cancelled.isCancelled = true
-        XCTAssertFalse(ScreenshotImportSupport.consumesFreeImport([cancelled]), "expired/cancelled rows alone don't burn the free import")
-        let purchasesOnly = [row("Starbucks", "5.25", doubt: .mayNotRepeat), row("Hydro One", "96.20", doubt: .aBill)]
-        XCTAssertFalse(ScreenshotImportSupport.consumesFreeImport(purchasesOnly), "one-time purchases alone don't burn the free import")
-        XCTAssertTrue(ScreenshotImportSupport.consumesFreeImport([row("Netflix", "15.49")]), "an active likely subscription consumes the free import")
-        XCTAssertTrue(ScreenshotImportSupport.consumesFreeImport(purchasesOnly + [row("Spotify", "11.99")]))
+    /// Reading is free; the free import is used only by an import that put something on the list (2026-12-06). Closing
+    /// the review, or leaving the free-limit picker without choosing, adds nothing and uses nothing.
+    func testOnlyAnImportThatAddedSomethingUsesTheFreeImport() {
+        XCTAssertFalse(ScreenshotImportSupport.usesFreeImport(TallyImporter.Outcome()), "an import that added nothing")
+        XCTAssertFalse(ScreenshotImportSupport.usesFreeImport(TallyImporter.Outcome(alreadyListed: ["Netflix"])),
+                       "every row already on the list, nothing changed")
+        XCTAssertTrue(ScreenshotImportSupport.usesFreeImport(TallyImporter.Outcome(added: ["Netflix"])))
+        XCTAssertTrue(ScreenshotImportSupport.usesFreeImport(TallyImporter.Outcome(waiting: ["Hulu"])), "kept, waiting for room")
+        XCTAssertTrue(ScreenshotImportSupport.usesFreeImport(TallyImporter.Outcome(alreadyListed: ["Netflix"], datesFilled: ["Netflix"])))
+        XCTAssertTrue(ScreenshotImportSupport.usesFreeImport(TallyImporter.Outcome(alreadyListed: ["Netflix"], pricesUpdated: ["Netflix"])))
     }
 
     func testScreenshotLimitPaywallContextPrioritizesUnlimitedScreenshots() {

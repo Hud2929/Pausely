@@ -78,6 +78,29 @@ enum ScreenshotImportDemo {
         ScreenshotParser.parse(pages: [bankFeed(now: now)], defaultCurrency: currency, now: now, rates: rates)
     }
 
+    /// What the parser reads from Apple's list of subscriptions (`apple`: no price on any row, as Apple may draw it;
+    /// `apple-priced`: a price on each), with the usual prices filled where the price book has exactly one, as a scan
+    /// does. Apple Music and Disney+ have one in the US; iCloud+ has several plans and waits for the person; Max expired.
+    static func apple(priced: Bool, currency: String, rates: CurrencyRates, now: Date = Date()) -> [ScreenshotParser.DetectedItem] {
+        let cal = Calendar.billing
+        let day = DateFormatter()
+        day.locale = Locale(identifier: "en_US_POSIX")
+        day.calendar = cal
+        day.timeZone = cal.timeZone
+        day.dateFormat = "MMMM d, yyyy"
+        func on(_ count: Int) -> String { day.string(from: cal.date(byAdding: .day, value: count, to: now) ?? now) }
+        func dollars(_ amount: String) -> [String] {
+            priced ? [MoneyFormat.string(Decimal(string: amount) ?? 0, "USD", locale: Locale(identifier: "en_US")) + "/month"] : []
+        }
+        let lines = ["Subscriptions", "ACTIVE"]
+            + ["Apple Music", "Individual"] + dollars("10.99") + ["Renews \(on(12))"]
+            + ["Disney+", "Disney+ (With Ads)"] + dollars("11.99") + ["Renews \(on(4))"]
+            + ["iCloud+", "200 GB"] + dollars("2.99") + ["Renews \(on(20))"]
+            + ["INACTIVE", "Max", "Ad-Free (Monthly)", "Expired \(on(-20))"]
+        let read = ScreenshotParser.parse(lines: lines, defaultCurrency: currency, now: now, rates: rates)
+        return ScreenshotImportSupport.withUsualPrices(read, region: PriceAdvice.deviceRegion, rates: rates, now: now)
+    }
+
     /// A list that already holds two of the feed's services (`bank-listed`): Netflix at another price, so the row offers
     /// the change, and Spotify at the very same price, so there is nothing to add. Both have their renewal date.
     static func listed(matching items: [ScreenshotParser.DetectedItem], now: Date = Date()) -> [Subscription] {

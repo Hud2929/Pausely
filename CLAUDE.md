@@ -71,12 +71,13 @@ user; nothing reaches the server). `--reset-state` (UI tests) starts signed out 
 `--demo-dates`, `--demo-waiting`, `--demo-guess=N`, `--demo-first-run-plan[=lead]` (the three setup questions over
 Home; `--demo-permission-answer=deny` makes the stand-in notification prompt refuse), `--demo-decide-later`,
 `--demo-checkin[=home]` (the monthly check-in, or Home with its row),
+`--demo-benchmark` (Insights' "Compared with others" with a made-up distribution; ignored with `--screenshots`),
 `--demo-import-invite[=added]` (the import page after the setup questions; `=added` as it is after three were
 imported), `--demo-signin=cancel|refused` (a mail sign-in that comes back without access), `--release-flags`
 (a debug build with the release build's feature flags),
 `--demo-screenshot-import=<ready|results|bank|recurring|bank-others|others-only|bank-editing|bank-edited|nothing|reading|unreadable>`.
 `PauselyUITests/ScreenTourTests` captures every screen
-and state when `TEST_RUNNER_PAUSELY_TOUR_DIR` is set (`TEST_RUNNER_PAUSELY_TOUR_VARIANT=ar|de|es|fr|ja|big|xxxl`,
+and state when `TEST_RUNNER_PAUSELY_TOUR_DIR` is set (`TEST_RUNNER_PAUSELY_TOUR_VARIANT=ar|de|es|fr|ja|ko|big|xxxl`,
 `TEST_RUNNER_PAUSELY_TOUR_AUDIT=1` for Apple's accessibility audit, `TEST_RUNNER_PAUSELY_TOUR_ONLY=a,b` for a few,
 `TEST_RUNNER_PAUSELY_TOUR_ORIENTATION=landscape` for an iPad on its side). For Bold Text, switch the simulator's own
 setting on before the run and off after it: `xcrun simctl spawn <device> defaults write com.apple.Accessibility
@@ -181,8 +182,13 @@ for questions and totals, `Font.proof` (mono) for receipt lines, `.buttonStyle(.
 `scripts/old_ui_check.sh` must print "0 files". `ServiceLogoView` loads logos from the service's own site and nobody else (touch icon, favicon, then the icon its front page names; cached). `--demo-design` shows every part; screen ratings are in `REDESIGN_PLAN.md` section 11.
 
 ### Localization
-`Pausely/Localizable.xcstrings`: English plus Arabic, German, Spanish, French and Japanese. New
-strings need all five translations; take the exact keys from the build's `.stringsdata` files.
+`Pausely/Localizable.xcstrings`: English plus Arabic, German, Spanish, French, Japanese and Korean. New
+strings need all six translations; take the exact keys from the build's `.stringsdata` files. Korean is
+해요체 with Apple's own words (구독, 갱신, 무료 체험, 요금제); the app's word for cancelling is 해지, and Apple's
+"구독 취소" appears only quoted, where a sentence points at Apple's button; no particle (을/를, 이/가, 은/는,
+으로/로, 과/와) or 예요/이에요 directly after a placeholder. `Pausely/InfoPlist.xcstrings` holds the camera
+permission text in every language. On iOS 26.5, with the iPhone in Korean, SwiftUI breaks body text between
+syllables ("비우|거나"); U+2060 joiners do not stop it (probed 2026-12-06), so the Korean is written plain.
 
 ## Backend
 

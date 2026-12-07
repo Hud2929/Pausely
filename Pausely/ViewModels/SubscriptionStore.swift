@@ -353,6 +353,13 @@ class SubscriptionStore: ObservableObject {
     /// stop an add is a refusal, like the free tier's limit.
     @discardableResult
     func addSubscription(_ subscription: Subscription, recordEvent: Bool = true) async throws -> Bool {
+        try await add(subscription, recordEvent: recordEvent).value
+    }
+
+    /// The same add, in the list and waiting to be sent when this returns; the task it hands back sends it.
+    /// A screen closes without waiting for that (an account slow to answer held the forms open, 2026-12-06).
+    @discardableResult
+    func add(_ subscription: Subscription, recordEvent: Bool = true) throws -> Task<Bool, Never> {
         // Signed out, the list is out of memory and its copy on the iPhone waits for its owner. An add
         // now (a Shortcut can try) would save a list of one over that copy.
         guard !isHidden else { throw SyncFailure.signedOut }
@@ -368,9 +375,13 @@ class SubscriptionStore: ObservableObject {
         if recordEvent {
             LifecycleEventLog.shared.record(.added, for: added)
         }
-        // Rebuild every reminder from the current list (heads-up, day before, day of, trial ending).
+        return Task { await remindAndSend(added.id) }
+    }
+
+    /// After a change: every reminder rebuilt from the list, then the change sent. True when the account has it.
+    private func remindAndSend(_ id: UUID) async -> Bool {
         await ReminderScheduler.shared.reschedule(subscriptions)
-        return await send(added.id)
+        return await send(id)
     }
 
     /// A renewal day and the last day of a trial are calendar days, not moments. Whoever hands one in,
@@ -385,13 +396,19 @@ class SubscriptionStore: ObservableObject {
     /// Every change below lands on this iPhone and in the sync queue in one step, with nothing able to
     /// come between, and cannot fail: if the account can't be reached the change waits and a notice says so.
 
-    func updateSubscription(_ changed: Subscription) async {
+    func updateSubscription(_ changed: Subscription) async { await change(changed)?.value }
+
+    /// The same change, in the list and waiting to be sent when this returns; the task it hands back sends
+    /// it. The edit sheet's Save used to wait for that, held open by a slow account (the owner, 2026-12-06:
+    /// "edit the save button wont work"). Nil when nothing changed (no such subscription, or no room).
+    @discardableResult
+    func change(_ changed: Subscription) -> Task<Void, Never>? {
         let subscription = Self.withDaysAtNoon(changed)
-        guard let index = subscriptions.firstIndex(where: { $0.id == subscription.id }) else { return }
+        guard let index = subscriptions.firstIndex(where: { $0.id == subscription.id }) else { return nil }
         let before = subscriptions[index]
         if !before.renewsAutomatically, subscription.renewsAutomatically,
            !PaymentManager.shared.hasRoom(in: subscriptions) {
-            return
+            return nil
         }
         subscriptions[index] = subscription
         listChanged()
@@ -402,8 +419,7 @@ class SubscriptionStore: ObservableObject {
             LifecycleEventLog.shared.record(.priceChanged, for: subscription,
                                             previousAmount: (sameCurrency && samePeriod) ? before.amount : nil)
         }
-        await ReminderScheduler.shared.reschedule(subscriptions)
-        await send(subscription.id)
+        return Task { _ = await remindAndSend(subscription.id) }
     }
 
     func deleteSubscription(id: UUID, recordEvent: Bool = true) async {
@@ -418,12 +434,14 @@ class SubscriptionStore: ObservableObject {
         await send(id, removed: true)
     }
 
-    func updateSubscriptionStatus(id: UUID, status: SubscriptionStatus) async {
-        guard let index = subscriptions.firstIndex(where: { $0.id == id }) else { return }
+    /// A status change, on this iPhone when this returns; the task it hands back sends it (as `change`).
+    @discardableResult
+    func changeStatus(id: UUID, to status: SubscriptionStatus) -> Task<Void, Never>? {
+        guard let index = subscriptions.firstIndex(where: { $0.id == id }) else { return nil }
         let before = subscriptions[index]
         if !before.renewsAutomatically, (status == .active || status == .trial),
            !PaymentManager.shared.hasRoom(in: subscriptions) {
-            return
+            return nil
         }
         // The charge this cancellation avoids, worked out while it still renews.
         let avoided = RenewalDecisions.upcomingCharge(for: before, now: Date())?.date
@@ -436,11 +454,13 @@ class SubscriptionStore: ObservableObject {
         // Record the lifecycle event BEFORE `listChanged()` so widgets publish the fresh Savings Receipt.
         listChanged()
         sync.noteChanged(id)
-        await ReminderScheduler.shared.reschedule(subscriptions)
-        if status == .cancelled {
-            ReviewPromptManager.shared.askAfterMoneyKept()
+        return Task {
+            await ReminderScheduler.shared.reschedule(subscriptions)
+            if status == .cancelled {
+                ReviewPromptManager.shared.askAfterMoneyKept()
+            }
+            await send(id)
         }
-        await send(id)
     }
 
     /// Batch-applies the user's chosen default reminder lead time to non-Pausely subscriptions that
@@ -636,21 +656,6 @@ class SubscriptionStore: ObservableObject {
     /// Recomputes totals after demo helpers mutate `subscriptions` directly.
     func recalculateDemoTotals() {
         calculateTotals()
-    }
-
-    static func makeDemoSubscriptions() -> [Subscription] {
-        let cal = Calendar.billing
-        let now = Date()
-        func d(_ offset: Int) -> Date? { cal.date(byAdding: .day, value: offset, to: now) }
-        return [
-            Subscription(name: "Netflix", category: "Entertainment", amount: 15.99, billingFrequency: .monthly, nextBillingDate: d(5), status: .active),
-            Subscription(name: "Spotify", category: "Music", amount: 10.99, billingFrequency: .monthly, nextBillingDate: d(12), status: .active),
-            Subscription(name: "ChatGPT Plus", category: "AI & Creativity", amount: 20.00, billingFrequency: .monthly, nextBillingDate: d(18), status: .active),
-            Subscription(name: "Apple One", category: "Productivity", amount: 32.95, billingFrequency: .monthly, nextBillingDate: d(2), status: .active),
-            Subscription(name: "YouTube Premium", category: "Entertainment", amount: 13.99, billingFrequency: .monthly, nextBillingDate: d(24), status: .active),
-            Subscription(name: "Notion", category: "Productivity", amount: 10.00, billingFrequency: .monthly, nextBillingDate: d(8), status: .active),
-            Subscription(name: "Peloton", category: "Health & Fitness", amount: 44.00, billingFrequency: .monthly, nextBillingDate: d(15), status: .active),
-        ]
     }
     #endif
 

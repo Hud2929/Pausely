@@ -26,9 +26,14 @@ extension ScreenshotParser {
         var seenOn: [Date] = []
         /// The name is a service the catalog knows. Only such a row, with a price, starts ticked (R20).
         var knownService = false
+        /// Set when the screenshot showed no price (Apple's list may show none) and `amount` is the usual one from the
+        /// price book: the site it was read from ("netflix.com"). Nil for a price read from the screenshot or typed.
+        var usualPriceSite: String? = nil
         /// True when the subscription is explicitly listed in a free trial.
         var isTrial: Bool { trialEndsAt != nil }
 
+        /// The line sent to the slip or the list. A usual price is not the person's own until they confirm it, so the
+        /// slip's total for it is "about".
         func tallyLine() -> TallyLine? {
             guard let amount, amount > 0 else { return nil }
             return TallyLine(
@@ -36,7 +41,7 @@ extension ScreenshotParser {
                 category: category,
                 amount: amount,
                 currency: currency,
-                isConfirmed: true,
+                isConfirmed: usualPriceSite == nil,
                 frequency: frequency,
                 anchor: renewalDate,
                 trialEndsAt: trialEndsAt,

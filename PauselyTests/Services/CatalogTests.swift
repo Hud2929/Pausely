@@ -10,8 +10,9 @@ final class CatalogTests: XCTestCase {
     /// A row is a name, a category and a checked link. One row per service: no name twice, and no
     /// row that is only another row's plan ("iCloud+ 200GB", "Spotify Family").
     func testOneRowPerService() {
-        // 2,154 consumer & business services (with 790+ dedicated Business subscriptions).
-        XCTAssertEqual(catalog.count, 2154)
+        // 2,178 consumer & business services (with 790+ dedicated Business subscriptions): 2,154, and
+        // 24 Korean services from the price research of 2026-12-06.
+        XCTAssertEqual(catalog.count, 2178)
         XCTAssertEqual(Set(catalog.map { $0.name.lowercased() }).count, catalog.count)
         XCTAssertGreaterThanOrEqual(catalog.filter { $0.category == .business }.count, 790)
         let names = Set(catalog.map(\.name))

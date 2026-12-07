@@ -17,6 +17,8 @@ struct ScreenshotRowEdit: Equatable {
     var currency: String
     var frequency: BillingFrequency
     var date: Date?
+    /// A plan tapped in the editor: the price is the person's choice now, even when it is the usual one the row had.
+    var pickedPlan = false
     let day: Day
     /// The row as the editor opened on it, how often as the row showed it: what an untouched field is compared with.
     let opened: Item
@@ -75,6 +77,22 @@ struct ScreenshotRowEdit: Equatable {
         return amount
     }
 
+    /// The plans to offer under the price: for a row whose price the screenshot did not show (none, or a usual one),
+    /// the price book's plans for the service in the field's currency. Nil for a price read from the screenshot.
+    func planChoices(region: String?, rates: CurrencyRates, now: Date = Date(), book: PriceBook = .shipped) -> PriceSuggestion? {
+        guard opened.amount == nil || opened.usualPriceSite != nil else { return nil }
+        return PriceAdvice.suggestion(forServiceNamed: Self.cleaned(name), currency: currency, region: region,
+                                      book: book, rates: rates, now: now)
+    }
+
+    /// A plan tapped: its price in the field, its billing cycle chosen.
+    mutating func pick(_ plan: PlanChoice, locale: Locale = L10n.locale) {
+        let filling = PriceAdvice.filling(with: plan, locale: locale)
+        amountText = filling.amountText
+        frequency = filling.frequency
+        pickedPlan = true
+    }
+
     /// Saved only with a name, and a price that reads as one when anything was typed for it.
     var canSave: Bool {
         !Self.cleaned(name).isEmpty && (amountText.trimmingCharacters(in: .whitespaces).isEmpty || typedAmount != nil)
@@ -100,15 +118,18 @@ struct ScreenshotRowEdit: Equatable {
             }
             if out.name != item.name { out.id = Self.id(for: out.name, item: item, among: rows) }
         }
-        // A price or a currency the person set is theirs: neither is a guess any more.
+        // A price or a currency the person set is theirs: neither is a guess any more, nor a usual price.
         if let amount = typedAmount, amount != item.amount {
             out.amount = amount
             out.currencyAssumed = false
+            out.usualPriceSite = nil
         }
         if MoneyFormat.normalizedCode(currency) != MoneyFormat.normalizedCode(item.currency) {
             out.currency = MoneyFormat.normalizedCode(currency)
             out.currencyAssumed = false
+            out.usualPriceSite = nil
         }
+        if pickedPlan, typedAmount != nil { out.usualPriceSite = nil }
         if frequency != opened.frequency {
             out.frequency = frequency
             out.periodAssumed = false

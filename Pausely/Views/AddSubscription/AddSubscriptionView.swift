@@ -9,6 +9,10 @@ struct AddSubscriptionView: View {
     @State private var amount = ""
     @State private var currency: String = CurrencyManager.shared.selectedCurrency
     @State private var frequency: BillingFrequency = .monthly
+    /// True once the person chose the billing cycle themselves: a filled-in yearly plan no longer moves it.
+    @State private var frequencyChosen = false
+    /// The plan last tapped, so a change of currency or name can take its price back out.
+    @State private var tappedPlan: PlanChoice?
     @State private var categoryName = ""
     /// Nil until the person picks a day. A date is never filled in for them.
     @State private var nextPayment: Date?
@@ -94,8 +98,13 @@ struct AddSubscriptionView: View {
                         .font(.subheadline)
                         .foregroundStyle(Color.inkTextMuted)
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        TextField(text: $amount, prompt: Hint.text(AmountText.text(for: 0, currency: currency))) { EmptyView() }
-                            .amountFont(for: amount.isEmpty ? AmountText.text(for: 0, currency: currency) : amount,
+                        let promptText = typical.map { AmountText.text(for: $0, currency: currency) }
+                        // A typical price is shown as a real figure, not a hint: it is what is saved
+                        // unless the person types over it (as on the catalog's plan sheet).
+                        TextField(text: $amount,
+                                  prompt: promptText.map { Text(verbatim: $0).foregroundStyle(Color.inkText) }
+                                          ?? Hint.text(AmountText.text(for: 0, currency: currency))) { EmptyView() }
+                            .amountFont(for: amount.isEmpty ? promptText ?? AmountText.text(for: 0, currency: currency) : amount,
                                         base: amountSize)
                             .foregroundStyle(Color.inkText)
                             .keyboardType(.decimalPad)
@@ -126,12 +135,31 @@ struct AddSubscriptionView: View {
                         }
                         .accessibilityLabel(Text("Currency, \(currency)"))
                     }
-                    if let problem { ProblemLine(message: problem, identifier: "addProblem") }
+                    if let problem {
+                        ProblemLine(message: problem, identifier: "addProblem")
+                    } else if trimmedAmount.isEmpty, typical != nil {
+                        Text("This is a typical price. Type over it if you pay something else.")
+                            .font(.footnote)
+                            .foregroundStyle(Color.inkTextFaint)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    // Once the name is a service the price book knows (any case, any of its names).
+                    if let suggestion {
+                        PriceChoices(suggestion: suggestion,
+                                     chosen: PriceAdvice.chosen(in: suggestion, typed: AmountText.parse(amount, currency: currency),
+                                                                typedNothing: trimmedAmount.isEmpty, frequency: frequency),
+                                     saysHowToChoose: !(trimmedAmount.isEmpty && typical != nil),
+                                     onPick: pick)
+                            .padding(.top, 6)
+                    }
                 }
 
                 VStack(spacing: 0) {
                     row(L10n.string("Billing cycle")) {
-                        Picker(L10n.string("Billing cycle"), selection: $frequency) {
+                        Picker(L10n.string("Billing cycle"), selection: Binding(get: { frequency }, set: {
+                            frequency = $0
+                            frequencyChosen = true
+                        })) {
                             ForEach(BillingFrequency.allCases, id: \.self) { freq in
                                 Text(freq.displayName).tag(freq)
                             }
@@ -174,7 +202,7 @@ struct AddSubscriptionView: View {
                         }
                     }
                     Hairline()
-                    CategoryPickerRow(selectedCategory: $categoryName, onPick: { focusedField = nil })
+                    CategoryPickerRow(selectedCategory: $categoryName, onPick: { Keyboard.putAway() })
                     Hairline()
                     row(L10n.string("Remind me")) {
                         Picker(L10n.string("Remind me"), selection: $reminderDays) {
@@ -190,7 +218,7 @@ struct AddSubscriptionView: View {
 
                 VStack(alignment: .leading, spacing: 16) {
                     BilledToField(paymentMethod: $paymentMethod, identifier: "addPaymentMethodField",
-                                  onPickChip: { focusedField = nil })
+                                  onPickChip: { Keyboard.putAway() })
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Notes")
                             .font(.subheadline.weight(.medium))
@@ -215,10 +243,10 @@ struct AddSubscriptionView: View {
                     Text(isSaving ? L10n.string("Adding…") : L10n.string("Add subscription"))
                 }
                     .buttonStyle(.ink)
-                    .disabled(isSaving || trimmedName.isEmpty || trimmedAmount.isEmpty || (hasFreeTrial && trialEndsAt == nil))
+                    .disabled(isSaving || trimmedName.isEmpty || (trimmedAmount.isEmpty && typical == nil) || (hasFreeTrial && trialEndsAt == nil))
                     .accessibilityIdentifier("addSubscriptionButton")
                     .accessibilityHint(
-                        trimmedName.isEmpty || trimmedAmount.isEmpty
+                        trimmedName.isEmpty || (trimmedAmount.isEmpty && typical == nil)
                             ? L10n.string("Enter a name and an amount.")
                             : (hasFreeTrial && trialEndsAt == nil
                                 ? L10n.string("Add the day the trial ends, so Pausely can ask you before it charges.")
@@ -229,7 +257,7 @@ struct AddSubscriptionView: View {
                         Text("Save for later")
                     }
                     .buttonStyle(.ink(.quiet))
-                    .disabled(isSaving || trimmedName.isEmpty || trimmedAmount.isEmpty || (hasFreeTrial && trialEndsAt == nil))
+                    .disabled(isSaving || trimmedName.isEmpty || (trimmedAmount.isEmpty && typical == nil) || (hasFreeTrial && trialEndsAt == nil))
                     .accessibilityIdentifier("saveForLaterButton")
                 }
             }
@@ -240,22 +268,19 @@ struct AddSubscriptionView: View {
         .inkScreen()
         .preferredColorScheme(.dark)
         .toolbar(.hidden, for: .navigationBar)
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { focusedField = nil }
-                    .foregroundStyle(Color.inkText)
-            }
+        .keyboardDoneButton()
         }
+        .onAppear {
+            focusedField = name.isEmpty ? .name : .amount
+            followFilledInPlan()
         }
-        .onAppear { focusedField = name.isEmpty ? .name : .amount }
         .sheet(isPresented: $showingPaywall, onDismiss: {
             if pendingSaveAfterUnlock {
                 pendingSaveAfterUnlock = false
                 saveSubscription()
             }
         }) {
-            let parsed = AmountText.parse(amount, currency: currency)
+            let parsed = trimmedAmount.isEmpty ? typical : AmountText.parse(amount, currency: currency)
             StoreKitUpgradeView(context: PaywallContext(
                 trigger: .unlimitedSubscriptions,
                 serviceName: trimmedName.isEmpty ? nil : trimmedName,
@@ -265,9 +290,52 @@ struct AddSubscriptionView: View {
                 pendingSaveAfterUnlock = true
             }
         }
-        .onChange(of: name) { _, _ in problem = nil }
+        .onChange(of: name) { _, _ in
+            problem = nil
+            dropTappedPrice()
+            followFilledInPlan()
+        }
         .onChange(of: amount) { _, _ in problem = nil }
-        .onChange(of: currency) { _, _ in problem = nil }
+        .onChange(of: currency) { _, _ in
+            problem = nil
+            dropTappedPrice()
+            followFilledInPlan()
+        }
+    }
+
+    // MARK: - Price
+
+    /// What the price book has for the name typed, once it is a service the book knows: the plans read
+    /// for the person's country, approximate ones worked out from another country's, or nil.
+    private var suggestion: PriceSuggestion? {
+        guard !trimmedName.isEmpty else { return nil }
+        return PriceAdvice.suggestion(forServiceNamed: trimmedName, currency: currency,
+                                      region: PriceAdvice.deviceRegion, rates: currencyManager.ratesTable)
+    }
+
+    /// The plan filled in before anything is typed, when the billing cycle is that plan's.
+    private var typical: Decimal? {
+        PriceAdvice.typical(suggestion, frequency: frequency, currency: currency)
+    }
+
+    /// A filled-in yearly plan sets the cycle to yearly, until the person chooses one themselves.
+    private func followFilledInPlan() {
+        guard !frequencyChosen, trimmedAmount.isEmpty else { return }
+        frequency = suggestion?.prefill?.frequency ?? .monthly
+    }
+
+    /// A price tapped for one service or currency is not the price of another.
+    private func dropTappedPrice() {
+        guard let tappedPlan, suggestion?.choices.contains(tappedPlan) != true,
+              amount == AmountText.text(for: tappedPlan.amount, currency: tappedPlan.currency) else { return }
+        amount = ""
+        self.tappedPlan = nil
+    }
+
+    private func pick(_ plan: PlanChoice) {
+        (amount, frequency) = PriceAdvice.filling(with: plan)
+        tappedPlan = plan
+        focusedField = nil
     }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -279,6 +347,8 @@ struct AddSubscriptionView: View {
             return nil
         }
         if trimmedAmount.isEmpty {
+            // Nothing typed: the filled-in plan's price, when there is one.
+            if let typical { return typical }
             problem = L10n.string("Enter the amount")
             return nil
         }
@@ -328,19 +398,16 @@ struct AddSubscriptionView: View {
             notes: trimmedNotes.isEmpty ? nil : trimmedNotes,
             paymentMethod: trimmedPayment.isEmpty ? nil : trimmedPayment
         )
-        isSaving = true
-        Task {
-            defer { isSaving = false }
-            do {
-                _ = try await store.addSubscription(newSub)
-                Feel.landed()
-                dismiss()
-            } catch SubscriptionStore.SubscriptionLimitError.freeTierLimitReached {
-                // Free plan limit reached: keep what's typed and open Pro.
-                showingPaywall = true
-            } catch {
-                problem = error.localizedDescription
-            }
+        do {
+            // On this iPhone now; the reminders and the account follow after the form has closed.
+            try store.add(newSub)
+            Feel.landed()
+            dismiss()
+        } catch SubscriptionStore.SubscriptionLimitError.freeTierLimitReached {
+            // Free plan limit reached: keep what's typed and open Pro.
+            showingPaywall = true
+        } catch {
+            problem = error.localizedDescription
         }
     }
 

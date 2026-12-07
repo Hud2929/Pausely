@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// The first run, step 2: the tally. Tap what you pay for; the slip at the bottom adds it up.
+/// The first run, step 2: the tally. First and main, reading Apple's list of subscriptions from a screenshot (the owner,
+/// 2026-12-06: "give the main option to choose my screenshot"); under it, the services to tap. The slip at the bottom
+/// adds it up.
 struct TallyStep: View {
     @Binding var tally: Tally
     let onBack: () -> Void
@@ -24,18 +26,24 @@ struct TallyStep: View {
                 VStack(alignment: .leading, spacing: 0) {
                     FirstRunBackButton(action: onBack)
 
-                    Text("Now tap everything you pay for.")
+                    Text("Now add what you pay for.")
                         .font(.question(.title2))
                         .foregroundStyle(Color.inkText)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 8)
                         .accessibilityAddTraits(.isHeader)
 
+                    screenshotWay
+                        .padding(.top, 16)
+
+                    Text("Or tap them")
+                        .font(.headline)
+                        .foregroundStyle(Color.inkText)
+                        .padding(.top, 24)
+                        .accessibilityAddTraits(.isHeader)
                     if !Self.listComesStraightAfterTheHeading(largeText: typeSize.isAccessibilitySize) {
                         addedAfterwards
-                            .padding(.top, 8)
-                        screenshotImportRow
-                            .padding(.top, 14)
+                            .padding(.top, 4)
                     }
 
                     LazyVGrid(columns: columns, spacing: 10) {
@@ -44,8 +52,9 @@ struct TallyStep: View {
                                         price: tally.lines.first { $0.name == service.name }
                                             .map { MoneyFormat.string($0.amount, $0.currency, locale: L10n.locale) }) {
                                 let adding = !tally.contains(service)
-                                // No honest typical price in this currency: ask what they pay.
-                                if adding, Tally.typicalAmount(service, payingIn: tally.currency) == nil {
+                                // No one price to put on the slip in this currency: ask what they pay,
+                                // with the plans the price book has, if any, to tap.
+                                if adding, Tally.typicalPlan(service, payingIn: tally.currency) == nil {
                                     asking = service
                                     return
                                 }
@@ -54,15 +63,13 @@ struct TallyStep: View {
                             }
                         }
                     }
-                    .padding(.top, 20)
+                    .padding(.top, 14)
                     .padding(.bottom, 24)
 
                     // Said where the question comes up: at the end of the list, by someone who did
                     // not find theirs.
                     if Self.listComesStraightAfterTheHeading(largeText: typeSize.isAccessibilitySize) {
                         addedAfterwards
-                            .padding(.bottom, 12)
-                        screenshotImportRow
                             .padding(.bottom, 24)
                     }
                 }
@@ -74,54 +81,51 @@ struct TallyStep: View {
             slipBar
         }
         .sheet(item: $asking) { service in
-            PriceSheet(name: service.name, placeholder: nil, currency: tally.currency) { amount in
+            PriceSheet(name: service.name, placeholder: nil, currency: tally.currency,
+                       suggestion: PriceAdvice.suggestion(forServiceNamed: service.name, currency: tally.currency,
+                                                          region: PriceAdvice.deviceRegion,
+                                                          rates: CurrencyManager.shared.ratesTable)) { answer in
                 withAnimation(Motion.unlessReduced(Motion.touch)) {
-                    tally.toggle(service, amount: amount, confirmed: true)
+                    // A plan picked is what they pay; an approximate price left as it was is still typical.
+                    tally.toggle(service, amount: answer.amount, frequency: answer.frequency, confirmed: !answer.isApproximate)
                 }
                 Feel.tick()
             }
         }
         .sheet(isPresented: $showingScreenshotImport) {
+            // What was read lands on the slip, and the person stays here: Apple's list holds only what Apple bills,
+            // so the services paid by card are tapped next.
             ScreenshotImportView(onPickForTally: { lines in
                 if !lines.isEmpty { UserDefaults.standard.set(true, forKey: ImportInvite.importedKey) }
-                tally.mergeDetected(lines)
-                if !tally.lines.isEmpty { onReveal() }
+                withAnimation(Motion.unlessReduced(Motion.touch)) { tally.mergeDetected(lines) }
             })
         }
     }
 
-    private var screenshotImportRow: some View {
-        VStack(spacing: 0) {
+    /// The first way, and the main button while the slip is empty: the guide to Apple's list of subscriptions, a
+    /// screenshot of it, and what was read put on the slip.
+    private var screenshotWay: some View {
+        VStack(alignment: .leading, spacing: 0) {
             Hairline()
-            Button {
-                Feel.selection()
-                showingScreenshotImport = true
-            } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "photo.on.rectangle.angled")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Color.inkText)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Import from screenshots")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.inkText)
-                            .multilineTextAlignment(.leading)
-                        Text("Fills prices and renewal dates on this iPhone")
-                            .font(.footnote)
-                            .foregroundStyle(Color.inkTextMuted)
-                            .multilineTextAlignment(.leading)
-                    }
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Read them from a screenshot")
+                    .font(.headline)
+                    .foregroundStyle(Color.inkText)
                     .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 8)
-                    RowChevron()
-                }
-                .padding(.vertical, 12)
-                .contentShape(Rectangle())
+                    .accessibilityAddTraits(.isHeader)
+                Text("Your iPhone lists what you pay for through Apple. A screenshot of that list fills in your slip, read on this iPhone.")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.inkTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    Feel.selection()
+                    showingScreenshotImport = true
+                } label: { Text("Use a screenshot") }
+                    .buttonStyle(.ink(tally.lines.isEmpty ? .main : .quiet))
+                    .accessibilityIdentifier("firstRunScreenshotImportButton")
+                    .padding(.top, 6)
             }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("firstRunScreenshotImportButton")
+            .padding(.vertical, 16)
             Hairline()
         }
     }
@@ -133,9 +137,9 @@ struct TallyStep: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// Whether the services come straight after the heading, with "Anything missing can be added
+    /// Whether the services come straight after their heading ("Or tap them"), with "Anything missing can be added
     /// afterwards." at the end of the list. At the accessibility text sizes, yes: that sentence
-    /// took three lines between the heading and the first service.
+    /// took three lines between the heading and the first service. The screenshot comes first at every size.
     nonisolated static func listComesStraightAfterTheHeading(largeText: Bool) -> Bool { largeText }
 
     /// Whether the slip at the bottom edge holds only the way on. At the accessibility text sizes,
@@ -160,7 +164,7 @@ struct TallyStep: View {
                     .accessibilityIdentifier("showTotalButton")
             } else {
                 if !onlyTheWayOn {
-                    Text("Your slip is empty. Tap the first thing you pay for.")
+                    Text("Your slip is empty. Use a screenshot or tap what you pay for.")
                         .font(.proof(.subheadline))
                         .fixedSize(horizontal: false, vertical: true)
                 }

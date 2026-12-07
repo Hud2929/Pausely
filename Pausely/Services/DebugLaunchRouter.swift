@@ -67,7 +67,7 @@ enum DebugLaunchRouter {
         if LaunchFlag.isSet("--demo-kept") { return .outcome(kept: true) }
         if LaunchFlag.isSet("--demo-cancelled") { return .outcome(kept: false) }
         if LaunchFlag.isSet("--demo-custom-add") { return .customAdd }
-        if LaunchFlag.isSet("--demo-tier") { return .tier }
+        if LaunchFlag.value(of: "--demo-tier") != nil { return .tier }
         if let name = LaunchFlag.value(of: "--demo-price-history") { return .priceHistory(name) }
         if LaunchFlag.isSet("--demo-design") { return .design }
         if LaunchFlag.isSet("--demo-paywall") { return .paywall }
@@ -234,10 +234,15 @@ enum DebugLaunchRouter {
     }
 }
 
-/// `--demo-tier`: the plan sheet for Netflix.
+/// `--demo-tier`: the plan sheet for Netflix; `--demo-tier=Peacock` for another service in the catalog
+/// (with `--demo-currency=KRW` its prices in won, with `=INR` approximate ones, for Peacock none).
 private struct DemoTierSheet: View {
+    private var name: String {
+        LaunchFlag.value(of: "--demo-tier").flatMap { $0.isEmpty ? nil : $0 } ?? "Netflix"
+    }
+
     var body: some View {
-        if let entry = SubscriptionCatalogService.shared.entry(named: "Netflix") {
+        if let entry = SubscriptionCatalogService.shared.entry(named: name) {
             CatalogAddSheet(entry: entry) { _, _, _, _, _ in }
         }
     }

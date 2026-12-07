@@ -226,7 +226,7 @@ DECLARE
     closed_objects text[] := ARRAY['affiliates', 'affiliate_conversions', 'waitlist', 'user_profiles',
                                    'usage_snapshots', 'user_devices', 'ai_insights_log', 'alternatives',
                                    'tracked_trials', 'app_store_entitlements', 'deletion_requests',
-                                   'edge_rate_limits', 'profiles_missing_age_consent',
+                                   'edge_rate_limits', 'profiles_missing_age_consent', 'spend_benchmark_snapshot',
                                    'orders', 'user_subscriptions', 'active_subscriptions',
                                    'expiring_subscriptions', 'payment_failures'];
     report text := '';

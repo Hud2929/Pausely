@@ -103,9 +103,9 @@ final class EverydayPowerTests: XCTestCase {
         _ = try await store.addSubscription(cancelled)
         XCTAssertEqual(store.subscriptions.charging.count, FreeTier.subscriptionLimit)
 
-        await store.updateSubscriptionStatus(id: cancelled.id, status: .active)
+        await store.changeStatus(id: cancelled.id, to: .active)?.value
         XCTAssertEqual(store.subscriptions.first(where: { $0.id == cancelled.id })?.status, .cancelled,
-                       "updateSubscriptionStatus must refuse reactivation past the free limit")
+                       "changeStatus must refuse reactivation past the free limit")
 
         var edited = cancelled
         edited.status = .active

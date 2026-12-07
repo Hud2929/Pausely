@@ -45,6 +45,24 @@ enum AmountText {
         return output
     }
 
+    /// A converted figure as an approximate one is written: three significant digits, and never more
+    /// decimals than the currency has ("₩26,464.80" is "₩26,500"; "CA$12.586" is "CA$12.60"; "¥3,135.8"
+    /// is "¥3,140"). More digits would claim an accuracy an exchange rate does not have.
+    static func roughly(_ amount: Decimal, currency: String) -> Decimal {
+        guard amount > 0 else { return rounded(amount, currency: currency) }
+        var digitsBeforePoint = 0
+        var scaled = amount
+        while scaled >= 1 {
+            scaled /= 10
+            digitsBeforePoint += 1
+        }
+        var input = amount
+        var output = Decimal()
+        let scale = min(3 - digitsBeforePoint, MoneyFormat.fractionDigits(for: currency))
+        NSDecimalRound(&output, &input, scale, .plain)
+        return output
+    }
+
     /// The largest amount a field accepts: what 100,000 US dollars come to in the currency, by the
     /// built-in rates, and never less than 100,000. It is there to catch a slip of the finger, not to
     /// judge a price: Rp 186,000 a month is an ordinary subscription.

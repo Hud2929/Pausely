@@ -121,4 +121,25 @@ final class SubscriptionGroupsTests: XCTestCase {
         XCTAssertEqual(sections.map(\.group), [.active])
         XCTAssertEqual(sections[0].subscriptions.map(\.name), ["Dollars", "Alpha", "Euros", "Yen", "No rate"])
     }
+
+    /// By cost lists by spend at first and A–Z on asking, inside the same groups; every other plain list
+    /// is A–Z (the owner, 2026-12-06: "When you filter by cost it needs to sort the list alpha or by spend").
+    func testByCostListsBySpendAtFirstAndByNameOnAsking() {
+        XCTAssertEqual(SubscriptionListMode.defaultCostSort, .highestTotal, "by spend at first")
+        XCTAssertEqual(SubscriptionListMode.byCost.rowOrder(costSort: .highestTotal), .highestTotal)
+        XCTAssertEqual(SubscriptionListMode.byCost.rowOrder(costSort: .alphabetical), .alphabetical)
+        XCTAssertEqual(SubscriptionListMode.alphabetical.rowOrder(costSort: .highestTotal), .alphabetical,
+                       "the A–Z list stays A–Z whatever By cost was left on")
+
+        let list = [sub("Peloton", "44.00"), sub("Cancelled Gym", "60.00", status: .cancelled), sub("ChatGPT Plus", "20.00"),
+                    sub("Netflix", "15.99")]
+        let rates = CurrencyRates(perUSD: [:])
+        let bySpend = SubscriptionGroups.sections(list, pending: [], order: SubscriptionListMode.byCost.rowOrder(costSort: .highestTotal),
+                                                  currency: "USD", rates: rates, locale: english)
+        let byName = SubscriptionGroups.sections(list, pending: [], order: SubscriptionListMode.byCost.rowOrder(costSort: .alphabetical),
+                                                 currency: "USD", rates: rates, locale: english)
+        XCTAssertEqual(bySpend.map(\.group), byName.map(\.group), "the same groups either way")
+        XCTAssertEqual(bySpend.first?.subscriptions.map(\.name), ["Peloton", "ChatGPT Plus", "Netflix"])
+        XCTAssertEqual(byName.first?.subscriptions.map(\.name), ["ChatGPT Plus", "Netflix", "Peloton"])
+    }
 }

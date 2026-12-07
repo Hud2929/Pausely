@@ -139,11 +139,11 @@ final class LiveAccountTests: XCTestCase {
         // The first run: a guess, two services on the slip, the total, then "Keep my list".
         let guess = app.buttons["getStartedButton"]
         XCTAssertTrue(waitHittable(guess, 30), "a fresh install opens on the guess")
-        let netflix = app.buttons["Netflix"]
-        XCTAssertTrue(guess.tap(until: netflix.exists), "the tally offers common services")
         let spotify = app.buttons["Spotify"]
-        XCTAssertTrue(netflix.tap(until: netflix.isSelected))
+        XCTAssertTrue(guess.tap(until: spotify.exists), "the tally offers common services")
+        let appleMusic = app.buttons["Apple Music"]
         XCTAssertTrue(spotify.tap(until: spotify.isSelected))
+        XCTAssertTrue(appleMusic.tap(until: appleMusic.isSelected))
         let showTotal = app.buttons["showTotalButton"]
         XCTAssertTrue(waitHittable(showTotal, 8))
         let keep = app.buttons["keepListButton"]
@@ -177,7 +177,7 @@ final class LiveAccountTests: XCTestCase {
 
         // The slip made before signing up is the account's list, and it reaches the database.
         app.tab("tabSubscriptions").tap()
-        for name in ["Netflix", "Spotify"] {
+        for name in ["Spotify", "Apple Music"] {
             let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 15), "\(name) from the first run is in the list")
         }

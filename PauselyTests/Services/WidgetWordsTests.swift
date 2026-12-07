@@ -2,7 +2,7 @@ import XCTest
 @testable import Pausely
 
 /// The widgets' words. Days ("today", "in 3 days") come from the system in every language, with its
-/// plural forms; the few sentences the widgets do carry are in their own catalog, in all five
+/// plural forms; the few sentences the widgets do carry are in their own catalog, in all six
 /// languages. Before, every widget string was English, with plurals built by hand.
 final class WidgetWordsTests: XCTestCase {
 
@@ -25,7 +25,7 @@ final class WidgetWordsTests: XCTestCase {
 
     func testDaysAreSaidInEachOfTheAppsLanguages() {
         let english = DayText.relative(daysAway: 3, locale: Locale(identifier: "en"))
-        for code in ["ar", "de", "es", "fr", "ja"] {
+        for code in ["ar", "de", "es", "fr", "ja", "ko"] {
             let locale = Locale(identifier: code)
             let tomorrow = DayText.relative(daysAway: 1, locale: locale)
             let later = DayText.relative(daysAway: 3, locale: locale)
@@ -35,12 +35,13 @@ final class WidgetWordsTests: XCTestCase {
         }
         XCTAssertEqual(DayText.relative(daysAway: 1, locale: Locale(identifier: "de")), "morgen")
         XCTAssertEqual(DayText.relative(daysAway: 1, locale: Locale(identifier: "fr")), "demain")
+        XCTAssertEqual(DayText.relative(daysAway: 1, locale: Locale(identifier: "ko")), "내일")
     }
 
     // MARK: - The widgets' own sentences
 
     /// Every sentence a widget shows (`Text("…")`, a configuration name or description, a
-    /// `String(localized:)`) is in the widgets' catalog, in Arabic, German, Spanish, French and Japanese.
+    /// `String(localized:)`) is in the widgets' catalog, in Arabic, German, Spanish, French, Japanese and Korean.
     func testEveryWidgetSentenceIsTranslated() throws {
         let folder = root.appendingPathComponent("PauselyWidget")
         try XCTSkipUnless(FileManager.default.fileExists(atPath: folder.path), "Sources aren't readable from this test run")
@@ -78,14 +79,14 @@ final class WidgetWordsTests: XCTestCase {
         var missing: [String] = []
         for key in shown.sorted() {
             let localizations = strings[key]?["localizations"] as? [String: Any] ?? [:]
-            for language in ["ar", "de", "es", "fr", "ja"] {
+            for language in ["ar", "de", "es", "fr", "ja", "ko"] {
                 let unit = (localizations[language] as? [String: Any])?["stringUnit"] as? [String: Any]
                 if (unit?["value"] as? String ?? "").isEmpty { missing.append("\(key) [\(language)]") }
             }
         }
         XCTAssertEqual(missing, [], "Shown by a widget and not translated")
         let pausePlan = strings["Pause Plan"]?["localizations"] as? [String: Any] ?? [:]
-        for language in ["ar", "de", "es", "fr", "ja"] {
+        for language in ["ar", "de", "es", "fr", "ja", "ko"] {
             let value = ((pausePlan[language] as? [String: Any])?["stringUnit"] as? [String: Any])?["value"] as? String ?? ""
             XCTAssertFalse(value.contains("Pause Plan"), "Widget 'Pause Plan' must be translated in \(language)")
         }

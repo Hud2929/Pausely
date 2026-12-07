@@ -82,12 +82,8 @@ struct SubscriptionEditView: View {
                     .disabled(!isDirty || isSaving)
                     .accessibilityIdentifier("editSaveButton")
                 }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { focus = nil }
-                        .foregroundStyle(Color.inkText)
-                }
             }
+            .keyboardDoneButton()
         }
         .preferredColorScheme(.dark)
         .interactiveDismissDisabled(isDirty)
@@ -244,7 +240,7 @@ struct SubscriptionEditView: View {
                     get: { draft.category ?? "" },
                     set: { draft.category = $0.isEmpty ? nil : $0 }
                 ),
-                onPick: { focus = nil }
+                onPick: { Keyboard.putAway() }
             )
 
             if original.status != .cancelled {
@@ -275,7 +271,7 @@ struct SubscriptionEditView: View {
     private var extraFields: some View {
         VStack(alignment: .leading, spacing: 20) {
             BilledToField(paymentMethod: $draft.paymentMethod, identifier: "editPaymentMethodField",
-                          onPickChip: { focus = nil })
+                          onPickChip: { Keyboard.putAway() })
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Notes")
@@ -363,7 +359,8 @@ struct SubscriptionEditView: View {
         defer { isSaving = false }
         PaymentMethodStore.shared.record(updated.paymentMethod)
         if let cat = updated.category { CustomCategoryStore.shared.save(cat) }
-        await SubscriptionStore.shared.updateSubscription(updated)
+        // On this iPhone now; the reminders and the account follow after the sheet has closed.
+        SubscriptionStore.shared.change(updated)
         finishSaving(updated)
     }
 }

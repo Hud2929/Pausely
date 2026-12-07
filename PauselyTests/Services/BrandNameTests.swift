@@ -33,7 +33,7 @@ final class BrandNameTests: XCTestCase {
     }
 
     func testNoTranslationLeavesTheNameBreakable() throws {
-        for file in ["Pausely/Localizable.xcstrings", "PauselyWidget/Localizable.xcstrings"] {
+        for file in ["Pausely/Localizable.xcstrings", "PauselyWidget/Localizable.xcstrings", "Pausely/InfoPlist.xcstrings"] {
             let all = try translations(in: file)
             XCTAssertTrue(all.contains { $0.value.contains(Self.joined) }, "\(file): the name is in its translations")
             for entry in all where entry.value.contains("Pausely") {

@@ -10,6 +10,7 @@ final class GmailMailboxProvider: MailboxProvider {
 
     init(account: MailboxAccount) {
         self.account = account
+        pace = RequestPace(fastestGap: Self.minimumGap, slowestGap: Self.slowestGap, stallLimit: Self.stallLimit)
     }
 
     static var clientID: String {
@@ -130,31 +131,48 @@ final class GmailMailboxProvider: MailboxProvider {
 
     /// How many header requests are in flight at once. Gmail allows about 250 quota units a second per
     /// person and a header read costs 5; twenty at a time had two thirds of a real inbox turned away.
+    /// Google's refusals of 2026-12-05 named a per-minute quota, not requests in flight: the pace below
+    /// is what keeps a search inside it.
     static let parallelHeaderReads = 10
 
-    /// Pausely's Gmail quota is "6,000 units a minute per user" (Cloud console, 2026-11-22). In practice
-    /// it admits about 370 reads a minute: a real scan's first half minute took 352 and the next was refused
-    /// with exactly that limit's name. Requests start 0.18 s apart (about 330 a minute), a steady pace just
-    /// inside it: a burst spends the minute's budget in 30 seconds and then waits out the other 30.
-    static let minimumGap: TimeInterval = 0.18
-    private var nextStart = Date.distantPast
-    /// If Google refuses anyway, the pace drops by a quarter (never below two a second) and creeps back
-    /// as answers come. Halving at each refusal left a real scan at half a read a second for minutes
-    /// (614 s for 130 refusals); halving the reads in flight too, 1,026 s.
-    private var rate = 1 / GmailMailboxProvider.minimumGap
-    private var answeredInARow = 0
+    /// Pausely's Gmail quota is "Units per minute per user" (6,000 in the Cloud console, 2026-11-22). It
+    /// admitted about 370 requests a minute on 2026-11-22; on 2026-12-05 it refused, naming that limit, once
+    /// a rolling minute held about 300 header reads. Requests start 0.3 s apart, 200 a minute: clearly inside.
+    static let minimumGap: TimeInterval = 0.3
+    /// After a refusal every new start waits out a hold, and the pace slows by a quarter at each hold to
+    /// two a second at the slowest, creeping back to 200 a minute as answers come. Halving at each refusal
+    /// left a real scan at half a read a second for minutes (614 s for 130 refusals).
+    static let slowestGap: TimeInterval = 0.5
+    /// A whole message spends about twice a header read's share of that quota (2026-12-05: headers ran at
+    /// 200 a minute unrefused, whole messages at about 190 a minute were refused within 40 seconds), so
+    /// each takes two places in the pace: 100 a minute.
+    static let wholeMessageCost: Double = 2
+    /// A search gives up as throttled only when Google has refused for this long with nothing answered,
+    /// not when one request has been refused a few times while others get through. (Tests shorten it.)
+    static var stallLimit: TimeInterval = 120
+    private var pace: RequestPace
     private let inFlightLimit = GmailMailboxProvider.parallelHeaderReads
 
-    private func slowDown() {
-        rate = max(2, rate * 0.75)
-        answeredInARow = 0
+    /// Waits for this request's turn: its place in the pace, after any hold. A hold that begins while it
+    /// waits holds it too. Throws `.throttled` once refusals have gone on for `stallLimit` with nothing answered.
+    private func waitForTurn(cost: Double = 1) async throws {
+        while true {
+            let now = Date()
+            if pace.hasStalled(now: now) { throw MailboxError.throttled(retryAfter: 60) }
+            let start = pace.book(now: now, cost: cost)
+            let wait = start.timeIntervalSince(now)
+            if wait > 0 { try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) }
+            if !pace.isHeld(at: Date()) { return }
+        }
     }
 
-    private func answered() {
-        answeredInARow += 1
-        guard answeredInARow >= 10 else { return }
-        answeredInARow = 0
-        rate = min(1 / Self.minimumGap, rate + 0.25)
+    /// Google said too fast: every new start waits (the request itself included), then it goes again.
+    private func refused(retryAfter: TimeInterval?, cost: Double) async throws {
+        pace.refused(now: Date(), retryAfter: retryAfter)
+        #if DEBUG
+        MailboxHTTP.diagnostics.notePace(holds: pace.holds, heldSeconds: pace.heldSeconds, perMinute: pace.perMinute)
+        #endif
+        try await waitForTurn(cost: cost)
     }
 
     /// Runs `work` for every ref with as many in flight as Google currently allows, a new one starting as
@@ -215,14 +233,6 @@ final class GmailMailboxProvider: MailboxProvider {
         case .authExpired, .throttled, .cancelled: return true
         default: return false
         }
-    }
-
-    private func pace() async throws {
-        let now = Date()
-        let start = max(now, nextStart)
-        nextStart = start.addingTimeInterval(1 / rate)
-        let wait = start.timeIntervalSince(now)
-        if wait > 0 { try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) }
     }
 
     func summaries(_ refs: [MessageRef]) async throws -> [MessageSummary] {
@@ -300,7 +310,7 @@ final class GmailMailboxProvider: MailboxProvider {
         let url = try messageURL(for: ref, queryItems: [URLQueryItem(name: "format", value: "raw")])
         struct Raw: Decodable { let raw: String?; let sizeEstimate: Int? }
         // Guard memory against giant attachment-laden emails (> 8 MiB encoded JSON)
-        let data = try await get(url, maxBytes: 12 * 1024 * 1024)
+        let data = try await get(url, maxBytes: 12 * 1024 * 1024, cost: Self.wholeMessageCost)
         let raw = try JSONDecoder().decode(Raw.self, from: data)
         if let est = raw.sizeEstimate, est > MIMEParser.maxMessageBytes { return nil }
         return raw.raw.flatMap(OAuthSession.decodeBase64URL)
@@ -355,24 +365,24 @@ final class GmailMailboxProvider: MailboxProvider {
         try await OAuthSession.validAccessToken(Self.oauth, accountID: account.id)
     }
 
-    private func get(_ url: URL, maxBytes: Int = 4 * 1024 * 1024) async throws -> Data {
+    private func get(_ url: URL, maxBytes: Int = 4 * 1024 * 1024, cost: Double = 1) async throws -> Data {
         guard url.scheme?.lowercased() == "https",
               url.host == "gmail.googleapis.com",
               url.port == nil else {
             throw MailboxError.insecure(L10n.string("Pausely stopped because a reply came from an unexpected server."))
         }
-        try await pace()
+        try await waitForTurn(cost: cost)
         var request = URLRequest(url: url)
         request.timeoutInterval = 40
         let accountID = account.id
         let data = try await MailboxHTTP.data(request,
                                               token: { try await self.token() },
                                               refresh: { try await OAuthSession.forceRefresh(Self.oauth, accountID: accountID) },
-                                              onRateLimit: { self.slowDown() })
+                                              rateLimited: { try await self.refused(retryAfter: $0, cost: cost) })
+        pace.answered(now: Date())
         guard data.count <= maxBytes else {
             throw MailboxError.server(L10n.string("The server sent more data than expected."))
         }
-        answered()
         return data
     }
 

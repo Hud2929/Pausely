@@ -43,6 +43,35 @@ enum CatalogData {
         .init("Shahid", .entertainment, nil),
         .init("U-NEXT", .entertainment, nil),
         .init("ABEMA", .entertainment, nil),
+        // Korea, from the price research of 2026-12-06 (`scripts/prices/`). Each is found by its Korean
+        // name too (`otherNames`). The link is the service's own page about cancelling where the
+        // research found one, and nil where it did not. Shinsegae Universe Club is not here: it took no
+        // new members or renewals in 2026 and closes on 2026-12-31.
+        .init("Coupang Wow", .shopping, "https://mc.coupang.com/ssr/desktop/contact/faq?categoryCode=WOW"),
+        .init("Naver Plus Membership", .shopping, nil),
+        .init("Kurly Members", .shopping, nil),
+        .init("TVING", .entertainment, "https://www.tving.com/bill/subscription/plan"),
+        .init("Wavve", .entertainment, "https://www.wavve.com/voucher/?voucher-type=wavve"),
+        .init("Watcha", .entertainment, "https://help.watcha.com/hc/ko/sections/900000399183"),
+        .init("Laftel", .entertainment, "https://help.laftel.net/hc/ko/articles/6011133529231"),
+        // Books by subscription: filed with Audible and Kindle Unlimited (Pausely has no "reading").
+        .init("Millie's Library", .entertainment, "https://www.millie.co.kr/v3/customer/faq/868?type=category"),
+        .init("Ridi Select", .entertainment, "https://ridihelp.ridibooks.com/support/solutions/articles/154000208053"),
+        .init("Welaaa", .entertainment, "https://www.welaaa.com/membership"),
+        .init("Melon", .music, "https://www.melon.com/buy/pamphlet/all.htm"),
+        .init("Genie Music", .music, "https://www.genie.co.kr/member/product/myProductCancel"),
+        .init("FLO", .music, "https://www.music-flo.com/purchase/voucher"),
+        .init("VIBE", .music, nil),
+        .init("Bugs", .music, "https://music.bugs.co.kr/pay/public"),
+        .init("Kakao Emoticon Plus", .social, "https://my.kakao.com/"),
+        .init("Kakao Talk Cloud", .cloudStorage, "https://my.kakao.com/"),
+        .init("Naver MYBOX", .cloudStorage, nil),
+        .init("Baemin Club", .food, nil),
+        .init("Yogipass X", .food, nil),
+        .init("T Universe", .other, "https://m.sktuniverse.co.kr/"),
+        .init("Toss Prime", .finance, nil),
+        .init("Class101+", .education, nil),
+        .init("Socar Passport", .travel, nil),
         .init("Audible", .entertainment, "https://www.audible.com/account/cancellation"),
         .init("Kindle Unlimited", .entertainment, "https://www.amazon.com/kindleunlimited"),
         .init("Scribd", .entertainment, "https://www.scribd.com/"),
@@ -2171,5 +2200,34 @@ enum CatalogData {
         .init("PropStream", .business, "https://www.propstream.com/"),
         .init("DealMachine", .business, "https://www.dealmachine.com/"),
         .init("BiggerPockets Pro", .business, "https://www.biggerpockets.com/"),
+    ]
+
+    /// Other names a service is searched by, beside its own: Korean services by their Korean names
+    /// (from the price research, which gave each its English and Korean name).
+    static let otherNames: [String: [String]] = [
+        "Coupang Wow": ["쿠팡 와우", "쿠팡 와우 멤버십", "쿠팡"],
+        "Naver Plus Membership": ["네이버플러스 멤버십", "네이버플러스"],
+        "Kurly Members": ["컬리멤버스", "컬리"],
+        "TVING": ["티빙"],
+        "Wavve": ["웨이브"],
+        "Watcha": ["왓챠"],
+        "Laftel": ["라프텔"],
+        "Millie's Library": ["밀리의 서재"],
+        "Ridi Select": ["리디셀렉트", "리디"],
+        "Welaaa": ["윌라"],
+        "Melon": ["멜론"],
+        "Genie Music": ["지니뮤직", "지니"],
+        "FLO": ["플로"],
+        "VIBE": ["바이브"],
+        "Bugs": ["벅스"],
+        "Kakao Emoticon Plus": ["이모티콘 플러스", "카카오 이모티콘 플러스"],
+        "Kakao Talk Cloud": ["톡클라우드", "톡서랍 플러스", "Talk Drawer Plus"],
+        "Naver MYBOX": ["네이버 MYBOX", "마이박스"],
+        "Baemin Club": ["배민클럽", "배달의민족"],
+        "Yogipass X": ["요기패스X", "요기요"],
+        "T Universe": ["T 우주", "우주패스"],
+        "Toss Prime": ["토스프라임", "토스"],
+        "Class101+": ["클래스101+", "클래스101"],
+        "Socar Passport": ["쏘카 패스포트", "쏘카"],
     ]
 }

@@ -57,9 +57,29 @@ final class OneLocaleTests: XCTestCase {
         XCTAssertEqual(L10n.relativeDay(1), "明日")
         XCTAssertEqual(november.formatted(.dateTime.month(.abbreviated).day().locale(L10n.locale)), "11月12日")
 
+        // Korean: the won has no decimals, a day reads "11월 12일", and "in 3 days" is "3일 후".
+        UserDefaults.standard.set("ko", forKey: L10n.languageKey)
+        XCTAssertEqual(L10n.relativeDay(1), "내일")
+        XCTAssertEqual(L10n.relativeDay(3), "3일 후")
+        XCTAssertEqual(november.formatted(.dateTime.month(.abbreviated).day().locale(L10n.locale)), "11월 12일")
+        let korea = L10n.locale(language: "ko", onDevice: Locale(identifier: "en_KR"))
+        XCTAssertEqual(MoneyFormat.string(Decimal(8900), "KRW", locale: korea), "₩8,900")
+        XCTAssertEqual(MoneyFormat.string(Decimal(string: "15.49")!, "USD", locale: L10n.locale(language: "ko", onDevice: Locale(identifier: "en_US"))), "$15.49")
+
         UserDefaults.standard.set("system", forKey: L10n.languageKey)
         XCTAssertNil(L10n.chosenLocale)
         XCTAssertEqual(L10n.locale.identifier, Locale.current.identifier)
+    }
+
+    /// The first run's guess track runs to about $400 in every money. Yen count in hundreds, won in thousands:
+    /// counted in hundreds like yen, the won's track ended at ₩40,000+ (about $28), seen in the Korean first run.
+    func testTheGuessTrackCountsInTheMoneysOwnSteps() {
+        XCTAssertEqual(GuessStep.unit(for: "USD"), 1)
+        XCTAssertEqual(GuessStep.unit(for: "EUR"), 1)
+        XCTAssertEqual(GuessStep.unit(for: "JPY"), 100)
+        XCTAssertEqual(GuessStep.unit(for: "KRW"), 1000)
+        XCTAssertEqual(GuessStep.unit(for: "SAR"), 1, "a dollar buys under ten riyals: the riyal keeps counting in ones")
+        XCTAssertEqual(GuessStep.unit(for: "XYZ"), 1, "a money with no rate counts in ones")
     }
 
     func testDirectionFollowsTheChosenLanguage() {
@@ -137,6 +157,7 @@ final class OneLocaleTests: XCTestCase {
         XCTAssertEqual(L10n.sentences(["Un.", "Deux."], locale: Locale(identifier: "fr_FR")), "Un. Deux.")
         XCTAssertEqual(L10n.sentences(["واحد.", "اثنان."], locale: Locale(identifier: "ar_SA")), "واحد. اثنان.")
         XCTAssertEqual(L10n.sentences(["一つ。", "二つ。"], locale: Locale(identifier: "ja_JP")), "一つ。二つ。")
+        XCTAssertEqual(L10n.sentences(["하나예요.", "둘이에요."], locale: Locale(identifier: "ko_KR")), "하나예요. 둘이에요.")
         XCTAssertEqual(L10n.sentences(["Alone."], locale: Locale(identifier: "ja_JP")), "Alone.")
     }
 
@@ -170,6 +191,12 @@ final class OneLocaleTests: XCTestCase {
 
         UserDefaults.standard.set("ja", forKey: L10n.languageKey)
         XCTAssertEqual(subscriptions(3), "3件のサブスク")
+
+        // Korean has one form, with the counter after the noun: "구독 1개", "구독 3개".
+        UserDefaults.standard.set("ko", forKey: L10n.languageKey)
+        XCTAssertEqual(subscriptions(1), "구독 1개")
+        XCTAssertEqual(subscriptions(3), "구독 3개")
+        XCTAssertEqual(L10n.string("\(3) subscriptions have no renewal date"), "갱신일이 없는 구독 3개")
     }
 
     /// German addresses the reader one way throughout: formally. It used to say "du" on some screens and
@@ -228,6 +255,17 @@ final class OneLocaleTests: XCTestCase {
                 let outsideQuotes = japanese.replacingOccurrences(of: "「[^」]*」", with: "", options: .regularExpression)
                 if outsideQuotes.contains("サブスクリプション") { strays.append(japanese) }
             }
+            if let locs = entry["localizations"] as? [String: Any], let korean = locs["ko"] as? [String: Any] {
+                for text in CatalogTexts.all(in: korean) {
+                    // A subscription is 구독, never a loanword; a reminder is 알림, never 미리 알림 (the
+                    // name of Apple's Reminders app); and the app's own word for cancelling is 해지:
+                    // Apple's "구독 취소" appears only quoted, where a sentence points at Apple's button.
+                    let outsideQuotes = text.replacingOccurrences(of: "'[^']*'", with: "", options: .regularExpression)
+                    if text.contains("서브스크립션") || text.contains("미리 알림") || outsideQuotes.contains("구독 취소") {
+                        strays.append("ko:\(key):\(text)")
+                    }
+                }
+            }
             if let locs = entry["localizations"] as? [String: Any] {
                 if let jaEntry = locs["ja"] as? [String: Any] {
                     for text in CatalogTexts.all(in: jaEntry) where text.contains("休止プラン") {
@@ -245,6 +283,11 @@ final class OneLocaleTests: XCTestCase {
         XCTAssertEqual(value("Home", "de"), "Start")
         XCTAssertEqual(value("Home", "es"), "Inicio")
         XCTAssertEqual(value("Home", "fr"), "Accueil")
+        XCTAssertEqual(value("Home", "ko"), "홈")
+        XCTAssertEqual(value("Subscriptions", "ko"), "구독")
+        XCTAssertEqual(value("Cancelled", "ko"), "해지됨")
+        XCTAssertEqual(value("Tap Cancel Subscription. You may need to scroll down to find it.", "ko")?.hasPrefix("'구독 취소'"), true,
+                       "where the text points at Apple's own button, it uses Apple's label")
         XCTAssertEqual(value("Pause Plan", "ja"), "一時停止プラン")
         XCTAssertEqual(value("Pause Plan", "fr"), "Plan de pause")
         XCTAssertEqual(value("Cancelled", "fr"), "Résilié")
@@ -447,7 +490,7 @@ final class OneLocaleTests: XCTestCase {
         XCTAssertTrue(dollar.matches("  ", in: spanish), "an empty search shows everything")
 
         // Every currency offered has a name in each of the app's languages, never its bare code.
-        for language in ["ar", "de", "en", "es", "fr", "ja"] {
+        for language in ["ar", "de", "en", "es", "fr", "ja", "ko"] {
             let locale = Locale(identifier: language)
             XCTAssertEqual(all.filter { $0.localizedName(in: locale) == $0.code }.map(\.code), [], language)
         }
@@ -468,6 +511,31 @@ final class OneLocaleTests: XCTestCase {
 
         UserDefaults.standard.set("de", forKey: L10n.languageKey)
         XCTAssertEqual(BillingFrequency.weekly.priced("4,99 €"), "4,99 € pro Woche")
+
+        // Korean puts the period first, as Apple writes it in a sentence ("월 8,900원").
+        UserDefaults.standard.set("ko", forKey: L10n.languageKey)
+        XCTAssertEqual(BillingFrequency.monthly.priced("₩8,900"), "월 ₩8,900")
+        XCTAssertEqual(BillingFrequency.yearly.priced("₩89,000"), "연 ₩89,000")
+        XCTAssertEqual(BillingFrequency.monthly.pricedShort("₩8,900"), "₩8,900/월")
+    }
+
+    /// The paywall names its two plans with words of their own: Korean calls a plan 월간 / 연간, where a
+    /// billing cycle, a sort button and a payment section say 매월 / 매년. Every other language shows the
+    /// paywall the words it showed before, the billing cycle's own.
+    func testThePaywallNamesItsPlansWhileTheBillingCycleSaysHowOften() {
+        UserDefaults.standard.set("ko", forKey: L10n.languageKey)
+        XCTAssertEqual(PaywallPlanOption.monthly.title, "월간")
+        XCTAssertEqual(PaywallPlanOption.annual.title, "연간")
+        XCTAssertEqual(BillingFrequency.monthly.displayName, "매월")
+        XCTAssertEqual(L10n.string("Annual"), "매년")
+        for language in ["ar", "de", "en", "es", "fr", "ja"] {
+            UserDefaults.standard.set(language, forKey: L10n.languageKey)
+            XCTAssertEqual(PaywallPlanOption.monthly.title, L10n.string("Monthly"), language)
+            XCTAssertEqual(PaywallPlanOption.annual.title, L10n.string("Annual"), language)
+        }
+        UserDefaults.standard.set("en", forKey: L10n.languageKey)
+        XCTAssertEqual(PaywallPlanOption.monthly.title, "Monthly")
+        XCTAssertEqual(PaywallPlanOption.annual.title, "Annual")
     }
 
     /// Outside the two functions that do it, no line puts a period word after a price with "+" or

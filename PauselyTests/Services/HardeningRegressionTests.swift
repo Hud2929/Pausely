@@ -115,7 +115,7 @@ final class HardeningRegressionTests: XCTestCase {
                                      billingFrequency: .monthly, nextBillingDate: nil,
                                      trialEndsAt: cal.date(byAdding: .day, value: 7, to: undoNow), status: .trial)
         _ = try await store.addSubscription(liveTrial)
-        await store.updateSubscriptionStatus(id: liveTrial.id, status: .cancelled)
+        await store.changeStatus(id: liveTrial.id, to: .cancelled)?.value
         let restored = await store.startAgain(id: liveTrial.id, on: undoNow, calendar: cal)
         XCTAssertTrue(restored)
         XCTAssertEqual(store.subscriptions.first { $0.id == liveTrial.id }?.status, .trial)

@@ -23,14 +23,25 @@ enum SubscriptionListMode: Equatable {
         case .alphabetical, .byCost: return "list.bullet"
         }
     }
+
+    /// By cost lists by spend until the person chooses A–Z.
+    static let defaultCostSort: SubscriptionGroups.SortOrder = .highestTotal
+
+    /// How the rows of a list without groups of its own are ordered: by name, except under By cost, where
+    /// the person chooses A–Z or by spend (the owner, 2026-12-06: "When you filter by cost it needs to
+    /// sort the list alpha or by spend").
+    func rowOrder(costSort: SubscriptionGroups.SortOrder) -> SubscriptionGroups.SortOrder {
+        self == .byCost ? costSort : .alphabetical
+    }
 }
 
 /// Luxury Noir sort bar with dedicated buttons for A–Z, Annual vs. monthly, By category, By cost,
-/// and By card, plus contextual sub-controls (Annual/Monthly filter & A–Z vs. By cost ordering).
+/// and By payment type, plus contextual sub-controls (Annual/Monthly filter, and A–Z vs. By spend).
 struct SubscriptionSortBar: View {
     @Binding var mode: SubscriptionListMode
     @Binding var cadenceFilter: PaymentMethodGrouping.CadenceFilter
     @Binding var groupSort: PaymentMethodGrouping.SortOrder
+    @Binding var costSort: SubscriptionGroups.SortOrder
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -48,7 +59,7 @@ struct SubscriptionSortBar: View {
                     pill(L10n.string("By cost"), selected: mode == .byCost, id: "listModeByCost") {
                         mode = .byCost
                     }
-                    pill(L10n.string("By card"), selected: mode == .byCard, id: "listModeByCard") {
+                    pill(L10n.string("By payment type"), selected: mode == .byCard, id: "listModeByCard") {
                         mode = .byCard
                     }
                 }
@@ -66,7 +77,7 @@ struct SubscriptionSortBar: View {
                         subPill(L10n.string("Monthly"), selected: cadenceFilter == .monthly, id: "cadenceMonthly") {
                             cadenceFilter = .monthly
                         }
-                        subPill(L10n.string("By cost"), selected: groupSort == .highestTotal, id: "cadenceByCost") {
+                        subPill(L10n.string("By spend"), selected: groupSort == .highestTotal, id: "cadenceByCost") {
                             groupSort = groupSort == .highestTotal ? .alphabetical : .highestTotal
                         }
                     }
@@ -76,8 +87,18 @@ struct SubscriptionSortBar: View {
                     subPill(L10n.string("A–Z"), selected: groupSort == .alphabetical, id: "groupSortAZ") {
                         groupSort = .alphabetical
                     }
-                    subPill(L10n.string("By cost"), selected: groupSort == .highestTotal, id: "groupSortCost") {
+                    subPill(L10n.string("By spend"), selected: groupSort == .highestTotal, id: "groupSortCost") {
                         groupSort = .highestTotal
+                    }
+                    Spacer()
+                }
+            } else if mode == .byCost {
+                HStack(spacing: 8) {
+                    subPill(L10n.string("A–Z"), selected: costSort == .alphabetical, id: "costSortAZ") {
+                        costSort = .alphabetical
+                    }
+                    subPill(L10n.string("By spend"), selected: costSort == .highestTotal, id: "costSortSpend") {
+                        costSort = .highestTotal
                     }
                     Spacer()
                 }

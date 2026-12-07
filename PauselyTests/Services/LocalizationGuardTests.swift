@@ -2,14 +2,14 @@ import XCTest
 @testable import Pausely
 
 /// Keeps translations complete. Fails with file:line when:
-/// 1. a string built in code (`L10n.string("…")`, anywhere in the app) has no entry in all five languages;
+/// 1. a string built in code (`L10n.string("…")`, anywhere in the app) has no entry in all six languages;
 /// 2. a literal on any screen (`Text`, `Label`, `Button`, titles, field labels, accessibility, the app's
 ///    own labelled parts) is missing a language, or an English sentence is shown with `Text(verbatim:)`;
 /// 3. any translation in the catalog has different format specifiers from its key (a missing `%@` shows
 ///    the wrong text; an extra one can crash).
 final class LocalizationGuardTests: XCTestCase {
 
-    private static let languages = ["ar", "de", "es", "fr", "ja"]
+    private static let languages = ["ar", "de", "es", "fr", "ja", "ko"]
     /// Everything that draws a screen. The DEBUG-only gallery of design parts is not a screen people see.
     private static let screenFiles = ["Pausely/Views", "Pausely/DesignSystem", "Pausely/ContentView.swift"]
     private static let notScreens = ["DesignGalleryView.swift"]
@@ -144,7 +144,7 @@ final class LocalizationGuardTests: XCTestCase {
         XCTAssertTrue(found.isEmpty, found.map { "\($0.file):\($0.line) wrap in L10n.string: \"\($0.literal)\"" }.joined(separator: "\n"))
     }
 
-    /// Every literal on every screen exists in all five languages. Until 2026-11-11 this looked only at the
+    /// Every literal on every screen exists in all six languages. Until 2026-11-11 this looked only at the
     /// mail screens, and the settings screens shipped in English in every language.
     func testEveryScreenIsTranslated() throws {
         let strings = try catalog()
@@ -310,7 +310,7 @@ final class LocalizationGuardTests: XCTestCase {
         let entry = try XCTUnwrap(catalog[key], "the receipt's line is not in the catalog")
         let localizations = try XCTUnwrap(entry["localizations"] as? [String: [String: Any]])
         var sentences = ["en": key]
-        for language in ["ar", "de", "es", "fr", "ja"] {
+        for language in ["ar", "de", "es", "fr", "ja", "ko"] {
             sentences[language] = try XCTUnwrap((localizations[language]?["stringUnit"] as? [String: Any])?["value"] as? String, language)
         }
         for (language, sentence) in sentences {
@@ -346,7 +346,7 @@ final class LocalizationGuardTests: XCTestCase {
             }
         }
         XCTAssertEqual(wrong.sorted(), [])
-        XCTAssertGreaterThanOrEqual(varied, 16 * 6, "sixteen sentences in six languages")
+        XCTAssertGreaterThanOrEqual(varied, 16 * 7, "sixteen sentences in seven languages")
 
         func wording(_ key: String, _ language: String, on device: String) -> String? {
             let localization = (strings[key]?["localizations"] as? [String: [String: Any]])?[language]
@@ -374,6 +374,12 @@ final class LocalizationGuardTests: XCTestCase {
 
         defaults.set("ar", forKey: L10n.languageKey)
         XCTAssertEqual(L10n.string("\(2) emails"), "رسالتين", "Arabic dual")
+
+        // Korean has one form for every number, and the counter follows the noun.
+        defaults.set("ko", forKey: L10n.languageKey)
+        XCTAssertEqual(L10n.string("\(1) emails"), "이메일 1개")
+        XCTAssertEqual(L10n.string("\(3) emails"), "이메일 3개")
+        XCTAssertEqual(L10n.string("Stopped."), "멈췄어요.")
 
         defaults.set("en", forKey: L10n.languageKey)
         XCTAssertEqual(L10n.string("\(1) emails"), "1 email", "English singular")

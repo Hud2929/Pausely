@@ -2,7 +2,8 @@ import PhotosUI
 import SwiftUI
 
 /// On-device screenshot import: pick one or more screenshots of Apple *Settings › Subscriptions*
-/// or a bank's recurring charges, review what Vision read on-device, and add selected items.
+/// or a bank's recurring charges, review what Vision read on-device, and add selected items. It starts with the
+/// guide to Apple's list (`ScreenshotGuide`), which picks up by itself when the person comes back from it.
 struct ScreenshotImportView: View {
     var onFinished: (() -> Void)? = nil
     /// When provided (e.g. during first run), returns selected lines directly to the caller instead
@@ -16,11 +17,16 @@ struct ScreenshotImportView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var store = SubscriptionStore.shared
     @ObservedObject private var currencyManager = CurrencyManager.shared
     @ObservedObject private var payments = PaymentManager.shared
 
     @State private var pickerItems: [PhotosPickerItem] = []
+    /// The guide's photo picker: screenshots only from step 3, any photo from "Choose any photo".
+    @State private var showingPhotoPicker = false
+    @State private var pickerFilter: PHPickerFilter = .screenshots
+    @State private var trip = ScreenshotGuideTrip()
     @State private var phase: Phase = .ready
     @State private var detected: [ScreenshotParser.DetectedItem] = []
     @State private var selectedIDs: Set<String> = []
@@ -60,13 +66,9 @@ struct ScreenshotImportView: View {
     }
     private var maxPhotos: Int { canBatchImport ? ScreenshotImportReadyView.proBatch : 1 }
 
-    private var activeDetected: [ScreenshotParser.DetectedItem] {
-        detected.filter { !$0.isCancelled }
-    }
+    private var activeDetected: [ScreenshotParser.DetectedItem] { detected.filter { !$0.isCancelled } }
 
-    private var inactiveDetected: [ScreenshotParser.DetectedItem] {
-        detected.filter(\.isCancelled)
-    }
+    private var inactiveDetected: [ScreenshotParser.DetectedItem] { detected.filter(\.isCancelled) }
 
     /// Rows that look like subscriptions, on the first slip; the rest under "Other charges".
     private var likelyDetected: [ScreenshotParser.DetectedItem] {
@@ -107,11 +109,16 @@ struct ScreenshotImportView: View {
                 } else {
                     switch phase {
                     case .ready:
-                        ScreenshotImportReadyView(canBatchImport: canBatchImport,
-                                                  canScanScreenshot: canScanScreenshot,
-                                                  onSeeBatchPro: {
-                            paywallTrigger = .batchScreenshotImport
-                        })
+                        if canScanScreenshot {
+                            ScreenshotGuide(canBatchImport: canBatchImport, stepThreeLeads: trip.stepThreeLeads,
+                                            onOpenAppleList: openAppleList,
+                                            onChooseScreenshots: { choosePhotos(.screenshots) },
+                                            onChooseAnyPhoto: { choosePhotos(.images) },
+                                            onTakePhoto: openCamera,
+                                            onSeeBatchPro: { paywallTrigger = .batchScreenshotImport })
+                        } else {
+                            ScreenshotImportReadyView()
+                        }
                     case .reading(let count):
                         ScreenshotReadingView(count: count)
                     case .review:
@@ -140,6 +147,18 @@ struct ScreenshotImportView: View {
             guard !items.isEmpty else { return }
             scanTask?.cancel()
             scanTask = Task { await process(items) }
+        }
+        .photosPicker(isPresented: $showingPhotoPicker, selection: $pickerItems, maxSelectionCount: maxPhotos,
+                      matching: pickerFilter)
+        // Back from Apple's list: step 3 leads, and the picker opens by itself the first time.
+        .onChange(of: scenePhase) { _, scene in
+            switch scene {
+            case .background: trip.wentAway(at: Date())
+            case .active:
+                guard trip.cameBack(at: Date()), case .ready = phase, outcome == nil, canScanScreenshot else { return }
+                choosePhotos(.screenshots)
+            default: break
+            }
         }
         .onDisappear {
             scanTask?.cancel()
@@ -321,42 +340,11 @@ struct ScreenshotImportView: View {
         } else {
             switch phase {
             case .ready:
-                VStack(spacing: 10) {
-                    if canScanScreenshot {
-                        let batchTitle = canBatchImport ? L10n.string("Choose screenshots") : L10n.string("Choose a screenshot")
-                        PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
-                            Text(verbatim: batchTitle)
-                        }
-                        .buttonStyle(.ink)
-                        .accessibilityIdentifier("chooseScreenshotsButton")
-
-                        Button { openCamera() } label: {
-                            Label("Take a photo", systemImage: "camera")
-                        }
-                        .buttonStyle(.ink(.quiet))
-                        .accessibilityIdentifier("takePhotoButton")
-
-                        Button {
-                            if let url = CancelHelp.applesSubscriptions { openURL(url) }
-                        } label: {
-                            Text("Open Apple subscriptions")
-                        }
-                        .buttonStyle(.ink(.quiet))
-                        .accessibilityIdentifier("openAppleSubscriptionsButton")
-                    } else {
-                        Button { paywallTrigger = .batchScreenshotImport } label: {
-                            Text("Unlock with Pausely Pro")
-                        }
-                        .buttonStyle(.ink)
-                        .accessibilityIdentifier("unlockScreenshotProButton")
-
-                        if onPickForTally != nil {
-                            Button { dismiss() } label: { Text("Back to list") }
-                                .buttonStyle(.ink(.quiet))
-                        } else {
-                            Button { showingManualAdd = true } label: { Text("Add your own") }
-                                .buttonStyle(.ink(.quiet))
-                        }
+                // The guide holds its own buttons. Past the free import: the way to Pro, and the way back.
+                if !canScanScreenshot {
+                    VStack(spacing: 10) {
+                        unlockPro
+                        wayBack
                     }
                 }
             case .reading:
@@ -385,12 +373,7 @@ struct ScreenshotImportView: View {
                                 CameraIconButton(disabled: isAdding) { openCamera() }
                             }
                         } else {
-                            Button { paywallTrigger = .batchScreenshotImport } label: {
-                                Text("Read more with Pro")
-                            }
-                            .buttonStyle(.ink(.quiet))
-                            .disabled(isAdding)
-                            .accessibilityIdentifier("readMoreScreenshotsProButton")
+                            readMoreWithPro(main: false)
                         }
                     } else if canScanScreenshot {
                         PhotosPicker(selection: $pickerItems, maxSelectionCount: maxPhotos, matching: .images) {
@@ -399,12 +382,7 @@ struct ScreenshotImportView: View {
                         .buttonStyle(.ink)
                         .disabled(isAdding)
                     } else {
-                        Button { paywallTrigger = .batchScreenshotImport } label: {
-                            Text("Read more with Pro")
-                        }
-                        .buttonStyle(.ink)
-                        .disabled(isAdding)
-                        .accessibilityIdentifier("readMoreScreenshotsProButton")
+                        readMoreWithPro(main: true)
                     }
                 }
             case .nothingFound:
@@ -420,22 +398,34 @@ struct ScreenshotImportView: View {
                         .buttonStyle(.ink(.quiet))
                         .accessibilityIdentifier("takePhotoButton")
                     } else {
-                        Button { paywallTrigger = .batchScreenshotImport } label: {
-                            Text("Unlock with Pausely Pro")
-                        }
-                        .buttonStyle(.ink)
-                        .accessibilityIdentifier("unlockScreenshotProButton")
+                        unlockPro
                     }
-
-                    if onPickForTally != nil {
-                        Button { dismiss() } label: { Text("Back to list") }
-                            .buttonStyle(.ink(.quiet))
-                    } else {
-                        Button { showingManualAdd = true } label: { Text("Add your own") }
-                            .buttonStyle(.ink(.quiet))
-                    }
+                    wayBack
                 }
             }
+        }
+    }
+
+    /// Past the free import, the way to Pro.
+    private var unlockPro: some View {
+        Button { paywallTrigger = .batchScreenshotImport } label: { Text("Unlock with Pausely Pro") }
+            .buttonStyle(.ink)
+            .accessibilityIdentifier("unlockScreenshotProButton")
+    }
+
+    private func readMoreWithPro(main: Bool) -> some View {
+        Button { paywallTrigger = .batchScreenshotImport } label: { Text("Read more with Pro") }
+            .buttonStyle(.ink(main ? .main : .quiet))
+            .disabled(isAdding)
+            .accessibilityIdentifier("readMoreScreenshotsProButton")
+    }
+
+    /// Back to the slip in the first run; elsewhere, a subscription by hand.
+    @ViewBuilder private var wayBack: some View {
+        if onPickForTally != nil {
+            Button { dismiss() } label: { Text("Back to list") }.buttonStyle(.ink(.quiet))
+        } else {
+            Button { showingManualAdd = true } label: { Text("Add your own") }.buttonStyle(.ink(.quiet))
         }
     }
 
@@ -530,6 +520,26 @@ struct ScreenshotImportView: View {
         }
     }
 
+    /// Step 1: Apple's list, by the one link Apple documents for it. The trip starts before the system answers, so a
+    /// departure that comes first still counts; a link the system cannot open ends it, and the words under the button
+    /// remain the way there.
+    private func openAppleList() {
+        guard let url = CancelHelp.applesSubscriptions else { return }
+        trip.openedLink(at: Date())
+        openURL(url) { accepted in
+            if !accepted { trip.linkFailed() }
+        }
+    }
+
+    private func choosePhotos(_ filter: PHPickerFilter) {
+        guard canScanScreenshot else {
+            paywallTrigger = .batchScreenshotImport
+            return
+        }
+        pickerFilter = filter
+        showingPhotoPicker = true
+    }
+
     private func processCapturedPhoto(_ image: UIImage) async {
         guard canScanScreenshot else {
             paywallTrigger = .batchScreenshotImport
@@ -567,15 +577,13 @@ struct ScreenshotImportView: View {
             return
         }
 
-        if ScreenshotImportSupport.consumesFreeImport(parsed) {
-            recordFreeImportUse()
-        }
-
-        var combined = detected
-        let addedIDs = ScreenshotParser.mergeBatch(parsed, into: &combined, defaultCurrency: currency, rates: currencyManager.rates)
-        let nothingNew = !detected.isEmpty && ScreenshotImportSupport.addsNothing(before: detected, after: combined)
-        detected = combined
-        tickWhatStartsTicked(combined.filter { addedIDs.contains($0.id) })
+        // Reading is free: the free import is used only when something is added (`ScreenshotImportSupport.usesFreeImport`).
+        // A row Apple's list shows without a price gets the usual one, when the price book has exactly one.
+        let merged = ScreenshotImportSupport.merged(parsed, into: detected, currency: currency, region: PriceAdvice.deviceRegion,
+                                                    rates: currencyManager.rates)
+        let nothingNew = !detected.isEmpty && ScreenshotImportSupport.addsNothing(before: detected, after: merged.rows)
+        detected = merged.rows
+        tickWhatStartsTicked(merged.rows.filter { merged.added.contains($0.id) })
         scanNote = failureNote ?? (nothingNew ? ScreenshotImportSupport.nothingNewNote(images: attemptedCount) : nil)
         phase = .review
         Feel.landed()
@@ -584,8 +592,9 @@ struct ScreenshotImportView: View {
     private func handleAddTapped() {
         let lines = chosenLines
         guard !lines.isEmpty else { return }
-        recordFreeImportUse()
         if let onPickForTally {
+            // Every line sent lands on the slip: the import added something.
+            recordFreeImportUse()
             Feel.landed()
             onPickForTally(lines)
             dismiss()
@@ -621,12 +630,12 @@ struct ScreenshotImportView: View {
         let afterActive = store.subscriptions.charging
         let added = afterActive.filter { !beforeNames.contains($0.name.lowercased()) }.map(\.name)
         let waiting = TallyImporter.waitingLines().map(\.name)
+        let result = TallyImporter.Outcome(added: added, waiting: waiting, alreadyListed: initial.alreadyListed,
+                                           datesFilled: initial.datesFilled, pricesUpdated: initial.pricesUpdated)
+        if ScreenshotImportSupport.usesFreeImport(result) { recordFreeImportUse() }
         Feel.landed()
         withAnimation(Motion.unlessReduced(Motion.arrive)) {
-            outcome = TallyImporter.Outcome(added: added, waiting: waiting,
-                                            alreadyListed: initial.alreadyListed,
-                                            datesFilled: initial.datesFilled,
-                                            pricesUpdated: initial.pricesUpdated)
+            outcome = result
         }
     }
 
@@ -635,6 +644,7 @@ struct ScreenshotImportView: View {
         defer { isAdding = false }
         let result = await TallyImporter.add(lines, into: store, payments: payments,
                                              preferredNames: preferredNames, updatePriceChanges: true)
+        if ScreenshotImportSupport.usesFreeImport(result) { recordFreeImportUse() }
         Feel.landed()
         withAnimation(Motion.unlessReduced(Motion.arrive)) {
             outcome = result
@@ -661,6 +671,8 @@ struct ScreenshotImportView: View {
             detected = ScreenshotImportDemo.results(currency: currency)
         case "recurring":
             detected = ScreenshotImportDemo.recurring(currency: currency, rates: currencyManager.rates)
+        case "apple", "apple-priced":
+            detected = ScreenshotImportDemo.apple(priced: state == "apple-priced", currency: currency, rates: currencyManager.rates)
         case "bank", "bank-unreadable", "bank-listed", "bank-nothing-new", "bank-editing", "bank-edited", "bank-others":
             detected = ScreenshotImportDemo.bank(currency: currency, rates: currencyManager.rates)
             showsOtherCharges = state == "bank-others"
@@ -682,12 +694,4 @@ struct ScreenshotImportView: View {
         if state == "bank-edited" { save(ScreenshotImportDemo.correction(of: row), for: row.id, ticks: false) }
     }
     #endif
-}
-
-extension VerticalAlignment {
-    /// The middle of a row's first line of words.
-    enum NameLineMiddle: AlignmentID {
-        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[VerticalAlignment.center] }
-    }
-    static let nameLineMiddle = VerticalAlignment(NameLineMiddle.self)
 }

@@ -108,6 +108,44 @@ final class WebsiteTruthTests: XCTestCase {
         XCTAssertTrue(privacy.contains("Sign in with Google is not yet in the App Store version of Pausely."), "Google's sign-in is off in release builds")
     }
 
+    /// While a release build has Insights' "Compared with others" (`FeatureFlags`, read from its source as
+    /// `StoreListingTests` reads it), the policy says what is combined, how often, what comes out, when the app
+    /// shows it and where the comparison happens, with the figures the server's function and the app keep to.
+    func testThePolicyDescribesTheSpendingComparisonWhileTheAppHasIt() throws {
+        let flags = try String(contentsOf: root.appendingPathComponent("Pausely/Core/FeatureFlags.swift"), encoding: .utf8)
+        guard flags.contains("static let spendBenchmarkEnabled = true") else { return }
+        let privacy = try text(of: "privacy.html")
+        XCTAssertTrue(privacy.contains("Comparing your spending with others"), "section 2 has the comparison")
+        XCTAssertTrue(privacy.contains("When you keep your list in a Pausely account, its monthly amounts are combined at most once a day with other accounts' into anonymous totals (nine rounded monthly figures and a count of people rounded down to ten, with no account named or shown on its own)."))
+        XCTAssertTrue(privacy.contains("The app shows a comparison only once at least \(SpendBenchmark.fewestPeople) accounts qualify, and compares those totals with your own on your device, without sending your total to us."))
+        XCTAssertTrue(privacy.contains("into anonymous totals that the app compares with your own spending on your device"), "what it is used for")
+        XCTAssertTrue(privacy.contains("anonymous combined spending figures (no account named)"), "who holds it: Supabase's row")
+
+        // The figures are the function's: once a day, nine cut-offs, at least 50 people counted in tens.
+        let sql = try String(contentsOf: root.appendingPathComponent("supabase/migrations/20261206_spend_benchmark.sql"), encoding: .utf8)
+        for rule in ["interval '24 hours'", "cardinality(cuts) = 9", "v_count >= \(SpendBenchmark.fewestPeople)", "v_count / 10 * 10"] {
+            XCTAssertTrue(sql.contains(rule), "the policy's figure is no longer the function's: \(rule)")
+        }
+        // "Without sending your total to us": the question carries the public key alone and an empty body.
+        let request = SpendBenchmarkService.request(project: URL(string: "https://example.supabase.co")!, publicKey: "public")
+        XCTAssertEqual(request.httpBody, Data("{}".utf8))
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer public", "no account's token")
+    }
+
+    /// The owner's rule since 2026-12-07: a material change is told on or before the day it takes effect; no
+    /// notice period is promised (the pages promised 14 days until then).
+    func testChangesAreToldOnOrBeforeTheDay() throws {
+        let sentence = "We will tell you about material changes in the app or by email on or before the day they take effect."
+        XCTAssertTrue(try text(of: "privacy.html").contains(sentence))
+        XCTAssertTrue(try text(of: "terms.html").contains(sentence))
+        for page in pages {
+            let said = try text(of: page).lowercased()
+            for promise in ["days before taking effect", "days before the change takes effect", "days' notice", "days notice"] {
+                XCTAssertFalse(said.contains(promise), "\(page) still promises a notice period: \(promise)")
+            }
+        }
+    }
+
     func testEveryPageGivesOneAddressAndOneAnswerTime() throws {
         for page in ["privacy.html", "terms.html", "refunds.html", "cookies.html", "support.html"] {
             XCTAssertTrue(try text(of: page).contains(AppConfig.supportEmail) || page == "support.html", page)

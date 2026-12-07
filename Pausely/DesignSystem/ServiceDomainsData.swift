@@ -91,5 +91,17 @@ extension ServiceDomains {
         "ynab": "youneedabudget.com", "you need a budget": "youneedabudget.com", "youtube kids": "youtube.com",
         "youtube music premium": "youtube.com", "youtube premium": "youtube.com", "youtube tv": "youtube.com",
         "zendesk": "zendesk.com", "zoom": "zoom.us",
+        // Korean services with no cancel link to read a site from, and the Korean names people type.
+        // Each is the site the price research of 2026-12-06 read or named for that service.
+        "naver plus membership": "naver.com", "네이버플러스 멤버십": "naver.com", "kurly members": "kurly.com",
+        "컬리멤버스": "kurly.com", "vibe": "vibe.naver.com", "바이브": "vibe.naver.com",
+        "naver mybox": "mybox.naver.com", "네이버 mybox": "mybox.naver.com", "baemin club": "baemin.com",
+        "배민클럽": "baemin.com", "yogipass x": "yogiyo.co.kr", "요기패스x": "yogiyo.co.kr",
+        "toss prime": "toss.im", "토스프라임": "toss.im", "class101+": "class101.net", "클래스101+": "class101.net",
+        "socar passport": "socar.kr", "쏘카 패스포트": "socar.kr", "쿠팡 와우": "coupang.com", "티빙": "tving.com",
+        "웨이브": "wavve.com", "왓챠": "watcha.com", "라프텔": "laftel.net", "밀리의 서재": "millie.co.kr",
+        "리디셀렉트": "ridibooks.com", "윌라": "welaaa.com", "멜론": "melon.com", "지니뮤직": "genie.co.kr",
+        "플로": "music-flo.com", "벅스": "bugs.co.kr", "이모티콘 플러스": "kakao.com", "톡클라우드": "kakao.com",
+        "t 우주": "sktuniverse.co.kr",
     ]
 }

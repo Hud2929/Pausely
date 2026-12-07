@@ -51,6 +51,32 @@ final class PaymentMethodStoreTests: XCTestCase {
         XCTAssertEqual(suggestions, ["Chase 1234", "Amex Gold", "apple", "PayPal", "Google Play", "Amazon"])
     }
 
+    /// By payment type, by spend: the group costing most a month first, and inside each group the row
+    /// costing most a month first; a yearly price counts as its twelfth. Subscriptions with no payment
+    /// type stay last whatever they cost (the owner, 2026-12-06: "By card ... needs sorting").
+    func testByPaymentTypeBySpendRanksGroupsAndRowsByWhatTheyCostAMonth() {
+        let subs = [
+            Subscription(name: "Netflix", amount: Decimal(string: "15.99")!, currency: "USD", billingFrequency: .monthly, paymentMethod: "Amazon"),
+            Subscription(name: "Spotify", amount: Decimal(string: "10.99")!, currency: "USD", billingFrequency: .monthly, paymentMethod: "Apple"),
+            Subscription(name: "Notion", amount: 10, currency: "USD", billingFrequency: .yearly, paymentMethod: "Apple"),
+            Subscription(name: "Peloton", amount: 44, currency: "USD", billingFrequency: .monthly, paymentMethod: "Google Play"),
+            Subscription(name: "ChatGPT Plus", amount: 20, currency: "USD", billingFrequency: .monthly, paymentMethod: "Google Play"),
+            Subscription(name: "Apple One", amount: Decimal(string: "32.95")!, currency: "USD", billingFrequency: .monthly, paymentMethod: nil),
+        ]
+        let english = Locale(identifier: "en_US")
+        let rates = CurrencyRates(perUSD: [:])
+
+        let byName = PaymentMethodGrouping.sections(for: subs, order: .alphabetical, currency: "USD", rates: rates, locale: english)
+        XCTAssertEqual(byName.map(\.cardName), ["Amazon", "Apple", "Google Play", nil])
+        XCTAssertEqual(byName[1].subscriptions.map(\.name), ["Notion", "Spotify"])
+        XCTAssertEqual(byName[2].subscriptions.map(\.name), ["ChatGPT Plus", "Peloton"])
+
+        let bySpend = PaymentMethodGrouping.sections(for: subs, order: .highestTotal, currency: "USD", rates: rates, locale: english)
+        XCTAssertEqual(bySpend.map(\.cardName), ["Google Play", "Amazon", "Apple", nil], "$64, $15.99, $11.82; none set stays last")
+        XCTAssertEqual(bySpend[0].subscriptions.map(\.name), ["Peloton", "ChatGPT Plus"])
+        XCTAssertEqual(bySpend[2].subscriptions.map(\.name), ["Spotify", "Notion"], "$10 a year is less than $10.99 a month")
+    }
+
     func testGroupingSortsCardsAndSubscriptionsAlphabeticallyWithCurrencyConversion() {
         let rates = CurrencyRates(perUSD: ["CAD": Decimal(string: "2.0")!])
         let subs = [

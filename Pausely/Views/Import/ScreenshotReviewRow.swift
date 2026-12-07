@@ -135,3 +135,11 @@ struct ScreenshotReviewRow: View {
                             : L10n.string("Add price for \(item.name)"))
     }
 }
+
+extension VerticalAlignment {
+    /// The middle of a row's first line of words.
+    enum NameLineMiddle: AlignmentID {
+        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[VerticalAlignment.center] }
+    }
+    static let nameLineMiddle = VerticalAlignment(NameLineMiddle.self)
+}

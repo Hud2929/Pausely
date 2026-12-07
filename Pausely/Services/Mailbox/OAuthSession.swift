@@ -293,6 +293,8 @@ enum MailboxHTTP {
     /// requests, how many were refused for going too fast, and the seconds spent waiting them out.
     struct Diagnostics {
         var requests = 0, rateLimited = 0, throttled = 0, waited: TimeInterval = 0
+        /// Requests given up on as throttled (the scan then stops with "asked Pausely to slow down").
+        var gaveUp = 0
         /// What the refusals said (Google names the limit it applies), and how many each.
         var refusals: [String: Int] = [:]
         /// Requests sent and refused in each half minute from the first, to see where a scan's time goes.
@@ -307,25 +309,74 @@ enum MailboxHTTP {
             sentPerHalfMinute[Int(Date().timeIntervalSince(first) / 30), default: 0] += 1
         }
 
-        mutating func noteRefused(_ body: Data) {
+        mutating func noteRefused(_ body: Data, status: Int = 0, retryAfter: String? = nil) {
             if let first = started { refusedPerHalfMinute[Int(Date().timeIntervalSince(first) / 30), default: 0] += 1 }
-            struct Envelope: Decodable { struct Failure: Decodable { let message: String? }; let error: Failure? }
-            let message = (try? JSONDecoder().decode(Envelope.self, from: body))?.error?.message ?? "no message"
-            refusals[String(message.prefix(160)), default: 0] += 1
+            struct Envelope: Decodable {
+                struct Failure: Decodable {
+                    struct Detail: Decodable { let reason: String? }
+                    let message: String?
+                    let errors: [Detail]?
+                }
+                let error: Failure?
+            }
+            let failure = (try? JSONDecoder().decode(Envelope.self, from: body))?.error
+            let message = failure?.message ?? "no message"
+            let reason = failure?.errors?.compactMap(\.reason).first ?? "no reason"
+            refusals["HTTP \(status) \(reason): \(message.prefix(200))", default: 0] += 1
+            retryAfterHeaders[retryAfter ?? "none", default: 0] += 1
+        }
+
+        /// The Retry-After each refusal carried ("none" when it had none), and how many each.
+        var retryAfterHeaders: [String: Int] = [:]
+
+        /// A provider that paces itself (Gmail): the holds every request waited out, and its slowest pace.
+        var holds = 0, heldSeconds: TimeInterval = 0
+        var slowestPerMinute: Double?
+
+        mutating func notePace(holds: Int, heldSeconds: TimeInterval, perMinute: Double) {
+            self.holds = holds
+            self.heldSeconds = heldSeconds
+            slowestPerMinute = min(slowestPerMinute ?? perMinute, perMinute)
+        }
+
+        /// The lines a scan's end logs: totals, what Google said (it names the limit), and the half minutes.
+        /// Counts and the servers' own wording only: never an address, a sender or a subject.
+        func report() -> [String] {
+            var lines = ["requests \(requests), refused for speed \(rateLimited), throttled \(throttled), given up \(gaveUp), waited \(Int(waited)) s"]
+            for (message, count) in refusals.sorted(by: { $0.value > $1.value }) { lines.append("refused \(count)x: \(message)") }
+            if let slowestPerMinute {
+                lines.append("holds \(holds) (\(Int(heldSeconds)) s in all), slowest pace \(Int(slowestPerMinute)) a minute")
+            }
+            if !retryAfterHeaders.isEmpty {
+                lines.append("Retry-After: " + retryAfterHeaders.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: ", "))
+            }
+            let halves = (sentPerHalfMinute.keys.max() ?? -1)
+            // Ten half minutes a line: a long line is cut short in the system log.
+            for first in stride(from: 0, through: max(halves, -1), by: 10) {
+                lines.append("per half minute, answered/refused: " + (first...min(halves, first + 9)).map {
+                    "\($0 * 30)s \(sentPerHalfMinute[$0] ?? 0)/\(refusedPerHalfMinute[$0] ?? 0)"
+                }.joined(separator: " · "))
+            }
+            return lines
         }
     }
     @MainActor static var diagnostics = Diagnostics()
     #endif
 
-    /// How long to wait before retrying a throttled request: what the server asked for, kept between
-    /// zero and 30 seconds. With no usable `Retry-After`, 4 then 8 then 16 seconds.
-    /// A negative or non-numeric header must never reach the sleep, where it would crash.
-    static func retryDelay(retryAfter header: String?, attempt: Int) -> TimeInterval {
-        let fallback = min(30, TimeInterval(2 << max(0, min(attempt, 4))))
+    /// A server's Retry-After in seconds, kept between 0 and 30; nil when there is none or it is not a
+    /// number (a date is not seconds). A negative or non-numeric header must never reach a sleep, where it
+    /// would crash.
+    static func retryAfterSeconds(_ header: String?) -> TimeInterval? {
         guard let header, let asked = TimeInterval(header.trimmingCharacters(in: .whitespaces)), asked.isFinite else {
-            return fallback
+            return nil
         }
         return min(30, max(0, asked))
+    }
+
+    /// How long to wait before retrying a throttled request: what the server asked for, kept between
+    /// zero and 30 seconds. With no usable `Retry-After`, 4 then 8 then 16 seconds.
+    static func retryDelay(retryAfter header: String?, attempt: Int) -> TimeInterval {
+        retryAfterSeconds(header) ?? min(30, TimeInterval(2 << max(0, min(attempt, 4))))
     }
 
     /// Whether an error body is a rate limit rather than a refusal: Google's `usageLimits` reasons
@@ -352,64 +403,92 @@ enum MailboxHTTP {
     /// Backing off a rate limit: what the server asked for, else 1, 2, then 4 seconds. Shorter than
     /// `retryDelay`, because a busy inbox answers many requests this way and the scan waits for each.
     static func rateLimitDelay(retryAfter header: String?, attempt: Int) -> TimeInterval {
-        if let header, let asked = TimeInterval(header.trimmingCharacters(in: .whitespaces)), asked.isFinite {
-            return min(30, max(0, asked))
-        }
-        return TimeInterval(1 << max(0, min(attempt - 1, 3)))
+        retryAfterSeconds(header) ?? TimeInterval(1 << max(0, min(attempt - 1, 3)))
     }
 
     /// Sends a request with a bearer token. Retries once after refreshing on 401, and waits out 429/503
     /// and rate-limit 403s (Retry-After, at most 30 seconds, up to three times).
+    ///
+    /// A caller that paces itself passes `rateLimited` instead: each refusal for going too fast goes to it
+    /// with the server's Retry-After (nil when there is none) and the request is sent again once it returns.
+    /// It has no count of its own there: one request refused three times while the others got through
+    /// ended a whole real Gmail search as "slow down" (2026-12-05). The caller knows whether the search is
+    /// still moving and throws `.throttled` when it isn't. A 503 is a server's trouble rather than a pace, so
+    /// it is still given up after five, as a server error that skips that one message.
     /// Called by the providers, on the main actor like them; the waiting is on the network.
     @MainActor
     static func data(_ request: URLRequest, token: () async throws -> String, refresh: () async throws -> String,
-                     onRateLimit: (() -> Void)? = nil) async throws -> Data {
+                     rateLimited: ((_ retryAfter: TimeInterval?) async throws -> Void)? = nil) async throws -> Data {
         var current = try await token()
         var refreshed = false
         var throttles = 0
+        var unavailable = 0
         while true {
             try Task.checkCancellation()
             var authorized = request
             authorized.setValue("Bearer \(current)", forHTTPHeaderField: "Authorization")
             let (data, response) = try await session.safeData(for: authorized)
             let http = response as? HTTPURLResponse
+            let status = http?.statusCode ?? 0
+            let retryAfter = http?.value(forHTTPHeaderField: "Retry-After")
             #if DEBUG
             diagnostics.noteSent()
             #endif
-            switch http?.statusCode ?? 0 {
+            // Gmail says "too many requests" with a 403 (rateLimitExceeded). Read as "sign in again", it
+            // cost a real inbox two thirds of its emails: 966 of 1,500 dropped on 2026-11-18.
+            let tooFast = status == 429 || status == 503 || (status == 403 && isRateLimit(data))
+            if tooFast, let rateLimited {
+                if status == 503 {
+                    guard unavailable < 5 else { throw MailboxError.server("HTTP 503") }
+                    unavailable += 1
+                }
+                #if DEBUG
+                if status == 403 { diagnostics.rateLimited += 1 } else { diagnostics.throttled += 1 }
+                diagnostics.noteRefused(data, status: status, retryAfter: retryAfter)
+                #endif
+                try await rateLimited(retryAfterSeconds(retryAfter))
+                continue
+            }
+            switch status {
             case 200...299:
                 return data
             case 401 where !refreshed:
                 refreshed = true
                 current = try await refresh()
-            // Gmail says "too many requests" with a 403 (userRateLimitExceeded). Read as "sign in again", it
-            // cost a real inbox two thirds of its emails: 966 of 1,500 dropped on 2026-11-18.
-            case 403 where isRateLimit(data) && throttles < 3:
-                onRateLimit?()
+            case 403 where tooFast && throttles < 3:
                 throttles += 1
-                let wait = rateLimitDelay(retryAfter: http?.value(forHTTPHeaderField: "Retry-After"), attempt: throttles)
+                let wait = rateLimitDelay(retryAfter: retryAfter, attempt: throttles)
                 #if DEBUG
-                diagnostics.rateLimited += 1; diagnostics.waited += wait; diagnostics.noteRefused(data)
+                diagnostics.rateLimited += 1; diagnostics.waited += wait
+                diagnostics.noteRefused(data, status: status, retryAfter: retryAfter)
                 #endif
                 try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
-            case 403 where isRateLimit(data):
+            case 403 where tooFast:
+                #if DEBUG
+                diagnostics.gaveUp += 1
+                diagnostics.noteRefused(data, status: status, retryAfter: retryAfter)
+                #endif
                 throw MailboxError.throttled(retryAfter: 60)
             case 401, 403:
                 throw MailboxError.authExpired
             case 404, 410:
                 throw MailboxError.notFound
             case 429 where throttles < 3, 503 where throttles < 3:  // `where` binds per pattern in Swift
-                onRateLimit?()
                 throttles += 1
-                let wait = retryDelay(retryAfter: http?.value(forHTTPHeaderField: "Retry-After"), attempt: throttles)
+                let wait = retryDelay(retryAfter: retryAfter, attempt: throttles)
                 #if DEBUG
-                diagnostics.throttled += 1; diagnostics.waited += wait; diagnostics.noteRefused(data)
+                diagnostics.throttled += 1; diagnostics.waited += wait
+                diagnostics.noteRefused(data, status: status, retryAfter: retryAfter)
                 #endif
                 try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
             case 429, 503:
+                #if DEBUG
+                diagnostics.gaveUp += 1
+                diagnostics.noteRefused(data, status: status, retryAfter: retryAfter)
+                #endif
                 throw MailboxError.throttled(retryAfter: 60)
             default:
-                throw MailboxError.server("HTTP \(http?.statusCode ?? 0)")
+                throw MailboxError.server("HTTP \(status)")
             }
         }
     }

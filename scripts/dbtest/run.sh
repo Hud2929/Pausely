@@ -8,7 +8,8 @@
 # It builds six starting states a real database could be in, applies supabase/APPLY_*.sql twice to
 # each (a second run must change nothing and must not fail), verifies exact schema parity between
 # `nov6 + APPLY` and `fresh`, and acts as a signed-out visitor, two signed-in people and the
-# service role to check what each can and cannot do.
+# service role to check what each can and cannot do. Last, in each state, the anonymous spending
+# benchmark is worked out over 67 made-up accounts and held to its privacy guards (benchmark_check).
 #   minimal  only the first migration
 #   old      migrations up to 2026-05-20 (a database that never got the October and November files)
 #   oct22    migrations up to 20261022b (ratings exist, but one person could still rate a service twice)
@@ -478,6 +479,93 @@ row_cap_check() {  # subscription ceiling (including idempotent upsert at cap) +
   owner_sees "only the newest 2 lifecycle events are retained (never bricks at 5,000)" "2|0" "$db" "select count(*), count(*) filter (where subscription_name = 'Oldest') from public.lifecycle_events where user_id = '$A'"
 }
 
+# ---- the anonymous spending benchmark (public.spend_benchmark) -----------------------------------
+
+bench_accounts() {  # bench_accounts <db> <first> <last>: account i pays 10*i + 0.37 US dollars a month,
+  # in a mix of currencies and billing cycles (as the app would sync them), so the cut-off points can
+  # be worked out by hand: with n accounts, the p-th percentile is 10.37 + 10 * p * (n - 1).
+  admin "$1" >/dev/null <<SQL
+insert into auth.users (id, email)
+select ('0000beef-0000-4000-8000-' || lpad(i::text, 12, '0'))::uuid, 'bench' || i || '@example.test'
+from generate_series($2, $3) i;
+insert into public.subscriptions (user_id, name, amount, currency, billing_frequency, status)
+select ('0000beef-0000-4000-8000-' || lpad(i::text, 12, '0'))::uuid, v.name, v.amount, v.currency, v.cycle, v.status
+from generate_series($2, $3) i
+cross join lateral (values
+    (0, 'Euros a month, the cycle as an earlier version wrote it', (10 * i + 0.37) * 0.892, 'EUR', 'Monthly', 'active'),
+    (1, 'Dollars a year', (10 * i + 0.37) * 12, 'USD', 'yearly', 'active'),
+    (2, 'Yen every 3 months, in a free trial', (10 * i + 0.37) * 156.87 * 3, 'JPY', 'quarterly', 'trial'),
+    (3, 'Pounds a week, paused in an earlier version', (10 * i + 0.37) * 0.748 * 12 / 52, ' gbp ', 'weekly', 'paused'),
+    (4, 'Half in Canadian dollars every 2 weeks', (5 * i + 0.185) * 1.4 * 12 / 26, 'CAD', 'biweekly', 'active'),
+    (4, 'Half in dollars every 6 months', (5 * i + 0.185) * 6, 'USD', 'semiannual', 'active'),
+    (4, 'Cancelled, so never counted', 999, 'USD', 'monthly', 'cancelled')
+) v(slot, name, amount, currency, cycle, status)
+where v.slot = i % 5;
+SQL
+}
+
+benchmark_check() {
+  local db=$1 call="select b->>'people' || '|' || coalesce((b->'cuts')::text, '-') from (select public.spend_benchmark() b) x"
+  local key="hashtext('spend_benchmark')" holder
+  admin "$db" >/dev/null <<< "delete from public.subscriptions; delete from public.spend_benchmark_snapshot;"
+  bench_accounts "$db" 1 49
+  # Accounts that must never count: nothing charging; a charging subscription in a currency with no
+  # rate (left out whole, not guessed); a total of zero.
+  admin "$db" >/dev/null <<SQL
+insert into auth.users (id, email) values ('0000beef-0000-4000-8000-900000000001', 'bench-n1@example.test'),
+  ('0000beef-0000-4000-8000-900000000002', 'bench-n2@example.test'), ('0000beef-0000-4000-8000-900000000003', 'bench-n3@example.test');
+insert into public.subscriptions (user_id, name, amount, currency, billing_frequency, status) values
+  ('0000beef-0000-4000-8000-900000000001', 'Cancelled', 30, 'USD', 'monthly', 'cancelled'),
+  ('0000beef-0000-4000-8000-900000000001', 'Expired', 40, 'EUR', 'monthly', 'expired'),
+  ('0000beef-0000-4000-8000-900000000002', 'Known currency', 50, 'USD', 'monthly', 'active'),
+  ('0000beef-0000-4000-8000-900000000002', 'Unknown currency', 10, 'XYZ', 'monthly', 'active'),
+  ('0000beef-0000-4000-8000-900000000003', 'Free plan', 0, 'USD', 'monthly', 'active');
+SQL
+
+  gives   "benchmark: below 50 accounts it says nothing" '{"people": 0}' "$db" anon - "select public.spend_benchmark()"
+  owner_sees "benchmark: and holds no head count or figures for that day" "0||t" "$db" "select people, cuts, computed_at > now() - interval '1 minute' from public.spend_benchmark_snapshot"
+
+  bench_accounts "$db" 50 57
+  gives   "benchmark: once worked out, it is not worked out again the same day" '{"people": 0}' "$db" anon - "select public.spend_benchmark()"
+  admin "$db" >/dev/null <<< "update public.spend_benchmark_snapshot set computed_at = now() - interval '25 hours';"
+  gives   "benchmark: a day later 57 accounts show as 50, with the cut-off points right across currencies and cycles" \
+          "50|[66, 122, 178, 234, 290, 346, 402, 458, 514]" "$db" authenticated "$A" "$call"
+  gives   "benchmark: the answer holds nothing but its three fields" "as_of,cuts,people" "$db" anon - "select string_agg(k, ',' order by k) from jsonb_object_keys(public.spend_benchmark()) k"
+  gives   "benchmark: nine cut-off points, each a whole dollar" "9|true" "$db" anon - "select count(*) || '|' || bool_and(c::numeric = round(c::numeric)) from jsonb_array_elements_text(public.spend_benchmark()->'cuts') c"
+  gives   "benchmark: it is dated the day it was worked out (UTC)" t "$db" anon - "select public.spend_benchmark()->>'as_of' = to_char(now() at time zone 'UTC', 'YYYY-MM-DD')"
+  gives   "benchmark: it names no account" t "$db" anon - "select position('0000beef' in public.spend_benchmark()::text) = 0 and position('example.test' in public.spend_benchmark()::text) = 0"
+
+  bench_accounts "$db" 58 67
+  admin "$db" >/dev/null <<< "update public.spend_benchmark_snapshot set computed_at = now() - interval '23 hours';"
+  gives   "benchmark: 23 hours on, the answer held is given unchanged" "50|[66, 122, 178, 234, 290, 346, 402, 458, 514]" "$db" anon - "$call"
+  admin "$db" >/dev/null <<< "update public.spend_benchmark_snapshot set computed_at = now() - interval '25 hours';"
+  END=rollback gives "benchmark: asked through a read-only request (a GET), it answers with what it holds" \
+          "50|[66, 122, 178, 234, 290, 346, 402, 458, 514]" "$db" anon - "set transaction read only; $call"
+  # Another caller is working it out (it holds the lock): this one gets what is held and works out nothing.
+  docker exec -i "$CONTAINER" psql -U postgres -X -q -d "$db" -c "select pg_advisory_lock($key); select pg_sleep(4);" >/dev/null 2>&1 &
+  holder=$!
+  for _ in $(seq 1 40); do
+    [ "$(printf "select count(*) from pg_locks where locktype = 'advisory' and granted;\n" | admin "$db")" = "1" ] && break
+    sleep 0.1
+  done
+  gives   "benchmark: while another caller works it out, the answer held is given" "50|[66, 122, 178, 234, 290, 346, 402, 458, 514]" "$db" anon - "$call"
+  owner_sees "benchmark: and it is worked out once, not twice" t "$db" "select computed_at < now() - interval '24 hours' from public.spend_benchmark_snapshot"
+  wait "$holder"
+  gives   "benchmark: a day later 67 accounts show as 60, with the new cut-off points" \
+          "60|[76, 142, 208, 274, 340, 406, 472, 538, 604]" "$db" anon - "$call"
+
+  refused "benchmark: a visitor cannot read the snapshot"        "$db" anon - "select count(*) from public.spend_benchmark_snapshot"
+  refused "benchmark: a signed-in person cannot read the snapshot" "$db" authenticated "$A" "select count(*) from public.spend_benchmark_snapshot"
+  refused "benchmark: a signed-in person cannot change the snapshot" "$db" authenticated "$A" "update public.spend_benchmark_snapshot set people = 1000"
+  refused "benchmark: a visitor cannot write a snapshot"         "$db" anon - "insert into public.spend_benchmark_snapshot (computed_at, people) values (now(), 0)"
+  hidden  "benchmark: a visitor still sees no subscriptions"      "$db" anon - "select count(*) from public.subscriptions"
+  gives   "benchmark: a signed-in person still sees only their own subscriptions" 0 "$db" authenticated "$A" "select count(*) from public.subscriptions"
+  owner_sees "benchmark: the function runs as its owner with an empty search path" t "$db" "select prosecdef and 'search_path=\"\"' = any(proconfig) from pg_proc where proname = 'spend_benchmark'"
+  admin "$db" >/dev/null <<< "do \$\$ begin create role bench_nobody nologin; exception when duplicate_object then null; end \$\$;"
+  owner_sees "benchmark: a role granted nothing cannot call it (no execute for PUBLIC)" f "$db" "select has_function_privilege('bench_nobody', 'public.spend_benchmark()', 'EXECUTE')"
+  owner_sees "benchmark: the snapshot has row-level security and no policy" "t|0" "$db" "select relrowsecurity, (select count(*) from pg_policies where tablename = 'spend_benchmark_snapshot') from pg_class where oid = 'public.spend_benchmark_snapshot'::regclass"
+}
+
 # ---- run --------------------------------------------------------------------------------------
 
 if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$CONTAINER"; then
@@ -540,6 +628,7 @@ for state in "minimal 20260304173000" "old 20260520000001" "oct22 20261022b" "no
   seed_after "$db"
   checks "$db"
   row_cap_check "$db"
+  benchmark_check "$db"
   echo
 done
 

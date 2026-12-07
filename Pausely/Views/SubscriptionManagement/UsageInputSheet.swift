@@ -63,6 +63,9 @@ struct UsageInputSheet: View {
                      detail: "You enter this yourself. Pausely doesn't read your Screen Time.",
                      leaveTitle: "Cancel") {
             presetRow
+                // Inside the page, which holds its own navigation: put on the page from outside,
+                // the keyboard's Done was never shown (seen on the simulator, 2026-12-06).
+                .keyboardDoneButton()
 
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 12) {
@@ -101,13 +104,6 @@ struct UsageInputSheet: View {
                 .accessibilityIdentifier("notUsedButton")
             }
         }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { focus = nil }
-                    .foregroundStyle(Color.inkText)
-            }
-        }
     }
 
     private var presetRow: some View {
@@ -119,7 +115,7 @@ struct UsageInputSheet: View {
                         .formatted(.units(allowed: [.hours], width: .abbreviated).locale(L10n.locale))
                     Button {
                         Feel.selection()
-                        focus = nil
+                        Keyboard.putAway()
                         hours = L10n.number(presetHours)
                         minutes = ""
                     } label: {

@@ -113,8 +113,15 @@ final class FakeMailAPI: URLProtocol {
         var deltaExpired = false
         var throttleNext = 0
         /// The next this-many Gmail header reads are refused the way Gmail refuses a busy person:
-        /// 403 userRateLimitExceeded. `gmailHeadersForbidden` refuses them all as a real permission error.
+        /// 403 userRateLimitExceeded, with `gmailRefusalRetryAfter`. `gmailHeadersForbidden` refuses them all as a real permission error.
         var gmailRateLimitBurst = 0
+        /// Whole-message reads of these messages are refused that many times each, the others answered.
+        var gmailWholeReadRefusals: [String: Int] = [:]
+        /// The Retry-After every refusal carries (Google's own carried none on 2026-12-05).
+        var gmailRefusalRetryAfter: String? = "0"
+        /// When each Gmail request arrived, and when each was refused for going too fast.
+        var gmailArrivals: [Date] = []
+        var gmailRefusedAt: [Date] = []
         var gmailHeadersForbidden = false
         var revokeNextTokenAfter: Int?
         var pageSize = 7
@@ -180,6 +187,7 @@ final class FakeMailAPI: URLProtocol {
                                uniquingKeysWith: { a, _ in a })
         return with { s in
             s.log.append("\(request.httpMethod ?? "GET") \(url.host ?? "")\(url.path)")
+            if url.host == "gmail.googleapis.com" { s.gmailArrivals.append(Date()) }
             if url.host == "evil.example" { return json(["value": []]) }
 
             // Token endpoints
@@ -212,13 +220,26 @@ final class FakeMailAPI: URLProtocol {
                 }
                 if s.gmailRateLimitBurst > 0 {
                     s.gmailRateLimitBurst -= 1
+                    s.gmailRefusedAt.append(Date())
                     var refusal = json(["error": ["code": 403, "message": "User-rate limit exceeded.",
                                                   "errors": [["message": "User-rate limit exceeded.", "domain": "usageLimits",
                                                               "reason": "userRateLimitExceeded"]],
                                                   "status": "PERMISSION_DENIED"]], status: 403)
-                    refusal.1["Retry-After"] = "0"
+                    if let after = s.gmailRefusalRetryAfter { refusal.1["Retry-After"] = after }
                     return refusal
                 }
+            }
+            if url.host == "gmail.googleapis.com", url.path.contains("/messages/"), query["format"] == "raw",
+               let left = s.gmailWholeReadRefusals[url.lastPathComponent], left > 0 {
+                s.gmailWholeReadRefusals[url.lastPathComponent] = left - 1
+                s.gmailRefusedAt.append(Date())
+                // Google's own words of 2026-12-05, a per-minute quota.
+                var refusal = json(["error": ["code": 403,
+                                              "message": "Quota exceeded for quota metric 'Total Query Cost' and limit 'Units per minute per user' of service 'gmail.googleapis.com'.",
+                                              "errors": [["domain": "usageLimits", "reason": "rateLimitExceeded"]],
+                                              "status": "PERMISSION_DENIED"]], status: 403)
+                if let after = s.gmailRefusalRetryAfter { refusal.1["Retry-After"] = after }
+                return refusal
             }
 
             if url.host == "gmail.googleapis.com" { return gmail(url: url, query: query, state: &s) }
@@ -482,7 +503,7 @@ final class ProviderWorkflowTests: XCTestCase {
         await scanner.connect { try await GmailMailboxProvider.finishConnect(signedInTokens()) }
         let account = try XCTUnwrap(scanner.accounts.first { $0.kind == .gmail })
         let searchable = fixture.messages.filter { !$0.labels.contains("SPAM") }.count
-        // Enough refusals to be met on the first reads; each halves the pace, so more only add waiting.
+        // Enough refusals to be met on the first reads; each hold slows the pace, so more only add waiting.
         FakeMailAPI.with { $0.gmailRateLimitBurst = 6 }
         await scanner.scanAll()
         XCTAssertTrue(scanner.accountErrors.isEmpty, "\(scanner.accountErrors)")
@@ -492,7 +513,58 @@ final class ProviderWorkflowTests: XCTestCase {
         XCTAssertEqual(FakeMailAPI.with { $0.gmailRateLimitBurst }, 0, "the refusals were really met")
         assertFindsTheRightSubscriptions("Gmail through rate limits")
         XCTAssertEqual(GmailMailboxProvider.parallelHeaderReads, 10)
-        XCTAssertEqual(GmailMailboxProvider.minimumGap, 0.18, "about 330 a minute: inside the 370 a minute the quota admits")
+        XCTAssertEqual(GmailMailboxProvider.minimumGap, 0.3, "200 a minute: inside the 300 header reads a minute the quota admitted on 2026-12-05")
+    }
+
+    /// One whole email refused more than three times while the others get through. Each refusal was waited
+    /// out on its own and the fourth ended the whole search as "slow down" (a real inbox, 2026-12-05, after
+    /// 155 s, reading whole messages). The search carries on and the refused email is read in the end.
+    func testGmailOneEmailRefusedManyTimes_whileOthersAnswer_searchFinishes() async throws {
+        try XCTSkipIf(fixture.isReal, "the made-up mailbox is the one whose emails read in full are known")
+        await scanner.connect { try await GmailMailboxProvider.finishConnect(signedInTokens()) }
+        let account = try XCTUnwrap(scanner.accounts.first { $0.kind == .gmail })
+        // The latest Spotify receipt, read in full by the quick look at the last 90 days.
+        FakeMailAPI.with { $0.gmailWholeReadRefusals = ["spotify2": 6] }
+        await scanner.scanAll()
+        XCTAssertTrue(scanner.accountErrors.isEmpty, "\(scanner.accountErrors)")
+        XCTAssertEqual(FakeMailAPI.with { $0.gmailRefusedAt.count }, 6, "all six refusals were really met")
+        XCTAssertEqual(FakeMailAPI.with { $0.gmailWholeReadRefusals["spotify2"] }, 0)
+        let stats = try XCTUnwrap(scanner.stats.perAccount[account.id])
+        XCTAssertEqual(stats.checked, fixture.messages.filter { !$0.labels.contains("SPAM") }.count)
+        assertFindsTheRightSubscriptions("Gmail through one email refused six times")
+    }
+
+    /// A refusal holds back every new request for the wait, not only the refused one: the others kept
+    /// starting and kept spending the minute's quota (2026-12-05). With a Retry-After of one second, nothing
+    /// reaches Gmail in that second but what was already on its way.
+    func testGmailRefusal_holdsBackEveryNewRequest() async throws {
+        await scanner.connect { try await GmailMailboxProvider.finishConnect(signedInTokens()) }
+        // The first header read is refused, with the others queued behind it.
+        FakeMailAPI.with { s in s.gmailRateLimitBurst = 1; s.gmailRefusalRetryAfter = "1" }
+        await scanner.scanAll()
+        XCTAssertTrue(scanner.accountErrors.isEmpty, "\(scanner.accountErrors)")
+        let (arrivals, refusals) = FakeMailAPI.with { ($0.gmailArrivals, $0.gmailRefusedAt) }
+        XCTAssertEqual(refusals.count, 1)
+        let refusedAt = try XCTUnwrap(refusals.first)
+        let during = arrivals.filter { $0 > refusedAt.addingTimeInterval(0.15) && $0 < refusedAt.addingTimeInterval(0.95) }
+        XCTAssertEqual(during.count, 0, "nothing new starts while the hold lasts")
+        XCTAssertGreaterThan(arrivals.filter { $0 >= refusedAt.addingTimeInterval(0.95) }.count, 1, "and the search goes on after it")
+    }
+
+    /// When Google refuses everything, the search ends as "slow down" once refusals have gone on for the
+    /// stall limit with nothing answered (two minutes in the app, one second here), and says so.
+    func testGmailRefusingEverything_endsAsThrottledOnceNothingGetsThrough() async throws {
+        let limit = GmailMailboxProvider.stallLimit
+        GmailMailboxProvider.stallLimit = 1
+        defer { GmailMailboxProvider.stallLimit = limit }
+        await scanner.connect { try await GmailMailboxProvider.finishConnect(signedInTokens()) }
+        let account = try XCTUnwrap(scanner.accounts.first { $0.kind == .gmail })
+        FakeMailAPI.with { $0.gmailRateLimitBurst = 100_000 }
+        let started = Date()
+        await scanner.scanAll()
+        XCTAssertEqual(scanner.accountErrors[account.id], MailboxError.throttled(retryAfter: 60).errorDescription)
+        XCTAssertLessThan(Date().timeIntervalSince(started), 60, "given up at the stall limit, not left waiting")
+        XCTAssertGreaterThan(100_000 - FakeMailAPI.with { $0.gmailRateLimitBurst }, 3, "more than three refusals before giving up")
     }
 
     /// An inbox whose access ended is reconnected in its own place: the new sign-in's tokens go to the same

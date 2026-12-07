@@ -20,4 +20,13 @@ enum PauselyLogger {
         logger(for: category).error("\(message)")
     }
 
+    #if DEBUG
+    /// DEBUG: a measurement kept in the system log and readable there (`log show`), such as what the mail
+    /// servers answered during a search. Only counts and the servers' own wording go through it: never
+    /// mail, an address, a sender or a subject.
+    static func diagnostic(_ message: String, category: String) {
+        logger(for: category).notice("\(message, privacy: .public)")
+    }
+    #endif
+
 }

@@ -209,6 +209,31 @@ final class ScreenRulesTests: XCTestCase {
         XCTAssertTrue(controls.contains("content.id(typeSize)"))
     }
 
+    /// "Done" over the keyboard is one part, `keyboardDoneButton()`, and it lets go of whichever field
+    /// has the keyboard. Each form used to build its own and clear only the focus it kept itself, which
+    /// never reached `InkTextField` (it keeps its own): Done did nothing in "Billed to" and "Notes" on
+    /// both forms that add a subscription and on the edit screen (the owner, 2026-12-06).
+    func testEveryDoneOverTheKeyboardPutsAwayWhicheverFieldHasIt() throws {
+        let sources = root.appendingPathComponent("Pausely")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: sources.path), "Sources aren't readable from this test run")
+        var builtByHand: [String] = []
+        let files = FileManager.default.enumerator(at: sources, includingPropertiesForKeys: nil)?.compactMap { $0 as? URL } ?? []
+        for file in files where file.pathExtension == "swift" && file.lastPathComponent != "KeyboardDone.swift" {
+            let lines = try String(contentsOf: file, encoding: .utf8).components(separatedBy: "\n")
+            for (index, line) in lines.enumerated() where line.contains("placement: .keyboard") {
+                builtByHand.append("\(file.lastPathComponent):\(index + 1)")
+            }
+        }
+        XCTAssertEqual(builtByHand, [], "a form's Done over the keyboard is `.keyboardDoneButton()`")
+
+        let controls = try String(contentsOf: sources.appendingPathComponent("DesignSystem/KeyboardDone.swift"), encoding: .utf8)
+        let function = try XCTUnwrap(controls.range(of: "func keyboardDoneButton"))
+        let body = controls[function.lowerBound...].prefix(400)
+        XCTAssertTrue(body.contains("placement: .keyboard") && body.contains("Keyboard.putAway()"))
+        XCTAssertTrue(controls.contains("sendAction(#selector(UIResponder.resignFirstResponder), to: nil"),
+                      "it asks whichever field holds the keyboard, not a focus of the form's own")
+    }
+
     /// The first question keeps its answer beside it on iPad: at the bottom edge, the number, its
     /// slider and the button were a thousand points below "What do you think you pay?". On an
     /// iPhone they stay low, where a thumb reaches them, until the text is at an accessibility
@@ -360,7 +385,7 @@ final class ScreenRulesTests: XCTestCase {
         let strings = try XCTUnwrap(catalog["strings"] as? [String: [String: Any]])
         let name = try XCTUnwrap(strings["Name"]?["localizations"] as? [String: [String: Any]])
         var hints = ["en": "Name"]
-        for language in ["ar", "de", "es", "fr", "ja"] {
+        for language in ["ar", "de", "es", "fr", "ja", "ko"] {
             hints[language] = try XCTUnwrap((name[language]?["stringUnit"] as? [String: Any])?["value"] as? String, language)
         }
         for (language, hint) in hints {

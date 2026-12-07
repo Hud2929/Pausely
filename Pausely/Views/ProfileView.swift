@@ -6,6 +6,7 @@ struct ProfileView: View {
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var paymentManager = PaymentManager.shared
     @ObservedObject private var store = SubscriptionStore.shared
+    @ObservedObject private var customCategories = CustomCategoryStore.shared
     @ObservedObject private var currencyManager = CurrencyManager.shared
     @ObservedObject private var scanner = InboxScanner.shared
     @Environment(\.openURL) private var openURL
@@ -26,7 +27,7 @@ struct ProfileView: View {
     @State private var eligibleWinBack: StoreKitManager.FreeExtensionOffer?
 
     private enum Sheet: String, Identifiable {
-        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language, checkIn, cards
+        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language, checkIn, cards, categories
         var id: String { rawValue }
     }
 
@@ -40,9 +41,13 @@ struct ProfileView: View {
                 group(nil) {
                     row("doc.text", L10n.string("Savings Receipt"), id: "savingsReceiptButton") { sheet = .receipt }
                     let cardCount = PaymentMethodGrouping.cardCount(in: store.subscriptions)
-                    row("creditcard", L10n.string("By card"),
+                    row("creditcard", L10n.string("By payment type"),
                         value: cardCount > 0 ? L10n.number(cardCount) : nil,
                         id: "paymentCardsButton") { sheet = .cards }
+                    let categoryCount = customCategories.allCustom(for: store.subscriptions).count
+                    row("folder", L10n.string("Your categories"),
+                        value: categoryCount > 0 ? L10n.number(categoryCount) : nil,
+                        id: "categoriesButton") { sheet = .categories }
                     row("calendar", L10n.string("Your year in subscriptions"), id: "wrappedButton") { sheet = .wrapped }
                     if CheckInCenter.lastMonth() != nil {
                         row("doc.text.magnifyingglass", L10n.string("Monthly check-in"), id: "checkInButton") { sheet = .checkIn }
@@ -143,6 +148,7 @@ struct ProfileView: View {
             case .language: LanguageSettingsView()
             case .checkIn: MonthlyCheckInView()
             case .cards: PaymentCardsView().presentationSizing(.page)
+            case .categories: CategoriesView().presentationSizing(.page)
             }
         }
         .sheet(item: $legalPage) { $0.view }

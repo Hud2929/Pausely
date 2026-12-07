@@ -240,7 +240,8 @@ struct RenewalDatesSheet: View {
             } else {
                 updated.nextBillingDate = noon
             }
-            await store.updateSubscription(updated)
+            // On this iPhone now; the reminders and the account follow after the sheet has closed.
+            store.change(updated)
         }
         Feel.landed()
         dismiss()

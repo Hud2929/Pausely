@@ -378,7 +378,8 @@ extension ScreenshotParser {
             || lower.contains("/2 weeks") || lower.contains("every 2 weeks")
             || lower.contains("biweekly") || lower.contains("bi-weekly") || lower.contains("fortnightly")
             || lower.contains("alle 2 wochen") || lower.contains("toutes les 2 semaines")
-            || lower.contains("cada 2 semanas") || lower.contains("2週間") || lower.contains("كل أسبوعين") {
+            || lower.contains("cada 2 semanas") || lower.contains("2週間") || lower.contains("كل أسبوعين")
+            || lower.contains("/2주") || lower.contains("2주마다") {
             return .biweekly
         }
         if lower.range(of: #"/(?:wk|week|w)(?![a-z])"#, options: .regularExpression) != nil
@@ -388,7 +389,8 @@ extension ScreenshotParser {
             || lower.contains("/semaine") || lower.contains("par semaine") || lower.contains("hebdomadaire")
             || lower.contains("/semana") || lower.contains("semanal") || lower.contains("cada semana")
             || lower.contains("/週") || lower.contains("週額") || lower.contains("毎週")
-            || lower.contains("/أسبوع") || lower.contains("أسبوعي") || lower.contains("في الأسبوع") {
+            || lower.contains("/أسبوع") || lower.contains("أسبوعي") || lower.contains("في الأسبوع")
+            || lower.contains("/주") || lower.contains("매주") {
             return .weekly
         }
         if lower.range(of: #"/3mo(?![a-z])"#, options: .regularExpression) != nil
@@ -398,7 +400,8 @@ extension ScreenshotParser {
             || lower.contains("trimestriel") || lower.contains("tous les 3 mois")
             || lower.contains("trimestral") || lower.contains("cada 3 meses")
             || lower.contains("3か月") || lower.contains("3ヶ月") || lower.contains("四半期")
-            || lower.contains("ربع سنوي") || lower.contains("كل 3 أشهر") {
+            || lower.contains("ربع سنوي") || lower.contains("كل 3 أشهر")
+            || lower.range(of: #"(?<!\d)3\s?개월"#, options: .regularExpression) != nil || lower.contains("분기") {
             return .quarterly
         }
         // Check semiannual BEFORE yearly ("semi-annual" and "biannual" contain "annual").
@@ -410,7 +413,8 @@ extension ScreenshotParser {
             || lower.contains("semestriel") || lower.contains("tous les 6 mois")
             || lower.contains("semestral") || lower.contains("cada 6 meses")
             || lower.contains("6か月") || lower.contains("6ヶ月") || lower.contains("半年")
-            || lower.contains("نصف سنوي") || lower.contains("كل 6 أشهر") {
+            || lower.contains("نصف سنوي") || lower.contains("كل 6 أشهر")
+            || lower.range(of: #"(?<!\d)6\s?개월"#, options: .regularExpression) != nil {
             return .semiannual
         }
         if lower.range(of: #"/(?:yr|year|y|jahr|an|année|año)(?![a-zà-ÿ])"#, options: .regularExpression) != nil
@@ -422,7 +426,8 @@ extension ScreenshotParser {
             || lower.contains("par an") || lower.contains("annuel")
             || lower.contains("al año") || lower.contains("por año") || lower.contains("cada año") || lower.contains("anual")
             || lower.contains("/年") || lower.contains("年額") || lower.contains("年間") || lower.contains("毎年")
-            || lower.contains("/سنة") || lower.contains("في السنة") || lower.contains("سنوي") {
+            || lower.contains("/سنة") || lower.contains("في السنة") || lower.contains("سنوي")
+            || lower.contains("/년") || lower.contains("매년") || lower.contains("연간") || lower.range(of: #"(?<!\d)1\s?년"#, options: .regularExpression) != nil {
             return .yearly
         }
         if lower.range(of: #"/(?:mo|month|m|monat|mois|mes)(?![a-zà-ÿ])"#, options: .regularExpression) != nil
@@ -432,20 +437,24 @@ extension ScreenshotParser {
             || lower.contains("par mois") || lower.contains("mensuel")
             || lower.contains("al mes") || lower.contains("por mes") || lower.contains("cada mes") || lower.contains("mensual")
             || lower.contains("/月") || lower.contains("月額") || lower.contains("毎月") || lower.contains("1か月") || lower.contains("1ヶ月")
-            || lower.contains("/شهر") || lower.contains("في الشهر") || lower.contains("شهري") {
+            || lower.contains("/شهر") || lower.contains("في الشهر") || lower.contains("شهري")
+            || lower.contains("/월") || lower.contains("매월") || lower.contains("매달") || lower.contains("월간") || lower.range(of: #"(?<!\d)1\s?개월"#, options: .regularExpression) != nil {
             return .monthly
         }
         return nil
     }
 
     static func isActiveHeader(_ lower: String) -> Bool {
-        ["active", "active subscriptions", "actifs", "aktiv", "activas", "有効", "نشطة"].contains(lower.trimmingCharacters(in: .whitespaces))
+        // "활성화된 구독" and "만료된 구독" are the words of Apple's Korean iPhone guide for the two groups (2026-12-06).
+        ["active", "active subscriptions", "actifs", "aktiv", "activas", "有効", "نشطة", "활성", "활성 구독", "활성화된 구독"]
+            .contains(lower.trimmingCharacters(in: .whitespaces))
     }
 
     static func isInactiveHeader(_ lower: String) -> Bool {
         ["inactive", "expired", "inactive subscriptions", "cancelled", "canceled", "ended", "ended subscriptions", "beendet", "terminés",
          "finalizadas", "終了",
-         "inactifs", "inaktiv", "abgelaufen", "gekündigt", "inactivas", "期限切れ", "منتهية", "غير نشطة", "ملغاة"]
+         "inactifs", "inaktiv", "abgelaufen", "gekündigt", "inactivas", "期限切れ", "منتهية", "غير نشطة", "ملغاة",
+         "만료됨", "만료된 구독", "비활성", "해지됨"]
             .contains(lower.trimmingCharacters(in: .whitespaces))
     }
 

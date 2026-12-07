@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads a screen tour made in another language and prints what its reader would stumble over.
 
-usage: python3 scripts/tour_untranslated.py <tour dir> [ar|ja|de|es|fr]     (ar when left out)
+usage: python3 scripts/tour_untranslated.py <tour dir> [ar|ja|ko|de|es|fr]     (ar when left out)
 
 The tour (PauselyUITests/ScreenTourTests with TEST_RUNNER_PAUSELY_TOUR_VARIANT=ar) writes each
 screen's accessibility tree beside its capture. This prints, per screen:
@@ -14,7 +14,7 @@ screen's accessibility tree beside its capture. This prints, per screen:
   digits  | an Arabic sentence with a Latin digit typed into it (what the code formats arrives
             set apart and is not counted): it sits beside Arabic-Indic digits on the same screen.
 
-For Japanese the first check is made with Japanese letters. For German, Spanish and French, which
+For Japanese and Korean the first check is made with Japanese or Korean letters. For German, Spanish and French, which
 share English's letters, it prints instead every text on screen that is word for word an English
 sentence from the string catalog whose translation in that language is something else.
 
@@ -106,6 +106,7 @@ def texts(path):
 
 
 JAPANESE = re.compile(r"[\u3040-\u30FF\u4E00-\u9FFF]")
+KOREAN = re.compile(r"[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]")   # Hangul syllables and letters
 
 
 def english_left(tour, language, names):
@@ -150,7 +151,7 @@ def main():
     names = names_from_sources()
     if language in ("de", "es", "fr"):
         report(english_left(sys.argv[1], language, names))
-    letters = JAPANESE if language == "ja" else ARABIC
+    letters = {"ja": JAPANESE, "ko": KOREAN}.get(language, ARABIC)
     digit_names = sorted((name for name in names if re.search(r"[0-9]", name)), key=len, reverse=True)   # "Microsoft 365"
     found = {}
     for path in sorted(glob.glob(os.path.join(sys.argv[1], "*.txt"))):

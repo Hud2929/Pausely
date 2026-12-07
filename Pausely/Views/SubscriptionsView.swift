@@ -10,6 +10,7 @@ struct SubscriptionsView: View {
     @State private var listMode: SubscriptionListMode = .alphabetical
     @State private var cadenceFilter: PaymentMethodGrouping.CadenceFilter = .all
     @State private var groupSort: PaymentMethodGrouping.SortOrder = .alphabetical
+    @State private var costSort: SubscriptionGroups.SortOrder = SubscriptionListMode.defaultCostSort
     @State private var activeSheet: ActiveSheet?
     @State private var pendingRemoval: UUID?
     @State private var pendingPaywallFromPicker = false
@@ -74,8 +75,7 @@ struct SubscriptionsView: View {
 
     private var sections: [SubscriptionGroups.Section] {
         let pending = Set(VerdictCenter.shared.pendingDecisions(rotating: pausePlanStore.activePlan).map(\.subscriptionId))
-        let order: SubscriptionGroups.SortOrder = listMode == .byCost ? .highestTotal : .alphabetical
-        return SubscriptionGroups.sections(filteredSubscriptions, pending: pending, order: order,
+        return SubscriptionGroups.sections(filteredSubscriptions, pending: pending, order: listMode.rowOrder(costSort: costSort),
                                            currency: currencyManager.selectedCurrency, rates: currencyManager.rates)
     }
 
@@ -230,7 +230,7 @@ struct SubscriptionsView: View {
                         .foregroundStyle(Color.inkTextMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                SubscriptionSortBar(mode: $listMode, cadenceFilter: $cadenceFilter, groupSort: $groupSort)
+                SubscriptionSortBar(mode: $listMode, cadenceFilter: $cadenceFilter, groupSort: $groupSort, costSort: $costSort)
                     .padding(.top, 10)
             }
         }
@@ -243,6 +243,15 @@ struct SubscriptionsView: View {
             if typeSize.isAccessibilitySize {
                 header
                     .listRowInsets(EdgeInsets(top: 16, leading: Layout.margin, bottom: 0, trailing: Layout.margin))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+            }
+
+            // The head of the list, in Home's words; a search typed puts what matches first.
+            if searchText.isEmpty {
+                ImportChoices(onScreenshots: { activeSheet = .screenshotImport }, onEmail: nil,
+                              screenshotsID: "listImportScreenshotsButton", compact: true)
+                    .listRowInsets(EdgeInsets(top: 8, leading: Layout.margin, bottom: 4, trailing: Layout.margin))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
             }

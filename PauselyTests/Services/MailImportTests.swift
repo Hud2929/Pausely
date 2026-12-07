@@ -312,9 +312,9 @@ final class MailImportTests: XCTestCase {
     /// A trial whose email gave no later price says the usual one where the catalog has it in the reader's
     /// currency, or that the email doesn't say; a trial with a stated price needs neither.
     func testATrialWithNoStatedPriceSaysWhatItUsuallyCosts() {
-        let netflix = FoundSubscription(proven: proven("Netflix", status: .trial, amount: "0", trialEnds: day(2026, 12, 1), currency: "CAD"))
-        let usual = TallyCatalog.price(forServiceNamed: "Netflix", payingIn: "CAD")
-        XCTAssertNotNil(usual, "the catalog prices Netflix in Canadian dollars")
+        let netflix = FoundSubscription(proven: proven("Spotify", status: .trial, amount: "0", trialEnds: day(2026, 12, 1), currency: "CAD"))
+        let usual = TallyCatalog.price(forServiceNamed: "Spotify", payingIn: "CAD")
+        XCTAssertNotNil(usual, "the price book has Spotify's one plan in Canadian dollars")
         XCTAssertEqual(FoundRow.afterTrial(for: netflix, currency: "CAD"),
                        "Usually \(MoneyFormat.string(usual ?? 0, "CAD")) a month after the trial")
         let unknown = FoundSubscription(proven: proven("Fathom Notes", status: .trial, amount: "0", trialEnds: day(2026, 12, 1)))

@@ -52,48 +52,8 @@ final class InboxScanner: ObservableObject {
     /// next sign-in or search, or until the page opens again. The sign-in ended with nothing to show for it otherwise.
     @Published var alreadyConnected: String?
     @Published private(set) var accountErrors: [String: String] = [:]
+    /// What was read, per inbox and in all (`AccountStats`, `ScanStats` and their saved copy: InboxScanStats.swift).
     @Published private(set) var stats = ScanStats()
-
-    struct AccountStats: Equatable, Codable {
-        var candidates = 0
-        var checked = 0
-        var read = 0
-        var receipts = 0
-        var incremental = false
-        /// The search found as many possible receipts as one search reads; older ones were left.
-        var capped = false
-    }
-
-    struct ScanStats: Equatable, Codable {
-        var emailsChecked = 0
-        var bodiesRead = 0
-        var receipts = 0
-        var aiAssisted = 0
-        var purchasesIgnored = 0
-        var confirmed = 0
-        var perAccount: [String: AccountStats] = [:]
-        /// The person stopped the search: what is shown is from what was read before that.
-        var stopped = false
-        var capped: Bool { perAccount.values.contains(where: \.capped) }
-        /// Every inbox searched only mail newer than its last search.
-        var onlyNewMail: Bool { !perAccount.isEmpty && perAccount.values.allSatisfy(\.incremental) }
-    }
-
-    /// What the last search read, kept with the facts it found: after a relaunch the slip lost its "Emails
-    /// checked: 112 · read in full: 111" while the findings came back (the rating of 2026-11-23).
-    static let lastSearchKey = "inbox_last_search"
-
-    static func savedStats(defaults: UserDefaults = .standard) -> ScanStats? {
-        defaults.data(forKey: lastSearchKey).flatMap { try? JSONDecoder().decode(ScanStats.self, from: $0) }
-    }
-
-    static func saveStats(_ stats: ScanStats?, defaults: UserDefaults = .standard) {
-        if let stats, let data = try? JSONEncoder().encode(stats) {
-            defaults.set(data, forKey: lastSearchKey)
-        } else {
-            defaults.removeObject(forKey: lastSearchKey)
-        }
-    }
 
     /// Full messages read per inbox per scan, the most likely receipts first.
     nonisolated static let bodyBudget = 400
@@ -307,6 +267,12 @@ final class InboxScanner: ObservableObject {
         savedSelection = nil
         let background = BackgroundTime()
         defer { isScanning = false; statusLine = ""; minutesLeft = nil; background.end() }
+        #if DEBUG
+        MailboxHTTP.diagnostics = .init()
+        let debugStarted = Date()
+        var debugOutcomes: [String] = []
+        defer { Self.logDiagnostics(outcomes: debugOutcomes, seconds: Date().timeIntervalSince(debugStarted), findings: foundSubscriptions.count) }
+        #endif
 
         let catalog = Self.buildCatalog()
         var newSignals: [ReceiptSignal] = []
@@ -334,13 +300,25 @@ final class InboxScanner: ObservableObject {
                 stats.bodiesRead += accountStats.read
                 succeeded += 1
                 if hasCursor { pendingCursors.append((account, capturedCursor)) }
+                #if DEBUG
+                debugOutcomes.append("\(account.kind.rawValue) finished: candidates \(accountStats.candidates), headers checked \(accountStats.checked), read in full \(accountStats.read), receipts \(signals.count), only new mail \(accountStats.incremental)")
+                #endif
             } catch MailboxError.cancelled {
                 stats.stopped = true
+                #if DEBUG
+                debugOutcomes.append("\(account.kind.rawValue) stopped")
+                #endif
                 break
             } catch is CancellationError {
                 stats.stopped = true
+                #if DEBUG
+                debugOutcomes.append("\(account.kind.rawValue) stopped")
+                #endif
                 break
             } catch {
+                #if DEBUG
+                debugOutcomes.append("\(account.kind.rawValue) failed: \(Self.caseName(error))")
+                #endif
                 accountErrors[account.id] = error.localizedDescription
                 os_log("Inbox scan failed for one account: %{public}@", log: .default, type: .error, String(describing: type(of: error)))
             }
@@ -636,6 +614,23 @@ final class InboxScanner: ObservableObject {
     #if DEBUG
     /// True once `presentDemo` has put a made-up inbox and its findings on screen.
     private(set) var isShowingDemo = false
+
+    /// DEBUG only: what the mail servers answered during the search that just ended or failed, in the system
+    /// log (category "InboxScan"): requests, what each refusal said and how many, and the half minutes.
+    /// Counts, the kind of inbox and the servers' own wording only: never mail, an address, a sender or a subject.
+    static func logDiagnostics(outcomes: [String], seconds: TimeInterval, findings: Int) {
+        var lines = ["search ended after \(Int(seconds)) s, \(findings) found"] + outcomes
+        lines += MailboxHTTP.diagnostics.report()
+        for line in lines { PauselyLogger.diagnostic("scan diagnostics: " + line, category: "InboxScan") }
+    }
+
+    /// DEBUG only: an error's case, without what it carries (a server's text can quote anything).
+    static func caseName(_ error: Error) -> String {
+        if let mailbox = error as? MailboxError {
+            return Mirror(reflecting: mailbox).children.first?.label ?? String(describing: mailbox)
+        }
+        return String(describing: type(of: error))
+    }
 
     /// DEBUG only: shows a synthetic result for screenshots and reviews (`--demo-gmail-results`).
     func presentDemo(_ analysis: IntelligenceReport, account: MailboxAccount, checked: Int, read: Int) {

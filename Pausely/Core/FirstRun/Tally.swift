@@ -6,17 +6,10 @@ import Foundation
 // subscriptions each month?"), lets the person tap what they pay for, and shows the gap between the
 // guess and the total. Everything here is pure so it can be tested; `FirstRunView` draws it.
 
-/// One service offered on the first-run grid.
+/// One service offered on the first-run grid. Its prices are the price book's (`PriceBook`).
 struct TallyService: Identifiable, Hashable {
     let name: String
     let category: SubscriptionCategory
-    /// The monthly price of the plan most people have, by currency, each read from the service's
-    /// own page. A currency that is missing has no figure Pausely can stand behind, so the person
-    /// is asked what they pay instead.
-    let prices: [String: Decimal]
-    /// The page the prices were read from, and the day. Nil for a service with no prices.
-    var source: String?
-    var checkedOn: String?
     /// Sold only in the United States; hidden for people who pay in another currency.
     var usOnly = false
 
@@ -24,43 +17,38 @@ struct TallyService: Identifiable, Hashable {
 }
 
 enum TallyCatalog {
-    /// Every price here was read from the service's own page, named beside it with the day it was
-    /// read. Nothing comes from press round-ups any more: of the eight such prices that could be
-    /// checked against the service's own page on 2026-11-11, two were wrong (PlayStation Plus,
-    /// Disney+). A service whose page could not be read has no price, and the person is asked.
+    /// The grid. What each costs comes from the price book: every figure there was read from the
+    /// service's own page, with the page and the day beside it, and checked by a second reader.
+    /// Nothing comes from press round-ups: of eight such prices checked against the services' own
+    /// pages on 2026-11-11, two were wrong (PlayStation Plus, Disney+).
     static let services: [TallyService] = [
-        priced("Netflix", .entertainment, usd: "19.99", cad: "18.99", gbp: "13.99", eur: "15.99", aud: "20.99",
-               from: "help.netflix.com", on: "2026-11-10"),
-        priced("Spotify", .music, usd: "12.99", cad: "13.99", gbp: "12.99", eur: "12.99", aud: "15.99",
-               from: "spotify.com", on: "2026-11-10"),
-        asked("YouTube Premium", .entertainment),
-        asked("Amazon Prime", .shopping),
-        priced("Disney+", .entertainment, usd: "12.49", from: "disneyplus.com/en-us", on: "2026-11-11"),
-        priced("Apple Music", .music, usd: "11.99", cad: "11.99", gbp: "11.99", eur: "11.99", aud: "14.99",
-               from: "apple.com", on: "2026-11-10"),
-        priced("iCloud+", .cloudStorage, usd: "2.99", cad: "3.99", gbp: "2.99", eur: "2.99", aud: "4.49",
-               from: "support.apple.com (iCloud+ price list)", on: "2026-11-10"),
-        asked("ChatGPT Plus", .productivity),
-        asked("Hulu", .entertainment, usOnly: true),
-        priced("HBO Max", .entertainment, usd: "10.99", from: "hbomax.com/us/en", on: "2026-11-11"),
-        priced("Apple TV", .entertainment, usd: "14.99", cad: "14.99", gbp: "9.99", eur: "9.99",
-               from: "apple.com", on: "2026-11-10"),
-        priced("Paramount+", .entertainment, cad: "7.99", from: "paramountplus.com/ca", on: "2026-11-11"),
-        asked("Peacock", .entertainment, usOnly: true),
-        priced("Google One", .cloudStorage, cad: "2.79", from: "one.google.com/about/plans", on: "2026-11-11"),
-        priced("PlayStation Plus", .entertainment, usd: "10.99", from: "playstation.com/en-us/ps-plus", on: "2026-11-11"),
-        priced("Audible", .entertainment, usd: "14.95", from: "audible.com/ep/memberbenefits", on: "2026-11-11"),
-        priced("Microsoft 365", .productivity, usd: "9.99", from: "microsoft.com/en-us/microsoft-365", on: "2026-11-11"),
-        priced("Claude Pro", .productivity, usd: "20.00", from: "claude.com", on: "2026-11-10"),
-        asked("Duolingo", .education),
-        asked("Crunchyroll", .entertainment),
-        priced("Discord Nitro", .social, usd: "9.99", from: "discord.com/nitro", on: "2026-11-11"),
-        asked("Kindle Unlimited", .entertainment),
-        priced("Dropbox", .cloudStorage, cad: "12.99", from: "dropbox.com/plans", on: "2026-11-11"),
-        priced("Uber One", .food, usd: "9.99", from: "uber.com/us/en/u/uber-one", on: "2026-11-11"),
-        asked("DoorDash DashPass", .food, usOnly: true),
-        asked("Walmart+", .shopping, usOnly: true),
-        asked("Planet Fitness", .gym, usOnly: true),
+        TallyService(name: "Netflix", category: .entertainment),
+        TallyService(name: "Spotify", category: .music),
+        TallyService(name: "YouTube Premium", category: .entertainment),
+        TallyService(name: "Amazon Prime", category: .shopping),
+        TallyService(name: "Disney+", category: .entertainment),
+        TallyService(name: "Apple Music", category: .music),
+        TallyService(name: "iCloud+", category: .cloudStorage),
+        TallyService(name: "ChatGPT Plus", category: .productivity),
+        TallyService(name: "Hulu", category: .entertainment, usOnly: true),
+        TallyService(name: "HBO Max", category: .entertainment),
+        TallyService(name: "Apple TV", category: .entertainment),
+        TallyService(name: "Paramount+", category: .entertainment),
+        TallyService(name: "Peacock", category: .entertainment, usOnly: true),
+        TallyService(name: "Google One", category: .cloudStorage),
+        TallyService(name: "PlayStation Plus", category: .entertainment),
+        TallyService(name: "Audible", category: .entertainment),
+        TallyService(name: "Microsoft 365", category: .productivity),
+        TallyService(name: "Claude Pro", category: .productivity),
+        TallyService(name: "Duolingo", category: .education),
+        TallyService(name: "Crunchyroll", category: .entertainment),
+        TallyService(name: "Discord Nitro", category: .social),
+        TallyService(name: "Kindle Unlimited", category: .entertainment),
+        TallyService(name: "Dropbox", category: .cloudStorage),
+        TallyService(name: "Uber One", category: .food),
+        TallyService(name: "DoorDash DashPass", category: .food, usOnly: true),
+        TallyService(name: "Walmart+", category: .shopping, usOnly: true),
+        TallyService(name: "Planet Fitness", category: .gym, usOnly: true),
     ]
 
     /// The grid for someone who pays in `currency`.
@@ -68,34 +56,13 @@ enum TallyCatalog {
         MoneyFormat.normalizedCode(currency) == "USD" ? services : services.filter { !$0.usOnly }
     }
 
-    /// The price for a service by name (any case, plus known rebrand aliases), for the plan sheet's suggestion.
-    static func price(forServiceNamed name: String, payingIn currency: String) -> Decimal? {
-        let raw = name.trimmingCharacters(in: .whitespaces).lowercased()
-        let key = aliases[raw] ?? raw
-        return services.first { $0.name.lowercased() == key }?.prices[MoneyFormat.normalizedCode(currency)]
-    }
-
-    private static let aliases: [String: String] = [
-        "apple tv+": "apple tv",
-        "apple tv plus": "apple tv",
-        "max": "hbo max",
-        "uberone": "uber one",
-        "uber eats pass": "uber one",
-    ]
-
-    private static func priced(_ name: String, _ category: SubscriptionCategory, usd: String? = nil, cad: String? = nil,
-                               gbp: String? = nil, eur: String? = nil, aud: String? = nil,
-                               from source: String, on day: String) -> TallyService {
-        var prices: [String: Decimal] = [:]
-        for (code, text) in [("USD", usd), ("CAD", cad), ("GBP", gbp), ("EUR", eur), ("AUD", aud)] {
-            if let text, let value = Decimal(string: text) { prices[code] = value }
-        }
-        return TallyService(name: name, category: category, prices: prices, source: source, checkedOn: day)
-    }
-
-    /// On the grid, with no price: the person is asked what they pay.
-    private static func asked(_ name: String, _ category: SubscriptionCategory, usOnly: Bool = false) -> TallyService {
-        TallyService(name: name, category: category, prices: [:], usOnly: usOnly)
+    /// The monthly price filled in for a service, by any of its names: the only plan, or the one its
+    /// page marked as usual, read for the person's own country in `currency`. Nil when there is none.
+    static func price(forServiceNamed name: String, payingIn currency: String,
+                      region: String? = PriceAdvice.deviceRegion, now: Date = Date()) -> Decimal? {
+        let plan = PriceAdvice.suggestion(forServiceNamed: name, currency: currency, region: region,
+                                          rates: CurrencyManager.shared.ratesTable, now: now)?.prefill
+        return plan?.frequency == .monthly ? plan?.amount : nil
     }
 }
 
@@ -202,25 +169,37 @@ struct Tally: Codable, Equatable {
 
     func contains(_ service: TallyService) -> Bool { lines.contains { $0.name == service.name } }
 
-    /// What the service costs someone paying in `currency`, or nil when Pausely has no figure it
-    /// can stand behind and the person must type it. Prices are never converted by exchange rate:
-    /// services set each country's price separately (Netflix is 19.99 in US dollars and 18.99 in
-    /// Canadian dollars).
-    static func typicalAmount(_ service: TallyService, payingIn currency: String) -> Decimal? {
-        service.prices[MoneyFormat.normalizedCode(currency)]
+    /// The plan a tap puts on the slip for someone paying in `currency`: the only plan, or the one the
+    /// page marked as usual, read for their own country. Nil when there is none, and the person is
+    /// asked (with the plans to pick from, when the book has several). Prices are never converted here:
+    /// services set each country's price separately (Netflix Standard is 19.99 in US dollars and 18.99
+    /// in Canadian dollars).
+    static func typicalPlan(_ service: TallyService, payingIn currency: String,
+                            region: String? = PriceAdvice.deviceRegion, now: Date = Date()) -> PlanChoice? {
+        PriceAdvice.suggestion(forServiceNamed: service.name, currency: currency, region: region,
+                               rates: CurrencyManager.shared.ratesTable, now: now)?.prefill
     }
 
-    /// Adds the service at `amount` (the typical price, or what the person typed), or removes it
-    /// if it is already on the slip.
-    mutating func toggle(_ service: TallyService, amount: Decimal? = nil, confirmed: Bool = false) {
+    static func typicalAmount(_ service: TallyService, payingIn currency: String,
+                              region: String? = PriceAdvice.deviceRegion, now: Date = Date()) -> Decimal? {
+        typicalPlan(service, payingIn: currency, region: region, now: now)?.amount
+    }
+
+    /// Adds the service at `amount` (the typical plan's price, or what the person typed or picked), or
+    /// removes it if it is already on the slip.
+    mutating func toggle(_ service: TallyService, amount: Decimal? = nil, frequency: BillingFrequency? = nil,
+                         confirmed: Bool = false, region: String? = PriceAdvice.deviceRegion, now: Date = Date()) {
         if let index = lines.firstIndex(where: { $0.name == service.name }) {
             lines.remove(at: index)
             preferredNames.remove(service.name)
             return
         }
-        guard let price = amount ?? Tally.typicalAmount(service, payingIn: currency), price >= 0 else { return }
+        let plan = amount == nil ? Tally.typicalPlan(service, payingIn: currency, region: region, now: now) : nil
+        guard let price = amount ?? plan?.amount, price >= 0 else { return }
+        let period = frequency ?? plan?.frequency
         lines.append(TallyLine(name: service.name, category: service.category.rawValue,
-                               amount: price, currency: currency, isConfirmed: confirmed))
+                               amount: price, currency: currency, isConfirmed: confirmed,
+                               frequency: period == .monthly ? nil : period))
     }
 
     /// The person corrected a price. Preserves the line's own currency (e.g. a foreign-currency
@@ -231,14 +210,20 @@ struct Tally: Codable, Equatable {
         lines[index].isConfirmed = true
     }
 
-    /// Merges subscriptions read from screenshots into the first-run slip without duplicating entries.
+    /// Merges subscriptions read from screenshots into the first-run slip without duplicating entries: each with its
+    /// amount, currency, billing cycle and whether the price is the person's own. A price read from a screenshot
+    /// replaces the slip's and is confirmed; a usual one (the screenshot showed none, `isConfirmed` false) replaces only
+    /// another usual one, never a price the person typed or picked. Dates, a trial and the store that bills it are
+    /// added either way.
     mutating func mergeDetected(_ detected: [TallyLine]) {
         for line in detected where line.amount > 0 {
             if let index = lines.firstIndex(where: { ServiceName.same($0.name, line.name) }) {
-                lines[index].amount = line.amount
-                lines[index].currency = line.currency
-                lines[index].isConfirmed = true
-                if let freq = line.frequency { lines[index].frequency = freq }
+                if line.isConfirmed || !lines[index].isConfirmed {
+                    lines[index].amount = line.amount
+                    lines[index].currency = line.currency
+                    lines[index].isConfirmed = line.isConfirmed
+                    if let freq = line.frequency { lines[index].frequency = freq }
+                }
                 if let anchor = line.anchor { lines[index].anchor = anchor }
                 if let trial = line.trialEndsAt { lines[index].trialEndsAt = trial }
                 if let method = line.paymentMethod { lines[index].paymentMethod = method }

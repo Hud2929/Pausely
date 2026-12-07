@@ -237,7 +237,7 @@ final class SubscriptionStoreTests: XCTestCase {
     func testACancelMadeBeforeTheAddWasSentGoesUpWithIt() async throws {
         let sub = TestFactories.makeSubscription(name: "Hulu", amount: 10)
         await add(sub)
-        await store.updateSubscriptionStatus(id: sub.id, status: .cancelled)
+        await store.changeStatus(id: sub.id, to: .cancelled)?.value
         account.canSend = true
         await store.sync.drain(force: true)
         XCTAssertEqual(account.rows[sub.id]?.status, .cancelled)
@@ -252,6 +252,57 @@ final class SubscriptionStoreTests: XCTestCase {
         await store.sync.drain(force: true)
         XCTAssertEqual(account.calls, ["delete"])
         XCTAssertTrue(account.rows.isEmpty)
+    }
+
+    // MARK: A screen does not wait for the account
+
+    /// Waits, a few seconds at most, until `count` requests are with the account and unanswered.
+    private func untilUnanswered(_ count: Int) async throws {
+        for _ in 0..<1_000 where account.unanswered < count { try await Task.sleep(nanoseconds: 5_000_000) }
+    }
+
+    /// Save on the edit sheet closes once the change is on this iPhone. It used to wait for the reminders
+    /// and for the account's answer, and an account slow to answer held the sheet open (the owner,
+    /// 2026-12-06: "edit the save button wont work").
+    func testAChangeIsOnThisIPhoneWhileTheAccountHasNotAnswered() async throws {
+        let sub = TestFactories.makeSubscription(name: "Netflix", amount: 10)
+        await addOnline(sub)
+        account.holdsAnswers = true
+        var edited = sub
+        edited.notes = "Shared with Sam"
+        let following = try XCTUnwrap(store.change(edited), "a listed subscription is changed")
+
+        XCTAssertEqual(store.subscriptions.first?.notes, "Shared with Sam", "in the list before anything is sent")
+        XCTAssertEqual(waiting, [.update], "and waiting to be sent")
+        try await untilUnanswered(1)
+        XCTAssertEqual(account.unanswered, 1, "the change is with the account, which has not answered")
+        XCTAssertNil(account.rows[sub.id]?.notes, "so the account still has the old copy")
+
+        account.answer()
+        await following.value
+        XCTAssertEqual(account.rows[sub.id]?.notes, "Shared with Sam", "once it answers, the account has the change")
+        XCTAssertTrue(store.sync.pending.isEmpty)
+    }
+
+    /// The add form and the cancel flow move on the same way: what they did is on this iPhone first.
+    func testAnAddAndACancelAreOnThisIPhoneWhileTheAccountHasNotAnswered() async throws {
+        account.canSend = true
+        account.holdsAnswers = true
+        let sub = TestFactories.makeSubscription(name: "Hulu", amount: 10)
+        let adding = try store.add(sub)
+        XCTAssertEqual(store.subscriptions.map(\.id), [sub.id], "in the list before anything is sent")
+        XCTAssertEqual(waiting, [.create])
+        let cancelling = try XCTUnwrap(store.changeStatus(id: sub.id, to: .cancelled))
+        XCTAssertEqual(store.subscriptions.first?.status, .cancelled, "cancelled on this iPhone at once")
+        try await untilUnanswered(1)
+        XCTAssertTrue(account.rows.isEmpty, "the account has nothing yet")
+
+        account.answer()
+        let reached = await adding.value
+        await cancelling.value
+        XCTAssertTrue(reached)
+        XCTAssertEqual(account.rows[sub.id]?.status, .cancelled, "once it answers, the account has it, cancelled")
+        XCTAssertTrue(store.sync.pending.isEmpty)
     }
 
     func testOnceTheAccountHasItAnEditIsSentAsAnEditStraightAway() async throws {
@@ -271,12 +322,12 @@ final class SubscriptionStoreTests: XCTestCase {
         await addOnline(sub)
 
         account.failure = URLError(.notConnectedToInternet)
-        await store.updateSubscriptionStatus(id: sub.id, status: .cancelled)
+        await store.changeStatus(id: sub.id, to: .cancelled)?.value
         XCTAssertEqual(store.lastErrorMessage, offlineNotice)
 
         struct Refused: Error {}
         account.failure = Refused()
-        await store.updateSubscriptionStatus(id: sub.id, status: .active)
+        await store.changeStatus(id: sub.id, to: .active)?.value
         XCTAssertEqual(store.lastErrorMessage,
                        L10n.string("Saved on this iPhone. It hasn't reached your account yet. Pausely will keep trying."))
 
@@ -295,10 +346,10 @@ final class SubscriptionStoreTests: XCTestCase {
     func testCancellingStopsCountingItAndReactivatingCountsItAgain() async throws {
         let sub = TestFactories.makeSubscription(name: "Hulu", amount: 10)
         await addOnline(sub)
-        await store.updateSubscriptionStatus(id: sub.id, status: .cancelled)
+        await store.changeStatus(id: sub.id, to: .cancelled)?.value
         XCTAssertEqual(store.totalMonthlySpend, 0)
         XCTAssertEqual(account.rows[sub.id]?.status, .cancelled)
-        await store.updateSubscriptionStatus(id: sub.id, status: .active)
+        await store.changeStatus(id: sub.id, to: .active)?.value
         XCTAssertEqual(store.totalMonthlySpend, 10)
         XCTAssertEqual(account.rows[sub.id]?.status, .active)
         XCTAssertEqual(LifecycleEventLog.shared.events.filter { $0.subscriptionId == sub.id }.map(\.kind), [.added, .cancelled, .reactivated])
@@ -338,7 +389,7 @@ final class SubscriptionStoreTests: XCTestCase {
         XCTAssertTrue(MoneyFormat.total(store.totalMonthlySpend, "USD", converted: store.totalIsConverted).hasPrefix("≈"))
 
         // Cancelled, it is no longer in the total, so the total is exact again.
-        await store.updateSubscriptionStatus(id: crave.id, status: .cancelled)
+        await store.changeStatus(id: crave.id, to: .cancelled)?.value
         XCTAssertFalse(store.totalIsConverted)
     }
 

@@ -26,9 +26,13 @@ struct CatalogAddSheet: View {
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 44
 
     @State private var frequency: BillingFrequency = .monthly
+    /// True once the person chose the billing cycle themselves: a filled-in yearly plan no longer moves it.
+    @State private var frequencyChosen = false
     @State private var selectedCurrency: String = CurrencyManager.shared.selectedCurrency
     /// What the person typed. Empty means "the typical price is right".
     @State private var amountText = ""
+    /// The plan last tapped, so a change of currency can take its price back out.
+    @State private var tappedPlan: PlanChoice?
     /// Both nil until the person picks a day: a date is never filled in for them.
     @State private var nextBillingDate: Date?
     @State private var hasFreeTrial = false
@@ -49,12 +53,29 @@ struct CatalogAddSheet: View {
 
     // MARK: - Price
 
-    /// A price Pausely read from the service's own page for this currency, if it has one
-    /// (`TallyCatalog`). Otherwise the field starts empty and the person types what they pay.
+    /// What the price book has for this service in this currency: the plans read for the person's
+    /// country, approximate ones worked out from another country's, or nil (the person types).
+    private var suggestion: PriceSuggestion? {
+        PriceAdvice.suggestion(forServiceNamed: entry.name, currency: selectedCurrency,
+                               region: PriceAdvice.deviceRegion, rates: currencyManager.ratesTable)
+    }
+
+    /// The plan filled in before anything is typed (the only plan, or the one the page marked as
+    /// usual), when the billing cycle is that plan's. Otherwise the field starts empty.
     private var typical: Decimal? {
-        frequency == .monthly
-            ? TallyCatalog.price(forServiceNamed: entry.name, payingIn: selectedCurrency)
-            : nil
+        PriceAdvice.typical(suggestion, frequency: frequency, currency: selectedCurrency)
+    }
+
+    /// A filled-in yearly plan sets the cycle to yearly, until the person chooses one themselves.
+    private func followFilledInPlan() {
+        guard !frequencyChosen, trimmedAmount.isEmpty else { return }
+        frequency = suggestion?.prefill?.frequency ?? .monthly
+    }
+
+    private func pick(_ plan: PlanChoice) {
+        (amountText, frequency) = PriceAdvice.filling(with: plan)
+        tappedPlan = plan
+        amountFocused = false
     }
 
     private var trimmedAmount: String { amountText.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -120,7 +141,10 @@ struct CatalogAddSheet: View {
 
                 VStack(spacing: 0) {
                     row(L10n.string("Billing cycle")) {
-                        Picker(L10n.string("Billing cycle"), selection: $frequency) {
+                        Picker(L10n.string("Billing cycle"), selection: Binding(get: { frequency }, set: {
+                            frequency = $0
+                            frequencyChosen = true
+                        })) {
                             ForEach(BillingFrequency.allCases, id: \.self) { option in
                                 Text(option.displayName).tag(option)
                             }
@@ -179,7 +203,7 @@ struct CatalogAddSheet: View {
 
                 VStack(alignment: .leading, spacing: 16) {
                     BilledToField(paymentMethod: $paymentMethod, identifier: "catalogPaymentMethodField",
-                                  onPickChip: { amountFocused = false })
+                                  onPickChip: { Keyboard.putAway() })
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Notes")
                             .font(.subheadline.weight(.medium))
@@ -226,13 +250,17 @@ struct CatalogAddSheet: View {
         .inkScreen()
         .preferredColorScheme(.dark)
         .toolbar(.hidden, for: .navigationBar)
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { amountFocused = false }
-                    .foregroundStyle(Color.inkText)
-            }
+        .keyboardDoneButton()
         }
+        .onAppear(perform: followFilledInPlan)
+        .onChange(of: selectedCurrency) { _, _ in
+            // A price tapped in the old currency is not a price in the new one.
+            if let tappedPlan, suggestion?.choices.contains(tappedPlan) != true,
+               amountText == AmountText.text(for: tappedPlan.amount, currency: tappedPlan.currency) {
+                amountText = ""
+                self.tappedPlan = nil
+            }
+            followFilledInPlan()
         }
     }
 
@@ -291,6 +319,14 @@ struct CatalogAddSheet: View {
                     .font(.footnote)
                     .foregroundStyle(Color.inkTextFaint)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            if let suggestion {
+                PriceChoices(suggestion: suggestion,
+                             chosen: PriceAdvice.chosen(in: suggestion, typed: typed, typedNothing: trimmedAmount.isEmpty,
+                                                        frequency: frequency),
+                             saysHowToChoose: !(trimmedAmount.isEmpty && typical != nil),
+                             onPick: pick)
+                    .padding(.top, 6)
             }
         }
     }

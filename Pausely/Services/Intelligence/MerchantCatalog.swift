@@ -459,5 +459,26 @@ extension MerchantCatalog {
         mixed("Skip The Dishes", "Food & Delivery", ["skipthedishes.com"]),
         mixed("Ticketmaster", "Entertainment", ["ticketmaster.com", "ticketmaster.ca"]),
         mixed("Eventbrite", "Entertainment", ["eventbrite.com"]),
+        // Shops, cafés and delivery apps whose name the app's catalog also holds, alone or with a plan word after it
+        // ("Deliveroo Plus", "Wolt+", "Blue Bottle Coffee"). Their name alone is a purchase: a coffee, an order, a
+        // book. Without these, each such purchase on a bank's screen read as a known subscription and started ticked
+        // (1.0.8's catalog, OneOffMerchantTests). The subscriptions themselves keep their own names.
+        mixed("Deliveroo", "Food & Delivery", ["deliveroo.co.uk", "deliveroo.com", "deliveroo.fr", "deliveroo.ie"]),
+        mixed("Wolt", "Food & Delivery", ["wolt.com"]),
+        mixed("Shipt", "Food & Delivery", ["shipt.com"]),
+        mixed("Blue Bottle Coffee", "Food & Delivery", ["bluebottlecoffee.com"]),
+        mixed("Peet's Coffee", "Food & Delivery", ["peets.com"]),
+        mixed("Stumptown Coffee", "Food & Delivery", ["stumptowncoffee.com"]),
+        mixed("Verve Coffee", "Food & Delivery", ["vervecoffee.com"]),
+        mixed("Counter Culture Coffee", "Food & Delivery", ["counterculturecoffee.com"]),
+        mixed("Nespresso", "Food & Delivery", ["nespresso.com"]),
+        mixed("Omaha Steaks", "Food & Delivery", ["omahasteaks.com"]),
+        mixed("Goldbelly", "Food & Delivery", ["goldbelly.com"]),
+        mixed("Barnes & Noble", "Shopping", ["barnesandnoble.com", "bn.com"]),
+        mixed("Sam's Club", "Shopping", ["samsclub.com"]),
+        mixed("BJ's Wholesale Club", "Shopping", ["bjs.com"]),
+        mixed("Kobo", "Entertainment", ["kobo.com"]),
+        mixed("Tripadvisor", "Travel", ["tripadvisor.com"]),
+        mixed("Naver", "Shopping", ["naver.com"]),
     ])
 }
