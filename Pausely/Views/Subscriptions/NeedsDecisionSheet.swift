@@ -114,7 +114,6 @@ struct NeedsDecisionSheet: View {
                 RenewalVerdictView(subscriptionId: target.id)
             }
         }
-        .preferredColorScheme(.dark)
     }
 
     private func decisionRow(_ item: DecisionItem) -> some View {

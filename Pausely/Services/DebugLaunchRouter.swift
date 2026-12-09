@@ -15,6 +15,20 @@ enum DebugLaunchRouter {
 
     static var hasDestination: Bool { currentDestination() != nil }
 
+    /// `--demo-appearance=light|dark`: the look of this launch, whatever is saved (`=system`: the simulator's own).
+    /// A launch for captures, tours or UI tests without it is dark, as every capture before the light look was,
+    /// so the simulator's setting never decides a picture by accident. Nil for any other launch.
+    static var demoAppearance: AppAppearance? {
+        appearance(asked: LaunchFlag.value(of: "--demo-appearance"), isDemoLaunch: LaunchFlag.isDemoLaunch || LaunchFlag.uiTesting.isSet)
+    }
+
+    /// The look for what `--demo-appearance` says (nil when it isn't given) in a launch that is, or isn't, one for
+    /// captures and tests.
+    nonisolated static func appearance(asked: String?, isDemoLaunch: Bool) -> AppAppearance? {
+        if let asked, let chosen = AppAppearance(rawValue: asked) { return chosen }
+        return isDemoLaunch ? .dark : nil
+    }
+
     private enum Destination {
         case gmailResults
         case inboxReset
@@ -24,6 +38,7 @@ enum DebugLaunchRouter {
         case ageGate
         case settings(String)
         case whatsNew
+        case quickTour
         case subscription(String)
         case subscriptionEdit(String)
         case firstRun(FirstRunView.Phase, useDemoTally: Bool)
@@ -57,6 +72,7 @@ enum DebugLaunchRouter {
         if LaunchFlag.value(of: "--demo-age-gate") != nil { return .ageGate }
         if let screen = LaunchFlag.value(of: "--demo-settings") { return .settings(screen) }
         if LaunchFlag.isSet("--demo-whats-new") { return .whatsNew }
+        if LaunchFlag.isSet("--demo-quick-tour") { return .quickTour }
         if let name = LaunchFlag.value(of: "--demo-subscription") { return .subscription(name) }
         if let name = LaunchFlag.value(of: "--demo-subscription-edit") { return .subscriptionEdit(name) }
         if LaunchFlag.isSet("--demo-first-run=reveal") { return .firstRun(.reveal, useDemoTally: true) }
@@ -124,10 +140,13 @@ enum DebugLaunchRouter {
             case "currency": CurrencySettingsView()
             case "export": ExportDataView()
             case "language": LanguageSettingsView()
+            case "appearance": AppearanceSettingsView()
             default: NotificationsSettingsView()
             }
         case .whatsNew:
             WhatsNewSheet()
+        case .quickTour:
+            QuickTourView()
         case .subscription(let name):
             SubscriptionManagementView(subscription: demoSubscription(name))
         case .subscriptionEdit(let name):

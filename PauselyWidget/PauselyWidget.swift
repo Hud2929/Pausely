@@ -13,6 +13,7 @@ struct ChargesEntry: TimelineEntry {
 
     var upcoming: [WidgetFeed.Upcoming] { feed?.upcoming(on: date) ?? [] }
     var locale: Locale { feed?.locale ?? .current }
+    var colorScheme: ColorScheme? { feed?.widgetColorScheme }
 }
 
 struct ChargesProvider: TimelineProvider {
@@ -78,7 +79,7 @@ struct ChargesWidgetView: View {
         .environment(\.locale, entry.locale)
         .environment(\.layoutDirection, entry.locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
         .widgetURL(entry.upcoming.first.flatMap { WidgetLink.destination(for: $0) })
-        .inkGround()
+        .inkGround(entry.colorScheme)
     }
 }
 

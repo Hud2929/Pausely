@@ -85,7 +85,6 @@ struct SubscriptionEditView: View {
             }
             .keyboardDoneButton()
         }
-        .preferredColorScheme(.dark)
         .interactiveDismissDisabled(isDirty)
     }
 

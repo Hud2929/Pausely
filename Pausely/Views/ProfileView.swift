@@ -11,6 +11,7 @@ struct ProfileView: View {
     @ObservedObject private var scanner = InboxScanner.shared
     @Environment(\.openURL) private var openURL
     @AppStorage("app_language") private var appLanguage = "system"
+    @AppStorage(AppAppearance.key) private var appAppearance = AppAppearance.system.rawValue
     @AppStorage(TallyImporter.waitingVersionKey) private var waitingVersion = 0
 
     @State private var sheet: Sheet?
@@ -27,7 +28,7 @@ struct ProfileView: View {
     @State private var eligibleWinBack: StoreKitManager.FreeExtensionOffer?
 
     private enum Sheet: String, Identifiable {
-        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language, checkIn, cards, categories
+        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, quickTour, wrapped, inbox, screenshots, language, appearance, checkIn, cards, categories
         var id: String { rawValue }
     }
 
@@ -75,6 +76,8 @@ struct ProfileView: View {
                         id: "currencySettingsButton") { sheet = .currency }
                     row("globe", L10n.string("Language"), value: LanguageSettingsView.displayName(for: appLanguage),
                         id: "languageSettingsButton") { sheet = .language }
+                    row("circle.lefthalf.filled", L10n.string("Appearance"), value: AppAppearance(stored: appAppearance).title,
+                        id: "appearanceSettingsButton") { sheet = .appearance }
                     row("square.and.arrow.up", L10n.string("Export your list"), id: "exportDataButton") { sheet = .export }
                     row("lock", L10n.string("Privacy & security"), id: "privacySecurityButton") { sheet = .privacy }
                     row("questionmark.circle", L10n.string("Help & support"), id: "helpSupportButton", last: true) { sheet = .help }
@@ -82,6 +85,7 @@ struct ProfileView: View {
 
                 group(L10n.string("About")) {
                     row("sparkles", L10n.string("What's new"), value: version, id: "whatsNewButton") { sheet = .whatsNew }
+                    row("map", L10n.string("Quick tour"), id: "quickTourButton") { sheet = .quickTour }
                     row("doc.plaintext", L10n.string("Terms of Service"), id: "termsButton") { legalPage = .terms }
                     row("hand.raised", L10n.string("Privacy Policy"), id: "privacyPolicyButton", last: true) { legalPage = .privacy }
                 }
@@ -142,10 +146,12 @@ struct ProfileView: View {
             case .help: HelpSupportView()
             case .export: ExportDataView()
             case .whatsNew: WhatsNewSheet()
+            case .quickTour: QuickTourView()
             case .wrapped: SubscriptionWrappedView(subscriptions: store.subscriptions)
             case .inbox: InboxImportView()
             case .screenshots: ScreenshotImportView()
             case .language: LanguageSettingsView()
+            case .appearance: AppearanceSettingsView()
             case .checkIn: MonthlyCheckInView()
             case .cards: PaymentCardsView().presentationSizing(.page)
             case .categories: CategoriesView().presentationSizing(.page)
@@ -488,7 +494,6 @@ struct SubscriptionWrappedView: View {
         }
         .readableScroll()
         .inkScreen()
-        .preferredColorScheme(.dark)
         .task(id: "\(subscriptions.count)|\(currencyManager.selectedCurrency)") {
             pictures = isEmpty ? (nil, nil)
                 : (YearSlip.image(stats: stats, currency: currencyManager.selectedCurrency, hideNames: true),
@@ -546,7 +551,7 @@ private struct YearSlip: View {
             .frame(width: 360).padding(24).background(Color.ink)
             .environment(\.dynamicTypeSize, .large)
             .inTheAppsLanguage()
-        let renderer = ImageRenderer(content: card)
+        let renderer = ImageRenderer(content: card.inTheSharedLook())
         renderer.scale = 3
         return renderer.uiImage.map(Image.init(uiImage:))
     }

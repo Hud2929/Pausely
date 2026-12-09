@@ -257,7 +257,7 @@ struct Busy: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            ProgressView().progressViewStyle(.circular).tint(Color.paperInk)
+            ButtonSpinner().progressViewStyle(.circular)
             words
         }
     }

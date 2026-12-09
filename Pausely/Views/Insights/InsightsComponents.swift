@@ -125,7 +125,6 @@ struct OverlapDetailSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
         .onChange(of: group == nil) { _, empty in
             if empty { dismiss() }
         }

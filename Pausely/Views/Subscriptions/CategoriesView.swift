@@ -61,7 +61,6 @@ struct CategoriesView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 
     private func row(_ name: String) -> some View {

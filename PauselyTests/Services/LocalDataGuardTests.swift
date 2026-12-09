@@ -12,6 +12,7 @@ final class LocalDataGuardTests: XCTestCase {
     /// Settings of the iPhone, and why each may stay when the account goes.
     private static let deviceSettings: [String: String] = [
         "app_language": "the language chosen for the app on this iPhone",
+        "app_appearance": "light, dark or as the iPhone is, chosen for the app on this iPhone",
         "selected_currency": "the display currency chosen on this iPhone",
         "cached_exchange_rates": "public exchange rates",
         "exchange_rates_date": "the day those rates were fetched",
@@ -24,6 +25,8 @@ final class LocalDataGuardTests: XCTestCase {
         "pendingFirstRunPlan": "first run just finished and should present curation + plan once on arrival",
         "hasPromptedNotificationsAfterSignUp": "the first sign-up notification prompt was shown once on this iPhone",
         "import_invite_seen": "the import page after the setup questions was shown once on this iPhone",
+        "quick_tour_pending": "the quick tour waits to be shown once after the first run on this iPhone",
+        "screenshot_import_used": "something was added from a screenshot on this iPhone, so the offer is one line",
         "import_invite_imported": "screenshots were read into this iPhone's first-run slip, so the import page is not offered",
         "free_screenshot_imports_used": "how many free screenshot imports have been used on this iPhone",
         "lastSeenVersion": "What's New was shown for this version",

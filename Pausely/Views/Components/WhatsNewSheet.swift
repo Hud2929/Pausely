@@ -21,15 +21,11 @@ struct WhatsNewSheet: View {
 
                 // Only what this build really does.
                 VStack(alignment: .leading, spacing: 0) {
-                    item("Start from a screenshot", "A guide to your Apple subscriptions page, then one screenshot. Screenshot import is now on Home and in your list.")
+                    item("Light mode", "Choose light or dark in Profile, Appearance.")
                     Hairline()
-                    item("Suggested prices", "Plans for more than 60 popular services, in eight currencies: tap one instead of typing.")
+                    item("Quick tour", "Five short pages on how everything works. Find it any time in Profile.")
                     Hairline()
-                    item("Korean, and a new icon", "Pausely now speaks Korean, with prices in won, and has a new icon.")
-                    Hairline()
-                    item("Sort and tidy your list", "Sort by spend, A–Z or payment type, and delete categories you made that nothing uses.")
-                    Hairline()
-                    item("Compared with others", "Once enough people have joined, Insights compares your monthly spending with anonymous totals from other people using Pausely.")
+                    item("Screenshot import, up front", "A bigger button on Home and in your list, so adding from a screenshot is easy to find.")
                 }
                 .padding(.top, 20)
             }
@@ -47,7 +43,6 @@ struct WhatsNewSheet: View {
         .scrollBounceBehavior(.basedOnSize)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .inkScreen()
-        .preferredColorScheme(.dark)
     }
 
     private func item(_ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
@@ -79,7 +74,7 @@ struct WhatsNewSheetModifier: ViewModifier {
     @State private var showSheet = false
 
     /// Identifies the current What's New content. Bump it only when the sheet's content changes.
-    private let currentVersion = "1.15"
+    private let currentVersion = "1.16"
 
     func body(content: Content) -> some View {
         content

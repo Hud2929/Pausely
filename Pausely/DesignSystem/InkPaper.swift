@@ -7,51 +7,84 @@ import UIKit
 // proven (the verdict slip, the Savings Receipt, the share card). Mint means money kept and
 // nothing else. Questions are set in a serif; proof is set in monospace.
 // See REDESIGN_PLAN.md, section 3.
+//
+// Every colour has a dark value (the app as it has always looked) and a light one (Profile →
+// Appearance → Light): ivory ground, Royal Sapphire where the dark look has Soft Gold, and paper
+// printed on black card, so a slip still stands out from the page. The look follows the scene
+// (`SceneAppearance`), so nothing below reads the colour scheme itself.
 
 extension Color {
-    /// The background of the app (Jet Black #0C0C0C).
-    static let ink = Color(hex: Palette.ink)
+    /// The background of the app (Jet Black #0C0C0C; warm ivory in the light look).
+    static let ink = Color(light: Palette.inkLight, dark: Palette.ink)
     /// The few remaining cards and grouped rows (warm Olive-Noir).
-    static let inkRaised = Color(hex: Palette.inkRaised)
+    static let inkRaised = Color(light: Palette.inkRaisedLight, dark: Palette.inkRaised)
     /// Controls that sit on a raised surface.
-    static let inkLifted = Color(hex: Palette.inkLifted)
+    static let inkLifted = Color(light: Palette.inkLiftedLight, dark: Palette.inkLifted)
     /// Olive Shadow (#3D3B30): warm luxury shadow for pills, cards, borders, and subtle highlights.
-    static let oliveShadow = Color(hex: Palette.oliveShadow)
+    static let oliveShadow = Color(light: Palette.oliveShadowLight, dark: Palette.oliveShadow)
     /// Soft Gold (#BFA15A): Luxury Noir accent for primary CTAs, active tabs, selected chips, and Pro marks.
-    static let gold = Color(hex: Palette.gold)
-    /// Hairlines, tinted warmly in Olive Shadow instead of cold grey.
-    static let line = Color(hex: Palette.oliveShadow).opacity(0.65)
+    /// Royal Sapphire in the light look.
+    static let gold = Color(light: Palette.goldLight, dark: Palette.gold)
+    /// Hairlines, tinted warmly in Olive Shadow instead of cold grey. On ivory, warm stone at 65% was 1.16 to 1
+    /// and the rows of a settings page ran together: the light look draws them from the field edge's grey.
+    static let line = Color(light: Palette.fieldEdgeLight, lightOpacity: 0.35, dark: Palette.oliveShadow, darkOpacity: 0.65)
     /// The unfilled part of a bar or a time line, and the faint disc behind a small symbol.
-    static let track = Color(hex: Palette.oliveShadow).opacity(0.9)
+    static let track = Color(light: Palette.fieldEdgeLight, lightOpacity: 0.45, dark: Palette.oliveShadow, darkOpacity: 0.9)
     /// The edge of a control that has no fill of its own: a quiet button, a chip, a round "+".
-    static let outline = Color(hex: Palette.gold).opacity(0.45)
+    static let outline = Color(light: Palette.goldLight, dark: Palette.gold).opacity(0.45)
     /// The edge of a field waiting to be typed in. With nothing in it the edge is all that shows
     /// where a field is, so it is solid and 3 to 1 or more against the page and against the
     /// field's own tile (it was a hairline at about 1.3 to 1). The field being typed in takes
     /// the text colour.
-    static let fieldEdge = Color(hex: Palette.fieldEdge)
+    static let fieldEdge = Color(light: Palette.fieldEdgeLight, dark: Palette.fieldEdge)
 
-    /// Slip, receipt and share card. Warm, not white, so it doesn't glare on a dark screen.
-    static let paper = Color(hex: Palette.paper)
+    /// Slip, receipt and share card. Warm, not white, so it doesn't glare on a dark screen. In the
+    /// light look it is black card with light print, so it still stands out from the ivory page.
+    static let paper = Color(light: Palette.paperLight, dark: Palette.paper)
     /// Folds, perforations and pressed states on paper.
-    static let paperShade = Color(hex: Palette.paperShade)
-    static let paperInk = Color(hex: Palette.paperInk)
-    static let paperMuted = Color(hex: Palette.paperMuted)
+    static let paperShade = Color(light: Palette.paperShadeLight, dark: Palette.paperShade)
+    static let paperInk = Color(light: Palette.paperInkLight, dark: Palette.paperInk)
+    static let paperMuted = Color(light: Palette.paperMutedLight, dark: Palette.paperMuted)
     /// Money kept, printed on paper (mint is unreadable on paper).
-    static let paperKept = Color(hex: Palette.paperKept)
-    static let paperDue = Color(hex: Palette.paperDue)
+    static let paperKept = Color(light: Palette.paperKeptLight, dark: Palette.paperKept)
+    static let paperDue = Color(light: Palette.paperDueLight, dark: Palette.paperDue)
 
-    static let inkText = Color(hex: Palette.text)
-    static let inkTextMuted = Color(hex: Palette.textMuted)
-    static let inkTextFaint = Color(hex: Palette.textFaint)
+    static let inkText = Color(light: Palette.textLight, dark: Palette.text)
+    static let inkTextMuted = Color(light: Palette.textMutedLight, dark: Palette.textMuted)
+    static let inkTextFaint = Color(light: Palette.textFaintLight, dark: Palette.textFaint)
 
     /// Money kept. Nothing else is mint.
-    static let kept = Color(hex: Palette.kept)
+    static let kept = Color(light: Palette.keptLight, dark: Palette.kept)
     /// A decision is waiting.
-    static let decide = Color(hex: Palette.decide)
+    static let decide = Color(light: Palette.decideLight, dark: Palette.decide)
     /// Charged today or tomorrow.
-    static let due = Color(hex: Palette.due)
-    static let paused = Color(hex: Palette.paused)
+    static let due = Color(light: Palette.dueLight, dark: Palette.due)
+    static let paused = Color(light: Palette.pausedLight, dark: Palette.paused)
+
+    /// A service's logo is its own picture and looks the same in both appearances, so its tile does
+    /// too: off-white behind a dark glyph on a clear background (as iOS draws such icons), and the dark
+    /// look's lifted ink behind the rest. Tied to the page, a dark glyph vanished on the light look's
+    /// black paper and a light one on its ivory tiles.
+    static let logoTileForDarkGlyph = Color(hex: Palette.paper)
+    static let logoTile = Color(hex: Palette.inkLifted)
+
+    /// On a slip, a service with no logo: its category's symbol, its tile and the edge round any logo. The light
+    /// look prints them in the slip's own colours (on its black card the page's colours were 1.85 to 1, and the
+    /// page's hairline a bright border). The dark look keeps the page's, as it always had.
+    static let emblemOnPaper = Color(light: Palette.paperInkLight, dark: Palette.gold)
+    static let emblemTileOnPaper = Color(light: Palette.paperShadeLight, lightOpacity: 1, dark: Palette.oliveShadow, darkOpacity: 0.45)
+    static let emblemEdgeOnPaper = Color(light: Palette.paperShadeLight, lightOpacity: 1, dark: Palette.gold, darkOpacity: 0.35)
+    static let logoEdgeOnPaper = Color(light: Palette.paperShadeLight, lightOpacity: 1, dark: Palette.oliveShadow, darkOpacity: 0.65)
+    /// A category with no symbol on a slip shows the letter, in the page's text: on the light look's lifted ivory.
+    static let letterTileOnPaper = Color(light: Palette.inkLiftedLight, lightOpacity: 1, dark: Palette.oliveShadow, darkOpacity: 0.45)
+
+    /// The fill of a control on which the system draws its own white label (a swipe action, the paste button).
+    /// White on the light look's lifted ivory was 1.2 to 1; the dark look keeps its lifted ink.
+    static let filledControl = Color(light: Palette.textMutedLight, dark: Palette.inkLifted)
+
+    /// A spinner on a main button that is off while its work runs, where the fill is the lifted ink: the light
+    /// look draws it as it draws an off button's words. The dark look keeps the colour it always had.
+    static let spinnerOnOffButton = Color(light: Palette.textMutedLight, dark: Palette.paperInk)
 }
 
 // MARK: - State (colour is never the only signal)
@@ -226,6 +259,11 @@ struct SlipShape: Shape {
 }
 
 /// A piece of paper on the ink background. Text inside defaults to `paperInk`.
+///
+/// The slip is drawn in the page's own appearance: its colours are the `paper…` ones, which are
+/// off-white paper with dark print on the dark look and black card with light print on the light one.
+/// It used to set a light colour scheme on whatever was inside; with colours that follow the
+/// appearance, that turned the dark look's paper into the light look's black card.
 struct PaperSlip<Content: View>: View {
     var tornTop = false
     var tornBottom = true
@@ -234,12 +272,21 @@ struct PaperSlip<Content: View>: View {
     var body: some View {
         content
             .foregroundStyle(Color.paperInk)
+            .tint(Color.paperInk)
             .padding(.horizontal, 20)
             .padding(.top, tornTop ? 26 : 20)
             .padding(.bottom, tornBottom ? 28 : 20)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.paper, in: SlipShape(tornTop: tornTop, tornBottom: tornBottom))
-            .environment(\.colorScheme, .light)
+    }
+}
+
+extension View {
+    /// A picture made to be shared (a slip, the Savings Receipt, the year) looks as the app has always
+    /// drawn it, whatever the appearance: ink around off-white paper. `ImageRenderer` draws in a light
+    /// colour scheme unless told otherwise, which would have printed the light look's black card on ivory.
+    func inTheSharedLook() -> some View {
+        environment(\.colorScheme, .dark)
     }
 }
 
@@ -479,6 +526,17 @@ struct InkButtonStyle: ButtonStyle {
         case .onPaper: .paperInk
         case .destructive: .due
         }
+    }
+}
+
+/// The spinner a main button shows while its work runs. On the button's own fill it is the button's words'
+/// colour; a button is usually off while it works, and on an off button's fill the light look draws it in
+/// `spinnerOnOffButton` (`paperInk` there was 1.1 to 1). The dark look keeps `paperInk` either way.
+struct ButtonSpinner: View {
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        ProgressView().tint(isEnabled ? Color.paperInk : Color.spinnerOnOffButton)
     }
 }
 

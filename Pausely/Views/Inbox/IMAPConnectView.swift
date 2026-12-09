@@ -270,7 +270,7 @@ struct IMAPConnectView: View {
                     .labelStyle(.iconOnly)
                     .buttonBorderShape(.roundedRectangle(radius: Layout.tileRadius))
                     .controlSize(.large)
-                    .tint(Color.inkLifted)
+                    .tint(Color.filledControl)
                     .accessibilityLabel(effectivePreset?.takesMainPassword == true ? Text("Paste password") : Text("Paste app password"))
                     .accessibilityIdentifier("imapPastePassword")
                 }

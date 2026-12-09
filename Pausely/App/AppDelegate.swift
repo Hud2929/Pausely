@@ -40,6 +40,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
             LockedLaunchDelegate.shared.start()
             return true
         }
+        // The chosen look (Profile → Appearance) on each scene as it connects, before its first frame.
+        SceneAppearance.applyAsScenesConnect()
+
         // Configure navigation bar appearance
         let appearance = UINavigationBarAppearance()
         appearance.configureWithTransparentBackground()
@@ -50,10 +53,12 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         ]
 
         // Once content scrolls under the bar it gets a solid background, so text never runs
-        // under the buttons; at the top it stays transparent.
+        // under the buttons; at the top it stays transparent. UIKit's colours here are built from the
+        // palette directly, each with its light and dark value, so they follow the chosen appearance
+        // (`SceneAppearance`); one made from a SwiftUI colour with an opacity would not.
         let scrolledAppearance = UINavigationBarAppearance()
         scrolledAppearance.configureWithDefaultBackground()
-        scrolledAppearance.backgroundColor = UIColor(Color.ink).withAlphaComponent(0.92)
+        scrolledAppearance.backgroundColor = UIColor(light: Palette.inkLight, dark: Palette.ink, alpha: 0.92)
         scrolledAppearance.shadowColor = .clear
         scrolledAppearance.titleTextAttributes = appearance.titleTextAttributes
 
@@ -62,14 +67,15 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         UINavigationBar.appearance().scrollEdgeAppearance = appearance
 
         // Switches: green would read as "money kept", so an "on" switch is a quiet grey.
-        UISwitch.appearance().onTintColor = UIColor(Color.inkTextMuted)
+        UISwitch.appearance().onTintColor = UIColor(light: Palette.textMutedLight, dark: Palette.textMuted)
 
         // iOS 26 draws the tab bar as Liquid Glass by itself. Earlier versions get a solid ink bar.
         if #unavailable(iOS 26) {
             let tabBarAppearance = UITabBarAppearance()
             tabBarAppearance.configureWithOpaqueBackground()
-            tabBarAppearance.backgroundColor = UIColor(Color.ink)
-            tabBarAppearance.shadowColor = UIColor(Color.line)
+            tabBarAppearance.backgroundColor = UIColor(light: Palette.inkLight, dark: Palette.ink)
+            // The same as `Color.line`: the field edge's grey at 35% in the light look, olive shadow at 65% in the dark.
+            tabBarAppearance.shadowColor = UIColor(light: Palette.fieldEdgeLight, lightAlpha: 0.35, dark: Palette.oliveShadow, darkAlpha: 0.65)
             UITabBar.appearance().standardAppearance = tabBarAppearance
             UITabBar.appearance().scrollEdgeAppearance = tabBarAppearance
         }

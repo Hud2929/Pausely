@@ -107,7 +107,6 @@ struct RenewalDatesSheet: View {
             .padding(.bottom, 8)
         }
         .inkScreen()
-        .preferredColorScheme(.dark)
         .sheet(isPresented: $showingScreenshotImport) {
             ScreenshotImportView(onFinished: { dismiss() })
         }
@@ -142,7 +141,6 @@ struct RenewalDatesSheet: View {
                     }
                 }
             }
-            .preferredColorScheme(.dark)
         }
     }
 

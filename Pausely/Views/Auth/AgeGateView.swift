@@ -63,7 +63,6 @@ struct AgeGateView: View {
                        displayedComponents: .date)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
-                .colorScheme(.dark)
                 .accessibilityLabel("Date of birth")
                 .accessibilityHint("Select the year, month and day you were born")
                 .onChange(of: birthDate) { _, _ in hasPickedDate = true }

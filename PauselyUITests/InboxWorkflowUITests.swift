@@ -94,7 +94,10 @@ final class InboxWorkflowUITests: XCTestCase {
         snap("2-wrong-password")
 
         // 3. The right password connects, and the search starts by itself: no second tap.
+        // The field keeps what was typed when it is tapped again (since the eye toggle, 2026-12-05), so
+        // the wrong password is deleted first, as a person would.
         focus(secret)
+        secret.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "not-the-password".count + 4))
         secret.typeText(password)
         app.buttons["imapConnect"].tap()
         // A server on this Mac answers so fast that the whole search can be over within the

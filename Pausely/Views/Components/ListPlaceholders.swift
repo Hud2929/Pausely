@@ -49,7 +49,7 @@ struct ListCouldNotLoad: View {
                     isTrying = false
                 }
             } label: {
-                if isTrying { ProgressView().tint(Color.paperInk) } else { Text("Try again") }
+                if isTrying { ButtonSpinner() } else { Text("Try again") }
             }
             .buttonStyle(.ink)
             .disabled(isTrying)

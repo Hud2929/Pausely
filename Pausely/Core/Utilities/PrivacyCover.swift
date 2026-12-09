@@ -8,6 +8,9 @@ import UIKit
 @MainActor
 enum PrivacyCover {
     private static let tag = 0x50_41_55_53   // "PAUS"
+    /// The dark look's cover, as it was drawn before there was a light look.
+    private static let darkGround = "#0A0B0D"
+    private static let darkName = "#F5F4F0"
     private static var observers: [NSObjectProtocol] = []
 
     /// Called once at launch.
@@ -42,14 +45,16 @@ enum PrivacyCover {
         let cover = UIView(frame: frame)
         cover.tag = tag
         cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        cover.backgroundColor = UIColor(red: 0x0A / 255, green: 0x0B / 255, blue: 0x0D / 255, alpha: 1)   // Palette.ink
+        // The window's chosen appearance decides which of each pair is drawn (`SceneAppearance`). The dark
+        // look's cover is exactly as it always was, a shade off the palette's ink and text.
+        cover.backgroundColor = UIColor(light: Palette.inkLight, dark: darkGround)
         cover.isAccessibilityElement = false
 
         let name = UILabel()
         name.text = "Pausely"
         name.font = UIFont(descriptor: UIFontDescriptor.preferredFontDescriptor(withTextStyle: .title1)
             .withDesign(.serif)?.withSymbolicTraits(.traitBold) ?? .preferredFontDescriptor(withTextStyle: .title1), size: 0)
-        name.textColor = UIColor(red: 0xF5 / 255, green: 0xF4 / 255, blue: 0xF0 / 255, alpha: 1)             // Palette.text
+        name.textColor = UIColor(light: Palette.textLight, dark: darkName)
         name.translatesAutoresizingMaskIntoConstraints = false
         cover.addSubview(name)
         NSLayoutConstraint.activate([name.centerXAnchor.constraint(equalTo: cover.centerXAnchor),

@@ -82,7 +82,6 @@ struct FirstRunPlanFlow: View {
             EmptyView()
         }
         .inkScreen()
-        .preferredColorScheme(.dark)
     }
 
     private var topBar: some View {

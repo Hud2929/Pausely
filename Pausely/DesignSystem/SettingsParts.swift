@@ -56,7 +56,6 @@ struct SettingsPage<Content: View>: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 

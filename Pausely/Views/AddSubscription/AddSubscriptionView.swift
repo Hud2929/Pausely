@@ -266,7 +266,6 @@ struct AddSubscriptionView: View {
             .padding(.bottom, 8)
         }
         .inkScreen()
-        .preferredColorScheme(.dark)
         .toolbar(.hidden, for: .navigationBar)
         .keyboardDoneButton()
         }

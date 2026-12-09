@@ -68,8 +68,8 @@ final class ProjectFileTests: XCTestCase {
                 return "#" + channels.map { String($0.dropFirst(2)).uppercased() }.joined()
             }
         }
-        XCTAssertEqual(try colours("AccentColor"), [Palette.text, Palette.text], "light and dark: the app is dark only")
-        XCTAssertEqual(try colours("LaunchBackground"), [Palette.ink, Palette.ink])
+        XCTAssertEqual(try colours("AccentColor"), [Palette.textLight, Palette.text], "light and dark")
+        XCTAssertEqual(try colours("LaunchBackground"), [Palette.inkLight, Palette.ink], "light and dark")
     }
 
     func testNothingIsLinkedOrListedThatIsNotUsed() throws {

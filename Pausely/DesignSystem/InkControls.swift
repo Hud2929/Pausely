@@ -148,8 +148,10 @@ private struct PasswordInputField: UIViewRepresentable {
         let field = UITextField()
         field.font = UIFont.preferredFont(forTextStyle: .body)
         field.adjustsFontForContentSizeCategory = true
-        field.textColor = UIColor(Color.inkText)
-        field.tintColor = UIColor(Color.inkText)
+        // From the palette's pair, so the typing follows the chosen appearance (as `Color.inkText` does).
+        let typing = UIColor(light: Palette.textLight, dark: Palette.text)
+        field.textColor = typing
+        field.tintColor = typing
         field.backgroundColor = .clear
         field.borderStyle = .none
         field.autocorrectionType = .no

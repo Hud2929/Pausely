@@ -60,14 +60,16 @@ DEBUG launch arguments open single screens with demo data (see `RootView` in `Co
 `--demo-pause-plan` (`--demo-plan-active`), `--demo-subscription`, `--demo-subscription-edit`,
 `--demo-paywall`, `--demo-browser`, `--demo-gmail-results`, `--demo-inbox` (`=connected`, `=nothing`, `=failed`), `--demo-imap-connect` (`=yahoo`, `=aol`, `=other`…, or an address such as `=jane@outlook.com` typed into "Other email"),
 `--demo-wrapped`, `--demo-auth` (`=signup`, `=signin`, `=verify`, `=reset`, `=newpassword`), `--demo-age-gate`,
-`--demo-settings=notifications|privacy|help|currency|export|language`, `--demo-whats-new`, and `--screenshots`
+`--demo-settings=notifications|privacy|help|currency|export|language|appearance`, `--demo-whats-new`, `--demo-quick-tour`
+(the five-page tour someone new sees once on reaching Home; `QuickTour`), and `--screenshots`
 for App Store captures. Debug builds show "Test without an account" on the welcome screen (a local test
 user; nothing reaches the server). `--reset-state` (UI tests) starts signed out with onboarding not yet seen;
 `--fresh-demo-data` starts the subscription list from the demo set on every launch, with cloud writes off
 (other lists: `--varied-demo-data`, `--empty-demo-data`, `--quiet-demo-data`, `--large-demo-data` with
 `--demo-currency=IDR` for nine-digit totals). States with no screen of their own: `--demo-splash`,
 `--demo-loading`, `--demo-load-failed`, `--demo-reminders=ask|denied|on|hidden|late`, `--demo-form-problem`,
-`--demo-reset-code`, `--demo-store-offline`, `--demo-no-trial`, `--demo-pro[=trial|ending|problem]`, `--demo-account[=named]`,
+`--demo-reset-code`, `--demo-store-offline`, `--demo-no-trial`, `--demo-appearance=light|dark` (the look of the launch;
+every demo, capture and UI-test launch without it is dark), `--demo-pro[=trial|ending|problem]`, `--demo-account[=named]`,
 `--demo-dates`, `--demo-waiting`, `--demo-guess=N`, `--demo-first-run-plan[=lead]` (the three setup questions over
 Home; `--demo-permission-answer=deny` makes the stand-in notification prompt refuse), `--demo-decide-later`,
 `--demo-checkin[=home]` (the monthly check-in, or Home with its row),
@@ -175,7 +177,10 @@ One engine, one adapter per kind of inbox, all read-only and on-device:
 ### Design
 iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`; 1.0.1 shipped on iPad, so Apple rejects any
 update that drops it). On iPad, `.readableWidth()` keeps the app at phone width, centred; apply it
-to any new `fullScreenCover`. Dark only. The design system is "Ink and Paper"
+to any new `fullScreenCover`. Dark by look and origin, with a light look chosen in Profile → Appearance
+(`app_appearance`: system, light, dark; `AppAppearance` puts it on the scene's traits, so UIKit follows too). Every
+colour is `Color(light: Palette.xLight, dark: Palette.x)`; never force a colour scheme on a screen. On the light look a
+slip is black card (`paper…Light`); share pictures stay as the dark look draws them (`inTheSharedLook()`). The design system is "Ink and Paper"
 (`DesignSystem/InkPaper.swift`, with the parts that share a line in `InkLayout.swift`; rules in the `pausely-design` skill): `Color.ink` background, `PaperSlip`
 only where money is decided or proven, `Color.kept` (mint) only for money kept, `Font.question` (serif)
 for questions and totals, `Font.proof` (mono) for receipt lines, `.buttonStyle(.ink…)`, `Motion`, `Feel`.

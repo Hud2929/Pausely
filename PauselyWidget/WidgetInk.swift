@@ -1,25 +1,49 @@
 import SwiftUI
+import UIKit
 import WidgetKit
+
+private func paletteRGB(_ hex: String) -> (Double, Double, Double) {
+    var value: UInt64 = 0
+    Scanner(string: hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))).scanHexInt64(&value)
+    return (Double((value >> 16) & 0xFF) / 255, Double((value >> 8) & 0xFF) / 255, Double(value & 0xFF) / 255)
+}
+
+private extension UIColor {
+    convenience init(palette hex: String, alpha: CGFloat = 1) {
+        let (r, g, b) = paletteRGB(hex)
+        self.init(red: CGFloat(r), green: CGFloat(g), blue: CGFloat(b), alpha: alpha)
+    }
+}
 
 /// Ink and Paper for the widgets, which can't see the app's design system: the same colours (from the
 /// shared `Palette`), the serif for the one number, and state shown by a symbol as well as a colour.
 extension Color {
     init(palette hex: String) {
-        var value: UInt64 = 0
-        Scanner(string: hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))).scanHexInt64(&value)
-        self.init(red: Double((value >> 16) & 0xFF) / 255, green: Double((value >> 8) & 0xFF) / 255, blue: Double(value & 0xFF) / 255)
+        let (r, g, b) = paletteRGB(hex)
+        self.init(red: r, green: g, blue: b)
     }
 
-    static let widgetInk = Color(palette: Palette.ink)
-    static let widgetText = Color(palette: Palette.text)
-    static let widgetMuted = Color(palette: Palette.textMuted)
-    static let widgetLine = Color(palette: Palette.oliveShadow).opacity(0.7)
+    init(light: String, dark: String) {
+        self.init(uiColor: UIColor { traits in
+            UIColor(palette: traits.userInterfaceStyle == .dark ? dark : light)
+        })
+    }
+
+    static let widgetInk = Color(light: Palette.inkLight, dark: Palette.ink)
+    static let widgetText = Color(light: Palette.textLight, dark: Palette.text)
+    static let widgetMuted = Color(light: Palette.textMutedLight, dark: Palette.textMuted)
+    /// Hairline between widget sections: fieldEdgeLight @ 0.35 in light (1.48:1 on ivory), oliveShadow @ 0.7 in dark.
+    static let widgetLine = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(palette: Palette.oliveShadow, alpha: 0.7)
+            : UIColor(palette: Palette.fieldEdgeLight, alpha: 0.35)
+    })
     /// Charged today or tomorrow.
-    static let widgetDue = Color(palette: Palette.due)
-    /// A few days away.
-    static let widgetDecide = Color(palette: Palette.gold)
+    static let widgetDue = Color(light: Palette.dueLight, dark: Palette.due)
+    /// A few days away (Soft Gold in dark, Royal Sapphire in light; >= 4.5:1 on widgetInk in both).
+    static let widgetDecide = Color(light: Palette.goldLight, dark: Palette.gold)
     /// Money kept by cancelling.
-    static let widgetKept = Color(palette: Palette.kept)
+    static let widgetKept = Color(light: Palette.keptLight, dark: Palette.kept)
 }
 
 /// How near a charge is, as the app shows it: due (today or tomorrow) and soon (within three days)
@@ -90,16 +114,53 @@ struct InkText: ViewModifier {
     }
 }
 
+/// The widget's background and colour scheme: follows the widget's own scheme when `pinnedScheme`
+/// is nil ("system"), or pins light/dark when full colour is drawn. Vibrant and tinted modes keep
+/// the system's scheme so `.primary` and `.secondary` stay legible over the wallpaper.
+struct WidgetGround: ViewModifier {
+    let pinnedScheme: ColorScheme?
+    @Environment(\.widgetRenderingMode) private var renderingMode
+
+    func body(content: Content) -> some View {
+        let activePin = renderingMode == .fullColor ? pinnedScheme : nil
+        Group {
+            if let scheme = activePin {
+                content.environment(\.colorScheme, scheme)
+            } else {
+                content
+            }
+        }
+        .containerBackground(for: .widget) {
+            if activePin == .light {
+                Color(palette: Palette.inkLight)
+            } else if activePin == .dark {
+                Color(palette: Palette.ink)
+            } else {
+                Color.widgetInk
+            }
+        }
+    }
+}
+
 extension View {
     func ink(_ role: InkText.Role = .primary) -> some View { modifier(InkText(role: role)) }
 
     /// The widget's ground: ink, which iOS may remove where it draws its own.
-    func inkGround() -> some View {
-        containerBackground(for: .widget) { Color.widgetInk }
+    func inkGround(_ colorScheme: ColorScheme? = nil) -> some View {
+        modifier(WidgetGround(pinnedScheme: colorScheme))
     }
 }
 
 extension WidgetFeed {
+    /// The colour scheme pinned by the app's Appearance setting, or nil to follow the widget's own.
+    var widgetColorScheme: ColorScheme? {
+        switch appearance {
+        case "light": return .light
+        case "dark": return .dark
+        default: return nil
+        }
+    }
+
     /// The locale a widget speaks: the language chosen in the app (keeping the device's region), or the iPhone's.
     var locale: Locale {
         guard let language, !language.isEmpty else { return .current }

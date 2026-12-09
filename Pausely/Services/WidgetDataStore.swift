@@ -6,6 +6,7 @@ import WidgetKit
 @MainActor
 final class WidgetDataStore {
     static let shared = WidgetDataStore()
+    static let appearanceKey = "app_appearance"
 
     private let injectedDefaults: UserDefaults?
     private let reloadWidgets: () -> Void
@@ -27,6 +28,11 @@ final class WidgetDataStore {
         reloadWidgets()
     }
 
+    /// Republishes the widget feed and reloads all widget timelines after the Appearance setting changes.
+    func appearanceDidChange() {
+        publish(subscriptions: SubscriptionStore.shared.subscriptions)
+    }
+
     // MARK: - The feed
 
     /// The feed for a list: every charging subscription that has a date, with the days it charges on
@@ -37,6 +43,7 @@ final class WidgetDataStore {
                      currency: String = CurrencyManager.shared.selectedCurrency,
                      rates: CurrencyRates = CurrencyManager.shared.rates,
                      language: String? = L10n.chosenLanguage,
+                     appearance: String? = UserDefaults.standard.string(forKey: appearanceKey) ?? "system",
                      includeAccountDetails: Bool = true) -> WidgetFeed {
         let charging = subscriptions.charging
         let today = calendar.startOfDay(for: now)
@@ -64,6 +71,7 @@ final class WidgetDataStore {
         feed.hasSubscriptions = !subscriptions.isEmpty
         feed.hasChargingSubscriptions = !charging.isEmpty
         feed.language = language
+        feed.appearance = appearance
         if !charging.isEmpty {
             let monthly = charging.monthlyTotal(in: currency, rates: rates)
             let converted = charging.isConverted(to: currency)

@@ -99,7 +99,6 @@ struct ImportInvitePage: View {
             .padding(.bottom, 8)
         }
         .inkScreen()
-        .preferredColorScheme(.dark)
         .onAppear {
             guard startIDs == nil else { return }
             #if DEBUG

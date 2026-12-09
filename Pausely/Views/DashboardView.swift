@@ -80,9 +80,9 @@ struct DashboardView: View {
                               onImportEmail: FeatureFlags.inboxImportEnabled ? { activeSheet = .inbox } : nil)
                         .padding(.top, 40)
                 } else {
-                    // Under the total and its +, where adding lives: one short row, in the words of the empty Home.
-                    ImportChoices(onScreenshots: { activeSheet = .screenshotImport }, onEmail: nil,
-                                  screenshotsID: "homeImportScreenshotsButton", compact: true)
+                    // Under the total and its +, where adding lives: a card until something has been added
+                    // from a screenshot, then one short row (`ScreenshotImportOffer`).
+                    ScreenshotImportOffer(id: "homeImportScreenshotsButton") { activeSheet = .screenshotImport }
                         .padding(.top, 20)
                     attention.padding(.top, 28)
                     // Proof of money kept comes before the list of what is about to leave.

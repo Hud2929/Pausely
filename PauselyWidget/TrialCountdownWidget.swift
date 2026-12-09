@@ -64,7 +64,7 @@ struct TrialsWidgetView: View {
         .environment(\.locale, entry.locale)
         .environment(\.layoutDirection, entry.locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
         .widgetURL(trials.first.flatMap { WidgetLink.destination(for: $0) })
-        .inkGround()
+        .inkGround(entry.colorScheme)
     }
 }
 

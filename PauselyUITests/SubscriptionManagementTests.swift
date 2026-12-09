@@ -133,6 +133,10 @@ final class SubscriptionManagementTests: XCTestCase {
     func testSwipingLeftRemovesOnlyAfterAsking() {
         let spotify = card("Spotify")
         XCTAssertTrue(spotify.waitForExistence(timeout: 10))
+        // The screenshot card heads the list (1.0.10), so Spotify can start under the tab bar, where a
+        // swipe moves the tab instead of the row: bring the row up first.
+        let tabBar = app.tabBars.firstMatch
+        for _ in 0..<4 where spotify.frame.maxY > tabBar.frame.minY - 8 { app.swipeUp() }
 
         // Keep: nothing changes. On iOS 26 the question is a popover with no Keep button; tapping
         // outside it keeps the subscription. Earlier versions show an action sheet with Keep.

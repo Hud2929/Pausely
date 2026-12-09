@@ -42,6 +42,8 @@ struct PauselyApp: App {
             UserDefaults.standard.removeObject(forKey: "hasPromptedNotificationsAfterSignUp")
             UserDefaults.standard.removeObject(forKey: ImportInvite.seenKey)
             UserDefaults.standard.removeObject(forKey: ImportInvite.importedKey)
+            UserDefaults.standard.removeObject(forKey: QuickTour.pendingKey)
+            UserDefaults.standard.removeObject(forKey: ScreenshotImportOffer.usedKey)
             FreeTier.resetScreenshotImportsUsed()
             MailboxAccountStore.removeAll()
             PendingTally.clear()
@@ -52,6 +54,7 @@ struct PauselyApp: App {
         if LaunchFlag.isSet("--fresh-demo-data") || LaunchFlag.isSet("--empty-demo-data") || LaunchFlag.isSet("--varied-demo-data")
             || LaunchFlag.isSet("--quiet-demo-data") || LaunchFlag.isSet("--large-demo-data") {
             FreeTier.resetScreenshotImportsUsed()
+            UserDefaults.standard.removeObject(forKey: ScreenshotImportOffer.usedKey)
             PendingTally.clear()
             TallyImporter.clearWaiting()
         }
@@ -67,6 +70,7 @@ struct PauselyApp: App {
                 RootView()
                     .environment(\.locale, resolvedLocale)
                     .modifier(ChosenDirection(direction: chosenDirection))
+                    .modifier(ChosenAppearance())
             }
         }
     }
@@ -154,7 +158,6 @@ struct RootView: View {
                     // colliding fullScreenCover over SignInView) so choosing a new password always appears.
                     NewPasswordView()
                         .readableWidth()
-                        .preferredColorScheme(.dark)
                         .transition(.opacity)
                 } else if needsAgeGate, let uid = authManager.currentUser?.id, ageAnswerReadFor != uid {
                     AgeAnswerLookup(userId: uid) { ageAnswerReadFor = uid }
@@ -188,10 +191,12 @@ struct RootView: View {
                             // closing the form leaves the person on their own list. (With nothing
                             // on the list there is no total to keep, and the welcome screen is
                             // what is underneath.)
+                            QuickTour.arm()
                             withAnimation(Motion.unlessReduced(Motion.arrive)) { hasCompletedOnboarding = true }
                             signingUp = true
                         },
                         onSignIn: {
+                            QuickTour.arm()
                             withAnimation(Motion.unlessReduced(Motion.arrive)) {
                                 showAuth = true
                                 hasCompletedOnboarding = true
@@ -199,6 +204,7 @@ struct RootView: View {
                             signingIn = true
                         },
                         onContinueWithoutAccount: {
+                            QuickTour.arm()
                             withAnimation(Motion.unlessReduced(Motion.arrive)) {
                                 hasCompletedOnboarding = true
                                 authManager.enterGuestMode()
@@ -312,7 +318,6 @@ struct RootView: View {
         .onContinueUserActivity(CSSearchableItemActionType) { activity in
             if let id = SpotlightManager.subscriptionId(in: activity) { VerdictCenter.shared.showSubscription(id) }
         }
-        .preferredColorScheme(.dark)
     }
 }
 

@@ -73,7 +73,7 @@ struct ExportDataView: View {
                 }
                 Button(action: performExport) {
                     if isExporting {
-                        ProgressView().tint(Color.paperInk)
+                        ButtonSpinner()
                     } else if filteredCount == 0 {
                         // In words: the button read "Export 0 subscriptions".
                         Text("Nothing to export")

@@ -209,7 +209,6 @@ struct EmailDraftSheet: View {
         }
         .inkScreen()
         .presentationSizing(.page)
-        .preferredColorScheme(.dark)
         .sheet(isPresented: $showingMailCompose) {
             MailComposeSheet(subject: draft.subject, body: draft.body) {
                 showingMailCompose = false

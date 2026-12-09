@@ -162,8 +162,7 @@ struct SubscriptionBrowserView: View {
 
                 // The page's first offer, above the search and whatever it finds (the owner, 2026-12-07);
                 // email import follows in the list, where browsing begins.
-                ImportChoices(onScreenshots: { activeSheet = .screenshotImport }, onEmail: nil,
-                              screenshotsID: "browserScreenshotImport", compact: true)
+                ScreenshotImportOffer(id: "browserScreenshotImport") { activeSheet = .screenshotImport }
 
                 searchBar
             }

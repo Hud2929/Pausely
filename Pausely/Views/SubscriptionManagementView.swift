@@ -55,7 +55,6 @@ struct SubscriptionManagementView: View {
         }
         .readableScroll()
         .inkScreen()
-        .preferredColorScheme(.dark)
         .sheet(item: $route) { route in
             sheetContent(for: route)
         }
@@ -531,7 +530,6 @@ private struct UsageSheet: View {
         }
         .readableScroll()
         .inkScreen()
-        .preferredColorScheme(.dark)
         .sheet(isPresented: $showInput) {
             UsageInputSheet(subscriptionName: subscription.name, currentMinutes: minutes,
                             hasLoggedUsage: UsageLog.shared.getUsage(for: subscription) != nil) { newMinutes in

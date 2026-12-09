@@ -43,7 +43,6 @@ struct MonthlyCheckInView: View {
                 .padding(.bottom, 8)
         }
         .inkScreen()
-        .preferredColorScheme(.dark)
         .onAppear { if let report { CheckInCenter.markOpened(report.month) } }
         .sheet(item: $reviewing) { sub in RenewalVerdictView(subscriptionId: sub.id) }
     }

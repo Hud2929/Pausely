@@ -77,7 +77,6 @@ struct PaymentCardsView: View {
                     .presentationSizing(.page)
             }
         }
-        .preferredColorScheme(.dark)
     }
 
     private func sortPill(_ title: String, selected: Bool, id: String, action: @escaping () -> Void) -> some View {

@@ -83,7 +83,7 @@ struct GapShareSlip: View {
         .background(Color.ink)
         .environment(\.dynamicTypeSize, .large)
         .inTheAppsLanguage()
-        let renderer = ImageRenderer(content: card)
+        let renderer = ImageRenderer(content: card.inTheSharedLook())
         renderer.scale = 3
         return renderer.uiImage.map(Image.init(uiImage:))
     }
@@ -140,7 +140,7 @@ struct CancelledShareSlip: View {
             .background(Color.ink)
             .environment(\.dynamicTypeSize, .large)
             .inTheAppsLanguage()
-        let renderer = ImageRenderer(content: card)
+        let renderer = ImageRenderer(content: card.inTheSharedLook())
         renderer.scale = 3
         return renderer.uiImage.map(Image.init(uiImage:))
     }

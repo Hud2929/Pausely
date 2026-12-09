@@ -57,7 +57,6 @@ struct RenewalVerdictView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .inkScreen()
-        .preferredColorScheme(.dark)
         .sheet(isPresented: $showCancelFlow) {
             if let sub = subscription { CancelSubscriptionFlow(subscription: sub, showsOutcome: false) }
         }
@@ -154,7 +153,7 @@ struct RenewalVerdictView: View {
     private func header(_ sub: Subscription, charge: (date: Date, isTrialEnd: Bool)?) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             MarkedWords(alignment: .center) {
-                ServiceLogoView(name: sub.name, category: sub.category, size: 36)
+                ServiceLogoView(name: sub.name, category: sub.category, size: 36, onPaper: true)
             } words: {
                 if let charge {
                     Facts(whenText(charge))
@@ -458,7 +457,7 @@ struct OutcomeSlip<Detail: View>: View {
         PaperSlip(tornTop: true, tornBottom: true) {
             VStack(alignment: .leading, spacing: 14) {
                 MarkedWords(alignment: .center, spacing: 10) {
-                    ServiceLogoView(name: name, category: category, size: 36)
+                    ServiceLogoView(name: name, category: category, size: 36, onPaper: true)
                 } words: {
                     Text(verbatim: name).font(.question(.title2))
                         .fixedSize(horizontal: false, vertical: true)

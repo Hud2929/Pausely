@@ -199,7 +199,6 @@ struct FreeLimitPickerSheet: View {
             .padding(.bottom, 12)
         }
         .inkScreen()
-        .preferredColorScheme(.dark)
     }
 
     private func row(_ item: Candidate) -> some View {

@@ -94,7 +94,6 @@ struct SavingsReceiptView: View {
         }
         .readableScroll()
         .inkScreen()
-        .preferredColorScheme(.dark)
         .sheet(isPresented: $showingPaywall) { StoreKitUpgradeView(context: PaywallContext(fromSavingsReceipt: true)) }
         .task { await storeManager.loadProducts() }
         .task(id: "\(eventLog.events.count)|\(store.subscriptions.count)|\(store.subscriptions.first(where: \.isPausely)?.amount ?? 0)|\(store.subscriptions.first(where: \.isPausely)?.status.rawValue ?? "")|\(currencyManager.selectedCurrency)|\(currencyManager.ratesDate.timeIntervalSince1970)|\(L10n.locale.identifier)|\(storeManager.products.count)") {
@@ -267,7 +266,7 @@ struct ReceiptRoll: View {
             .background(Color.ink)
             .environment(\.dynamicTypeSize, .large)
             .inTheAppsLanguage()
-        let renderer = ImageRenderer(content: card)
+        let renderer = ImageRenderer(content: card.inTheSharedLook())
         renderer.scale = 3
         return renderer.uiImage.map(Image.init(uiImage:))
     }

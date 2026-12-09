@@ -81,7 +81,6 @@ struct PausePlanView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
         .sheet(item: $paywallRequest) { request in
             StoreKitUpgradeView(context: request.context) {
                 if let order = request.pendingOrder {
@@ -133,7 +132,6 @@ struct PausePlanView: View {
                         }
                     }
                 }
-                .preferredColorScheme(.dark)
             }
         }
     }

@@ -177,7 +177,9 @@ struct TallyStep: View {
                 .accessibilityIdentifier("noneOfTheseButton")
             }
         }
+        // What `PaperSlip` gives what it holds: the slip's print, for the words and for anything tinted.
         .foregroundStyle(Color.paperInk)
+        .tint(Color.paperInk)
         .padding(.horizontal, Layout.margin)
         .padding(.top, 24)
         .padding(.bottom, 12)

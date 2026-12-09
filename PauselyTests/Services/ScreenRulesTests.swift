@@ -1445,7 +1445,7 @@ final class ScreenRulesTests: XCTestCase {
         XCTAssertFalse(code.contains("Color.line"))
 
         let palette = try String(contentsOf: sources.appendingPathComponent("DesignSystem/InkPaper.swift"), encoding: .utf8)
-        XCTAssertTrue(palette.contains("static let fieldEdge = Color(hex: Palette.fieldEdge)"))
+        XCTAssertTrue(palette.contains("static let fieldEdge = Color(light: Palette.fieldEdgeLight, dark: Palette.fieldEdge)"))
     }
 
     /// The catalog's plan sheet with "I'm on a free trial" on. The button is off until the trial's
@@ -1482,5 +1482,137 @@ final class ScreenRulesTests: XCTestCase {
         let hours = try String(contentsOf: sources.appendingPathComponent("Views/SubscriptionManagement/UsageInputSheet.swift"), encoding: .utf8)
         XCTAssertTrue(hours.contains("InkTextField(placeholder: L10n.number(0), text: text, keyboardType: .numberPad)"))
         XCTAssertFalse(hours.contains(#"placeholder: "0""#))
+    }
+
+    /// No screen forces a colour scheme: appearance is applied on the scene (`SceneAppearance`) so
+    /// every screen and sheet follows the chosen look. Only `inTheSharedLook` in `InkPaper.swift`
+    /// sets a colour scheme; `#Preview` blocks are ignored so previews can inspect both looks.
+    func testNoScreenHardcodesItsOwnColourScheme() throws {
+        let sources = root.appendingPathComponent("Pausely")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: sources.path), "Sources aren't readable from this test run")
+        let files = try XCTUnwrap(FileManager.default.enumerator(at: sources, includingPropertiesForKeys: nil))
+            .compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" }
+        XCTAssertGreaterThan(files.count, 100)
+        var forced: [String] = []
+        for file in files {
+            let source = try String(contentsOf: file, encoding: .utf8)
+            let shipped = source.components(separatedBy: "\n#Preview").first ?? source
+            for (index, line) in shipped.components(separatedBy: "\n").enumerated() {
+                let code = line.components(separatedBy: "//").first ?? line
+                if code.contains(".preferredColorScheme(") || code.contains(".colorScheme(.") || code.contains("\\.colorScheme,") {
+                    forced.append("\(file.lastPathComponent):\(index + 1)")
+                }
+            }
+        }
+        XCTAssertEqual(forced.map { $0.components(separatedBy: ":")[0] }, ["InkPaper.swift"],
+                       "only `inTheSharedLook` sets a colour scheme: \(forced)")
+    }
+
+    /// `PaperSlip` draws in the page's own appearance (off-white paper in dark, black card in light)
+    /// without overriding `\.colorScheme`. Nothing inside a slip may use a system control or
+    /// `.primary`/`.secondary`, which follow the inverted page scheme instead of `Color.paper…`.
+    /// (Static block scan of each `PaperSlip { … }` body and `ScreenshotReviewRow`; helper views
+    /// extracted into other files are not followed automatically.)
+    func testNoPaperSlipHoldsASystemControlOrSystemStyle() throws {
+        let sources = root.appendingPathComponent("Pausely")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: sources.path), "Sources aren't readable from this test run")
+        let files = try XCTUnwrap(FileManager.default.enumerator(at: sources, includingPropertiesForKeys: nil))
+            .compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" }
+
+        let forbiddenPatterns = try [
+            #"\bTextField\("#, #"\bSecureField\("#, #"\bTextEditor\("#, #"\bPicker\("#,
+            #"\bDatePicker\("#, #"\bToggle\("#, #"\bSlider\("#, #"\bProgressView\b"#,
+            #"(?<![A-Za-z0-9_])\.(?:primary|secondary)\b"#,
+            #"\bColor\.(?:primary|secondary)\b"#
+        ].map { try NSRegularExpression(pattern: $0) }
+        let slipHeader = try NSRegularExpression(pattern: #"\bPaperSlip(?:\([^)]*\))?\s*\{"#)
+
+        func stripCommentsAndStrings(_ text: String) -> String {
+            let chars = Array(text)
+            var out: [Character] = []
+            var i = 0
+            while i < chars.count {
+                if i + 1 < chars.count, chars[i] == "/", chars[i + 1] == "/" {
+                    while i < chars.count, chars[i] != "\n" { i += 1 }
+                } else if i + 1 < chars.count, chars[i] == "/", chars[i + 1] == "*" {
+                    i += 2
+                    while i + 1 < chars.count, !(chars[i] == "*" && chars[i + 1] == "/") { i += 1 }
+                    i += 2
+                } else if chars[i] == "\"" {
+                    out.append("\"")
+                    i += 1
+                    while i < chars.count, chars[i] != "\"" {
+                        if chars[i] == "\\" { i += 2 } else { i += 1 }
+                    }
+                    if i < chars.count { out.append("\""); i += 1 }
+                } else {
+                    out.append(chars[i])
+                    i += 1
+                }
+            }
+            return String(out)
+        }
+
+        func slipBodies(in text: String) -> [String] {
+            let clean = stripCommentsAndStrings(text)
+            let nsRange = NSRange(clean.startIndex..., in: clean)
+            var bodies: [String] = []
+            for match in slipHeader.matches(in: clean, range: nsRange) {
+                guard let endRange = Range(match.range, in: clean) else { continue }
+                var depth = 1
+                var cursor = endRange.upperBound
+                while cursor < clean.endIndex, depth > 0 {
+                    let ch = clean[cursor]
+                    if ch == "{" { depth += 1 } else if ch == "}" { depth -= 1 }
+                    cursor = clean.index(after: cursor)
+                }
+                if depth == 0 {
+                    let bodyEnd = clean.index(before: cursor)
+                    bodies.append(String(clean[endRange.upperBound..<bodyEnd]))
+                }
+            }
+            return bodies
+        }
+
+        func violations(in snippet: String) -> [String] {
+            let range = NSRange(snippet.startIndex..., in: snippet)
+            return forbiddenPatterns.flatMap { regex in
+                regex.matches(in: snippet, range: range).compactMap { match in
+                    Range(match.range, in: snippet).map { String(snippet[$0]) }
+                }
+            }
+        }
+
+        var slipsFound = 0
+        var offenders: [String] = []
+        for file in files {
+            let text = try String(contentsOf: file, encoding: .utf8)
+            for body in slipBodies(in: text) {
+                slipsFound += 1
+                for hit in violations(in: body) { offenders.append("\(file.lastPathComponent): \(hit)") }
+            }
+            // Dedicated row component rendered inside `ScreenshotImportView`'s PaperSlip.
+            if file.lastPathComponent == "ScreenshotReviewRow.swift" {
+                let clean = stripCommentsAndStrings(text)
+                for hit in violations(in: clean) { offenders.append("\(file.lastPathComponent): \(hit)") }
+            }
+        }
+        XCTAssertGreaterThanOrEqual(slipsFound, 20, "the scan should see every PaperSlip in the app")
+        XCTAssertEqual(offenders.sorted(), [])
+
+        // The rule itself must catch system controls and styles inside a slip, and allow explicit paper tokens.
+        let badSlip = """
+        PaperSlip(tornTop: true, tornBottom: true) {
+            TextField("Name", text: $name)
+            Text("Note").foregroundStyle(.secondary)
+        }
+        """
+        XCTAssertEqual(slipBodies(in: badSlip).flatMap(violations).sorted(), [".secondary", "TextField("])
+        let goodSlip = """
+        PaperSlip {
+            Text("Note").foregroundStyle(Color.paperMuted)
+        }
+        """
+        XCTAssertEqual(slipBodies(in: goodSlip).flatMap(violations), [])
     }
 }

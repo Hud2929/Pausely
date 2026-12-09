@@ -62,7 +62,7 @@ struct SavingsWidgetView: View {
         .environment(\.locale, entry.locale)
         .environment(\.layoutDirection, entry.locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
         .widgetURL(!hasSavings && activePauseTurn != nil ? WidgetLink.pausePlan : WidgetLink.receipt)
-        .inkGround()
+        .inkGround(entry.colorScheme)
     }
 
     @ViewBuilder private var small: some View {

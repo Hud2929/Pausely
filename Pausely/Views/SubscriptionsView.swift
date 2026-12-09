@@ -249,8 +249,7 @@ struct SubscriptionsView: View {
 
             // The head of the list, in Home's words; a search typed puts what matches first.
             if searchText.isEmpty {
-                ImportChoices(onScreenshots: { activeSheet = .screenshotImport }, onEmail: nil,
-                              screenshotsID: "listImportScreenshotsButton", compact: true)
+                ScreenshotImportOffer(id: "listImportScreenshotsButton") { activeSheet = .screenshotImport }
                     .listRowInsets(EdgeInsets(top: 8, leading: Layout.margin, bottom: 4, trailing: Layout.margin))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
@@ -370,7 +369,7 @@ struct SubscriptionsView: View {
                             Button { activeSheet = .detail(subscription) } label: {
                                 Label("Details", systemImage: "info.circle")
                             }
-                            .tint(Color.inkLifted)
+                            .tint(Color.filledControl)
                         }
                     }
                 }

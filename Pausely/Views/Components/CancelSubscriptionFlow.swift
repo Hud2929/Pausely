@@ -67,7 +67,6 @@ struct CancelSubscriptionFlow: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .inkScreen()
-        .preferredColorScheme(.dark)
         .sheet(item: $safariLink, onDismiss: { didOpenPage = true }) { item in
             SafariView(url: item.url).ignoresSafeArea()
         }
@@ -103,7 +102,7 @@ struct CancelSubscriptionFlow: View {
                 PaperSlip(tornTop: true, tornBottom: true) {
                     VStack(alignment: .leading, spacing: 14) {
                         MarkedWords(alignment: .center) {
-                            ServiceLogoView(name: current.name, category: current.category, size: 36)
+                            ServiceLogoView(name: current.name, category: current.category, size: 36, onPaper: true)
                         } words: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(L10n.string("That's \(MoneyFormat.string(current.annualCost, current.currency)) a year"))
@@ -490,6 +489,5 @@ private struct NextChargeQuestion: View {
         }
         .readableScroll()
         .inkScreen()
-        .preferredColorScheme(.dark)
     }
 }

@@ -11,16 +11,20 @@ struct ServiceLogoView: View {
     let name: String
     let category: String?
     let size: CGFloat
+    /// On a slip: the light look prints the mark of a service with no logo, and the edge round any logo, in the
+    /// slip's own colours (`…OnPaper`). The dark look draws them as on the page, as it always did.
+    let onPaper: Bool
 
     @State private var image: UIImage?
     /// The icon is a dark glyph on a clear background: drawn on white, as iOS draws such icons. On the
     /// app's ink it was all but invisible (1Password, the rating of 2026-11-22).
     @State private var onWhite = false
 
-    init(name: String, category: String? = nil, size: CGFloat = 48) {
+    init(name: String, category: String? = nil, size: CGFloat = 48, onPaper: Bool = false) {
         self.name = name
         self.category = category
         self.size = size
+        self.onPaper = onPaper
     }
 
     private var domain: String? { ServiceDomains.domain(for: name) }
@@ -32,9 +36,13 @@ struct ServiceLogoView: View {
         let shape = RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
         let resolved = image ?? domain.flatMap { LogoStore.shared.cachedImage(for: $0) }
         let needsWhite = resolved.map { image != nil ? onWhite : Self.isDarkGlyphOnClear($0) } ?? false
+        // The category's symbol, once: nil for a category that is empty or only spaces, which shows the letter.
+        let symbol = resolved == nil ? Self.categorySymbol(for: category) : nil
 
         ZStack {
-            shape.fill(needsWhite ? Color.paper : (resolved == nil && category != nil ? Color.oliveShadow.opacity(0.45) : Color.inkLifted))
+            // A logo's tile is the same in both appearances (`logoTile…`); a letter or an emblem stands on the page's own.
+            shape.fill(Self.tile(hasLogo: resolved != nil, needsWhite: needsWhite, hasCategory: category != nil,
+                                 hasSymbol: symbol != nil, onPaper: onPaper))
 
             if let resolved {
                 if needsWhite {
@@ -53,11 +61,11 @@ struct ServiceLogoView: View {
                         .frame(width: size, height: size)
                         .transition(.opacity)
                 }
-            } else if let symbol = Self.categorySymbol(for: category) {
+            } else if let symbol {
                 Image(systemName: symbol)
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(Color.gold)
+                    .foregroundStyle(onPaper ? Color.emblemOnPaper : Color.gold)
                     .padding(size * 0.24)
                     .frame(width: size, height: size)
             } else {
@@ -66,7 +74,7 @@ struct ServiceLogoView: View {
         }
         .frame(width: size, height: size)
         .clipShape(shape)
-        .overlay(shape.stroke(resolved == nil && category != nil ? Color.gold.opacity(0.35) : Color.line, lineWidth: 1))
+        .overlay(shape.stroke(Self.edge(isEmblem: resolved == nil && category != nil, onPaper: onPaper), lineWidth: 1))
         .accessibilityHidden(true)
         .task(id: domain) {
             guard let domain else { image = nil; onWhite = false; return }
@@ -79,6 +87,26 @@ struct ServiceLogoView: View {
             onWhite = loaded.map(Self.isDarkGlyphOnClear) ?? false
             withAnimation(Motion.fade) { image = loaded }
         }
+    }
+
+    /// The tile behind the mark. A logo is the service's own picture, drawn the same in both appearances,
+    /// so its tile is fixed: off-white behind a dark glyph on clear, the dark look's lifted ink behind the
+    /// rest. Following the page, a dark glyph vanished on the light look's black paper, and a light glyph
+    /// on clear on its ivory tiles. The category emblem and the letter are the app's own, on the page's tile.
+    /// On a slip, a category with no symbol (empty, or only spaces) shows the letter, in the page's text colour: the
+    /// light look puts it on the letter's own tile, not on the emblem's dark one. The dark look draws what it always did.
+    nonisolated static func tile(hasLogo: Bool, needsWhite: Bool, hasCategory: Bool, hasSymbol: Bool = true,
+                                 onPaper: Bool = false) -> Color {
+        if hasLogo { return needsWhite ? .logoTileForDarkGlyph : .logoTile }
+        guard hasCategory else { return .inkLifted }
+        guard onPaper else { return Color.oliveShadow.opacity(0.45) }
+        return hasSymbol ? .emblemTileOnPaper : .letterTileOnPaper
+    }
+
+    /// The edge round the tile: gold round a category's emblem, a hairline round the rest; on a slip, the slip's own.
+    nonisolated static func edge(isEmblem: Bool, onPaper: Bool) -> Color {
+        if onPaper { return isEmblem ? .emblemEdgeOnPaper : .logoEdgeOnPaper }
+        return isEmblem ? Color.gold.opacity(0.35) : .line
     }
 
     /// Crisp SF Symbol emblem for custom or offline subscriptions so no row is ever iconless.

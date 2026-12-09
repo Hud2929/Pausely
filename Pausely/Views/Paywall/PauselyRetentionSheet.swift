@@ -91,7 +91,7 @@ struct PauselyRetentionSheet: View {
                         Task { await switchPlan(to: monthly) }
                     } label: {
                         if isWorking {
-                            ProgressView().tint(Color.paperInk)
+                            ButtonSpinner()
                         } else {
                             Text("Switch to monthly (\(monthlyPriced))")
                         }
@@ -111,7 +111,7 @@ struct PauselyRetentionSheet: View {
                         Task { await switchPlan(to: annual) }
                     } label: {
                         if isWorking {
-                            ProgressView().tint(Color.paperInk)
+                            ButtonSpinner()
                         } else if let savings = StoreKitUpgradeView.PlanOption.annual.savings {
                             Text("Switch to annual (\(annualPriced) · \(savings))")
                         } else {
@@ -178,7 +178,6 @@ struct PauselyRetentionSheet: View {
             .padding(.bottom, 10)
         }
         .inkScreen()
-        .preferredColorScheme(.dark)
         .manageSubscriptionsSheet(isPresented: $managingInApple)
         .offerCodeRedemption(isPresented: $redeemingOfferCode)
         .onChange(of: managingInApple) { _, presented in

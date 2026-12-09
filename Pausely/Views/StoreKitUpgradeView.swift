@@ -566,7 +566,7 @@ struct StoreKitUpgradeView: View {
                     Task { await attemptPurchase() }
                 } label: {
                     if (storeManager.isLoading && selectedProduct != nil) || isCheckingOffer {
-                        ProgressView().tint(Color.paperInk)
+                        ButtonSpinner()
                     } else if isWinBackFreeOffer, let offer = winBackOffer {
                         Text("Claim \(offer.days) more days free")
                     } else {
@@ -594,7 +594,7 @@ struct StoreKitUpgradeView: View {
                 Button {
                     Task { await storeManager.loadProducts() }
                 } label: {
-                    if prices == .loading { ProgressView().tint(Color.paperInk) } else { Text("Try again") }
+                    if prices == .loading { ButtonSpinner() } else { Text("Try again") }
                 }
                 .buttonStyle(.ink)
                 .disabled(prices == .loading)

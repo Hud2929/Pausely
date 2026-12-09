@@ -182,7 +182,7 @@ struct EmailConfirmationView: View {
                     }
                     VStack(spacing: 10) {
                         Button(action: verify) {
-                            if isVerifying { ProgressView().tint(Color.paperInk) } else { Text("Continue") }
+                            if isVerifying { ButtonSpinner() } else { Text("Continue") }
                         }
                         .buttonStyle(.ink)
                         .disabled(code.count < EmailCode.length || isVerifying)
@@ -328,7 +328,7 @@ struct PasswordResetView: View {
                 if let problem { ProblemLine(message: problem, identifier: "codeProblem") }
             }
             Button(action: send) {
-                if isSending { ProgressView().tint(Color.paperInk) } else { Text("Send code") }
+                if isSending { ButtonSpinner() } else { Text("Send code") }
             }
             .buttonStyle(.ink)
             .disabled(!addressLooksValid || isWorking)
@@ -346,7 +346,7 @@ struct PasswordResetView: View {
             }
             VStack(spacing: 10) {
                 Button(action: verify) {
-                    if isVerifying { ProgressView().tint(Color.paperInk) } else { Text("Continue") }
+                    if isVerifying { ButtonSpinner() } else { Text("Continue") }
                 }
                 .buttonStyle(.ink)
                 .disabled(code.count < EmailCode.length || isWorking)
@@ -424,7 +424,7 @@ struct NewPasswordView: View {
                         if let problem { ProblemLine(message: problem, identifier: "codeProblem") }
                     }
                     Button(action: save) {
-                        if isSaving { ProgressView().tint(Color.paperInk) } else { Text("Save and sign in") }
+                        if isSaving { ButtonSpinner() } else { Text("Save and sign in") }
                     }
                     .buttonStyle(.ink)
                     .disabled(!isValid || isSaving)

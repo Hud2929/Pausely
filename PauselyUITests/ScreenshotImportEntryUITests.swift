@@ -34,7 +34,10 @@ final class ScreenshotImportEntryUITests: XCTestCase {
         XCTAssertTrue(entry.waitForExistence(timeout: 5), "Home with a list offers no screenshot import")
         XCTAssertTrue(entry.isHittable, "it is on the first screen, without scrolling")
         XCTAssertGreaterThan(entry.frame.minY, total.frame.maxY, "under the total, not above the money")
-        XCTAssertLessThan(entry.frame.height, 64, "one short row: the money below it moves down by no more")
+        // Until something has been added from a screenshot it is a card (the owner, 2026-12-08: "even more
+        // prominent"), taller than a row and still short enough to leave what is due on the first screen.
+        XCTAssertGreaterThan(entry.frame.height, 64, "a card, not a one-line row")
+        XCTAssertLessThan(entry.frame.height, 170, "the card pushes the money below it down by no more")
         opensTheGuide(app, entry, "Home")
     }
 

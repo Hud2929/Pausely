@@ -142,7 +142,6 @@ struct ScreenshotImportView: View {
         .id(outcome == nil ? "choosing" : "outcome")
         .inkScreen()
         .presentationSizing(.page)
-        .preferredColorScheme(.dark)
         .onChange(of: pickerItems) { _, items in
             guard !items.isEmpty else { return }
             scanTask?.cancel()
@@ -633,6 +632,7 @@ struct ScreenshotImportView: View {
         let result = TallyImporter.Outcome(added: added, waiting: waiting, alreadyListed: initial.alreadyListed,
                                            datesFilled: initial.datesFilled, pricesUpdated: initial.pricesUpdated)
         if ScreenshotImportSupport.usesFreeImport(result) { recordFreeImportUse() }
+        ScreenshotImportOffer.recordUse(added: result.added.count)
         Feel.landed()
         withAnimation(Motion.unlessReduced(Motion.arrive)) {
             outcome = result
@@ -645,6 +645,7 @@ struct ScreenshotImportView: View {
         let result = await TallyImporter.add(lines, into: store, payments: payments,
                                              preferredNames: preferredNames, updatePriceChanges: true)
         if ScreenshotImportSupport.usesFreeImport(result) { recordFreeImportUse() }
+        ScreenshotImportOffer.recordUse(added: result.added.count)
         Feel.landed()
         withAnimation(Motion.unlessReduced(Motion.arrive)) {
             outcome = result

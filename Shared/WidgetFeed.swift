@@ -57,6 +57,8 @@ struct WidgetFeed: Codable, Equatable {
     var yearlyText = ""
     /// The language chosen in the app ("ar", "de"…), or nil to follow the iPhone.
     var language: String?
+    /// The appearance chosen in the app ("system", "light", or "dark"), or nil to follow the iPhone.
+    var appearance: String?
     /// False when the list is empty: the widget then says where to add something.
     var hasSubscriptions = false
     /// True when at least one active or trial subscription is still charging.
@@ -80,7 +82,7 @@ struct WidgetFeed: Codable, Equatable {
     init() {}
 
     enum CodingKeys: String, CodingKey {
-        case charges, monthlyText, yearlyText, language, hasSubscriptions, hasChargingSubscriptions
+        case charges, monthlyText, yearlyText, language, appearance, hasSubscriptions, hasChargingSubscriptions
         case savedSoFarText, savedSoFarIsZero, onTrackText, cancelledCount, savingsSnapshots
         case pauseTurnName, pauseTurnEndText, pauseTurnEndStamp, pauseTurnNextName, pauseTurns
     }
@@ -91,6 +93,7 @@ struct WidgetFeed: Codable, Equatable {
         monthlyText = try c.decodeIfPresent(String.self, forKey: .monthlyText) ?? ""
         yearlyText = try c.decodeIfPresent(String.self, forKey: .yearlyText) ?? ""
         language = try c.decodeIfPresent(String.self, forKey: .language)
+        appearance = try c.decodeIfPresent(String.self, forKey: .appearance)
         hasSubscriptions = try c.decodeIfPresent(Bool.self, forKey: .hasSubscriptions) ?? false
         hasChargingSubscriptions = try c.decodeIfPresent(Bool.self, forKey: .hasChargingSubscriptions)
             ?? (hasSubscriptions && (!charges.isEmpty || !monthlyText.isEmpty))

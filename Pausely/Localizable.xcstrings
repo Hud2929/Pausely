@@ -6887,6 +6887,46 @@
         }
       }
     },
+    "A bigger button on Home and in your list, so adding from a screenshot is easy to find.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زر أكبر في الرئيسية وفي قائمتك، ليسهل إيجاد الإضافة من لقطة شاشة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein größerer Knopf auf Start und in Ihrer Liste, damit Sie das Hinzufügen per Screenshot leicht finden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un botón más grande en Inicio y en tu lista, para que añadir desde una captura sea fácil de encontrar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un bouton plus grand sur Accueil et dans votre liste, pour trouver facilement l’ajout par capture."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームとリストのボタンを大きくして、スクリーンショットからの追加を見つけやすくしました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "홈과 목록의 버튼이 커져서 스크린샷으로 추가하기를 쉽게 찾을 수 있어요."
+          }
+        }
+      }
+    },
     "A bill rather than a subscription": {
       "localizations": {
         "ar": {
@@ -7087,46 +7127,6 @@
         }
       }
     },
-    "A guide to your Apple subscriptions page, then one screenshot. Screenshot import is now on Home and in your list.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يرشدك دليل إلى صفحة اشتراكاتك في Apple، ثم تكفي لقطة شاشة واحدة. أصبح الاستيراد من لقطات الشاشة في الرئيسية وفي قائمتك."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine Anleitung führt zu Ihrer Apple-Abo-Seite, dann genügt ein Screenshot. Aus Screenshots importieren gibt es jetzt auch auf Start und in Ihrer Liste."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una guía te lleva a la página de tus suscripciones de Apple y basta con una captura. Importar desde capturas ya está en Inicio y en tu lista."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un guide vous mène à la page de vos abonnements Apple, puis une capture suffit. Importer depuis des captures est désormais sur Accueil et dans votre liste."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appleのサブスクページへの案内に沿って、スクリーンショットを1枚撮るだけ。スクリーンショットからの読み込みは、ホームとリストからも使えるようになりました。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 구독 페이지로 가는 안내를 따라 스크린샷 한 장만 찍으면 돼요. 이제 홈과 목록에서도 스크린샷에서 가져오기를 쓸 수 있어요."
-          }
-        }
-      }
-    },
     "A number": {
       "localizations": {
         "ar": {
@@ -7323,6 +7323,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "해지한 구독의 결제일이 결제 없이 지나가면 조용히 알려 줘요."
+          }
+        }
+      }
+    },
+    "A reminder before each charge": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير قبل كل دفعة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Erinnerung vor jeder Abbuchung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un aviso antes de cada cobro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un rappel avant chaque prélèvement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請求の前にお知らせ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 전마다 알림"
           }
         }
       }
@@ -9609,6 +9649,46 @@
         }
       }
     },
+    "Add with a screenshot": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف بلقطة شاشة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per Screenshot hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade con una captura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez avec une capture"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットで追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크린샷으로 추가"
+          }
+        }
+      }
+    },
     "Add your own": {
       "comment": "A button that allows users to add a custom subscription.",
       "isCommentAutoGenerated": true,
@@ -11651,6 +11731,52 @@
         }
       }
     },
+    "Appearance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المظهر"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erscheinungsbild"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspecto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparence"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外観モード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 스타일"
+          }
+        }
+      }
+    },
     "Apple couldn't take the payment for Pausely Pro. Update your payment method to keep it.": {
       "localizations": {
         "ar": {
@@ -12727,6 +12853,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "갱신 전마다 유지할지 해지할지 정할 수 있게"
+          }
+        }
+      }
+    },
+    "Before something renews, you get a reminder. Keep it or cancel it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبل أن يتجدد أي اشتراك، يصلك تذكير. أبقِه أو ألغِه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bevor sich etwas verlängert, werden Sie erinnert. Behalten oder kündigen Sie es."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de que algo se renueve, recibes un aviso. Consérvalo o cancélalo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant chaque renouvellement, vous recevez un rappel. Gardez-le ou résiliez-le."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新の前にお知らせが届きます。続けるか、解約するかを決めましょう。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "갱신되기 전에 알림을 받아요. 유지할지 해지할지 정해요."
           }
         }
       }
@@ -17047,6 +17213,46 @@
         }
       }
     },
+    "Choose light or dark in Profile, Appearance.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر الفاتح أو الداكن من الملف الشخصي، المظهر."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie Hell oder Dunkel unter Profil, Erscheinungsbild."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige claro u oscuro en Perfil, Aspecto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez clair ou sombre dans Profil, Apparence."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロフィールの「外観モード」で、ライトかダークを選べます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필의 화면 스타일에서 라이트 또는 다크를 고를 수 있어요."
+          }
+        }
+      }
+    },
     "Choose screenshots": {
       "localizations": {
         "ar": {
@@ -19731,6 +19937,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "안 쓰는 구독 정리하기"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داكن"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dunkel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscuro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダーク"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다크 모드"
           }
         }
       }
@@ -23512,6 +23764,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "피트니스·헬스장"
+          }
+        }
+      }
+    },
+    "Five short pages on how everything works. Find it any time in Profile.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خمس صفحات قصيرة تشرح كيف يعمل كل شيء. تجدها في أي وقت في الملف الشخصي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fünf kurze Seiten dazu, wie alles funktioniert. Jederzeit im Profil zu finden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinco páginas breves sobre cómo funciona todo. Encuéntralo cuando quieras en Perfil."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinq pages courtes sur le fonctionnement de l’app. À retrouver à tout moment dans Profil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使い方を5つの短いページで紹介します。プロフィールからいつでも見られます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 기능을 짧은 5페이지로 알려 드려요. 프로필에서 언제든지 볼 수 있어요."
           }
         }
       }
@@ -27653,6 +27945,46 @@
         }
       }
     },
+    "In Profile, choose your currency, language, reminders and light or dark look.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الملف الشخصي، اختر العملة واللغة والتذكيرات والمظهر الفاتح أو الداكن."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie im Profil Währung, Sprache, Erinnerungen und ein helles oder dunkles Erscheinungsbild."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Perfil, elige tu moneda, idioma, avisos y aspecto claro u oscuro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Profil, choisissez votre devise, votre langue, vos rappels et un thème clair ou sombre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロフィールで、通貨、言語、通知、ライトまたはダークの表示を選べます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필에서 통화, 언어, 알림, 라이트 또는 다크 모드를 고를 수 있어요."
+          }
+        }
+      }
+    },
     "In WEB.DE settings, allow access through POP3 and IMAP.": {
       "localizations": {
         "ar": {
@@ -28051,6 +28383,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "분석"
+          }
+        }
+      }
+    },
+    "Insights shows where your money goes. What you cancel is counted on your Savings Receipt.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعرض تحليلات أين تذهب أموالك. وكل ما تلغيه يُحسب في إيصال التوفير."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einblicke zeigt, wohin Ihr Geld geht. Was Sie kündigen, zählt Ihr Sparbeleg."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis muestra adónde va tu dinero. Lo que cancelas se suma en tu Recibo de ahorro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyses montre où va votre argent. Ce que vous résiliez est compté sur votre Reçu d’économies."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インサイトでお金の使い道がわかります。解約した分は節約レシートに記録されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분석에서 돈이 어디로 가는지 볼 수 있어요. 해지한 구독은 절약 영수증에 기록돼요."
           }
         }
       }
@@ -29609,46 +29981,6 @@
         }
       }
     },
-    "Korean, and a new icon": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكورية وأيقونة جديدة"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koreanisch und ein neues Symbol"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coreano y un icono nuevo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le coréen et une nouvelle icône"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "韓国語と新しいアイコン"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "한국어와 새 아이콘"
-          }
-        }
-      }
-    },
     "Language": {
       "localizations": {
         "ar": {
@@ -29929,6 +30261,92 @@
         }
       }
     },
+    "Light": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فاتح"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hell"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clair"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라이트 모드"
+          }
+        }
+      }
+    },
+    "Light mode": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوضع الفاتح"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heller Modus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo claro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode clair"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトモード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라이트 모드"
+          }
+        }
+      }
+    },
     "Loading": {
       "localizations": {
         "ar": {
@@ -30045,6 +30463,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 사용 시간 기록"
+          }
+        }
+      }
+    },
+    "Make it yours": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجعله على ذوقك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganz nach Ihrem Geschmack"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazlo a tu manera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À votre façon"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分好みに"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나에게 맞게"
           }
         }
       }
@@ -35899,46 +36357,6 @@
         }
       }
     },
-    "Once enough people have joined, Insights compares your monthly spending with anonymous totals from other people using Pausely.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عندما ينضم عدد كافٍ من الأشخاص، تقارن التحليلات إنفاقك الشهري بمجاميع مجهولة الهوية من أشخاص آخرين يستخدمون P⁠a⁠u⁠s⁠e⁠l⁠y."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sobald genug Menschen dabei sind, vergleicht Einblicke Ihre monatlichen Ausgaben mit anonymen Summen anderer Menschen, die P⁠a⁠u⁠s⁠e⁠l⁠y nutzen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuando se unan suficientes personas, Análisis comparará tu gasto mensual con totales anónimos de otras personas que usan P⁠a⁠u⁠s⁠e⁠l⁠y."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dès que suffisamment de personnes nous auront rejoints, Analyses comparera vos dépenses mensuelles aux totaux anonymes d'autres personnes qui utilisent P⁠a⁠u⁠s⁠e⁠l⁠y."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "参加者が十分に集まると、インサイトで毎月の支出を、P⁠a⁠u⁠s⁠e⁠l⁠yを使うほかの人の匿名の合計と比べられます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "참여한 사람이 충분히 모이면 분석에서 내 월 지출을 P⁠a⁠u⁠s⁠e⁠l⁠y를 쓰는 다른 사람들의 익명 합계와 비교해 줘요."
-          }
-        }
-      }
-    },
     "One %@ charge (%@) is more than a full year of Pro.": {
       "localizations": {
         "ar": {
@@ -39561,46 +39979,6 @@
         }
       }
     },
-    "Pausely now speaks Korean, with prices in won, and has a new icon.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أصبح التطبيق متوفرًا بالكورية مع الأسعار بالوون، وله أيقونة جديدة."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y gibt es jetzt auf Koreanisch, mit Preisen in Won, und mit einem neuen Symbol."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ya está en coreano, con precios en wones, y tiene un icono nuevo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y parle désormais coréen, avec les prix en wons, et a une nouvelle icône."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yが韓国語に対応し、価格はウォンで表示されます。アイコンも新しくなりました。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이제 P⁠a⁠u⁠s⁠e⁠l⁠y를 한국어로 쓸 수 있고, 가격은 원화로 보여 줘요. 아이콘도 새로 바뀌었어요."
-          }
-        }
-      }
-    },
     "Pausely only reads: it opens your mailbox read-only, on this iPhone, and never marks anything as read. Nothing from your mailbox is sent to Pausely. The app password is kept in this iPhone's Keychain and goes only to your email provider; you can remove it there whenever you like.": {
       "localizations": {
         "ar": {
@@ -40889,46 +41267,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "백업이나 다른 도구에 쓰는 데이터예요."
-          }
-        }
-      }
-    },
-    "Plans for more than 60 popular services, in eight currencies: tap one instead of typing.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خطط أكثر من ٦٠ خدمة شائعة بثماني عملات: اضغط على إحداها بدلًا من الكتابة."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tarife von über 60 beliebten Diensten in acht Währungen: antippen statt eintippen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planes de más de 60 servicios populares en ocho monedas: toca uno en vez de escribir."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les forfaits de plus de 60 services populaires, en huit devises : touchez-en un au lieu de saisir."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人気サービス60以上のプラン料金を8つの通貨で。入力せずにタップで選べます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "인기 서비스 60개 이상의 요금제 가격을 8개 통화로 보여 줘요. 입력하지 않고 탭해서 고르면 돼요."
           }
         }
       }
@@ -42277,6 +42615,46 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Quick tour": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جولة سريعة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Tour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorrido rápido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visite rapide"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "かんたんツアー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "간단한 둘러보기"
           }
         }
       }
@@ -45993,13 +46371,13 @@
               "ipad": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نفس لغة الـ iPad"
+                  "value": "نفس إعداد الـ iPad"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نفس لغة الـ iPhone"
+                  "value": "نفس إعداد الـ iPhone"
                 }
               }
             }
@@ -47163,6 +47541,86 @@
         }
       }
     },
+    "Screenshot Apple's Subscriptions page and choose it here. Or tap + and pick a service.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقط لقطة شاشة لصفحة الاشتراكات في Apple واخترها هنا. أو اضغط + واختر خدمة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machen Sie einen Screenshot Ihrer Apple-Abo-Seite und wählen Sie ihn hier aus. Oder tippen Sie auf + und wählen Sie einen Dienst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz una captura de la página de suscripciones de Apple y elígela aquí. O toca + y elige un servicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites une capture de la page des abonnements Apple et choisissez-la ici. Ou touchez + et choisissez un service."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appleのサブスクページのスクリーンショットを撮って、ここで選びます。または＋をタップしてサービスを選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 구독 페이지를 스크린샷으로 찍고 여기서 골라요. 또는 +를 눌러 서비스를 골라요."
+          }
+        }
+      }
+    },
+    "Screenshot import, up front": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستيراد من لقطات الشاشة في الواجهة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot-Import ganz vorn"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar desde capturas, a la vista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’import par capture, bien en vue"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショット読み込みを目立つ場所に"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크린샷 가져오기를 눈에 띄게"
+          }
+        }
+      }
+    },
     "Screenshots are read on this iPhone using on-device text recognition and are never saved or sent anywhere.": {
       "localizations": {
         "ar": {
@@ -47780,6 +48238,46 @@
         }
       }
     },
+    "See it all on Home": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء في الرئيسية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles auf einen Blick"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo a la vista en Inicio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout en un coup d’œil sur Accueil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームでひと目でわかる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "홈에서 한눈에"
+          }
+        }
+      }
+    },
     "See what renews in %@.": {
       "localizations": {
         "ar": {
@@ -47816,6 +48314,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@에 갱신되는 구독을 확인하세요."
+          }
+        }
+      }
+    },
+    "See where it goes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعرف أين تذهب أموالك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehen, wohin Ihr Geld geht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira adónde va tu dinero"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voyez où va votre argent"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お金の行き先がわかる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "돈이 어디로 가는지 확인"
           }
         }
       }
@@ -49422,6 +49960,46 @@
         }
       }
     },
+    "Skip": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキップ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건너뛰기"
+          }
+        }
+      }
+    },
     "So far your cancellations are on track to keep you %@ over 12 months, less than Pausely's %@. We'd rather you cancel than pay for nothing.": {
       "localizations": {
         "ar": {
@@ -49498,86 +50076,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "소셜"
-          }
-        }
-      }
-    },
-    "Sort and tidy your list": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "رتّب قائمتك ونظّمها"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Liste sortieren und aufräumen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ordena y depura tu lista"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trier et ranger votre liste"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "リストの並べ替えと整理"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "목록 정렬과 정리"
-          }
-        }
-      }
-    },
-    "Sort by spend, A–Z or payment type, and delete categories you made that nothing uses.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "رتّب حسب الإنفاق أو أ–ي أو طريقة الدفع، واحذف الفئات التي أنشأتها ولا يستخدمها شيء."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nach Ausgaben, A–Z oder Zahlungsart sortieren und selbst angelegte Kategorien löschen, die nichts mehr nutzt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ordena por gasto, A–Z o forma de pago, y elimina las categorías que creaste y que nada usa."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Triez par dépense, A–Z ou moyen de paiement, et supprimez les catégories créées que plus rien n'utilise."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支出順、名前順、支払い方法別に並べ替えられます。自分で作ったカテゴリーは、使われていなければ削除できます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지출순, 이름순, 결제 수단별로 정렬할 수 있어요. 직접 만든 카테고리 중 쓰지 않는 것은 삭제할 수 있어요."
           }
         }
       }
@@ -49994,46 +50492,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pro로 일시정지 플랜 시작하기"
-          }
-        }
-      }
-    },
-    "Start from a screenshot": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابدأ بلقطة شاشة"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit einem Screenshot beginnen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empieza con una captura"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commencer par une capture"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スクリーンショットから始める"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스크린샷으로 시작하기"
           }
         }
       }
@@ -51162,46 +51620,6 @@
         }
       }
     },
-    "Suggested prices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أسعار مقترحة"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preisvorschläge"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Precios sugeridos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prix suggérés"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "おすすめ価格"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "추천 가격"
-          }
-        }
-      }
-    },
     "Support website": {
       "localizations": {
         "ar": {
@@ -51610,6 +52028,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "스크린샷 찍기"
+          }
+        }
+      }
+    },
+    "Take a screenshot of Apple's Subscriptions page. You check what is found before anything is added.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقط لقطة شاشة لصفحة الاشتراكات في Apple. تراجع ما يُعثر عليه قبل إضافة أي شيء."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machen Sie einen Screenshot Ihrer Apple-Abo-Seite. Sie prüfen, was gefunden wurde, bevor etwas hinzugefügt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz una captura de la página de suscripciones de Apple. Revisas lo encontrado antes de que se añada nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites une capture de la page des abonnements Apple. Vous vérifiez ce qui est trouvé avant tout ajout."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appleのサブスクページのスクリーンショットを撮るだけ。追加する前に、見つかった内容を確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 구독 페이지를 스크린샷으로 찍어요. 추가하기 전에 찾은 내용을 확인할 수 있어요."
           }
         }
       }
@@ -61421,6 +61879,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "가격이 오른 구독"
+          }
+        }
+      }
+    },
+    "What you pay each month, and what charges next.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما تدفعه كل شهر، والدفعة التالية."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Start sehen Sie, was Sie jeden Monat zahlen und was als Nächstes abgebucht wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que pagas cada mes y el próximo cobro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous payez chaque mois, et le prochain prélèvement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎月の支払い額と、次の請求がわかります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매달 내는 금액과 다음 결제를 볼 수 있어요."
           }
         }
       }

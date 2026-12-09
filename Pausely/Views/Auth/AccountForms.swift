@@ -102,6 +102,8 @@ private struct AppleButton: View {
     let onResult: (Result<(idToken: String, nonce: String, name: PersonNameComponents?), Error>) -> Void
 
     @State private var nonce: String?
+    /// White on the dark look, black on the light one: a white button vanished on the ivory page.
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         SignInWithAppleButton(kind, onRequest: { request in
@@ -122,7 +124,9 @@ private struct AppleButton: View {
                 if (error as NSError).code != ASAuthorizationError.canceled.rawValue { onResult(.failure(error)) }
             }
         })
-        .signInWithAppleButtonStyle(.white)
+        .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+        // Apple's button takes its style only when it is made: a new one for each look.
+        .id(colorScheme)
         .frame(height: 54)
         .clipShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
         .accessibilityIdentifier(identifier)
@@ -182,7 +186,7 @@ struct SignUpView: View {
 
                     VStack(spacing: 16) {
                         Button(action: createAccount) {
-                            if isLoading { ProgressView().tint(Color.paperInk) } else { Text("Create account") }
+                            if isLoading { ButtonSpinner() } else { Text("Create account") }
                         }
                         .buttonStyle(.ink)
                         .disabled(!isValid || isLoading)
@@ -345,7 +349,7 @@ struct SignInView: View {
                     VStack(spacing: 16) {
                         VStack(spacing: 4) {
                             Button(action: signIn) {
-                                if isLoading { ProgressView().tint(Color.paperInk) } else { Text("Sign in") }
+                                if isLoading { ButtonSpinner() } else { Text("Sign in") }
                             }
                             .buttonStyle(.ink)
                             .disabled(!isValid || isLoading)

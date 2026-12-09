@@ -19,6 +19,9 @@ struct MainTabView: View {
     @AppStorage("hasSeenFirstRunPaywall") private var hasSeenFirstRunPaywall = false
     @AppStorage("pendingFirstRunPlan") private var pendingFirstRunPlan = false
     @AppStorage("hasPromptedNotificationsAfterSignUp") private var hasPromptedNotificationsAfterSignUp = false
+    /// Someone new on this iPhone (`QuickTour`): the tour opens once, after the setup questions or without them.
+    @AppStorage(QuickTour.pendingKey) private var quickTourPending = false
+    @State private var showingQuickTour = false
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var subscriptionStore = SubscriptionStore.shared
     @ObservedObject private var verdictCenter = VerdictCenter.shared
@@ -119,6 +122,8 @@ struct MainTabView: View {
                     hasSeenFirstRunPaywall = true
                     showingFirstRunPaywall = true
                 }
+            } else {
+                await presentQuickTourIfPending()
             }
         }
         // A reminder tap (or "Review") opens the keep-or-cancel decision for that subscription.
@@ -136,8 +141,13 @@ struct MainTabView: View {
         .sheet(isPresented: $verdictCenter.showingCheckIn) {
             MonthlyCheckInView()
         }
-        .sheet(isPresented: $showingFirstRunPaywall) {
+        .sheet(isPresented: $showingFirstRunPaywall, onDismiss: {
+            Task { await presentQuickTourIfPending() }
+        }) {
             FirstRunPlanFlow(startStep: Self.demoPlanStep ?? 0)
+        }
+        .sheet(isPresented: $showingQuickTour) {
+            QuickTourView()
         }
         .task {
             // Once the launch mark has gone, as after a real sign-up: opened under it, the questions
@@ -148,6 +158,21 @@ struct MainTabView: View {
             showingFirstRunPaywall = true
         }
         .whatsNewSheet()
+    }
+
+    /// Opens the tour for someone new once Home is theirs: after a moment, and only with nothing else over it.
+    /// It counts as shown when it opens, so closing the app halfway does not bring it back.
+    private func presentQuickTourIfPending() async {
+        let automated = LaunchFlag.uiTesting.isSet || LaunchFlag.isDemoLaunch
+        guard quickTourPending, !automated else { return }
+        try? await Task.sleep(for: .milliseconds(600))
+        let busy = showingFirstRunPaywall || showingQuickTour || verdictCenter.presented != nil
+            || verdictCenter.showingPausePlan || verdictCenter.showingSavingsReceipt || verdictCenter.showingCheckIn
+            || verdictCenter.subscriptionToShow != nil
+        guard !Task.isCancelled,
+              QuickTour.presents(pending: quickTourPending, automated: automated, anotherSheetIsUp: busy) else { return }
+        QuickTour.markShown()
+        showingQuickTour = true
     }
 
     private func resolvePendingSubscriptionToShow(dropIfMissing: Bool = false) {
