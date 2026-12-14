@@ -97,7 +97,7 @@ struct ExportDataView: View {
         case .csv: return L10n.string("A spreadsheet file. Opens in Numbers, Excel and Google Sheets.")
         case .pdf: return L10n.string("A page with a summary and a table, for printing or sharing.")
         case .json: return L10n.string("Plain data, for a backup or another tool.")
-        case .calendar: return L10n.string("The next year's renewals as all-day events, each with its reminder. Opens in Calendar, Google Calendar and Outlook.")
+        case .calendar: return L10n.string("The next year's renewals as all-day events. Opens in Calendar, Google Calendar and Outlook. In Calendar, each comes with its reminder.")
         }
     }
 

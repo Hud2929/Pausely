@@ -47,7 +47,10 @@ final class RenewalCalendarTests: XCTestCase {
         XCTAssertTrue(uids.contains("UID:\(id)-20270310@pausely.pro"), "the charges after it are there")
         XCTAssertTrue(all.contains("SUMMARY:" + RenewalCalendar.escaped(L10n.string("Max: free trial ends"))))
         XCTAssertFalse(all.contains { $0.contains("DAZN") }, "a cancelled subscription has no renewals")
-        XCTAssertFalse(all.contains("BEGIN:VALARM"), "Remind me: Off means no alert")
+        // The trial alerts as the app does, two days and one day before at 10:00, whatever the renewal
+        // setting; with "Remind me: Off", its renewals alert nothing.
+        XCTAssertEqual(all.filter { $0 == "BEGIN:VALARM" }.count, 2)
+        XCTAssertEqual(all.filter { $0.hasPrefix("TRIGGER:") }, ["TRIGGER:-P1DT14H", "TRIGGER:-PT14H"])
     }
 
     func testEachEventKeepsItsIdSoANewerFileUpdatesInsteadOfDoubling() {

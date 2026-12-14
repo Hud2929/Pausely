@@ -23,9 +23,11 @@ enum RenewalCalendar {
             let price = MoneyFormat.string(sub.amount, sub.currency)
             let trialEnd = sub.status == .trial ? sub.trialEndsAt.map { calendar.startOfDay(for: $0) } : nil
             if let trialEnd, trialEnd >= today {
+                // The app's own trial reminders: two days and one day before, at 10:00 (ReminderPlanner),
+                // whatever the renewal setting says.
                 lines += event(uid: "\(sub.id.uuidString.lowercased())-trial-\(day(trialEnd, calendar))", stamp: stamp,
                                day: trialEnd, calendar: calendar,
-                               summary: L10n.string("\(sub.name): free trial ends"), alertDays: sub.notifyBeforeDays)
+                               summary: L10n.string("\(sub.name): free trial ends"), triggers: trialTriggers)
             }
             guard let anchor = sub.nextBillingDate else { continue }
             let renewals = RenewalSchedule.upcomingRenewals(anchor: anchor, frequency: sub.billingFrequency,
@@ -36,23 +38,30 @@ enum RenewalCalendar {
                 if let trialEnd, calendar.calendarDays(from: trialEnd, to: renewal) <= 1 { continue }
                 lines += event(uid: "\(sub.id.uuidString.lowercased())-\(day(renewal, calendar))", stamp: stamp,
                                day: renewal, calendar: calendar,
-                               summary: L10n.string("\(sub.name) renews · \(price)"), alertDays: sub.notifyBeforeDays)
+                               summary: L10n.string("\(sub.name) renews · \(price)"), triggers: renewalTriggers(sub.notifyBeforeDays))
             }
         }
         lines.append("END:VCALENDAR")
         return lines.flatMap(folded).joined(separator: "\r\n") + "\r\n"
     }
 
+    /// Alarms count back from the start of the event's day. A trial: 10:00 two days before, and 10:00 the day before.
+    static let trialTriggers = ["-P1DT14H", "-PT14H"]
+
+    /// A renewal: 9:00, the subscription's own number of days before; none when its reminder is off.
+    static func renewalTriggers(_ daysBefore: Int) -> [String] {
+        daysBefore > 0 ? ["-P\(daysBefore - 1)DT15H"] : []
+    }
+
     private static func event(uid: String, stamp: String, day date: Date, calendar: Calendar,
-                              summary: String, alertDays: Int) -> [String] {
+                              summary: String, triggers: [String]) -> [String] {
         let next = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: date)) ?? date
         var lines = ["BEGIN:VEVENT", "UID:\(uid)@pausely.pro", "DTSTAMP:\(stamp)",
                      "DTSTART;VALUE=DATE:\(day(date, calendar))", "DTEND;VALUE=DATE:\(day(next, calendar))",
                      "SUMMARY:" + escaped(summary), "TRANSP:TRANSPARENT"]
-        if alertDays > 0 {
-            // From the start of the day: 9:00, `alertDays` days before.
+        for trigger in triggers {
             lines += ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + escaped(summary),
-                      "TRIGGER:-P\(alertDays - 1)DT15H", "END:VALARM"]
+                      "TRIGGER:\(trigger)", "END:VALARM"]
         }
         lines.append("END:VEVENT")
         return lines

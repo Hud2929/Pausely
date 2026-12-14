@@ -54812,42 +54812,42 @@
         }
       }
     },
-    "The next year's renewals as all-day events, each with its reminder. Opens in Calendar, Google Calendar and Outlook.": {
+    "The next year's renewals as all-day events. Opens in Calendar, Google Calendar and Outlook. In Calendar, each comes with its reminder.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تجديدات السنة القادمة كأحداث ليوم كامل، لكل منها تذكيره. يُفتح في التقويم و Google Calendar و Outlook."
+            "value": "تجديدات السنة القادمة كأحداث ليوم كامل. يُفتح في التقويم و Google Calendar و Outlook. وفي التقويم، يأتي كل منها مع تذكيره."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Verlängerungen des nächsten Jahres als ganztägige Termine, jeweils mit ihrer Erinnerung. Öffnet sich in Kalender, Google Kalender und Outlook."
+            "value": "Die Verlängerungen des nächsten Jahres als ganztägige Termine. Öffnet sich in Kalender, Google Kalender und Outlook. In Kalender hat jeder Termin seine Erinnerung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las renovaciones del próximo año como eventos de todo el día, cada una con su recordatorio. Se abre en Calendario, Google Calendar y Outlook."
+            "value": "Las renovaciones del próximo año como eventos de todo el día. Se abre en Calendario, Google Calendar y Outlook. En Calendario, cada una trae su recordatorio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les renouvellements de l’année à venir en événements sur la journée, chacun avec son rappel. S’ouvre dans Calendrier, Google Agenda et Outlook."
+            "value": "Les renouvellements de l’année à venir en événements sur la journée. S’ouvre dans Calendrier, Google Agenda et Outlook. Dans Calendrier, chacun a son rappel."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今後1年間の更新を終日の予定として、それぞれのリマインダー付きで書き出します。カレンダー、Googleカレンダー、Outlookで開けます。"
+            "value": "今後1年間の更新を終日の予定として書き出します。カレンダー、Googleカレンダー、Outlookで開けます。カレンダーでは、それぞれにリマインダーが付きます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앞으로 1년 동안의 갱신을 하루 종일 일정으로, 각각의 알림과 함께 담아요. 캘린더, Google 캘린더, Outlook에서 열 수 있어요."
+            "value": "앞으로 1년 동안의 갱신을 하루 종일 일정으로 담아요. 캘린더, Google 캘린더, Outlook에서 열 수 있어요. 캘린더에서는 각 일정에 알림이 함께 있어요."
           }
         }
       }
