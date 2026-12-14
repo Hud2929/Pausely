@@ -106,6 +106,13 @@ final class WebsiteTruthTests: XCTestCase {
         XCTAssertTrue(privacy.contains("The app password is kept in this device's Keychain (this device only) and is sent only to your own email provider."))
         XCTAssertTrue(privacy.contains("Microsoft's sign-in tokens are kept in this device's Keychain (this device only) and are sent only to Microsoft."))
         XCTAssertTrue(privacy.contains("Sign in with Google is not yet in the App Store version of Pausely."), "Google's sign-in is off in release builds")
+        // Google's Limited Use: what came through the Gmail API is marked (`GoogleUserData`) and the server's
+        // comparison leaves it out (APPLY Part 5, `NOT s.google_user_data`). The policy says so, and never the opposite.
+        XCTAssertTrue(privacy.contains("A subscription found in your mail through Sign in with Google is never counted in these totals."))
+        XCTAssertTrue(privacy.contains("Google user data is never combined with other people's data."))
+        XCTAssertFalse(privacy.contains("its monthly amount is then counted in the anonymous totals"))
+        let apply = try String(contentsOf: root.appendingPathComponent("supabase/APPLY_2026-12-06.sql"), encoding: .utf8)
+        XCTAssertTrue(apply.contains("AND NOT s.google_user_data"), "the policy promises what the server's comparison does")
     }
 
     /// While a release build has Insights' "Compared with others" (`FeatureFlags`, read from its source as

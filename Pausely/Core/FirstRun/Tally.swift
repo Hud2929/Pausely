@@ -86,18 +86,20 @@ struct TallyLine: Codable, Equatable, Identifiable {
     var existingId: UUID? = nil
     var notes: String? = nil
     var notifyBeforeDays: Int = 3
+    /// Found through Google's Gmail API (`Subscription.googleUserData`): carried onto the list.
+    var googleUserData = false
 
     var id: String { name }
 
     enum CodingKeys: String, CodingKey {
         case name, category, amount, currency, isConfirmed, frequency, anchor, trialEndsAt
-        case paymentMethod, existingId, notes, notifyBeforeDays
+        case paymentMethod, existingId, notes, notifyBeforeDays, googleUserData
     }
 
     init(name: String, category: String, amount: Decimal, currency: String, isConfirmed: Bool = false,
          frequency: BillingFrequency? = nil, anchor: Date? = nil, trialEndsAt: Date? = nil,
          paymentMethod: String? = nil, existingId: UUID? = nil, notes: String? = nil,
-         notifyBeforeDays: Int = OnboardingProfile.load().validReminderDays) {
+         notifyBeforeDays: Int = OnboardingProfile.load().validReminderDays, googleUserData: Bool = false) {
         self.name = name
         self.category = category
         self.amount = amount
@@ -110,6 +112,7 @@ struct TallyLine: Codable, Equatable, Identifiable {
         self.existingId = existingId
         self.notes = notes
         self.notifyBeforeDays = notifyBeforeDays
+        self.googleUserData = googleUserData
     }
 
     init(from decoder: Decoder) throws {
@@ -126,6 +129,7 @@ struct TallyLine: Codable, Equatable, Identifiable {
         existingId = try c.decodeIfPresent(UUID.self, forKey: .existingId)
         notes = try c.decodeIfPresent(String.self, forKey: .notes)
         notifyBeforeDays = try c.decodeIfPresent(Int.self, forKey: .notifyBeforeDays) ?? 3
+        googleUserData = try c.decodeIfPresent(Bool.self, forKey: .googleUserData) ?? false
     }
 
     /// What a year of it costs, in its own currency: how lines are ranked when only some fit.
@@ -141,7 +145,7 @@ struct TallyLine: Codable, Equatable, Identifiable {
                             billingFrequency: frequency ?? .monthly, nextBillingDate: anchor ?? (inTrial ? trialEndsAt : nil),
                             notifyBeforeDays: notifyBeforeDays,
                             trialEndsAt: inTrial ? trialEndsAt : nil, status: inTrial ? .trial : .active,
-                            notes: notes, paymentMethod: paymentMethod)
+                            notes: notes, paymentMethod: paymentMethod, googleUserData: googleUserData)
     }
 }
 
@@ -453,6 +457,8 @@ enum TallyImporter {
                 }
             }
             if filledDate || changedPrice {
+                // A date or price read from Google user data makes the entry Google user data too.
+                if line.googleUserData { updated.googleUserData = true }
                 await store.updateSubscription(updated)
                 if filledDate { outcome.datesFilled.append(existing.name) }
                 if changedPrice { outcome.pricesUpdated.append(existing.name) }
@@ -526,7 +532,8 @@ extension TallyImporter {
                 paymentMethod: sub.paymentMethod,
                 existingId: sub.id,
                 notes: sub.notes,
-                notifyBeforeDays: sub.notifyBeforeDays
+                notifyBeforeDays: sub.notifyBeforeDays,
+                googleUserData: sub.googleUserData
             ))
             await store.deleteSubscription(id: sub.id, recordEvent: false)
         }

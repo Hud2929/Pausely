@@ -80,6 +80,9 @@ struct SubscriptionRecord: Codable {
     var created_at: String?
     var notes: String?
     var payment_method: String?
+    /// Sent only when true (a subscription found through Google's Gmail API), so a server that has not
+    /// had the column added yet never sees it from anyone else. The comparison leaves these rows out.
+    var google_user_data: Bool?
 
     init(from subscription: Subscription) {
         self.id = subscription.id
@@ -96,6 +99,7 @@ struct SubscriptionRecord: Codable {
         self.status = subscription.status.rawValue
         self.notes = subscription.notes.map { String($0.prefix(2_000)) }
         self.payment_method = subscription.paymentMethod.map { String($0.prefix(120)) }
+        self.google_user_data = subscription.googleUserData ? true : nil
     }
 
     /// Dates and optional user fields that can be cleared are always sent, as null when empty, so
@@ -116,6 +120,7 @@ struct SubscriptionRecord: Codable {
         try c.encodeIfPresent(created_at, forKey: .created_at)
         try c.encode(notes, forKey: .notes)
         try c.encode(payment_method, forKey: .payment_method)
+        try c.encodeIfPresent(google_user_data, forKey: .google_user_data)
     }
 
     /// True when a day in this row was saved by an earlier version (as noon where it was typed). Read on
@@ -141,7 +146,8 @@ struct SubscriptionRecord: Codable {
             status: SubscriptionStatus(saved: status),
             createdAt: created_at?.iso8601Date ?? Date(),
             notes: notes,
-            paymentMethod: payment_method
+            paymentMethod: payment_method,
+            googleUserData: google_user_data ?? false
         )
     }
 }

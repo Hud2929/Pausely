@@ -22,8 +22,8 @@ final class SubscriptionFieldTests: XCTestCase {
             .flatMap { $0.replacingOccurrences(of: "case ", with: "").components(separatedBy: ",") }
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
-        XCTAssertEqual(fields.sorted(), ["amount", "billingFrequency", "category", "createdAt", "currency", "id", "name",
-                                         "nextBillingDate", "notes", "notifyBeforeDays", "paymentMethod",
+        XCTAssertEqual(fields.sorted(), ["amount", "billingFrequency", "category", "createdAt", "currency", "googleUserData",
+                                         "id", "name", "nextBillingDate", "notes", "notifyBeforeDays", "paymentMethod",
                                          "status", "trialEndsAt"])
 
         // Read somewhere other than the model itself and the record that carries it to the server.

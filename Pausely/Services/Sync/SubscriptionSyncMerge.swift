@@ -60,6 +60,10 @@ struct SubscriptionSyncMerge {
                     continue
                 }
                 var merged = remote
+                // Google user data stays marked here even when the server's copy lacks the mark (a
+                // server without the column yet): it must never drift into the comparison. Not sent up
+                // for this alone; the next change carries it.
+                merged.googleUserData = remote.googleUserData || mine.googleUserData
                 if remote.nextBillingDate == nil, let date = mine.nextBillingDate {
                     merged.nextBillingDate = date
                     result.backfill.append(merged)
@@ -69,6 +73,7 @@ struct SubscriptionSyncMerge {
             }
             if let guest = matchedGuestByServerID[remote.id] {
                 var merged = remote
+                merged.googleUserData = remote.googleUserData || guest.googleUserData
                 var needsBackfill = false
                 if merged.nextBillingDate == nil, let date = guest.nextBillingDate {
                     merged.nextBillingDate = date

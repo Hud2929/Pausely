@@ -21,6 +21,29 @@ CREATE TABLE IF NOT EXISTS public.spend_benchmark_snapshot (
 ALTER TABLE public.spend_benchmark_snapshot ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.spend_benchmark_snapshot FROM PUBLIC, anon, authenticated;
 
+-- A subscription found through Google's own sign-in (the Gmail API) is Google user data, which
+-- Google's Limited Use rules keep out of anything pooled across people (2026-12-13). The app marks such
+-- a row; the benchmark below leaves it out. Once marked, a row stays marked: an update cannot clear it.
+ALTER TABLE public.subscriptions
+    ADD COLUMN IF NOT EXISTS google_user_data boolean NOT NULL DEFAULT false;
+
+CREATE OR REPLACE FUNCTION public.keep_google_user_data_mark()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $$
+BEGIN
+    NEW.google_user_data := coalesce(OLD.google_user_data, false) OR coalesce(NEW.google_user_data, false);
+    RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.keep_google_user_data_mark() FROM public, anon, authenticated;
+
+DROP TRIGGER IF EXISTS keep_google_user_data_mark ON public.subscriptions;
+CREATE TRIGGER keep_google_user_data_mark
+    BEFORE UPDATE ON public.subscriptions
+    FOR EACH ROW EXECUTE FUNCTION public.keep_google_user_data_mark();
+
 -- Each account's monthly total mirrors the app: the subscriptions it counts as charging (every status
 -- but cancelled and expired, `SubscriptionStatus(saved:)`), each billing cycle's monthly equivalent
 -- (`ProvenSubscription.periodsPerYear` / 12; an unknown cycle is monthly, as the app reads it), in US
@@ -86,6 +109,7 @@ BEGIN
                         FROM public.subscriptions s
                         LEFT JOIN every_rate r ON r.code = pg_catalog.upper(pg_catalog.btrim(s.currency, E' \t\r\n'))
                         WHERE s.status IS DISTINCT FROM 'cancelled' AND s.status IS DISTINCT FROM 'expired'
+                          AND NOT s.google_user_data
                     ),
                     accounts AS (
                         SELECT c.user_id, pg_catalog.sum(c.monthly / c.per_usd) AS usd

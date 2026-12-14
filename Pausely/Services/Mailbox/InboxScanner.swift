@@ -604,7 +604,16 @@ final class InboxScanner: ObservableObject {
     /// and the rest wait (see `TallyImporter`); the outcome says which, so the screen can too.
     func importSubscriptions(_ selected: [FoundSubscription]) async -> TallyImporter.Outcome {
         for found in selected where !found.isCancelled { UserCorrections.set(found.proven.merchantKey, .trusted) }
-        return await TallyImporter.add(selected.filter { !$0.isCancelled }.map(\.line), into: SubscriptionStore.shared)
+        // What came through Google's Gmail API is marked, so the spending comparison never counts it.
+        let google = Set(accounts.filter { $0.kind == .gmail }.map(\.id))
+        let ledger = google.isEmpty ? [] : ReceiptLedger.load()
+        let catalog = Self.buildCatalog()
+        let lines = selected.filter { !$0.isCancelled }.map { found in
+            var line = found.line
+            line.googleUserData = GoogleUserData.marks(found, ledger: ledger, googleAccountIDs: google, catalog: catalog)
+            return line
+        }
+        return await TallyImporter.add(lines, into: SubscriptionStore.shared)
     }
 
     static func makeImport(from sub: ProvenSubscription) -> FoundSubscription {

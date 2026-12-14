@@ -19,13 +19,17 @@ struct Subscription: Identifiable, Codable, Equatable {
     var notes: String?
     /// Card, bank, or store that bills this subscription (e.g. "Apple", "Visa ···4242").
     var paymentMethod: String?
+    /// Found in Gmail through Google's own sign-in (the Gmail API), so it is Google user data. Google's
+    /// Limited Use rules: it is never counted in the anonymous spending comparison (`spend_benchmark`
+    /// leaves such rows out). Once set it stays set, whatever is edited later.
+    var googleUserData: Bool
 
-    // Every field here is read by a screen, the renewal engine or the export
+    // Every field here is read by a screen, the renewal engine, the export or the server's comparison
     // (`SubscriptionFieldTests`). A copy saved by an earlier version holds more; the rest is ignored.
     enum CodingKeys: String, CodingKey {
         case id, name, category, amount, currency, billingFrequency, nextBillingDate
         case notifyBeforeDays, trialEndsAt, status, createdAt
-        case notes, paymentMethod
+        case notes, paymentMethod, googleUserData
     }
 
     // MARK: - Initializers
@@ -43,7 +47,8 @@ struct Subscription: Identifiable, Codable, Equatable {
         status: SubscriptionStatus = .active,
         createdAt: Date = Date(),
         notes: String? = nil,
-        paymentMethod: String? = nil
+        paymentMethod: String? = nil,
+        googleUserData: Bool = false
     ) {
         self.id = id
         self.name = name
@@ -58,6 +63,7 @@ struct Subscription: Identifiable, Codable, Equatable {
         self.createdAt = createdAt
         self.notes = notes
         self.paymentMethod = paymentMethod
+        self.googleUserData = googleUserData
     }
 
     init(from decoder: Decoder) throws {
@@ -75,6 +81,7 @@ struct Subscription: Identifiable, Codable, Equatable {
         createdAt = try c.decode(Date.self, forKey: .createdAt)
         notes = try c.decodeIfPresent(String.self, forKey: .notes)
         paymentMethod = try c.decodeIfPresent(String.self, forKey: .paymentMethod)
+        googleUserData = try c.decodeIfPresent(Bool.self, forKey: .googleUserData) ?? false
     }
 
     init(name: String, price: Double, category: String, billingFrequency: BillingFrequency = .monthly) {

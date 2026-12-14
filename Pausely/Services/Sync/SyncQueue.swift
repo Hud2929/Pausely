@@ -358,17 +358,34 @@ struct SupabaseSyncTransport: SyncTransport {
         let session = try await validSession()
         var record = SubscriptionRecord(from: subscription)
         record.user_id = session.user.id
-        _ = try await client.from("subscriptions").upsert(record).execute()
+        try await Self.sendingWithoutUnknownMark(record) { record in
+            _ = try await client.from("subscriptions").upsert(record).execute()
+        }
     }
 
     /// The whole row, without its owner (an update never changes who it belongs to). Dates that were
     /// cleared go up as null, so a resume or a removed renewal date clears on the server too.
     func update(_ subscription: Subscription) async throws {
         _ = try await validSession()
-        _ = try await client.from("subscriptions")
-            .update(SubscriptionRecord(from: subscription))
-            .eq("id", value: subscription.id)
-            .execute()
+        try await Self.sendingWithoutUnknownMark(SubscriptionRecord(from: subscription)) { record in
+            _ = try await client.from("subscriptions")
+                .update(record)
+                .eq("id", value: subscription.id)
+                .execute()
+        }
+    }
+
+    /// A server that has not had the `google_user_data` column added refuses a row that carries it. The
+    /// row then goes without the mark rather than waiting forever; the iPhone keeps the mark.
+    static func sendingWithoutUnknownMark(_ record: SubscriptionRecord,
+                                          send: (SubscriptionRecord) async throws -> Void) async throws {
+        do {
+            try await send(record)
+        } catch where record.google_user_data != nil && String(describing: error).contains("google_user_data") {
+            var plain = record
+            plain.google_user_data = nil
+            try await send(plain)
+        }
     }
 
     func delete(id: UUID) async throws {

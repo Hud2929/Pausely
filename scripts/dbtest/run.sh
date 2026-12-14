@@ -554,6 +554,27 @@ SQL
   gives   "benchmark: a day later 67 accounts show as 60, with the new cut-off points" \
           "60|[76, 142, 208, 274, 340, 406, 472, 538, 604]" "$db" anon - "$call"
 
+  # Google user data (a subscription found through the Gmail API, marked google_user_data) never counts:
+  # a large one on every account changes no figure, and an account holding only such rows is not counted.
+  admin "$db" >/dev/null <<SQL
+insert into public.subscriptions (user_id, name, amount, currency, billing_frequency, status, google_user_data)
+select id, 'Found through the Gmail API', 5000, 'USD', 'monthly', 'active', true
+from auth.users where email like 'bench%@example.test' and email not like 'bench-n%';
+insert into auth.users (id, email) values ('0000beef-0000-4000-8000-900000000004', 'bench-n4@example.test');
+insert into public.subscriptions (user_id, name, amount, currency, billing_frequency, status, google_user_data) values
+  ('0000beef-0000-4000-8000-900000000004', 'Only through the Gmail API', 80, 'USD', 'monthly', 'active', true);
+update public.spend_benchmark_snapshot set computed_at = now() - interval '25 hours';
+SQL
+  gives   "benchmark: subscriptions found through Google's Gmail API are left out of every figure" \
+          "60|[76, 142, 208, 274, 340, 406, 472, 538, 604]" "$db" anon - "$call"
+  END=rollback gives "benchmark: a person's own row can be marked as Google user data, and an update cannot clear the mark" "true|true" "$db" authenticated "$A" \
+          "insert into public.subscriptions (id, user_id, name, amount, google_user_data) values ('0000beef-0000-4000-8000-a00000000001', '$A', 'From Gmail', 5, true);
+           update public.subscriptions set google_user_data = false, amount = 6 where id = '0000beef-0000-4000-8000-a00000000001';
+           select google_user_data || '|' || (amount = 6) from public.subscriptions where id = '0000beef-0000-4000-8000-a00000000001'"
+  END=rollback gives "benchmark: a row sent without the mark stays unmarked" "f" "$db" authenticated "$A" \
+          "insert into public.subscriptions (id, user_id, name, amount) values ('0000beef-0000-4000-8000-a00000000002', '$A', 'Typed in', 5);
+           select google_user_data from public.subscriptions where id = '0000beef-0000-4000-8000-a00000000002'"
+
   refused "benchmark: a visitor cannot read the snapshot"        "$db" anon - "select count(*) from public.spend_benchmark_snapshot"
   refused "benchmark: a signed-in person cannot read the snapshot" "$db" authenticated "$A" "select count(*) from public.spend_benchmark_snapshot"
   refused "benchmark: a signed-in person cannot change the snapshot" "$db" authenticated "$A" "update public.spend_benchmark_snapshot set people = 1000"
