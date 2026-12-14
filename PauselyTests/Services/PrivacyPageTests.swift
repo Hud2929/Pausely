@@ -145,7 +145,8 @@ final class PrivacyPageTests: XCTestCase {
         }
         XCTAssertEqual(imported.sorted(), ["AVFoundation", "AppIntents", "Auth", "AuthenticationServices", "Combine", "CoreGraphics",
                                            "CoreSpotlight", "CryptoKit", "Dispatch", "Foundation", "FoundationModels",
-                                           "ImageIO", "MessageUI", "Network", "PhotosUI", "PostgREST",
+                                           // LocalAuthentication: Lock Pausely asks the iPhone (Face ID or the passcode).
+                                           "ImageIO", "LocalAuthentication", "MessageUI", "Network", "PhotosUI", "PostgREST",
                                            "SafariServices", "Security", "StoreKit", "Supabase", "SwiftUI", "TipKit",
                                            "UIKit", "UniformTypeIdentifiers", "UserNotifications", "Vision", "WidgetKit", "os"],
                        "a new framework: say here what it is for")
