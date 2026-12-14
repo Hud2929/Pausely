@@ -54,6 +54,24 @@ final class GoogleUserDataTests: XCTestCase {
         XCTAssertTrue(GoogleUserData.marks(try found(), ledger: [], googleAccountIDs: [gmail], catalog: catalog))
     }
 
+    /// What the scanner imports: each line marked from the inboxes that are connected, and the ledger not even
+    /// read when no inbox is Gmail's.
+    func testTheImportedLinesAreMarkedOnlyWhenAGmailInboxIsConnected() throws {
+        let imapBox = MailboxAccount(id: imap, kind: .imap, address: "a@b.test", presetID: nil, host: "127.0.0.1", port: 1143, addedAt: Date())
+        let gmailBox = MailboxAccount(id: gmail, kind: .gmail, address: "c@d.test", presetID: nil, host: nil, port: nil, addedAt: Date())
+        var reads = 0
+        let ledger = { reads += 1; return [self.receipt("a", sources: [self.gmail])] }
+
+        let plain = GoogleUserData.lines(for: [try found()], accounts: [imapBox], catalog: catalog, ledger: ledger)
+        XCTAssertEqual(plain.map(\.googleUserData), [false])
+        XCTAssertEqual(reads, 0, "no Gmail inbox, no reason to read the ledger")
+
+        let marked = GoogleUserData.lines(for: [try found()], accounts: [imapBox, gmailBox], catalog: catalog, ledger: ledger)
+        XCTAssertEqual(marked.map(\.googleUserData), [true])
+        XCTAssertEqual(marked.first?.name, "Netflix")
+        XCTAssertEqual(reads, 1)
+    }
+
     // MARK: From the line to the list to the server
 
     func testTheLineCarriesTheMarkOntoTheSubscription() {

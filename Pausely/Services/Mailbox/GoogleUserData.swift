@@ -9,6 +9,18 @@ import Foundation
 /// with no receipt left to trace, counts as Google's whenever a Gmail inbox is connected: a mark too many
 /// only leaves one row out of the comparison, a mark too few would break Google's rules.
 enum GoogleUserData {
+    /// The lines to import from these findings, each marked when it rests on mail read through the Gmail API.
+    static func lines(for findings: [FoundSubscription], accounts: [MailboxAccount], catalog: MerchantCatalog,
+                      ledger: () -> [ReceiptSignal] = { ReceiptLedger.load() }) -> [TallyLine] {
+        let google = Set(accounts.filter { $0.kind == .gmail }.map(\.id))
+        let receipts = google.isEmpty ? [] : ledger()
+        return findings.map { found in
+            var line = found.line
+            line.googleUserData = marks(found, ledger: receipts, googleAccountIDs: google, catalog: catalog)
+            return line
+        }
+    }
+
     static func marks(_ found: FoundSubscription, ledger: [ReceiptSignal], googleAccountIDs: Set<String>,
                       catalog: MerchantCatalog) -> Bool {
         guard !googleAccountIDs.isEmpty else { return false }
