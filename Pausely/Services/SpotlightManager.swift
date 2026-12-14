@@ -42,22 +42,39 @@ struct SystemSpotlight: SpotlightIndexing {
 final class SpotlightManager {
     static let shared = SpotlightManager(index: SystemSpotlight())
     static let domainIdentifier = "com.pausely.app.subscription"
+    /// Set when the person turns "Show in Spotlight" off (Privacy & security). A setting of this iPhone,
+    /// like the lock: unset means shown, as before the switch existed.
+    static let hiddenKey = "spotlight_hidden"
 
     private let index: SpotlightIndexing
+    private let defaults: UserDefaults
     private var lastUpdate: Task<Void, Never>?
 
-    init(index: SpotlightIndexing) {
+    init(index: SpotlightIndexing, defaults: UserDefaults = .standard) {
         self.index = index
+        self.defaults = defaults
     }
 
     // MARK: - Index
 
-    /// Makes Spotlight show exactly these subscriptions. Everything Pausely indexed before is removed
-    /// first, so a deleted subscription (and every subscription, after sign-out or account deletion)
-    /// stops appearing in search. Updates run one at a time, in order.
+    /// Whether search may show Pausely's subscriptions at all.
+    var isShown: Bool { !defaults.bool(forKey: Self.hiddenKey) }
+
+    /// Turns "Show in Spotlight" on or off and puts the index right at once: off empties Pausely's part
+    /// of it, on fills it again with the list as it stands.
+    @discardableResult
+    func setShown(_ shown: Bool, subscriptions: [Subscription]) -> Task<Void, Never> {
+        defaults.set(!shown, forKey: Self.hiddenKey)
+        return self.index(subscriptions: subscriptions)
+    }
+
+    /// Makes Spotlight show exactly these subscriptions, or none when the person has turned it off.
+    /// Everything Pausely indexed before is removed first, so a deleted subscription (and every
+    /// subscription, after sign-out or account deletion) stops appearing in search. Updates run one
+    /// at a time, in order.
     @discardableResult
     func index(subscriptions: [Subscription]) -> Task<Void, Never> {
-        let entries = subscriptions.map { entry(for: $0) }
+        let entries = isShown ? subscriptions.map { entry(for: $0) } : []
         let previous = lastUpdate
         let index = self.index
         let task = Task {

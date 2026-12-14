@@ -328,7 +328,8 @@ final class OneLocaleTests: XCTestCase {
             label = label.replacingOccurrences(of: name, with: " ")
         }
         let names: Set = ["Pausely", "Apple", "Google", "Microsoft", "Gmail", "Outlook", "IMAP", "Pro", "OK", "AI", "GMX",
-                          "WEB.DE", "Zoho", "Fastmail", "Netflix", "Spotify", "iPhone", "I", "Home", "Subscriptions", "Settings"]
+                          "WEB.DE", "Zoho", "Fastmail", "Netflix", "Spotify", "iPhone", "I", "Home", "Subscriptions", "Settings",
+                          "Spotlight"]
         let words = label.split(whereSeparator: { !($0.isLetter || $0.isNumber || $0 == "'" || $0 == ".") }).map(String.init)
         return words.dropFirst().contains { word in
             guard let first = word.first else { return false }

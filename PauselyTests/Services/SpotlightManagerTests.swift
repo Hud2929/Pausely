@@ -28,7 +28,10 @@ final class SpotlightManagerTests: XCTestCase {
     override func setUp() {
         super.setUp()
         index = FakeIndex()
-        spotlight = SpotlightManager(index: index)
+        // Its own settings, so the switch as this simulator last left it cannot change these tests.
+        let suite = "SpotlightManagerTests"
+        UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite)
+        spotlight = SpotlightManager(index: index, defaults: UserDefaults(suiteName: suite) ?? .standard)
         savedLanguage = UserDefaults.standard.object(forKey: L10n.languageKey)
         UserDefaults.standard.set("en", forKey: L10n.languageKey)
     }
@@ -75,6 +78,36 @@ final class SpotlightManagerTests: XCTestCase {
 
         UserDefaults.standard.set("de", forKey: L10n.languageKey)
         XCTAssertEqual(spotlight.entry(for: netflix).keywords, ["Unterhaltung", "Abos"])
+    }
+
+    /// "Show in Spotlight" off takes every subscription out of search at once, and keeps them out when
+    /// the list changes later (every refresh goes through `index`); on puts the list as it stands back.
+    func testTurningSpotlightOffEmptiesSearchAndKeepsItEmpty() async throws {
+        let suite = "SpotlightManagerTests.shown"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defaults.removePersistentDomain(forName: suite)
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let spotlight = SpotlightManager(index: index, defaults: defaults)
+        XCTAssertTrue(spotlight.isShown, "shown until the person turns it off")
+
+        await spotlight.index(subscriptions: [netflix, spotify]).value
+        let before = await index.names
+        XCTAssertEqual(before, ["Netflix", "Spotify"])
+
+        await spotlight.setShown(false, subscriptions: [netflix, spotify]).value
+        XCTAssertFalse(spotlight.isShown)
+        XCTAssertTrue(defaults.bool(forKey: SpotlightManager.hiddenKey))
+        let off = await index.names
+        XCTAssertEqual(off, [])
+
+        await spotlight.index(subscriptions: [netflix, spotify]).value
+        let afterAChange = await index.names
+        XCTAssertEqual(afterAChange, [], "a later change to the list must not put it back in search")
+
+        await spotlight.setShown(true, subscriptions: [spotify]).value
+        let on = await index.names
+        XCTAssertEqual(on, ["Spotify"])
+        XCTAssertFalse(defaults.bool(forKey: SpotlightManager.hiddenKey))
     }
 
     func testAnEntryBecomesTheSystemsSearchItem() {

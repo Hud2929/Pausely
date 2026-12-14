@@ -6,6 +6,7 @@ struct PrivacySecurityView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var appLock = AppLock.shared
+    @AppStorage(SpotlightManager.hiddenKey) private var spotlightHidden = false
     @State private var showingDeleteAccountConfirmation = false
     @State private var showingEraseLocalConfirmation = false
     @State private var isDeleting = false
@@ -17,6 +18,7 @@ struct PrivacySecurityView: View {
         SettingsPage(title: "Privacy & security") {
             SettingsSection {
                 lockRow
+                spotlightRow
             }
 
             SettingsSection(title: "Your data") {
@@ -115,6 +117,19 @@ struct PrivacySecurityView: View {
                 .labelsHidden().tint(Color.inkTextMuted)
                 .disabled(kind == nil && !appLock.isEnabled)
                 .accessibilityIdentifier("appLockToggle")
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Whether iPhone search shows the list. On unless turned off; off takes every subscription out of
+    /// search at once and keeps it out (`SpotlightManager.isShown`).
+    private var spotlightRow: some View {
+        SettingsRow(title: L10n.string("Show in Spotlight"),
+                    detail: L10n.string("Spotlight finds each subscription by name and shows its price. When this is off, none of them appear in search.")) {
+            Toggle(isOn: Binding(get: { !spotlightHidden },
+                                 set: { SpotlightManager.shared.setShown($0, subscriptions: SubscriptionStore.shared.subscriptions) })) { EmptyView() }
+                .labelsHidden().tint(Color.inkTextMuted)
+                .accessibilityIdentifier("spotlightToggle")
         }
         .accessibilityElement(children: .combine)
     }

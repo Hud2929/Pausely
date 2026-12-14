@@ -31,7 +31,9 @@ security says so in words; keep that sentence true if one of them changes.
 
 - **Widgets**: `WidgetDataStore` writes the feed without account details when nobody is signed in.
 - **Spotlight**: `SpotlightManager.index` replaces everything each time and is emptied on sign-out and
-  account deletion. People can take Pausely out of search in iOS Settings.
+  account deletion. "Show in Spotlight" (Privacy & security, `spotlight_hidden`, on unless turned off)
+  empties it at once and keeps it empty. Every path goes through `index(subscriptions:)`, so a new
+  caller cannot skip the switch; `SpotlightManagerTests` holds it.
 - **Notifications**: a reminder names the service and the amount. On the lock screen iOS's own
   "Show Previews" decides; never put an email address, a card number or a note in one.
 - **Shortcuts and App Intents**: anything they return is readable without opening the app.

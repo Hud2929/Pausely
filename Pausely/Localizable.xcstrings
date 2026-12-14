@@ -49768,6 +49768,46 @@
         }
       }
     },
+    "Show in Spotlight": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإظهار في Spotlight"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Spotlight anzeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en Spotlight"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans Spotlight"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlightに表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight에 표시"
+          }
+        }
+      }
+    },
     "Show me the total": {
       "localizations": {
         "ar": {
@@ -50686,6 +50726,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "제값 못 하는 구독 찾기"
+          }
+        }
+      }
+    },
+    "Spotlight finds each subscription by name and shows its price. When this is off, none of them appear in search.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعثر Spotlight على كل اشتراك باسمه ويعرض سعره. عند إيقاف هذا الخيار، لا يظهر أي منها في البحث."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight findet jedes Abo über seinen Namen und zeigt seinen Preis. Ist dies aus, erscheint keines davon in der Suche."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight encuentra cada suscripción por su nombre y muestra su precio. Si lo desactivas, ninguna aparece en la búsqueda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight trouve chaque abonnement par son nom et affiche son prix. Désactivé, aucun n’apparaît dans la recherche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlightでサブスクを名前で検索でき、料金も表示されます。オフにすると、検索に表示されなくなります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight에서 구독을 이름으로 찾고 요금을 볼 수 있어요. 끄면 검색에 나타나지 않아요."
           }
         }
       }
