@@ -60,21 +60,25 @@ struct SubscriptionSyncMerge {
                     continue
                 }
                 var merged = remote
-                // Google user data stays marked here even when the server's copy lacks the mark (a
-                // server without the column yet): it must never drift into the comparison. Not sent up
-                // for this alone; the next change carries it.
+                // Google user data stays marked here even when the server's copy lacks the mark, and the
+                // mark is sent up again: a row first sent to a server without the column went up without
+                // it, and once the column exists it would be counted in the comparison until its next
+                // edit. (While a server still lacks the column, SyncQueue sends the row without the mark
+                // and this repeats at each merge; only rows found through the Gmail API carry it.)
                 merged.googleUserData = remote.googleUserData || mine.googleUserData
+                var needsBackfill = merged.googleUserData && !remote.googleUserData
                 if remote.nextBillingDate == nil, let date = mine.nextBillingDate {
                     merged.nextBillingDate = date
-                    result.backfill.append(merged)
+                    needsBackfill = true
                 }
+                if needsBackfill { result.backfill.append(merged) }
                 result.subscriptions.append(merged)
                 continue
             }
             if let guest = matchedGuestByServerID[remote.id] {
                 var merged = remote
                 merged.googleUserData = remote.googleUserData || guest.googleUserData
-                var needsBackfill = false
+                var needsBackfill = merged.googleUserData && !remote.googleUserData
                 if merged.nextBillingDate == nil, let date = guest.nextBillingDate {
                     merged.nextBillingDate = date
                     needsBackfill = true

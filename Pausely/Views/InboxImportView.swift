@@ -657,7 +657,7 @@ struct InboxImportView: View {
     /// when the person asks, and with the way back.
     private func useReceipts(_ found: FoundSubscription) async {
         guard let listed = store.subscriptions.charging.first(where: { ServiceName.same($0.name, found.name) }) else { return }
-        let updated = FoundRow.updatedFromReceipts(listed, by: found)
+        let updated = GoogleUserData.listed(listed, updatedBy: found, accounts: scanner.accounts, catalog: InboxScanner.buildCatalog())
         guard updated != listed else { return }
         await store.updateSubscription(updated)
         withAnimation(Motion.unlessReduced(Motion.arrive)) { hidden = nil; listingBefore = listed }

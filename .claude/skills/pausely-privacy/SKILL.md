@@ -38,8 +38,9 @@ security says so in words; keep that sentence true if one of them changes.
   "Show Previews" decides; never put an email address, a card number or a note in one.
 - **Shortcuts and App Intents**: anything they return is readable without opening the app.
 - **App switcher**: `PrivacyCover` covers the app while it is in the background.
-- **Clipboard**: only through `PrivateClipboard` (this device only, gone after 10 minutes).
-  `PrivateClipboardTests` fails if anything else writes to `UIPasteboard`.
+- **Clipboard**: the app's own code copies only through `PrivateClipboard` (this device only, gone after
+  10 minutes). `PrivateClipboardTests` fails if any other app code writes to `UIPasteboard`. Text the
+  person selects, and the share sheet's own Copy, go to the ordinary clipboard: those are the system's.
 - **Calendar file and other exports**: made only when asked, sent only where the share sheet sends them.
 
 ## 3. Logs
@@ -57,9 +58,13 @@ security says so in words; keep that sentence true if one of them changes.
   sentence in `pausely.pro/privacy.html` in the same commit, and `SubscriptionFieldTests` needs it read
   somewhere outside the model.
 - Google user data (Limited Use): a subscription that rests on mail read through the Gmail API carries
-  `googleUserData` / `google_user_data` (`GoogleUserData.marks`). The mark only ever goes from false to
-  true (on the phone in `SubscriptionSyncMerge`, on the server by a BEFORE UPDATE trigger), and
-  `spend_benchmark()` leaves such rows out. Anything new that combines people's data must leave them out too.
+  `googleUserData` / `google_user_data` (`GoogleUserData.marks`). Both ways a finding reaches the list
+  set it: an import (`GoogleUserData.lines`) and "Use $X on your list" (`GoogleUserData.listed`). A new
+  path that copies anything from a finding onto the list must go through one of them. The mark only
+  ever goes from false to true: on the phone in `SubscriptionSyncMerge`, which also sends it up again
+  when the server's copy lacks it, and on the server by a BEFORE UPDATE trigger. `spend_benchmark()`
+  leaves such rows out, and anything new that combines people's data must leave them out too. The rows
+  still sync to the person's own account: "never pooled" is the promise, not "never on the server".
 - Email itself never reaches the server; `ReceiptLedger` keeps facts, not messages.
 - Database rules are proven on the rig (`bash scripts/dbtest/run.sh`), never against the live project.
 

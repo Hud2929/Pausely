@@ -136,7 +136,17 @@ final class GoogleUserDataTests: XCTestCase {
         let merged = SubscriptionSyncMerge.merge(server: [theirs], local: [mine], pending: [:], firstSyncForUser: false)
         XCTAssertEqual(merged.subscriptions.first?.amount, 17.99, "the server's copy is still the truth")
         XCTAssertEqual(merged.subscriptions.first?.googleUserData, true)
-        XCTAssertTrue(merged.backfill.isEmpty, "the mark alone sends nothing")
+        // Sent up again: a row that first went to a server without the column went up unmarked, and
+        // once the column exists the comparison would count it until its next edit.
+        XCTAssertEqual(merged.backfill.map(\.id), [mine.id])
+        XCTAssertEqual(merged.backfill.first?.googleUserData, true)
+        XCTAssertEqual(merged.backfill.first?.amount, 17.99, "only the mark is added to the server's copy")
+    }
+
+    func testAMarkTheServerAlreadyHasSendsNothing() {
+        let mine = Subscription(name: "Netflix", amount: 15.49, currency: "USD", nextBillingDate: Date(), googleUserData: true)
+        let merged = SubscriptionSyncMerge.merge(server: [mine], local: [mine], pending: [:], firstSyncForUser: false)
+        XCTAssertEqual(merged.backfill, [])
     }
 
     func testAGuestRowsMarkIsKeptWhenItJoinsTheAccountsRow() {
@@ -145,6 +155,57 @@ final class GoogleUserDataTests: XCTestCase {
         let merged = SubscriptionSyncMerge.merge(server: [account], local: [guest], pending: [:], firstSyncForUser: true)
         XCTAssertEqual(merged.subscriptions.map(\.id), [account.id])
         XCTAssertEqual(merged.subscriptions.first?.googleUserData, true)
+        XCTAssertEqual(merged.backfill.map(\.id), [account.id], "the account's row is marked on the server too")
+        XCTAssertEqual(merged.backfill.first?.googleUserData, true)
+    }
+
+    // MARK: "Use $X on your list"
+
+    private func listedNetflix(amount: Decimal = 15.49) -> Subscription {
+        Subscription(name: "Netflix", amount: amount, currency: "USD")
+    }
+
+    private func foundNetflix(amount: Decimal) throws -> FoundSubscription {
+        let key = try XCTUnwrap(catalog.resolve(hint: nil, senderName: "Netflix", senderDomain: "netflix.com")?.key)
+        return FoundSubscription(proven: ProvenSubscription(
+            id: "\(key)|monthly|USD", name: "Netflix", merchantKey: key, category: nil, cancelURL: nil, amount: amount, currency: "USD",
+            frequency: .monthly, lastChargeDate: nil, nextBillingDate: nil, status: .active, score: 90, tier: .confirmed,
+            evidence: [], reasons: [], previousAmount: nil, trialEndsOn: nil))
+    }
+
+    private var gmailBox: MailboxAccount {
+        MailboxAccount(id: gmail, kind: .gmail, address: "c@d.test", presetID: nil, host: nil, port: nil, addedAt: Date())
+    }
+    private var imapBox: MailboxAccount {
+        MailboxAccount(id: imap, kind: .imap, address: "a@b.test", presetID: nil, host: "127.0.0.1", port: 1143, addedAt: Date())
+    }
+
+    /// The price read from Google's mail and put on an entry already listed makes that entry Google user
+    /// data, exactly as importing it would.
+    func testAPriceTakenFromGooglesMailMarksTheListedEntry() throws {
+        let listed = listedNetflix()
+        let found = try foundNetflix(amount: 17.99)
+        let updated = GoogleUserData.listed(listed, updatedBy: found, accounts: [gmailBox], catalog: catalog,
+                                            ledger: { [self.receipt("r1", sources: [self.gmail])] })
+        XCTAssertEqual(updated.amount, 17.99)
+        XCTAssertTrue(updated.googleUserData)
+    }
+
+    func testAPriceTakenFromAnotherInboxLeavesTheEntryUnmarked() throws {
+        let listed = listedNetflix()
+        let found = try foundNetflix(amount: 17.99)
+        let updated = GoogleUserData.listed(listed, updatedBy: found, accounts: [imapBox], catalog: catalog,
+                                            ledger: { [self.receipt("r1", sources: [self.imap])] })
+        XCTAssertEqual(updated.amount, 17.99)
+        XCTAssertFalse(updated.googleUserData)
+    }
+
+    func testAFindingWithNothingToGiveLeavesTheEntryAsItIs() throws {
+        let listed = listedNetflix(amount: 17.99)
+        let found = try foundNetflix(amount: 17.99)
+        let updated = GoogleUserData.listed(listed, updatedBy: found, accounts: [gmailBox], catalog: catalog,
+                                            ledger: { [self.receipt("r1", sources: [self.gmail])] })
+        XCTAssertEqual(updated, listed, "nothing taken from Google's mail, so no mark")
     }
 }
 

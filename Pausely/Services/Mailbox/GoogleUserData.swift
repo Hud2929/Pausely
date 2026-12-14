@@ -21,6 +21,19 @@ enum GoogleUserData {
         }
     }
 
+    /// A listed subscription given a finding's price, period or renewal day ("Use $X on your list"), marked
+    /// when the finding rests on mail read through the Gmail API, as an import is. Unchanged when the
+    /// finding has nothing to give it; a mark it already has is never taken away.
+    static func listed(_ listed: Subscription, updatedBy found: FoundSubscription, accounts: [MailboxAccount],
+                       catalog: MerchantCatalog, ledger: () -> [ReceiptSignal] = { ReceiptLedger.load() }) -> Subscription {
+        var updated = FoundRow.updatedFromReceipts(listed, by: found)
+        guard updated != listed else { return listed }
+        if lines(for: [found], accounts: accounts, catalog: catalog, ledger: ledger).first?.googleUserData == true {
+            updated.googleUserData = true
+        }
+        return updated
+    }
+
     static func marks(_ found: FoundSubscription, ledger: [ReceiptSignal], googleAccountIDs: Set<String>,
                       catalog: MerchantCatalog) -> Bool {
         guard !googleAccountIDs.isEmpty else { return false }
