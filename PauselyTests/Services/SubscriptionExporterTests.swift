@@ -126,7 +126,7 @@ final class SubscriptionExporterTests: XCTestCase {
     /// Each choice on the export screen makes the file it names, with only what was asked for.
     @MainActor
     func testEachFormatWritesItsOwnFile() throws {
-        XCTAssertEqual(ExportFormat.allCases, [.csv, .pdf, .json])
+        XCTAssertEqual(ExportFormat.allCases, [.csv, .pdf, .json, .calendar])
         let list = [Subscription(name: "Netflix", category: "entertainment", amount: 10, currency: "USD", billingFrequency: .monthly),
                     Subscription(name: "DAZN", category: "sports", amount: 20, currency: "EUR", billingFrequency: .monthly, status: .cancelled)]
         func file(_ format: ExportFormat, cancelled: Bool) throws -> URL {
@@ -155,5 +155,11 @@ final class SubscriptionExporterTests: XCTestCase {
         let withoutCancelled = try file(.json, cancelled: false)
         let fewer = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: withoutCancelled)) as? [String: Any])
         XCTAssertEqual((fewer["subscriptions"] as? [[String: Any]])?.count, 1)
+
+        let events = try file(.calendar, cancelled: true)
+        XCTAssertEqual(events.pathExtension, "ics")
+        let text = try String(contentsOf: events, encoding: .utf8)
+        XCTAssertTrue(text.hasPrefix("BEGIN:VCALENDAR\r\n"))
+        XCTAssertFalse(text.contains("DAZN"), "a cancelled subscription has no renewals to put in a calendar")
     }
 }

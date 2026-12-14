@@ -13,8 +13,13 @@ enum ExportFormat: String, CaseIterable {
     case csv = "CSV"
     case pdf = "PDF"
     case json = "JSON"
+    /// The next year's renewals as calendar events (`RenewalCalendar`).
+    case calendar = "Calendar"
 
-
+    /// The choice as the export screen names it: the file kinds by their own names, the calendar in words.
+    var title: String {
+        self == .calendar ? L10n.string("Calendar") : rawValue
+    }
 }
 
 enum ExportScope: String, CaseIterable {
@@ -66,6 +71,8 @@ final class SubscriptionExporter {
             return exportPDF(subscriptions: filtered)
         case .json:
             return exportJSON(subscriptions: filtered, includeCancelled: options.includeCancelled)
+        case .calendar:
+            return writeDataToFile(data: Data(RenewalCalendar.ics(for: filtered).utf8), extension: "ics")
         }
     }
 

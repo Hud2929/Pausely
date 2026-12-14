@@ -98,8 +98,8 @@ final class WebsiteTruthTests: XCTestCase {
         XCTAssertTrue(LocalUserData.personalKeyPrefixes.contains("usage_"), "hours of use are kept on the device and wiped with it")
         XCTAssertTrue(privacy.contains("no analytics, advertising or crash-reporting software"))
         // The copies the policy promises are the ones the export screen makes.
-        XCTAssertEqual(ExportFormat.allCases.map(\.rawValue), ["CSV", "PDF", "JSON"])
-        XCTAssertTrue(privacy.contains("a CSV spreadsheet, or a JSON file with your list and its history; both from Profile → Export your list, which can also make a PDF to print"))
+        XCTAssertEqual(ExportFormat.allCases.map(\.rawValue), ["CSV", "PDF", "JSON", "Calendar"])
+        XCTAssertTrue(privacy.contains("a CSV spreadsheet, or a JSON file with your list and its history; both from Profile → Export your list, which can also make a PDF to print and a calendar file of your renewals"))
         XCTAssertTrue(privacy.contains("Profile → Privacy & security → Delete account"))
         XCTAssertTrue(try text(of: "delete.html").contains("Profile → Privacy & security → Delete account"))
         XCTAssertFalse(privacy.contains("not yet switched on in the App Store version"), "email import is in the release build")

@@ -37,7 +37,7 @@ struct ExportDataView: View {
         SettingsPage(title: "Export your list", detail: "A file of your subscriptions that you can save or send anywhere.") {
             SettingsSection(title: "Format") {
                 ForEach(ExportFormat.allCases, id: \.self) { format in
-                    ChoiceRow(title: format.rawValue, detail: description(of: format), isChosen: selectedFormat == format) {
+                    ChoiceRow(title: format.title, detail: description(of: format), isChosen: selectedFormat == format) {
                         selectedFormat = format
                     }
                     .accessibilityIdentifier("exportFormat-\(format.rawValue)")
@@ -97,6 +97,7 @@ struct ExportDataView: View {
         case .csv: return L10n.string("A spreadsheet file. Opens in Numbers, Excel and Google Sheets.")
         case .pdf: return L10n.string("A page with a summary and a table, for printing or sharing.")
         case .json: return L10n.string("Plain data, for a backup or another tool.")
+        case .calendar: return L10n.string("The next year's renewals as all-day events, each with its reminder. Opens in Calendar, Google Calendar and Outlook.")
         }
     }
 

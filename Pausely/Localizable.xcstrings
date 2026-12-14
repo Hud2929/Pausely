@@ -2217,6 +2217,46 @@
         }
       }
     },
+    "%@ renews · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجدد %@ · %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verlängert sich · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se renueva · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se renouvelle · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の更新 · %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 갱신 · %@"
+          }
+        }
+      }
+    },
     "%@ tomorrow. Cancel today if you don't want it to renew.": {
       "localizations": {
         "ar": {
@@ -3029,6 +3069,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: %2$@ 동시 구독, 월 %3$@."
+          }
+        }
+      }
+    },
+    "%@: free trial ends": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: انتهاء التجربة المجانية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: kostenlose Testphase endet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: termina la prueba gratis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : fin de l’essai gratuit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：無料トライアル終了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: 무료 체험 종료"
           }
         }
       }
@@ -13853,6 +13933,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "CRM·영업"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقويم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendrier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カレンダー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더"
           }
         }
       }
@@ -40569,6 +40689,46 @@
         }
       }
     },
+    "Pausely renewals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجديدات P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y-Verlängerungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renovaciones de P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renouvellements P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yの更新"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y 갱신"
+          }
+        }
+      }
+    },
     "Pausely signs out of this inbox and forgets what it found there. Subscriptions you added, or kept for when there's room, stay.": {
       "localizations": {
         "ar": {
@@ -54568,6 +54728,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "메일 서버의 보안 인증서를 확인할 수 없어서 P⁠a⁠u⁠s⁠e⁠l⁠y가 연결하지 않았어요."
+          }
+        }
+      }
+    },
+    "The next year's renewals as all-day events, each with its reminder. Opens in Calendar, Google Calendar and Outlook.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجديدات السنة القادمة كأحداث ليوم كامل، لكل منها تذكيره. يُفتح في التقويم و Google Calendar و Outlook."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Verlängerungen des nächsten Jahres als ganztägige Termine, jeweils mit ihrer Erinnerung. Öffnet sich in Kalender, Google Kalender und Outlook."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las renovaciones del próximo año como eventos de todo el día, cada una con su recordatorio. Se abre en Calendario, Google Calendar y Outlook."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les renouvellements de l’année à venir en événements sur la journée, chacun avec son rappel. S’ouvre dans Calendrier, Google Agenda et Outlook."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今後1年間の更新を終日の予定として、それぞれのリマインダー付きで書き出します。カレンダー、Googleカレンダー、Outlookで開けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앞으로 1년 동안의 갱신을 하루 종일 일정으로, 각각의 알림과 함께 담아요. 캘린더, Google 캘린더, Outlook에서 열 수 있어요."
           }
         }
       }
