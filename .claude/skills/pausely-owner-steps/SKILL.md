@@ -29,6 +29,7 @@ the project is linked. This skill records how, so a step is not handed back when
 | See the live database's shape | `python3 scripts/db_apply.py state` (read-only: tables, policies, triggers, functions, row counts). | It prints. If it differs from the rig's "live" state, update `scripts/dbtest/live_extras.sql`. |
 | Deploy the waitlist function | `bash scripts/dbtest/waitlist_function.sh`, then `supabase functions deploy waitlist-signup --project-ref ddaotwyaowspwspyddzs --use-api --no-verify-jwt`. | A GET answers 405 and a POST with a malformed address answers 400. Neither writes anything. |
 | See the live sign-in settings | `python3 scripts/auth_settings.py show` (read-only). | Every line says "ok". |
+| See the live sign-in security switches (added 2026-12-13) | `python3 scripts/auth_settings.py security` (read-only: password rules, code and token lifetimes, second factor, CAPTCHA). | It prints each switch with "ok", "CONSIDER" or "info". |
 | Push | When the owner says so. For a change to `main` while another branch is checked out, use a separate worktree. | `git ls-remote` shows the new commit. |
 
 ## Steps the safety check refused on 2026-11-11
@@ -40,6 +41,7 @@ The owner had not asked for these by name. They are prepared so that approving o
 | Set the live sign-in settings (6-digit codes, the email wording, the app's return addresses) | "apply the sign-in settings", or `! python3 scripts/auth_settings.py apply` | Without it the account email carries a link to localhost and no code. |
 | Switch on Sign in with Apple | "switch on Apple sign-in", or `! python3 scripts/auth_settings.py apple` | The app shows the button and the server refuses it. |
 | Deploy a function other than the waitlist one | Name the function and say "deploy it". | It is new code on the live project. |
+| Make the server ask for the passwords the app asks for (8+, a capital, a small letter, a number; prepared 2026-12-13, not run) | "harden the sign-in", or `! python3 scripts/auth_settings.py harden` | Today the server takes 6 characters with no rule, so a sign-up sent straight to the API skips the app's rule. It keeps a copy of the old values in private/audits/ first. Existing passwords keep working. |
 
 ## The owner's by nature
 
