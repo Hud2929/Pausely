@@ -2,6 +2,9 @@
 """The live project's sign-in settings: what they are, what the app needs, and the change.
 
   python3 scripts/auth_settings.py show     every setting the app depends on, live value against needed
+  python3 scripts/auth_settings.py security the security switches (passwords, codes, tokens), read-only
+  python3 scripts/auth_settings.py harden   the server asks for the passwords the app asks for (8+,
+                                            a capital, a small letter, a number); keeps a copy first
   python3 scripts/auth_settings.py apply    set the ones that hold no secret (codes, wording, addresses)
   python3 scripts/auth_settings.py apple    switch on Sign in with Apple for the app's bundle id
   RESEND_API_KEY=re_... python3 scripts/auth_settings.py smtp    send account email through Resend
@@ -122,6 +125,79 @@ def show():
     return 1 if wrong else 0
 
 
+PASSWORD_CHARACTERS = "abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789"
+
+# The security switches, read-only. Each: the setting, a plain name, what this app wants (a value, or a
+# test) and why. Only these names are ever printed, so no secret the same page holds can be shown.
+SECURITY = [
+    ("mailer_autoconfirm", "accounts must confirm their address", False,
+     "on, anyone could sign up with an address that is not theirs"),
+    ("password_min_length", "shortest password the server takes", lambda v: (v or 0) >= 8,
+     "the app asks for 8; the server should refuse shorter ones sent straight to the API"),
+    ("password_required_characters", "characters every password needs", PASSWORD_CHARACTERS,
+     "the app asks for a capital, a small letter and a number; the server should too"),
+    ("password_hibp_enabled", "refuse passwords known from breaches", True,
+     "Supabase checks HaveIBeenPwned (needs the Pro plan)"),
+    ("mailer_otp_exp", "seconds an emailed code stays valid", lambda v: 0 < (v or 0) <= 3600,
+     "the app accepts a code for an hour at most"),
+    ("mailer_secure_email_change_enabled", "an address change is confirmed on both addresses", True,
+     "a stolen session cannot quietly move the account to another address"),
+    ("refresh_token_rotation_enabled", "sign-in tokens are replaced each time they are used", True,
+     "a copied token stops working"),
+    ("security_refresh_token_reuse_interval", "seconds an old token is still taken", lambda v: (v or 0) <= 10,
+     "short, so a copied token is useless almost at once"),
+    ("external_anonymous_users_enabled", "anonymous accounts", False,
+     "the app never makes them; on, anyone can mint accounts without an address"),
+    ("security_manual_linking_enabled", "linking sign-in methods by hand", False,
+     "the app never links them"),
+    ("external_phone_enabled", "sign-in by text message", False, "the app has no phone sign-in"),
+    ("rate_limit_otp", "codes one address can ask for an hour", lambda v: 0 < (v or 0) <= 60,
+     "a low ceiling stops code flooding"),
+    ("rate_limit_verify", "code checks an hour from one place", lambda v: 0 < (v or 0) <= 360,
+     "a 6-digit code must not be guessable by trying"),
+    ("jwt_exp", "seconds a sign-in token lives", lambda v: 0 < (v or 0) <= 3600, "an hour or less"),
+    ("security_captcha_enabled", "CAPTCHA on sign-up and sign-in", None,
+     "for information: the app sends no CAPTCHA token, so turning it on would stop sign-ups"),
+    ("mfa_totp_enroll_enabled", "authenticator-app second factor", None,
+     "for information: the app has no second-factor screen yet"),
+    ("sessions_timebox", "longest a session lives (seconds, 0 = no limit)", None, "for information"),
+    ("sessions_inactivity_timeout", "session ends after this long unused (seconds, 0 = never)", None,
+     "for information"),
+]
+
+EXPECTED_PROVIDERS = {"email", "apple"}
+
+
+def security():
+    """Read-only: the live sign-in security switches against what this app wants. Changes nothing."""
+    ok, live = call("GET")
+    if not ok:
+        db_apply.fail(live)
+    consider = 0
+    print("Sign-in security (live value, then what this app wants):")
+    for key, label, want, why in SECURITY:
+        if key not in live:
+            print(f"  ?       {label} ({key}): not reported by Supabase")
+            continue
+        have = live.get(key)
+        if want is None:
+            print(f"  info    {label}: {short(have)!r}. {why}")
+            continue
+        good = want(have) if callable(want) else have == want
+        consider += 0 if good else 1
+        wanted = "" if good or callable(want) else f"  ->  {short(want)!r}"
+        print(f"  {'ok     ' if good else 'CONSIDER'} {label}: {short(have)!r}{wanted}" + ("" if good else f". {why}"))
+    providers = sorted(key[len("external_"):-len("_enabled")] for key, value in live.items()
+                       if key.startswith("external_") and key.endswith("_enabled")
+                       and key != "external_anonymous_users_enabled" and value is True)
+    extra = sorted(set(providers) - EXPECTED_PROVIDERS)
+    consider += 1 if extra else 0
+    print(f"  {'ok     ' if not extra else 'CONSIDER'} sign-in methods switched on: {', '.join(providers) or 'none'}"
+          + (f". The app uses only email and Apple; switch off {', '.join(extra)}" if extra else ""))
+    print(f"\n{consider} to consider." if consider else "\nEvery security switch is where this app wants it.")
+    return 0
+
+
 def keep_copy(live, keys):
     folder = os.path.join(ROOT, "private", "audits")
     os.makedirs(folder, exist_ok=True)
@@ -146,6 +222,13 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "show":
         return show()
+    if mode == "security":
+        return security()
+    if mode == "harden":
+        # The server takes the same passwords the app's form does, so one sent straight to the API
+        # cannot be weaker. Existing passwords keep working: the rule applies when one is set.
+        change({"password_min_length": 8, "password_required_characters": PASSWORD_CHARACTERS})
+        return security()
     if mode == "apply":
         change(needed())
         return show()
