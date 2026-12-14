@@ -587,6 +587,32 @@ SQL
   owner_sees "benchmark: the snapshot has row-level security and no policy" "t|0" "$db" "select relrowsecurity, (select count(*) from pg_policies where tablename = 'spend_benchmark_snapshot') from pg_class where oid = 'public.spend_benchmark_snapshot'::regclass"
 }
 
+canary_check() {  # the checks above can fail: leaks planted on a fresh copy must each be caught
+  local db=canary out label missed=0
+  printf '  canary: leaks planted on a fresh copy, each must be caught by the check that guards it\n'
+  build "$db" 99999999
+  seed "$db"
+  seed_after "$db"
+  admin "$db" >/dev/null <<'SQL'
+create policy canary_all_subscriptions on public.subscriptions for select to authenticated using (true);
+create policy canary_all_profiles on public.profiles for select to authenticated using (true);
+create policy canary_all_lifecycle on public.lifecycle_events for select to authenticated using (true);
+alter table public.pause_plans disable row level security;
+SQL
+  out=$( PASS=0; FAIL=0; checks "$db" 2>&1 )
+  for label in "a person sees only their own subscriptions" \
+               "a person cannot read someone else's profile" \
+               "a person cannot read someone else's lifecycle events" \
+               "a person cannot read someone else's pause plan"; do
+    if printf '%s\n' "$out" | grep -qF "FAIL  $label"; then
+      pass "canary: caught a planted leak ($label)"
+    else
+      fail "canary: caught a planted leak ($label)" "the check passed with the leak in place"; missed=1
+    fi
+  done
+  [ "$missed" -eq 0 ] || printf '%s\n' "$out" | grep -E '^ +(pass|FAIL)  ' | head -40
+}
+
 # ---- run --------------------------------------------------------------------------------------
 
 if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$CONTAINER"; then
@@ -652,6 +678,9 @@ for state in "minimal 20260304173000" "old 20260520000001" "oct22 20261022b" "no
   benchmark_check "$db"
   echo
 done
+
+canary_check
+echo
 
 if [ -n "$NOV6_SCHEMA" ] && [ "$NOV6_SCHEMA" = "$FRESH_SCHEMA" ]; then
   pass "schema parity: nov6 + APPLY matches fresh migrations 100%"
