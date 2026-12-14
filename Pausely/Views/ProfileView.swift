@@ -10,6 +10,7 @@ struct ProfileView: View {
     @ObservedObject private var currencyManager = CurrencyManager.shared
     @ObservedObject private var scanner = InboxScanner.shared
     @Environment(\.openURL) private var openURL
+    @Environment(\.quickTourController) private var quickTour
     @AppStorage("app_language") private var appLanguage = "system"
     @AppStorage(AppAppearance.key) private var appAppearance = AppAppearance.system.rawValue
     @AppStorage(TallyImporter.waitingVersionKey) private var waitingVersion = 0
@@ -28,7 +29,7 @@ struct ProfileView: View {
     @State private var eligibleWinBack: StoreKitManager.FreeExtensionOffer?
 
     private enum Sheet: String, Identifiable {
-        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, quickTour, wrapped, inbox, screenshots, language, appearance, checkIn, cards, categories
+        case paywall, retention, notifications, receipt, currency, privacy, help, export, whatsNew, wrapped, inbox, screenshots, language, appearance, checkIn, cards, categories
         var id: String { rawValue }
     }
 
@@ -71,13 +72,17 @@ struct ProfileView: View {
                 }
 
                 group(L10n.string("Settings")) {
-                    row("bell", L10n.string("Notifications"), id: "notificationsSettingsButton") { sheet = .notifications }
-                    row("dollarsign.circle", L10n.string("Currency"), value: currencyManager.selectedCurrency,
-                        id: "currencySettingsButton") { sheet = .currency }
-                    row("globe", L10n.string("Language"), value: LanguageSettingsView.displayName(for: appLanguage),
-                        id: "languageSettingsButton") { sheet = .language }
-                    row("circle.lefthalf.filled", L10n.string("Appearance"), value: AppAppearance(stored: appAppearance).title,
-                        id: "appearanceSettingsButton") { sheet = .appearance }
+                    VStack(spacing: 0) {
+                        row("bell", L10n.string("Notifications"), id: "notificationsSettingsButton") { sheet = .notifications }
+                        row("dollarsign.circle", L10n.string("Currency"), value: currencyManager.selectedCurrency,
+                            id: "currencySettingsButton") { sheet = .currency }
+                        row("globe", L10n.string("Language"), value: LanguageSettingsView.displayName(for: appLanguage),
+                            id: "languageSettingsButton") { sheet = .language }
+                        row("circle.lefthalf.filled", L10n.string("Appearance"), value: AppAppearance(stored: appAppearance).title,
+                            id: "appearanceSettingsButton") { sheet = .appearance }
+                    }
+                    .id(QuickTour.Target.profileSettings)
+                    .quickTourTarget(.profileSettings)
                     row("square.and.arrow.up", L10n.string("Export your list"), id: "exportDataButton") { sheet = .export }
                     row("lock", L10n.string("Privacy & security"), id: "privacySecurityButton") { sheet = .privacy }
                     row("questionmark.circle", L10n.string("Help & support"), id: "helpSupportButton", last: true) { sheet = .help }
@@ -85,7 +90,7 @@ struct ProfileView: View {
 
                 group(L10n.string("About")) {
                     row("sparkles", L10n.string("What's new"), value: version, id: "whatsNewButton") { sheet = .whatsNew }
-                    row("map", L10n.string("Quick tour"), id: "quickTourButton") { sheet = .quickTour }
+                    row("map", L10n.string("Quick tour"), id: "quickTourButton") { quickTour?.start(returningTo: 3) }
                     row("doc.plaintext", L10n.string("Terms of Service"), id: "termsButton") { legalPage = .terms }
                     row("hand.raised", L10n.string("Privacy Policy"), id: "privacyPolicyButton", last: true) { legalPage = .privacy }
                 }
@@ -115,6 +120,7 @@ struct ProfileView: View {
             .padding(.bottom, 32)
         }
         .readableScroll()
+        .quickTourScroll(for: [.profileSettings]) { $0 }
         .inkScreen()
         .task(id: paymentManager.currentTier) {
             await refreshPlanState()
@@ -146,7 +152,6 @@ struct ProfileView: View {
             case .help: HelpSupportView()
             case .export: ExportDataView()
             case .whatsNew: WhatsNewSheet()
-            case .quickTour: QuickTourView()
             case .wrapped: SubscriptionWrappedView(subscriptions: store.subscriptions)
             case .inbox: InboxImportView()
             case .screenshots: ScreenshotImportView()
@@ -493,6 +498,7 @@ struct SubscriptionWrappedView: View {
             .padding(.bottom, 32)
         }
         .readableScroll()
+        .quickTourScroll(for: [.profileSettings]) { $0 }
         .inkScreen()
         .task(id: "\(subscriptions.count)|\(currencyManager.selectedCurrency)") {
             pictures = isEmpty ? (nil, nil)

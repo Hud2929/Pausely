@@ -67,14 +67,14 @@ struct AnalysisView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ScreenTitle(text: L10n.string("Insights"))
+                ScreenTitle(text: L10n.string("Insights")).id(QuickTour.Target.insightsOverview)
 
                 if store.listState == .loading {
                     ListLoading().padding(.top, 24)
                 } else if store.listState == .couldNotLoad {
                     ListCouldNotLoad().padding(.top, 24)
                 } else if live.isEmpty {
-                    empty.padding(.top, 24)
+                    empty.padding(.top, 24).quickTourTarget(.insightsOverview)
                 } else {
                     Text(verbatim: sentence)
                         .font(.question(.title3, weight: .regular))
@@ -82,7 +82,7 @@ struct AnalysisView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 16)
 
-                    keyFiguresStrip.padding(.top, 16)
+                    keyFiguresStrip.padding(.top, 16).quickTourTarget(.insightsOverview)
 
                     if PausePlanCard.isRelevant(plan: pausePlanStore.activePlan, subscriptions: store.subscriptions) {
                         Hairline().padding(.top, 24)
@@ -139,6 +139,7 @@ struct AnalysisView: View {
             .padding(.bottom, 32)
         }
         .readableScroll()
+        .quickTourScroll(for: [.insightsOverview]) { $0 }
         .inkScreen()
         .onAppear { profile = OnboardingProfile.load() }
         .task { await SpendBenchmarkService.shared.refreshIfDue() }

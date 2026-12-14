@@ -24,6 +24,7 @@ struct HomeEmpty: View {
             if let onImportScreenshots {
                 ImportChoices(onScreenshots: onImportScreenshots, onEmail: onImportEmail,
                               screenshotsID: "\(screen)ImportScreenshotsButton", emailID: "\(screen)ImportEmailButton")
+                    .quickTourTarget(.screenshotImport, active: screen == "home")
                     .padding(.top, 12)
             }
             Button(action: onAdd) { Text("Add one by hand") }

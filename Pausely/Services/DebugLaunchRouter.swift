@@ -146,7 +146,7 @@ enum DebugLaunchRouter {
         case .whatsNew:
             WhatsNewSheet()
         case .quickTour:
-            QuickTourView()
+            MainTabView(startsQuickTour: true)
         case .subscription(let name):
             SubscriptionManagementView(subscription: demoSubscription(name))
         case .subscriptionEdit(let name):

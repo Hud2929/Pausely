@@ -102,12 +102,17 @@ struct SubscriptionsView: View {
         }
     }
 
+    private var firstRowID: UUID? {
+        !store.subscriptions.isEmpty && !listMode.isGrouped && !typeSize.isAccessibilitySize ? sections.first?.subscriptions.first?.id : nil
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             // The title stays put at ordinary text sizes. At the accessibility sizes it scrolls away
             // with the list: pinned, it and a section header left two fifths of the screen for rows.
             if !typeSize.isAccessibilitySize {
                 header
+                    .quickTourTarget(.subscriptionsList, active: firstRowID == nil)
                     .padding(.horizontal, Layout.margin)
                     .padding(.top, 16)
                     .frame(maxWidth: ReadableWidth.maxWidth, alignment: .leading)
@@ -348,6 +353,8 @@ struct SubscriptionsView: View {
                         SubscriptionRow(subscription: subscription, group: section.group) {
                             activeSheet = .detail(subscription)
                         }
+                        .id(subscription.id)
+                        .quickTourTarget(.subscriptionsList, active: subscription.id == firstRowID)
                         .listRowInsets(EdgeInsets(top: 0, leading: Layout.margin, bottom: 0, trailing: Layout.margin))
                         .listRowBackground(Color.clear)
                         .listRowSeparatorTint(Color.line)
@@ -394,6 +401,7 @@ struct SubscriptionsView: View {
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .readableScroll()
+        .quickTourScroll(for: [.subscriptionsList]) { _ in firstRowID }
         .contentMargins(.bottom, 24, for: .scrollContent)
         .refreshable {
             await store.fetchSubscriptions(force: true)

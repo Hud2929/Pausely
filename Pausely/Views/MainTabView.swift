@@ -2,6 +2,7 @@ import SwiftUI
 
 // MARK: - The four tabs
 struct MainTabView: View {
+    var startsQuickTour = false
     @State private var selectedTab = MainTabView.launchTab
 
     /// DEBUG only: `--demo-tab=N` opens tab N (0 Dashboard, 1 Subscriptions, 2 Insights, 3 Profile) for screenshots.
@@ -19,9 +20,10 @@ struct MainTabView: View {
     @AppStorage("hasSeenFirstRunPaywall") private var hasSeenFirstRunPaywall = false
     @AppStorage("pendingFirstRunPlan") private var pendingFirstRunPlan = false
     @AppStorage("hasPromptedNotificationsAfterSignUp") private var hasPromptedNotificationsAfterSignUp = false
-    /// Someone new on this iPhone (`QuickTour`): the tour opens once, after the setup questions or without them.
+    /// Someone new on this iPhone (`QuickTour`): the walkthrough opens once, after the setup questions or without them.
     @AppStorage(QuickTour.pendingKey) private var quickTourPending = false
-    @State private var showingQuickTour = false
+    @StateObject private var quickTour = QuickTourController()
+    @State private var hasStartedDemoTour = false
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var subscriptionStore = SubscriptionStore.shared
     @ObservedObject private var verdictCenter = VerdictCenter.shared
@@ -62,7 +64,13 @@ struct MainTabView: View {
             .accessibilityIdentifier("tabProfile")
         }
         .tint(Color.gold)
+        .environment(\.quickTourController, quickTour)
+        .environment(\.quickTourActiveTarget, quickTour.activeTarget)
         .notice($subscriptionStore.lastErrorMessage)
+        .onChange(of: quickTour.activeTab) { _, tab in
+            guard let tab, selectedTab != tab else { return }
+            selectedTab = tab
+        }
         .onReceive(NotificationCenter.default.publisher(for: .switchToProfileTab)) { _ in
             withAnimation(Motion.unlessReduced(Motion.touch)) { selectedTab = 3 }
         }
@@ -146,10 +154,19 @@ struct MainTabView: View {
         }) {
             FirstRunPlanFlow(startStep: Self.demoPlanStep ?? 0)
         }
-        .sheet(isPresented: $showingQuickTour) {
-            QuickTourView()
+        .overlay {
+            if quickTour.isActive {
+                QuickTourView(controller: quickTour) { returnTab in
+                    selectedTab = returnTab
+                }
+                .transition(.opacity)
+            }
         }
         .task {
+            if startsQuickTour, !hasStartedDemoTour {
+                hasStartedDemoTour = true
+                quickTour.start(returningTo: selectedTab)
+            }
             // Once the launch mark has gone, as after a real sign-up: opened under it, the questions
             // took no taps in two UI test runs of four.
             guard Self.demoPlanStep != nil, !hasOpenedDemoPlan else { return }
@@ -160,19 +177,19 @@ struct MainTabView: View {
         .whatsNewSheet()
     }
 
-    /// Opens the tour for someone new once Home is theirs: after a moment, and only with nothing else over it.
+    /// Opens the live walkthrough for someone new once Home is theirs: after a moment, and only with nothing else over it.
     /// It counts as shown when it opens, so closing the app halfway does not bring it back.
     private func presentQuickTourIfPending() async {
         let automated = LaunchFlag.uiTesting.isSet || LaunchFlag.isDemoLaunch
         guard quickTourPending, !automated else { return }
         try? await Task.sleep(for: .milliseconds(600))
-        let busy = showingFirstRunPaywall || showingQuickTour || verdictCenter.presented != nil
+        let busy = showingFirstRunPaywall || quickTour.isActive || verdictCenter.presented != nil
             || verdictCenter.showingPausePlan || verdictCenter.showingSavingsReceipt || verdictCenter.showingCheckIn
             || verdictCenter.subscriptionToShow != nil
         guard !Task.isCancelled,
               QuickTour.presents(pending: quickTourPending, automated: automated, anotherSheetIsUp: busy) else { return }
         QuickTour.markShown()
-        showingQuickTour = true
+        quickTour.start(returningTo: 0)
     }
 
     private func resolvePendingSubscriptionToShow(dropIfMissing: Bool = false) {

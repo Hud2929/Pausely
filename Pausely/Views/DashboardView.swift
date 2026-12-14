@@ -69,6 +69,8 @@ struct DashboardView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header
+                    .id(QuickTour.Target.homeTotal)
+                    .quickTourTarget(.homeTotal)
 
                 if store.listState == .loading {
                     ListLoading().padding(.top, 32)
@@ -83,6 +85,8 @@ struct DashboardView: View {
                     // Under the total and its +, where adding lives: a card until something has been added
                     // from a screenshot, then one short row (`ScreenshotImportOffer`).
                     ScreenshotImportOffer(id: "homeImportScreenshotsButton") { activeSheet = .screenshotImport }
+                        .id(QuickTour.Target.screenshotImport)
+                        .quickTourTarget(.screenshotImport)
                         .padding(.top, 20)
                     attention.padding(.top, 28)
                     // Proof of money kept comes before the list of what is about to leave.
@@ -121,6 +125,7 @@ struct DashboardView: View {
             .padding(.bottom, 32)
         }
         .readableScroll()
+        .quickTourScroll(for: [.homeTotal, .screenshotImport]) { _ in QuickTour.Target.homeTotal }
         .inkScreen()
         .refreshable { await store.fetchSubscriptions(force: true) }
         .sheet(item: $activeSheet, onDismiss: {
