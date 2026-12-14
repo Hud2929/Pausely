@@ -23,7 +23,7 @@ final class AppLockUITests: XCTestCase {
         XCTAssertTrue(unlock.waitForExistence(timeout: 20), "opening asks first")
         XCTAssertEqual(unlock.label, "Unlock with Face ID")
         XCTAssertTrue(app.staticTexts["Pausely is locked"].exists)
-        XCTAssertFalse(app.tab("tabHome").isHittable, "nothing of the app can be reached under the lock")
+        XCTAssertFalse(app.tab("tabHome").exists, "nothing of the app can be reached under the lock, not even by VoiceOver")
 
         XCTAssertTrue(unlock.tap(until: !unlock.exists, within: 8), "Face ID lets the person in")
         XCTAssertTrue(app.tab("tabHome").waitForExistence(timeout: 5))
@@ -58,5 +58,14 @@ final class AppLockUITests: XCTestCase {
 
         XCTAssertTrue(toggle.tap(until: (toggle.value as? String) == "0", within: 5), "turning it off")
         XCTAssertTrue(toggle.tap(until: (toggle.value as? String) == "1", within: 5), "turning it on, once confirmed")
+
+        // "Show in Spotlight", just below: on unless turned off, and it says what it shows.
+        let spotlight = app.switches["spotlightToggle"].firstMatch
+        XCTAssertTrue(spotlight.waitForExistence(timeout: 5))
+        XCTAssertEqual(spotlight.value as? String, "1")
+        let spotlightRow = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Show in Spotlight'")).firstMatch
+        XCTAssertTrue(spotlightRow.label.contains("Spotlight finds each subscription by name and shows its price."), spotlightRow.label)
+        XCTAssertTrue(spotlight.tap(until: (spotlight.value as? String) == "0", within: 5), "turning it off")
+        XCTAssertTrue(spotlight.tap(until: (spotlight.value as? String) == "1", within: 5), "and on again, as this simulator had it")
     }
 }

@@ -20,7 +20,7 @@ final class AppLockTests: XCTestCase {
 
     private var defaults: UserDefaults!
     private var suite = ""
-    private let start = Date(timeIntervalSince1970: 1_790_000_000)
+    private let start = ContinuousClock.now
 
     override func setUp() async throws {
         suite = "AppLockTests-\(UUID().uuidString)"
@@ -44,17 +44,20 @@ final class AppLockTests: XCTestCase {
         XCTAssertFalse(AppLock.locks(enabled: true, available: false, firstOpening: true, backgroundedAt: nil, now: start),
                        "an iPhone with no passcode has nothing to ask with")
         XCTAssertTrue(AppLock.locks(enabled: true, available: true, firstOpening: true, backgroundedAt: nil, now: start))
-        XCTAssertFalse(AppLock.locks(enabled: true, available: true, firstOpening: false, backgroundedAt: away, now: away.addingTimeInterval(30)))
-        XCTAssertTrue(AppLock.locks(enabled: true, available: true, firstOpening: false, backgroundedAt: away, now: away.addingTimeInterval(31)))
+        XCTAssertFalse(AppLock.locks(enabled: true, available: true, firstOpening: false, backgroundedAt: away, now: away.advanced(by: .seconds(30))))
+        XCTAssertTrue(AppLock.locks(enabled: true, available: true, firstOpening: false, backgroundedAt: away, now: away.advanced(by: .seconds(31))))
         XCTAssertFalse(AppLock.locks(enabled: true, available: true, firstOpening: false, backgroundedAt: nil, now: start),
                        "coming forward without having been away (a sheet, a prompt) does not ask")
+        // A time away that comes out negative cannot be trusted. (The clock is the continuous one, which
+        // changing the date in Settings does not move; with the wall clock, setting it back let anyone in.)
+        XCTAssertTrue(AppLock.locks(enabled: true, available: true, firstOpening: false, backgroundedAt: away, now: away.advanced(by: .seconds(-3_600))))
     }
 
     func testOffNothingIsEverLocked() {
         let appLock = lock(enabled: false)
         appLock.comingForward(nil, now: start)
         appLock.wentAway(now: start)
-        appLock.comingForward(nil, now: start.addingTimeInterval(3_600))
+        appLock.comingForward(nil, now: start.advanced(by: .seconds(3_600)))
         XCTAssertFalse(appLock.isLocked)
     }
 
@@ -70,11 +73,11 @@ final class AppLockTests: XCTestCase {
         XCTAssertEqual(check.reasons, [L10n.string("Unlock Pausely")])
 
         appLock.wentAway(now: start)
-        appLock.comingForward(nil, now: start.addingTimeInterval(20))
+        appLock.comingForward(nil, now: start.advanced(by: .seconds(20)))
         XCTAssertFalse(appLock.isLocked, "a look at a message does not ask again")
 
-        appLock.wentAway(now: start.addingTimeInterval(100))
-        appLock.comingForward(nil, now: start.addingTimeInterval(200))
+        appLock.wentAway(now: start.advanced(by: .seconds(100)))
+        appLock.comingForward(nil, now: start.advanced(by: .seconds(200)))
         XCTAssertTrue(appLock.isLocked)
     }
 
@@ -102,7 +105,7 @@ final class AppLockTests: XCTestCase {
         XCTAssertFalse(appLock.isLocked)
 
         appLock.wentAway(now: start)
-        appLock.comingForward(nil, now: start.addingTimeInterval(60))
+        appLock.comingForward(nil, now: start.advanced(by: .seconds(60)))
         check.answers = [true]
         await appLock.offerOnce()   // a new lock offers again
         XCTAssertEqual(check.reasons.count, 3)

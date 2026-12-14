@@ -53,7 +53,9 @@ final class AppLock: ObservableObject {
     @Published private(set) var isLocked = false
     private let check: DeviceOwnerCheck
     private let defaults: UserDefaults
-    private var backgroundedAt: Date?
+    /// On the continuous clock, which keeps counting while the iPhone sleeps and does not move when the
+    /// date and time are changed in Settings: setting the clock back must not stretch the 30 seconds.
+    private var backgroundedAt: ContinuousClock.Instant?
     private var hasOpened = false
     private var asking = false
     /// The iPhone's own prompt comes up by itself once per lock; after a cancel, the button asks.
@@ -69,12 +71,15 @@ final class AppLock: ObservableObject {
     var isEnabled: Bool { defaults.bool(forKey: Self.enabledKey) }
     var kind: Kind? { check.kind }
 
-    /// Whether the app, opening or coming back now, asks first. Pure, for the tests.
-    static func locks(enabled: Bool, available: Bool, firstOpening: Bool, backgroundedAt: Date?, now: Date) -> Bool {
+    /// Whether the app, opening or coming back now, asks first. Pure, for the tests. A time away that comes
+    /// out negative cannot be trusted, so it asks.
+    static func locks(enabled: Bool, available: Bool, firstOpening: Bool,
+                      backgroundedAt: ContinuousClock.Instant?, now: ContinuousClock.Instant) -> Bool {
         guard enabled, available else { return false }
         if firstOpening { return true }
         guard let backgroundedAt else { return false }
-        return now.timeIntervalSince(backgroundedAt) > grace
+        let away = backgroundedAt.duration(to: now)
+        return away > .seconds(grace) || away < .zero
     }
 
     // MARK: Opening and leaving
@@ -92,7 +97,7 @@ final class AppLock: ObservableObject {
         })
     }
 
-    func comingForward(_ scene: UIWindowScene?, now: Date = Date()) {
+    func comingForward(_ scene: UIWindowScene?, now: ContinuousClock.Instant = .now) {
         let first = !hasOpened
         hasOpened = true
         if Self.locks(enabled: isEnabled, available: kind != nil, firstOpening: first, backgroundedAt: backgroundedAt, now: now) {
@@ -102,7 +107,7 @@ final class AppLock: ObservableObject {
         if isLocked, let scene { showWindow(on: scene) }
     }
 
-    func wentAway(now: Date = Date()) {
+    func wentAway(now: ContinuousClock.Instant = .now) {
         if backgroundedAt == nil { backgroundedAt = now }
     }
 
@@ -164,6 +169,9 @@ final class AppLock: ObservableObject {
         lockWindow.rootViewController = host
         lockWindow.makeKeyAndVisible()
         window = lockWindow
+        // Covered is not enough for VoiceOver, which can still reach a window underneath: the app's own
+        // windows leave the accessibility tree until the lock opens.
+        for other in scene.windows where other !== lockWindow { other.accessibilityElementsHidden = true }
     }
 
     private func hideWindow() {
@@ -171,6 +179,7 @@ final class AppLock: ObservableObject {
         let scene = lockWindow.windowScene
         lockWindow.isHidden = true
         window = nil
+        for other in scene?.windows ?? [] { other.accessibilityElementsHidden = false }
         scene?.windows.first { $0.windowLevel == .normal && !$0.isHidden }?.makeKey()
     }
 
