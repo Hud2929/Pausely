@@ -238,7 +238,7 @@ struct EmailDraftSheet: View {
     }
 
     private func copyDraft() {
-        UIPasteboard.general.string = fullText
+        PrivateClipboard.copy(fullText)
         Feel.landed()
         copied = true
         onUsed?()
