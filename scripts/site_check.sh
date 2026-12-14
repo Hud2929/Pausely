@@ -12,7 +12,8 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 
 POLICIES="privacy.html terms.html refunds.html cookies.html delete.html support.html waitlist.html"
-pages_for() { if [ "$1" = gh-pages ]; then echo "index.html $POLICIES"; else echo "$POLICIES"; fi; }
+# The live site also carries the files that let search engines find every page.
+pages_for() { if [ "$1" = gh-pages ]; then echo "index.html $POLICIES sitemap.xml robots.txt"; else echo "$POLICIES"; fi; }
 
 differing() {
   local branch=$1 ref="" page

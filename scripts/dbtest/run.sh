@@ -589,7 +589,7 @@ SQL
 
 canary_check() {  # the checks above can fail: leaks planted on a fresh copy must each be caught
   local db=canary out label missed=0
-  printf '  canary: leaks planted on a fresh copy, each must be caught by the check that guards it\n'
+  printf '  canary: leaks planted on a fresh copy (reads, a write, a grant), each must be caught by the check that guards it\n'
   build "$db" 99999999
   seed "$db"
   seed_after "$db"
@@ -598,12 +598,16 @@ create policy canary_all_subscriptions on public.subscriptions for select to aut
 create policy canary_all_profiles on public.profiles for select to authenticated using (true);
 create policy canary_all_lifecycle on public.lifecycle_events for select to authenticated using (true);
 alter table public.pause_plans disable row level security;
+create policy canary_any_insert on public.subscriptions for insert to authenticated with check (true);
+grant execute on function public.spend_benchmark() to public;
 SQL
-  out=$( PASS=0; FAIL=0; checks "$db" 2>&1 )
+  out=$( PASS=0; FAIL=0; checks "$db" 2>&1; benchmark_check "$db" 2>&1 )
   for label in "a person sees only their own subscriptions" \
                "a person cannot read someone else's profile" \
                "a person cannot read someone else's lifecycle events" \
-               "a person cannot read someone else's pause plan"; do
+               "a person cannot read someone else's pause plan" \
+               "a person cannot add a subscription to someone else's account" \
+               "benchmark: a role granted nothing cannot call it (no execute for PUBLIC)"; do
     if printf '%s\n' "$out" | grep -qF "FAIL  $label"; then
       pass "canary: caught a planted leak ($label)"
     else
