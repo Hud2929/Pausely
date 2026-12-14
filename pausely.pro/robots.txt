@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pausely.pro/sitemap.xml

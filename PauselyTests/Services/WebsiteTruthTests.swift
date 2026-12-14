@@ -35,6 +35,52 @@ final class WebsiteTruthTests: XCTestCase {
     private let pages = ["index.html", "privacy.html", "terms.html", "refunds.html", "cookies.html",
                          "support.html", "delete.html", "waitlist.html"]
 
+    private func source(of file: String) throws -> String {
+        let url = root.appendingPathComponent("pausely.pro").appendingPathComponent(file)
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "Sources aren't readable from this test run")
+        return try String(contentsOf: url, encoding: .utf8)
+    }
+
+    private func matches(_ pattern: String, in text: String) -> [String] {
+        let regex = try! NSRegularExpression(pattern: pattern)
+        return regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap {
+            Range($0.range(at: 1), in: text).map { String(text[$0]) }
+        }
+    }
+
+    /// Found 2026-12-13: the home page never linked to the App Store, and no page had a description, a
+    /// canonical address, a sitemap entry or a card for when it is shared. Every page now says what it is,
+    /// in one place, and the home page points at the app the store sells.
+    func testEveryPageCanBeFoundAndTheHomePageLeadsToTheApp() throws {
+        let sitemap = matches(#"<loc>([^<]+)</loc>"#, in: try source(of: "sitemap.xml"))
+        XCTAssertTrue(try source(of: "robots.txt").contains("Sitemap: https://pausely.pro/sitemap.xml"))
+        var canonicals: [String] = []
+        for page in pages {
+            let html = try source(of: page)
+            let descriptions = matches(#"<meta name="description" content="([^"]+)">"#, in: html)
+            XCTAssertEqual(descriptions.count, 1, page)
+            XCTAssertTrue((50...200).contains(descriptions.first?.count ?? 0), "\(page): a description search engines show whole")
+            let canonical = matches(#"<link rel="canonical" href="([^"]+)">"#, in: html)
+            XCTAssertEqual(canonical.count, 1, page)
+            canonicals += canonical
+        }
+        XCTAssertEqual(Set(canonicals), Set(sitemap), "the sitemap lists every page, at its canonical address")
+        XCTAssertEqual(canonicals.count, Set(canonicals).count, "no two pages claim one address")
+
+        let appID = try XCTUnwrap(matches(#"/id(\d+)"#, in: AppConfig.writeReviewURL).first)
+        let home = try source(of: "index.html")
+        XCTAssertTrue(home.contains(#"<meta name="apple-itunes-app" content="app-id=\#(appID)">"#), "Safari's banner opens this app")
+        XCTAssertTrue(home.contains(#"<a class="store" href="https://apps.apple.com/app/id\#(appID)">"#))
+        XCTAssertTrue(try text(of: "index.html").contains("Free to download, with an optional Pausely Pro subscription."))
+
+        let block = try XCTUnwrap(matches(#"<script type="application/ld\+json">([\s\S]*?)</script>"#, in: home).first)
+        let app = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(block.utf8)) as? [String: Any])
+        XCTAssertEqual(app["@type"] as? String, "MobileApplication")
+        XCTAssertEqual(app["applicationCategory"] as? String, "FinanceApplication", "the store's category is Finance")
+        XCTAssertEqual(app["downloadUrl"] as? String, "https://apps.apple.com/app/id\(appID)")
+        XCTAssertNil(app["aggregateRating"], "no rating the store has not shown")
+    }
+
     func testNoPageOffersWhatTheAppDoesNotDo() throws {
         let neverSaid = ["early access", "advanced analytics", "advanced subscription analytics", "perks", "cheaper alternatives",
                          "savings analysis", "spending analysis", "smart subscription", "screen time api", "crash logs",
