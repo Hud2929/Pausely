@@ -74,6 +74,7 @@ every demo, capture and UI-test launch without it is dark), `--demo-pro[=trial|e
 Home; `--demo-permission-answer=deny` makes the stand-in notification prompt refuse), `--demo-decide-later`,
 `--demo-checkin[=home]` (the monthly check-in, or Home with its row),
 `--demo-benchmark` (Insights' "Compared with others" with a made-up distribution; ignored with `--screenshots`),
+`--demo-app-lock` (the lock on opening, on, with a stand-in Face ID that lets in when "Unlock" is tapped; `AppLock`),
 `--demo-import-invite[=added]` (the import page after the setup questions; `=added` as it is after three were
 imported), `--demo-signin=cancel|refused` (a mail sign-in that comes back without access), `--release-flags`
 (a debug build with the release build's feature flags),

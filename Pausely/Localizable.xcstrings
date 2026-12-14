@@ -11977,6 +11977,46 @@
         }
       }
     },
+    "Asks for %@ when you open Pausely, or come back after 30 seconds away. Widgets, reminders, Spotlight and Shortcuts are not locked.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يطلب %@ عند فتح P⁠a⁠u⁠s⁠e⁠l⁠y، أو عند العودة إليه بعد أكثر من 30 ثانية. لا تُقفل الأدوات والتذكيرات وSpotlight والاختصارات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragt nach %@, wenn Sie P⁠a⁠u⁠s⁠e⁠l⁠y öffnen oder nach mehr als 30 Sekunden zurückkehren. Widgets, Erinnerungen, Spotlight und Kurzbefehle werden nicht gesperrt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pide %@ al abrir P⁠a⁠u⁠s⁠e⁠l⁠y o al volver tras más de 30 segundos fuera. Los widgets, los recordatorios, Spotlight y Atajos no se bloquean."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande %@ à l’ouverture de P⁠a⁠u⁠s⁠e⁠l⁠y, ou au retour après plus de 30 secondes d’absence. Les widgets, les rappels, Spotlight et Raccourcis ne sont pas verrouillés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yを開くときや、30秒以上離れてから戻ったときに%@を求めます。ウィジェット、リマインダー、Spotlight、ショートカットはロックされません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y를 열 때나 30초 넘게 나갔다가 돌아올 때 %@ 인증을 요청해요. 위젯, 알림, Spotlight, 단축어는 잠기지 않아요."
+          }
+        }
+      }
+    },
     "Automotive": {
       "localizations": {
         "ar": {
@@ -18157,6 +18197,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "다른 사람들과 비교"
+          }
+        }
+      }
+    },
+    "Confirm it's you to lock Pausely": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكّد هويتك لقفل P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestätigen Sie Ihre Identität, um P⁠a⁠u⁠s⁠e⁠l⁠y zu sperren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirma que eres tú para bloquear P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmez votre identité pour verrouiller P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yをロックするには本人確認が必要です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y를 잠그려면 본인 확인이 필요해요"
           }
         }
       }
@@ -30387,6 +30467,46 @@
         }
       }
     },
+    "Lock Pausely": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قفل P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y sperren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrouiller P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yをロック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y 잠금"
+          }
+        }
+      }
+    },
     "Lock in your dates and trials": {
       "localizations": {
         "ar": {
@@ -39819,6 +39939,46 @@
         }
       }
     },
+    "Pausely is locked": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y مقفل"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y ist gesperrt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y está bloqueado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y est verrouillé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yはロックされています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y가 잠겨 있어요"
+          }
+        }
+      }
+    },
     "Pausely is only available to people %lld and older, so we can't create an account for you right now.": {
       "localizations": {
         "ar": {
@@ -48714,6 +48874,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "서비스 이름"
+          }
+        }
+      }
+    },
+    "Set a passcode for this iPhone in Settings to lock Pausely.": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عيّن رمز دخول لهذا الـ iPad في الإعدادات لقفل P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عيّن رمز دخول لهذا الـ iPhone في الإعدادات لقفل P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Legen Sie in den Einstellungen einen Code für dieses iPad fest, um P⁠a⁠u⁠s⁠e⁠l⁠y zu sperren."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Legen Sie in den Einstellungen einen Code für dieses iPhone fest, um P⁠a⁠u⁠s⁠e⁠l⁠y zu sperren."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Set a passcode for this iPad in Settings to lock Pausely."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Set a passcode for this iPhone in Settings to lock Pausely."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Configura un código para este iPad en Ajustes para bloquear P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Configura un código para este iPhone en Ajustes para bloquear P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Définissez un code pour cet iPad dans Réglages pour verrouiller P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Définissez un code pour cet iPhone dans Réglages pour verrouiller P⁠a⁠u⁠s⁠e⁠l⁠y."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yをロックするには、「設定」でこのiPadのパスコードを設定してください。"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠yをロックするには、「設定」でこのiPhoneのパスコードを設定してください。"
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "device": {
+              "ipad": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y를 잠그려면 설정에서 이 iPad의 암호를 설정해 주세요."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "P⁠a⁠u⁠s⁠e⁠l⁠y를 잠그려면 설정에서 이 iPhone의 암호를 설정해 주세요."
+                }
+              }
+            }
           }
         }
       }
@@ -58286,6 +58576,46 @@
         }
       }
     },
+    "Unlock Pausely": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح قفل P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y entsperren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouiller P⁠a⁠u⁠s⁠e⁠l⁠y"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠yのロックを解除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y 잠금 해제"
+          }
+        }
+      }
+    },
     "Unlock and send with Pro": {
       "localizations": {
         "ar": {
@@ -58322,6 +58652,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pro로 열고 보내기"
+          }
+        }
+      }
+    },
+    "Unlock with %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح القفل باستخدام %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit %@ entsperren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear con %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouiller avec %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@でロックを解除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 인증으로 잠금 해제"
           }
         }
       }
@@ -67353,6 +67723,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "매년"
+          }
+        }
+      }
+    },
+    "your passcode": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز الدخول"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihrem Code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tu código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "votre code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスコード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 암호"
           }
         }
       }

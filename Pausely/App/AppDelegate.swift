@@ -85,6 +85,8 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 
         // The app switcher shows the app's name, not what someone pays for.
         PrivacyCover.install()
+        // The optional lock (Face ID, Touch ID or the passcode), put up as a scene comes forward.
+        AppLock.shared.install()
 
         // Reminder taps and their Keep / Review buttons. Set before launch finishes so a tap that
         // launched the app is delivered.

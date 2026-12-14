@@ -13,6 +13,7 @@ final class LocalDataGuardTests: XCTestCase {
     private static let deviceSettings: [String: String] = [
         "app_language": "the language chosen for the app on this iPhone",
         "app_appearance": "light, dark or as the iPhone is, chosen for the app on this iPhone",
+        "app_lock_enabled": "asking for Face ID, Touch ID or the passcode on opening, chosen for this iPhone; it asks the iPhone's owner, whoever's account it holds",
         "selected_currency": "the display currency chosen on this iPhone",
         "cached_exchange_rates": "public exchange rates",
         "exchange_rates_date": "the day those rates were fetched",

@@ -48,6 +48,54 @@
           }
         }
       }
+    },
+    "NSFaceIDUsageDescription": {
+      "comment": "Privacy - Face ID Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم P⁠a⁠u⁠s⁠e⁠l⁠y ‏Face ID لفتح التطبيق عندما تشغّل «قفل P⁠a⁠u⁠s⁠e⁠l⁠y»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y nutzt Face ID zum Öffnen der App, wenn Sie „P⁠a⁠u⁠s⁠e⁠l⁠y sperren“ eingeschaltet haben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Pausely uses Face ID to open the app when you have turned on Lock Pausely."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y usa Face ID para abrir la app cuando has activado «Bloquear P⁠a⁠u⁠s⁠e⁠l⁠y»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P⁠a⁠u⁠s⁠e⁠l⁠y utilise Face ID pour ouvrir l’app lorsque vous avez activé « Verrouiller P⁠a⁠u⁠s⁠e⁠l⁠y »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「P⁠a⁠u⁠s⁠e⁠l⁠yをロック」をオンにしている場合、P⁠a⁠u⁠s⁠e⁠l⁠yはFace IDを使ってアプリを開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘P⁠a⁠u⁠s⁠e⁠l⁠y 잠금’을 켜 두면 P⁠a⁠u⁠s⁠e⁠l⁠y는 Face ID로 앱을 열어요."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

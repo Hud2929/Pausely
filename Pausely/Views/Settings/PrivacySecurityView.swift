@@ -5,6 +5,7 @@ import SwiftUI
 struct PrivacySecurityView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var authManager = AuthManager.shared
+    @ObservedObject private var appLock = AppLock.shared
     @State private var showingDeleteAccountConfirmation = false
     @State private var showingEraseLocalConfirmation = false
     @State private var isDeleting = false
@@ -14,6 +15,10 @@ struct PrivacySecurityView: View {
 
     var body: some View {
         SettingsPage(title: "Privacy & security") {
+            SettingsSection {
+                lockRow
+            }
+
             SettingsSection(title: "Your data") {
                 SettingsRow(title: L10n.string("Your subscription list"),
                             detail: authManager.isGuest
@@ -95,6 +100,23 @@ struct PrivacySecurityView: View {
         // The policies have one copy, on the website. It opens here, without leaving the app.
         .sheet(isPresented: $showingPrivacyPolicy) { LegalPage.privacy.view }
         .sheet(isPresented: $showingTermsOfService) { LegalPage.terms.view }
+    }
+
+    /// The lock on opening Pausely. Off unless turned on; turning it on asks the iPhone first. On an iPhone
+    /// with no passcode there is nothing to lock with, and the row says how to get one.
+    private var lockRow: some View {
+        let kind = appLock.kind
+        let detail = kind.map {
+            L10n.string("Asks for \($0.name) when you open Pausely, or come back after 30 seconds away. Widgets, reminders, Spotlight and Shortcuts are not locked.")
+        } ?? L10n.string("Set a passcode for this iPhone in Settings to lock Pausely.")
+        return SettingsRow(title: L10n.string("Lock Pausely"), detail: detail) {
+            Toggle(isOn: Binding(get: { appLock.isEnabled },
+                                 set: { on in Task { await appLock.setEnabled(on) } })) { EmptyView() }
+                .labelsHidden().tint(Color.inkTextMuted)
+                .disabled(kind == nil && !appLock.isEnabled)
+                .accessibilityIdentifier("appLockToggle")
+        }
+        .accessibilityElement(children: .combine)
     }
 
     /// What deleting does and does not do. An account that signs in with Apple is told Apple's sheet
