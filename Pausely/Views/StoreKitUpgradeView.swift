@@ -128,7 +128,8 @@ struct StoreKitUpgradeView: View {
     private var selectedProduct: Product? { storeManager.product(for: selectedPlan.tier) }
 
     /// Saved waiting lines combined with any pre-commit overflow lines passed from RevealStep or ScreenshotImportView.
-    private var effectiveWaitingLines: [TallyLine] {
+    /// None of them is on the list.
+    private var unlistedWaitingLines: [TallyLine] {
         var combined = TallyImporter.waitingLines()
         let seen = Set(combined.map { $0.name.lowercased() })
         for line in context.pendingWaitingLines where !seen.contains(line.name.lowercased()) {
@@ -137,12 +138,21 @@ struct StoreKitUpgradeView: View {
         return combined
     }
 
+    /// Everything the free plan leaves unwatched: the lines above, then the listed subscriptions it holds since
+    /// Pro ended (FreePlanWatch), as Home and the list count them.
+    private var effectiveWaitingLines: [TallyLine] {
+        let unlisted = unlistedWaitingLines
+        let names = Set(unlisted.map { $0.name.lowercased() })
+        return unlisted + store.onHold.map(TallyLine.init(heldOnFreePlan:)).filter { !names.contains($0.name.lowercased()) }
+    }
+
     private var waitingCount: Int { effectiveWaitingLines.count }
 
     private var totalCountForWaiting: Int {
+        // The held ones are already among the active ones.
         PaywallCase.totalSubscriptions(pendingTotalCount: context.pendingTotalCount,
                                        activeCount: activeSubscriptions.count,
-                                       waitingCount: waitingCount)
+                                       waitingCount: unlistedWaitingLines.count)
     }
 
     /// What the selected plan costs over a year, in the App Store's currency for this customer.
@@ -641,9 +651,11 @@ struct StoreKitUpgradeView: View {
     private func attemptPurchase() async {
         guard let product = storeManager.product(for: selectedPlan.tier) else { return }
         lastAttempt = .purchase
+        // Read first: the App Store's answer can bring the waiting lines in on its own (PaymentManager).
+        let waitingBefore = TallyImporter.waitingLines().map(\.name)
         let outcome = await storeManager.purchase(product, winBackOffer: isWinBackFreeOffer ? winBackOffer?.offer : nil)
         if outcome == .purchased {
-            await welcomeToPro(startedTrial: startsFree, isWinBack: isWinBackFreeOffer)
+            await welcomeToPro(startedTrial: startsFree, isWinBack: isWinBackFreeOffer, waitingBefore: waitingBefore)
         } else {
             notice = PaywallNotice.after(outcome)
         }
@@ -651,19 +663,22 @@ struct StoreKitUpgradeView: View {
 
     private func restorePurchases() async {
         lastAttempt = .restore
+        let waitingBefore = TallyImporter.waitingLines().map(\.name)
         let outcome = await storeManager.restorePurchases()
         if outcome == .restored {
-            await welcomeToPro(startedTrial: false, isWinBack: false)
+            await welcomeToPro(startedTrial: false, isWinBack: false, waitingBefore: waitingBefore)
         } else {
             notice = PaywallNotice.after(outcome)
         }
     }
 
-    private func welcomeToPro(startedTrial: Bool, isWinBack: Bool) async {
+    private func welcomeToPro(startedTrial: Bool, isWinBack: Bool, waitingBefore: [String]) async {
         Feel.landed()
-        let waiting = TallyImporter.waitingLines().map(\.name)
-        // Pro tracks everything: the lines that didn't fit under the free limit join the list.
+        // Pro tracks everything: the lines that didn't fit under the free limit join the list (if the
+        // App Store's answer has not brought them in already).
         await TallyImporter.importWaiting(into: SubscriptionStore.shared)
+        let stillWaiting = Set(TallyImporter.waitingLines().map { $0.name.lowercased() })
+        let waiting = waitingBefore.filter { !stillWaiting.contains($0.lowercased()) }
         // Ensure Pausely's own trial/return line is in the store before offering the reminder toggle.
         await PaymentManager.shared.autoAddPauselyProIfNeeded(readdIfRemoved: isWinBack)
         await notifications.refreshStatus()

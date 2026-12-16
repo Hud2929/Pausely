@@ -35,7 +35,8 @@ struct GetUpcomingRenewalsIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         try ShortcutProblem.requireSignedIn()
-        let answer = ShortcutAnswers.upcoming(SubscriptionStore.shared.subscriptions, daysAhead: daysAhead, now: Date())
+        let store = SubscriptionStore.shared
+        let answer = ShortcutAnswers.upcoming(store.tracked, held: store.onHold, daysAhead: daysAhead, now: Date())
         return .result(value: answer, dialog: "\(answer)")
     }
 }
@@ -108,20 +109,30 @@ enum ShortcutAnswers {
     }
 
     /// One line for each charge in the next `daysAhead` days, soonest first: "Netflix · $15.49 · tomorrow".
-    /// A free trial about to end is a charge.
-    static func upcoming(_ subscriptions: [Subscription], daysAhead: Int, now: Date, calendar: Calendar = .billing,
-                         locale: Locale = L10n.locale) -> String {
-        let lines = subscriptions.compactMap { subscription -> (day: Date, line: String)? in
-            guard let charge = RenewalDecisions.upcomingCharge(for: subscription, now: now, calendar: calendar) else { return nil }
-            let daysAway = calendar.calendarDays(from: now, to: charge.date)
-            guard daysAway <= daysAhead else { return nil }
-            let when = DayText.text(daysAway: daysAway, day: charge.date, locale: locale)
-            let amount = MoneyFormat.string(subscription.amount, subscription.currency, locale: locale)
-            return (charge.date, "\(subscription.name) · \(amount) · \(when)")
+    /// A free trial about to end is a charge. `held`: what the free plan holds (FreePlanWatch), not listed
+    /// but counted, so a charge it holds is never answered with "nothing renews".
+    static func upcoming(_ subscriptions: [Subscription], held: [Subscription] = [], daysAhead: Int, now: Date,
+                         calendar: Calendar = .billing, locale: Locale = L10n.locale) -> String {
+        func charges(_ list: [Subscription]) -> [(subscription: Subscription, day: Date, daysAway: Int)] {
+            list.compactMap { subscription in
+                guard let charge = RenewalDecisions.upcomingCharge(for: subscription, now: now, calendar: calendar) else { return nil }
+                let daysAway = calendar.calendarDays(from: now, to: charge.date)
+                return daysAway <= daysAhead ? (subscription, charge.date, daysAway) : nil
+            }
+        }
+        let lines = charges(subscriptions).map { item -> (day: Date, line: String) in
+            let when = DayText.text(daysAway: item.daysAway, day: item.day, locale: locale)
+            let amount = MoneyFormat.string(item.subscription.amount, item.subscription.currency, locale: locale)
+            return (item.day, "\(item.subscription.name) · \(amount) · \(when)")
         }
         .sorted { ($0.day, $0.line) < ($1.day, $1.line) }
         .map(\.line)
-        return lines.isEmpty ? L10n.string("Nothing renews in that time.") : lines.joined(separator: "\n")
+        let heldCount = charges(held).count
+        guard heldCount > 0 else {
+            return lines.isEmpty ? L10n.string("Nothing renews in that time.") : lines.joined(separator: "\n")
+        }
+        let listed = lines.isEmpty ? [L10n.string("Nothing the free plan tracks renews in that time.")] : lines
+        return (listed + [L10n.string("Not tracked on the free plan, also renewing: \(heldCount)")]).joined(separator: "\n")
     }
 
     /// "Netflix · $15.49 a month · Active · Renews tomorrow". The last part only for something that

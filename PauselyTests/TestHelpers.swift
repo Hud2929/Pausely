@@ -159,7 +159,8 @@ final class FakeSyncTransport: SyncTransport {
 /// milestone are put back by `restore()`.
 @MainActor
 final class StoreSandbox {
-    private static let defaultsKeys = ["debug_premium_override", "debug_free_pro", "review_receipt_milestone_last", AuthManager.guestModeKey]
+    private static let defaultsKeys = ["debug_premium_override", "debug_free_pro", "review_receipt_milestone_last", AuthManager.guestModeKey,
+                                       FreePlanPicks.storageKey]
     let transport = FakeSyncTransport()
     private let subscriptions: [Subscription]
     private let totals: (monthly: Decimal, annual: Decimal)

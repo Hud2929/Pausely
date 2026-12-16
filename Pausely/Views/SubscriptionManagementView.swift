@@ -41,7 +41,14 @@ struct SubscriptionManagementView: View {
                     topBar
                     hero
                 }
-                decisionGroup
+                // Held since Pro ended (FreePlanWatch): no decision is asked about it, and the page says why.
+                if store.onHold.contains(where: { $0.id == current.id }) {
+                    Text("The free plan isn't tracking this one: it's left out of your totals and gets no reminders.")
+                        .font(.subheadline).foregroundStyle(Color.inkTextMuted)
+                        .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("heldOnFreePlanNote")
+                } else {
+                    decisionGroup
+                }
                 factsCard
                 if RenewalDecisions.upcomingCharge(for: current, now: Date()) != nil, current.renewsAutomatically {
                     CancelTimingCard(subscription: current)

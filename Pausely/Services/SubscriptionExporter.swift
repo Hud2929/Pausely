@@ -72,7 +72,10 @@ final class SubscriptionExporter {
         case .json:
             return exportJSON(subscriptions: filtered, includeCancelled: options.includeCancelled)
         case .calendar:
-            return writeDataToFile(data: Data(RenewalCalendar.ics(for: filtered).utf8), extension: "ics")
+            // Every charge in the file carries an alert, so it holds only what the plan tracks (FreePlanWatch),
+            // worked out on the whole list: a business-only part of it has its own five.
+            let held = FreePlanWatch.onHold(in: subscriptions)
+            return writeDataToFile(data: Data(RenewalCalendar.ics(for: filtered.filter { !held.contains($0.id) }).utf8), extension: "ics")
         }
     }
 

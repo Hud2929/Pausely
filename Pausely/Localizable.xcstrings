@@ -34987,6 +34987,46 @@
         }
       }
     },
+    "Not tracked on the free plan, also renewing: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متابَعة في الخطة المجانية، وتتجدد أيضًا: %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht im kostenlosen Plan erfasst, ebenfalls fällig: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No seguidas en el plan gratuito, también se renuevan: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non suivis par le forfait gratuit, renouvelés aussi : %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料プランで管理していない更新：%lld件"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 요금제에서 관리하지 않는 갱신: %lld개"
+          }
+        }
+      }
+    },
     "Not used this month": {
       "localizations": {
         "ar": {
@@ -35583,6 +35623,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "그 기간에 갱신되는 구독이 없어요."
+          }
+        }
+      }
+    },
+    "Nothing the free plan tracks renews in that time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء مما تتابعه الخطة المجانية يتجدد في تلك المدة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dieser Zeit verlängert sich nichts, was der kostenlose Plan erfasst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada de lo que sigue el plan gratuito se renueva en ese tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien de ce que suit le forfait gratuit ne se renouvelle pendant cette période."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その期間に更新される、無料プランで管理中のものはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그 기간에 갱신되는, 무료 요금제에서 관리하는 구독이 없어요."
           }
         }
       }
@@ -36833,6 +36913,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "갱신과 무료 체험 알림만 받아요. 설정에서 언제든 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "Only what the free plan tracks is counted here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يُحتسب هنا إلا ما تتابعه الخطة المجانية."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier zählt nur, was der kostenlose Plan erfasst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí solo cuenta lo que sigue el plan gratuito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul ce que suit le forfait gratuit est compté ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここには無料プランで管理しているものだけが含まれます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기에는 무료 요금제에서 관리하는 구독만 포함돼요."
           }
         }
       }
@@ -54332,6 +54452,46 @@
         }
       }
     },
+    "The free plan isn't tracking this one: it's left out of your totals and gets no reminders.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تتابع الخطة المجانية هذا الاشتراك: لا يدخل في مجاميعك ولا تصله تذكيرات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der kostenlose Plan erfasst dieses Abo nicht: Es zählt nicht zu Ihren Summen und bekommt keine Erinnerungen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plan gratuito no sigue esta suscripción: no entra en tus totales y no recibe recordatorios."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le forfait gratuit ne suit pas cet abonnement : il n’entre pas dans vos totaux et ne reçoit aucun rappel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料プランではこのサブスクを管理していません。合計に含まれず、リマインダーも届きません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 요금제에서는 이 구독을 관리하지 않아요. 합계에 포함되지 않고 알림도 받지 않아요."
+          }
+        }
+      }
+    },
     "The free plan tracks %lld and your list is full. What you add now waits, and Home offers it when there's room.": {
       "localizations": {
         "ar": {
@@ -62773,6 +62933,46 @@
         }
       }
     },
+    "When Pro ends, the free plan tracks %lld of these: the most expensive, unless you choose others. The rest wait without reminders until there's room or Pro returns.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند انتهاء Pro، تتابع الخطة المجانية %lld منها: الأغلى، ما لم تختر غيرها. ينتظر الباقي دون تذكيرات حتى تتوفر مساحة أو يعود Pro."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn Pro endet, erfasst der kostenlose Plan %lld davon: die teuersten, sofern Sie keine anderen wählen. Die übrigen warten ohne Erinnerungen, bis Platz frei ist oder Pro zurück ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando termine Pro, el plan gratuito seguirá %lld de ellas: las más caras, salvo que elijas otras. Las demás esperan sin recordatorios hasta que haya sitio o vuelva Pro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand Pro prendra fin, le forfait gratuit en suivra %lld : les plus chers, sauf si vous en choisissez d’autres. Les autres attendront sans rappels jusqu’à ce qu’il y ait de la place ou que Pro revienne."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proが終了すると、無料プランで管理されるのはこのうち%lld件です。選び直さない限り料金の高いものが残ります。残りは、空きができるかProを再開するまでリマインダーなしで保留されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro가 끝나면 무료 요금제는 이 중 %lld개만 관리해요. 따로 고르지 않으면 가장 비싼 구독이 남아요. 나머지는 자리가 나거나 Pro를 다시 시작할 때까지 알림 없이 기다려요."
+          }
+        }
+      }
+    },
     "When a cancelled subscription's charge day passes without billing you": {
       "localizations": {
         "ar": {
@@ -66025,46 +66225,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "환산한 해지 금액 기준으로 12개월 동안 %@ 아낄 전망이에요. 다른 통화로 된 일부 해지는 이 비교에 포함되지 않았어요."
-          }
-        }
-      }
-    },
-    "Your current subscriptions stay tracked and keep getting reminders. You'll only need Pro to add new ones above %lld.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تستمر متابعة اشتراكاتك الحالية وتصلك تذكيراتها. ستحتاج إلى Pro فقط لإضافة اشتراكات جديدة فوق %lld."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ihre aktuellen Abos bleiben erfasst und erhalten weiter Erinnerungen. Pro brauchen Sie nur für neue Abos über %lld hinaus."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus suscripciones actuales siguen en seguimiento y con recordatorios. Solo necesitarás Pro para añadir nuevas por encima de %lld."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vos abonnements actuels restent suivis avec leurs rappels. Pro n’est nécessaire que pour en ajouter de nouveaux au-delà de %lld."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現在のサブスクはそのまま追跡され、リマインダーも届きます。%lld件を超えて新しく追加する場合のみProが必要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지금 있는 구독은 계속 관리되고 알림도 계속 받아요. %lld개를 넘게 새로 추가할 때만 Pro가 필요해요."
           }
         }
       }

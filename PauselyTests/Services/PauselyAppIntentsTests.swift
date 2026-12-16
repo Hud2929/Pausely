@@ -105,6 +105,24 @@ final class PauselyAppIntentsTests: XCTestCase {
         XCTAssertEqual(answer, "Nothing renews in that time.")
     }
 
+    /// What the free plan holds after Pro ends (FreePlanWatch) isn't listed, but a charge it holds is never
+    /// answered with "nothing renews": it is counted, and only when it charges inside the window.
+    func testHeldChargesAreCountedNotListed() {
+        let now = day(2026, 11, 12)
+        let held = [sub("Adobe", "59.99", anchor: day(2026, 11, 13)), sub("Later", anchor: day(2026, 12, 20))]
+        XCTAssertEqual(ShortcutAnswers.upcoming([], held: held, daysAhead: 7, now: now, locale: english), """
+        Nothing the free plan tracks renews in that time.
+        Not tracked on the free plan, also renewing: 1
+        """)
+        XCTAssertEqual(ShortcutAnswers.upcoming([sub("Spotify", "11.99", anchor: day(2026, 11, 14))], held: held,
+                                                daysAhead: 7, now: now, locale: english), """
+        Spotify · \(money("11.99", locale: english)) · in 2 days
+        Not tracked on the free plan, also renewing: 1
+        """)
+        XCTAssertEqual(ShortcutAnswers.upcoming([], held: held, daysAhead: 7, now: day(2026, 11, 14), locale: english),
+                       "Nothing renews in that time.", "the held one charged yesterday: nothing renews in the window")
+    }
+
     // MARK: - One subscription
 
     func testDetailSaysWhatItCostsWhereItStandsAndWhenItRenews() {

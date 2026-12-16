@@ -130,7 +130,7 @@ final class VerdictCenter: ObservableObject {
     /// without watching the plan kept its old answer after a plan started or ended.
     func pendingDecisions(rotating plan: PausePlan?, now: Date = Date()) -> [RenewalDecisions.Pending] {
         let rotating = Set(plan?.subscriptionIds ?? [])
-        return RenewalDecisions.pending(in: SubscriptionStore.shared.subscriptions.filter { !rotating.contains($0.id) },
+        return RenewalDecisions.pending(in: SubscriptionStore.shared.tracked.filter { !rotating.contains($0.id) },
                                         events: LifecycleEventLog.shared.events, now: now)
     }
 }

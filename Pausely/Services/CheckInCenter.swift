@@ -11,13 +11,16 @@ enum CheckInCenter {
     static func input(month: Date) -> MonthlyCheckIn.Input {
         let store = SubscriptionStore.shared
         let currencies = CurrencyManager.shared
+        // What the free plan holds (FreePlanWatch) isn't counted: neither its charges nor its price changes.
+        let held = FreePlanWatch.onHold(in: store.subscriptions)
+        let counted: Set<LifecycleEvent.Kind> = [.renewed, .trialEnded, .priceChanged]
         return MonthlyCheckIn.Input(
-            events: LifecycleEventLog.shared.events,
-            subscriptions: store.subscriptions,
+            events: LifecycleEventLog.shared.events.filter { !(held.contains($0.subscriptionId) && counted.contains($0.kind)) },
+            subscriptions: store.tracked,
             displayCurrency: currencies.selectedCurrency,
             rates: currencies.rates,
-            minutesLogged: UsageLog.shared.minutesLogged(for: store.subscriptions, inMonthOf: month),
-            overlaps: OverlapDetector.groups(in: store.subscriptions,
+            minutesLogged: UsageLog.shared.minutesLogged(for: store.tracked, inMonthOf: month),
+            overlaps: OverlapDetector.groups(in: store.tracked,
                                              currency: currencies.selectedCurrency,
                                              rates: currencies.rates,
                                              excluded: OverlapDismissalStore.shared.dismissedKeys)

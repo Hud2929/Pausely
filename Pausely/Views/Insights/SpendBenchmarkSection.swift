@@ -12,7 +12,7 @@ struct SpendBenchmarkSection: View {
 
     private var comparison: SpendComparison? {
         guard FeatureFlags.spendBenchmarkEnabled else { return nil }
-        return SpendComparison.make(benchmark: service.benchmark, subscriptions: store.subscriptions,
+        return SpendComparison.make(benchmark: service.benchmark, subscriptions: store.tracked,
                                     currency: currencyManager.selectedCurrency, rates: currencyManager.rates)
     }
 

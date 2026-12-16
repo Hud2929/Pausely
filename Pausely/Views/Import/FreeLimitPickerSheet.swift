@@ -11,8 +11,13 @@ struct FreeLimitPickerSheet: View {
         let frequency: BillingFrequency
         /// Yearly cost converted into `displayCurrency`, or nil if that currency has no exchange rate.
         let yearlyInDisplay: Decimal?
+        /// A listed subscription, chosen as itself: two with one name are two rows (FreePlanWatch's choice).
+        /// Without one, a candidate is chosen by its name and names that are the same service are one row.
+        var subscriptionId: UUID? = nil
 
-        var id: String { name.lowercased() }
+        var id: String { subscriptionId?.uuidString ?? name.lowercased() }
+        /// What `selected` and `onSave` hold for it.
+        var key: String { subscriptionId?.uuidString ?? name }
     }
 
     let candidates: [Candidate]
@@ -20,6 +25,10 @@ struct FreeLimitPickerSheet: View {
     let displayCurrency: String
     let onSave: (Set<String>) -> Void
     var onSeePro: (() -> Void)?
+    /// Saved only with every place filled, so "Track these 5" is what the plan then tracks.
+    var requiresAll = false
+    /// What "Track all N with Pro" counts, when there is more than the rows here.
+    var proCount: Int?
 
     @Environment(\.dismiss) private var dismiss
     @State private var selected: Set<String>
@@ -32,9 +41,11 @@ struct FreeLimitPickerSheet: View {
     @MainActor
     init(candidates: [Candidate], initialSelection: Set<String>, maxSelection: Int,
          displayCurrency: String? = nil,
-         onSave: @escaping (Set<String>) -> Void, onSeePro: (() -> Void)? = nil) {
+         onSave: @escaping (Set<String>) -> Void, onSeePro: (() -> Void)? = nil,
+         requiresAll: Bool = false, proCount: Int? = nil) {
         var unique: [Candidate] = []
-        for candidate in candidates where !unique.contains(where: { ServiceName.same($0.name, candidate.name) }) {
+        for candidate in candidates where candidate.subscriptionId != nil
+            || !unique.contains(where: { $0.subscriptionId == nil && ServiceName.same($0.name, candidate.name) }) {
             unique.append(candidate)
         }
         self.candidates = unique
@@ -43,32 +54,60 @@ struct FreeLimitPickerSheet: View {
         self.displayCurrency = displayCurrency ?? CurrencyManager.shared.selectedCurrency
         self.onSave = onSave
         self.onSeePro = onSeePro
+        self.requiresAll = requiresAll
+        self.proCount = proCount
         let ranked = unique.sorted { ($0.yearlyInDisplay ?? -1) > ($1.yearlyInDisplay ?? -1) }
         if initialSelection.isEmpty {
-            _selected = State(initialValue: Set(ranked.prefix(limit).map(\.name)))
+            _selected = State(initialValue: Set(ranked.prefix(limit).map(\.key)))
         } else {
-            let validOrdered = ranked.map(\.name).filter { name in
-                initialSelection.contains { ServiceName.same($0, name) }
-            }
+            let validOrdered = ranked.filter { candidate in
+                initialSelection.contains { $0 == candidate.key || (candidate.subscriptionId == nil && ServiceName.same($0, candidate.name)) }
+            }.map(\.key)
             let clamped = Array(validOrdered.prefix(limit))
-            _selected = State(initialValue: clamped.isEmpty ? Set(ranked.prefix(limit).map(\.name)) : Set(clamped))
+            _selected = State(initialValue: clamped.isEmpty ? Set(ranked.prefix(limit).map(\.key)) : Set(clamped))
         }
     }
 
     /// Convenience initializer for swapping between currently active subscriptions and waiting lines.
+    /// `holding`: the free plan holds some listed ones since Pro ended (`!store.onHold.isEmpty`), decided by the
+    /// presenter when the sheet opens, so a redraw while it is open (Pro coming back) never changes what Save does.
     @MainActor
-    init(store: SubscriptionStore, currencyManager: CurrencyManager, onSeePro: @escaping () -> Void) {
+    init(store: SubscriptionStore, currencyManager: CurrencyManager, holding: Bool, onSeePro: @escaping () -> Void) {
         let display = currencyManager.selectedCurrency
         let rates = currencyManager.rates
-        let activeCandidates = store.subscriptions.charging.map { sub in
+        let charging = store.subscriptions.charging
+        let activeCandidates = charging.map { sub in
             Candidate(
                 name: sub.name,
                 category: sub.category ?? SubscriptionCategory.other.rawValue,
                 amount: sub.amount,
                 currency: sub.currency,
                 frequency: sub.billingFrequency,
-                yearlyInDisplay: rates.convert(sub.annualCost, from: sub.currency, to: display)
+                yearlyInDisplay: rates.convert(sub.annualCost, from: sub.currency, to: display),
+                subscriptionId: holding ? sub.id : nil
             )
+        }
+        // The choice is which of the listed ones the plan tracks: nothing leaves the list or the account
+        // (FreePlanWatch), and lines kept for later keep waiting until there's room. The swap below
+        // deletes what it swaps out.
+        if holding {
+            func yearly(_ sub: Subscription) -> Decimal {
+                rates.convert(sub.annualCost, from: sub.currency, to: display) ?? 0
+            }
+            self.init(
+                candidates: activeCandidates,
+                initialSelection: Set(store.tracked.charging.map(\.id.uuidString)),
+                maxSelection: FreeTier.room(in: []),
+                displayCurrency: display,
+                onSave: { chosen in
+                    let picked = charging.filter { chosen.contains($0.id.uuidString) }.sorted { yearly($0) > yearly($1) }
+                    Task { await FreePlanWatch.choose(picked.map(\.id)) }
+                },
+                onSeePro: onSeePro,
+                requiresAll: true,
+                proCount: charging.count + TallyImporter.waitingLines().count
+            )
+            return
         }
         let waitingCandidates = TallyImporter.waitingLines().filter { line in
             !activeCandidates.contains { ServiceName.same($0.name, line.name) }
@@ -88,6 +127,8 @@ struct FreeLimitPickerSheet: View {
             maxSelection: FreeTier.room(in: []),
             displayCurrency: display,
             onSave: { chosen in
+                // Pro came back, or the plan started holding some, while this was open: swapping would delete.
+                guard !PaymentManager.shared.isUnlocked(.unlimitedSubscriptions), store.onHold.isEmpty else { return }
                 Task { await TallyImporter.applyChoice(selectedNames: chosen, into: store) }
             },
             onSeePro: onSeePro
@@ -100,7 +141,7 @@ struct FreeLimitPickerSheet: View {
 
     /// Sum of unselected yearly amounts only when EVERY unselected item converted cleanly (never silently $0).
     private var unselectedYearlyTotal: (amount: Decimal, isConverted: Bool)? {
-        let unselected = sortedCandidates.filter { !selected.contains($0.name) }
+        let unselected = sortedCandidates.filter { !selected.contains($0.key) }
         guard !unselected.isEmpty else { return nil }
         let normalized = MoneyFormat.normalizedCode(displayCurrency)
         var sum: Decimal = 0
@@ -180,7 +221,7 @@ struct FreeLimitPickerSheet: View {
                          : L10n.string("Track these \(selected.count)"))
                 }
                 .buttonStyle(.ink)
-                .disabled(selected.isEmpty)
+                .disabled(selected.isEmpty || (requiresAll && selected.count < min(maxSelection, candidates.count)))
                 .accessibilityIdentifier("saveFreePickerButton")
 
                 if let onSeePro {
@@ -188,7 +229,7 @@ struct FreeLimitPickerSheet: View {
                         dismiss()
                         onSeePro()
                     } label: {
-                        Text("Track all \(candidates.count) with Pro")
+                        Text("Track all \(proCount ?? candidates.count) with Pro")
                     }
                     .buttonStyle(.ink(.quiet))
                     .accessibilityIdentifier("freePickerSeeProButton")
@@ -202,10 +243,10 @@ struct FreeLimitPickerSheet: View {
     }
 
     private func row(_ item: Candidate) -> some View {
-        let isOn = selected.contains(item.name)
+        let isOn = selected.contains(item.key)
         let atCap = selected.count >= maxSelection && !isOn
         return Button {
-            toggle(item.name)
+            toggle(item.key)
         } label: {
             // The tick is centred on the name's first line: the row's middle, and the first line where the name wraps.
             MarkedWords(alignment: .nameLineMiddle, spacing: 12) {
@@ -246,12 +287,12 @@ struct FreeLimitPickerSheet: View {
         .accessibilityIdentifier("freePickerRow_\(item.name)")
     }
 
-    private func toggle(_ name: String) {
-        if selected.contains(name) {
-            selected.remove(name)
+    private func toggle(_ key: String) {
+        if selected.contains(key) {
+            selected.remove(key)
             Feel.selection()
         } else if selected.count < maxSelection {
-            selected.insert(name)
+            selected.insert(key)
             Feel.tick()
         } else {
             // A sixth is refused out loud, not silently (the rating of 2026-11-23).

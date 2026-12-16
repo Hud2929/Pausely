@@ -110,6 +110,12 @@ struct MainTabView: View {
             // The slip made before the account existed joins the list once it has loaded.
             let hadPendingTally = PendingTally.load() != nil
             await TallyImporter.importPending(into: subscriptionStore)
+            // Pro tracks everything: lines kept for later whose import was skipped when Pro came (the list was
+            // loading then) join now, as nothing shows them under Pro.
+            if paymentManager.isUnlocked(.unlimitedSubscriptions), !LaunchFlag.isDemoLaunch, !TallyImporter.waitingLines().isEmpty,
+               !subscriptionStore.isLoading, subscriptionStore.lastFetchDate != nil || !AuthManager.shared.isSignedIntoCloud {
+                await TallyImporter.importWaiting(into: subscriptionStore)
+            }
             // If Pro was started during RevealStep while the store was hidden, add Pausely's own
             // trial line now so its Day-5 reminder is scheduled immediately on Home.
             await PaymentManager.shared.autoAddPauselyProIfNeeded()

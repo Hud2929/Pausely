@@ -45,7 +45,7 @@ struct OverlapDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     private var group: OverlapDetector.Group? {
-        OverlapDetector.groups(in: store.subscriptions,
+        OverlapDetector.groups(in: store.tracked,
                                currency: currencyManager.selectedCurrency,
                                rates: currencyManager.rates,
                                excluded: dismissals.dismissedKeys)

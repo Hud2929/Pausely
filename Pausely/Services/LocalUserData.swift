@@ -48,6 +48,7 @@ enum LocalUserData {
         "auth_reset_requested_at", "auth_link_requested_email", "auth_link_requested_at",
         "subscription_price_history", DecideLaterLog.storageKey, CheckInCenter.openedKey, InboxScanner.assumedDollarKey, InboxScanner.lastSearchKey, InboxScanner.selectionKey,
         PaymentMethodStore.storageKey, CustomCategoryStore.storageKey, OverlapDismissalStore.storageKey,
+        FreePlanPicks.storageKey,
     ]
 
     /// Saved once per subscription, under its name (the hours a person typed in), once per account,

@@ -53,6 +53,42 @@ enum FreeTier {
     static func resetScreenshotImportsUsed(defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: screenshotImportsUsedKey)
     }
+
+    /// The charging subscriptions the free plan does not track: on hold, kept on the list and in the
+    /// account, but out of the totals, reminders and widgets until there's room or Pro returns. None
+    /// for Pro, and none while `subscriptionLimit` or fewer charge. Otherwise the plan tracks
+    /// `subscriptionLimit` of them: the person's picks first, in their order, then the most expensive,
+    /// the older first on a tie, then by id, so devices with the same list, rates and picks hold the same
+    /// ones (picks are kept on this device only: FreePlanPicks). Pausely's own line goes after every other
+    /// unpicked one: without Pro it is a line left over.
+    static func onHold(in subscriptions: [Subscription], isPro: Bool, picked: [UUID] = [],
+                       yearlyCost: (Subscription) -> Decimal) -> Set<UUID> {
+        guard !isPro, isExceeded(by: subscriptions) else { return [] }
+        let charging = subscriptions.charging
+        let order = Dictionary(picked.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+        let costs = Dictionary(charging.map { ($0.id, yearlyCost($0)) }, uniquingKeysWith: { first, _ in first })
+        let ranked = charging.sorted { lhs, rhs in
+            switch (order[lhs.id], order[rhs.id]) {
+            case let (l?, r?): return l < r
+            case (.some, nil): return true
+            case (nil, .some): return false
+            case (nil, nil): break
+            }
+            if lhs.isPausely != rhs.isPausely { return rhs.isPausely }
+            let (lCost, rCost) = (costs[lhs.id] ?? 0, costs[rhs.id] ?? 0)
+            if lCost != rCost { return lCost > rCost }
+            if lhs.createdAt != rhs.createdAt { return lhs.createdAt < rhs.createdAt }
+            return lhs.id.uuidString < rhs.id.uuidString
+        }
+        return Set(ranked.dropFirst(subscriptionLimit).map(\.id))
+    }
+
+    /// The list without the subscriptions on hold, in its own order.
+    static func tracked(_ subscriptions: [Subscription], isPro: Bool, picked: [UUID] = [],
+                        yearlyCost: (Subscription) -> Decimal) -> [Subscription] {
+        let held = onHold(in: subscriptions, isPro: isPro, picked: picked, yearlyCost: yearlyCost)
+        return held.isEmpty ? subscriptions : subscriptions.filter { !held.contains($0.id) }
+    }
 }
 
 /// Launch prices in USD, for internal sums only. Never shown and never saved as what someone pays:
@@ -161,13 +197,19 @@ final class PaymentManager: ObservableObject {
         } else if storeKitTier != nil {
             await reconcilePauselyLineRenewal()
         }
-        // Reschedule reminders & republish widgets when Pro lapses or resumes so Pause Plan stays truthful.
+        // When Pro lapses or resumes, what the free plan holds changes (`FreeTier.onHold`), and so do Pause
+        // Plan's reminders: totals, widgets and reminders follow. Lines kept for later join the list when
+        // Pro returns by any route (an offer code, a grant, another device), not only through the paywall.
         if (before > .free) != (currentTier > .free) {
+            await FreePlanWatch.refresh()
             let store = SubscriptionStore.shared
-            if !store.isHidden {
-                WidgetDataStore.shared.publish(subscriptions: store.subscriptions)
+            let firstSync = AuthManager.shared.isSignedIntoCloud
+                && SubscriptionStore.isFirstSync(for: AuthManager.shared.currentUser?.id)
+            // Not onto a list the server hasn't answered for yet: the first fetch's merge could then repeat a name.
+        let fetched = !AuthManager.shared.isSignedIntoCloud || store.lastFetchDate != nil
+        if currentTier > .free, !store.isHidden, !store.isLoading, !firstSync, fetched {
+                await TallyImporter.importWaiting(into: store)
             }
-            await ReminderScheduler.shared.reschedule(store.subscriptions)
         }
     }
 

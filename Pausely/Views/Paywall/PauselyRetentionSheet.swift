@@ -230,7 +230,9 @@ struct PauselyRetentionSheet: View {
                 }
 
                 if !isManaging, protection.overFreeLimitCount > 0 {
-                    Text("Your current subscriptions stay tracked and keep getting reminders. You'll only need Pro to add new ones above \(FreeTier.subscriptionLimit).")
+                    // What happens to the list when Pro ends (FreePlanWatch): nothing is deleted, but only
+                    // the free plan's number stay tracked. It used to promise they all would.
+                    Text("When Pro ends, the free plan tracks \(FreeTier.subscriptionLimit) of these: the most expensive, unless you choose others. The rest wait without reminders until there's room or Pro returns.")
                         .font(.footnote)
                         .foregroundStyle(Color.paperMuted)
                         .fixedSize(horizontal: false, vertical: true)

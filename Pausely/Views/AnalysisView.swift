@@ -32,7 +32,7 @@ struct AnalysisView: View {
     @State private var loggingUsageFor: Subscription?
     @State private var profile = OnboardingProfile.load()
 
-    private var live: [Subscription] { store.activeSubscriptions }
+    private var live: [Subscription] { store.tracked.charging }
 
     /// Each live subscription with its monthly cost in the display currency, most expensive first.
     /// One that can't be converted is left out rather than ranked at the wrong value.
@@ -52,13 +52,13 @@ struct AnalysisView: View {
     }
 
     private var overview: InsightsEngine.Overview {
-        InsightsEngine.overview(for: store.subscriptions,
+        InsightsEngine.overview(for: store.tracked,
                                 currency: currencyManager.selectedCurrency,
                                 rates: currencyManager.rates)
     }
 
     private var forecast: InsightsEngine.ForecastSummary {
-        InsightsEngine.monthlyForecast(for: store.subscriptions,
+        InsightsEngine.monthlyForecast(for: store.tracked,
                                        now: Date(),
                                        currency: currencyManager.selectedCurrency,
                                        rates: currencyManager.rates)
@@ -81,10 +81,14 @@ struct AnalysisView: View {
                         .foregroundStyle(Color.inkText)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 16)
+                    if !store.onHold.isEmpty {  // the figures leave out what the free plan holds (FreePlanWatch)
+                        Text("Only what the free plan tracks is counted here.").font(.subheadline).foregroundStyle(Color.inkTextMuted)
+                            .fixedSize(horizontal: false, vertical: true).padding(.top, 6).accessibilityIdentifier("insightsHeldNote")
+                    }
 
                     keyFiguresStrip.padding(.top, 16).quickTourTarget(.insightsOverview)
 
-                    if PausePlanCard.isRelevant(plan: pausePlanStore.activePlan, subscriptions: store.subscriptions) {
+                    if PausePlanCard.isRelevant(plan: pausePlanStore.activePlan, subscriptions: store.subscriptions) {  // Pro's, as Home's
                         Hairline().padding(.top, 24)
                         PausePlanCard()
                         Hairline()
@@ -147,7 +151,7 @@ struct AnalysisView: View {
             profile = OnboardingProfile.load()
         }
         .sheet(isPresented: $showingPausePlan) { PausePlanView() }
-        .sheet(isPresented: $showingDates) { RenewalDatesSheet(subscriptions: Horizon.undated(store.subscriptions)) }
+        .sheet(isPresented: $showingDates) { RenewalDatesSheet(subscriptions: Horizon.undated(store.tracked)) }
         .sheet(item: $paywallPresentation) { item in
             StoreKitUpgradeView(context: item.context)
         }
@@ -243,7 +247,7 @@ struct AnalysisView: View {
     }
 
     @ViewBuilder private var businessMixSection: some View {
-        if let mix = InsightsEngine.businessMix(for: store.subscriptions,
+        if let mix = InsightsEngine.businessMix(for: store.tracked,
                                                 currency: currencyManager.selectedCurrency,
                                                 rates: currencyManager.rates) {
             let bizYear = MoneyFormat.total(mix.businessYearly, currencyManager.selectedCurrency,
@@ -305,7 +309,7 @@ struct AnalysisView: View {
     }
 
     @ViewBuilder private var commitmentSection: some View {
-        if let mix = InsightsEngine.commitmentMix(for: store.subscriptions,
+        if let mix = InsightsEngine.commitmentMix(for: store.tracked,
                                                   currency: currencyManager.selectedCurrency,
                                                   rates: currencyManager.rates),
            mix.flexibleCount > 0 && mix.committedCount > 0 {
@@ -422,7 +426,7 @@ struct AnalysisView: View {
     }
 
     @ViewBuilder private var whereItGoesSection: some View {
-        let categories = store.subscriptions.categoryTotals(in: currencyManager.selectedCurrency)
+        let categories = store.tracked.categoryTotals(in: currencyManager.selectedCurrency)
         if categories.count > 1 {
             section(L10n.string("Where it goes")) {
                 let fitted = categories.fitted(to: 5)
@@ -480,11 +484,11 @@ struct AnalysisView: View {
     }
 
     @ViewBuilder private var overlapsSection: some View {
-        let overlaps = OverlapDetector.groups(in: store.subscriptions,
+        let overlaps = OverlapDetector.groups(in: store.tracked,
                                               currency: currencyManager.selectedCurrency,
                                               rates: currencyManager.rates,
                                               excluded: overlapDismissals.dismissedKeys)
-        let allOverlaps = OverlapDetector.groups(in: store.subscriptions,
+        let allOverlaps = OverlapDetector.groups(in: store.tracked,
                                                  currency: currencyManager.selectedCurrency,
                                                  rates: currencyManager.rates)
         let visibleCount = overlaps.reduce(0) { $0 + $1.subscriptions.count }
@@ -566,7 +570,7 @@ struct AnalysisView: View {
     }
 
     @ViewBuilder private var laterLargeSection: some View {
-        let laterLarge = Horizon.laterLargeRenewals(for: store.subscriptions, now: Date())
+        let laterLarge = Horizon.laterLargeRenewals(for: store.tracked, now: Date())
         if !laterLarge.isEmpty {
             section(L10n.string("Upcoming larger renewals")) {
                 ForEach(Array(laterLarge.enumerated()), id: \.element.id) { index, charge in
@@ -609,7 +613,7 @@ struct AnalysisView: View {
     // MARK: - What the hours say
 
     @ViewBuilder private var usageSection: some View {
-        let facts = UsageFacts.lines(for: store.subscriptions,
+        let facts = UsageFacts.lines(for: store.tracked,
                                      minutesThisMonth: { usageLog.getUsage(for: $0)?.minutesUsed },
                                      currency: currencyManager.selectedCurrency, rates: currencyManager.rates)
         if facts.used.isEmpty && facts.unused.isEmpty {

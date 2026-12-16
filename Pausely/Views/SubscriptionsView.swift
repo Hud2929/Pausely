@@ -30,7 +30,7 @@ struct SubscriptionsView: View {
         case screenshotImport
         case inbox
         case detail(Subscription)
-        case choose
+        case choose(holding: Bool)
         case paywall
         case cards
         case pendingDecisions
@@ -55,7 +55,8 @@ struct SubscriptionsView: View {
 
     private var filteredSubscriptions: [Subscription] {
         let query = trimmedSearch
-        guard !query.isEmpty else { return store.subscriptions }
+        // What the free plan holds is listed under "Waiting for room", not among what is tracked; a search finds it.
+        guard !query.isEmpty else { return store.tracked }
         let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
         return store.subscriptions.filter { sub in
             sub.name.range(of: query, options: options, locale: L10n.locale) != nil
@@ -136,7 +137,7 @@ struct SubscriptionsView: View {
                         if !waiting.isEmpty, !payments.isUnlocked(.unlimitedSubscriptions) {
                             WaitingSection(lines: waiting, totalCount: store.activeSubscriptions.count + waiting.count,
                                            currencyManager: currencyManager,
-                                           onChoose: { activeSheet = .choose },
+                                           onChoose: { activeSheet = .choose(holding: !store.onHold.isEmpty) },
                                            onSeePro: { activeSheet = .paywall })
                         }
                     }
@@ -167,8 +168,8 @@ struct SubscriptionsView: View {
                 // A page on iPad: a 540-point card cut the page mid-row (the reach rating of 2026-11-23).
                 SubscriptionManagementView(subscription: subscription)
                     .presentationSizing(.page)
-            case .choose:
-                FreeLimitPickerSheet(store: store, currencyManager: currencyManager,
+            case .choose(let holding):
+                FreeLimitPickerSheet(store: store, currencyManager: currencyManager, holding: holding,
                                      onSeePro: { pendingPaywallFromPicker = true })
                     .presentationSizing(.page)
             case .paywall:
@@ -213,7 +214,7 @@ struct SubscriptionsView: View {
             // Under the title and the button, so it has the whole width: beside the button, the count
             // and the total broke into four lines at the largest text sizes.
             if !store.subscriptions.isEmpty {
-                let count = L10n.string("\(store.activeSubscriptions.count) subscriptions")
+                let count = L10n.string("\(store.tracked.charging.count) subscriptions")
                 let monthly = L10n.string("\(MoneyFormat.total(store.totalMonthlySpend, currencyManager.selectedCurrency, converted: store.totalIsConverted)) a month")
                 Group {
                     if typeSize.isAccessibilitySize {
@@ -386,12 +387,15 @@ struct SubscriptionsView: View {
             // What was kept for later has a place on the list: it was listed nowhere, and Home's row about
             // it came and went (the rating of 2026-11-23).
             let waiting = waitingVersion >= 0 ? TallyImporter.waitingLines() : []
-            if !waiting.isEmpty, !payments.isUnlocked(.unlimitedSubscriptions), searchText.isEmpty {
+            let held = store.onHold
+            if !waiting.isEmpty || !held.isEmpty, !payments.isUnlocked(.unlimitedSubscriptions), searchText.isEmpty {
                 Section {
                     WaitingSection(lines: waiting, totalCount: store.activeSubscriptions.count + waiting.count,
                                    currencyManager: currencyManager,
-                                   onChoose: { activeSheet = .choose },
-                                   onSeePro: { activeSheet = .paywall })
+                                   onChoose: { activeSheet = .choose(holding: !store.onHold.isEmpty) },
+                                   onSeePro: { activeSheet = .paywall },
+                                   held: held,
+                                   onOpen: { activeSheet = .detail($0) })
                         .listRowInsets(EdgeInsets(top: 20, leading: Layout.margin, bottom: 8, trailing: Layout.margin))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -606,79 +610,4 @@ private struct SubscriptionRow: View {
 
 #Preview {
     SubscriptionsView()
-}
-
-/// Subscriptions kept for when there's room on the free plan, with ways to swap or unlock all with Pro.
-private struct WaitingSection: View {
-    let lines: [TallyLine]
-    let totalCount: Int
-    let currencyManager: CurrencyManager
-    let onChoose: () -> Void
-    let onSeePro: () -> Void
-
-    private var sortedLines: [TallyLine] {
-        lines.sorted { SubscriptionGroups.areInAlphabeticalOrder($0.name, $1.name, tieBreaker: $0.id, $1.id) }
-    }
-
-    private var subtitle: String {
-        if let risk = PaywallCase.waitingRisk(lines: lines, displayCurrency: currencyManager.selectedCurrency,
-                                              proYearly: nil, proCurrency: nil, rates: currencyManager.rates) {
-            let yearly = MoneyFormat.string(risk.yearlyAmount, risk.currency,
-                                            locale: L10n.locale, wholeUnits: true)
-            return L10n.string("About \(yearly) a year without reminders. The free plan tracks \(FreeTier.subscriptionLimit).")
-        }
-        return L10n.string("Kept for later: the free plan tracks \(FreeTier.subscriptionLimit). These aren't in your totals or reminders.")
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Waiting for room")
-                    .font(.headline)
-                    .foregroundStyle(Color.inkText)
-                    // Wraps, never cut: "Waiting for ro…" at the largest text (2026-11-23).
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                Text(verbatim: subtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(Color.inkTextMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            VStack(spacing: 0) {
-                ForEach(sortedLines) { line in
-                    LineOrStack(spacing: 8, lineSpacing: 2, spread: true, alignment: .firstTextBaseline) {
-                        Text(verbatim: line.name)
-                            .font(.body)
-                            .foregroundStyle(Color.inkTextMuted)
-                        Text(verbatim: (line.frequency ?? .monthly).priced(MoneyFormat.string(line.amount, line.currency)))
-                            .font(.subheadline)
-                            .foregroundStyle(Color.inkTextFaint)
-                    }
-                    .padding(.vertical, 10)
-                    .accessibilityElement(children: .combine)
-                    Hairline()
-                }
-            }
-            LineOrStack(spacing: 16, lineSpacing: 4) {
-                Button(action: onChoose) {
-                    Text("Choose which to track")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.inkText)
-                        .tapArea(.leading)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("chooseWaitingButton")
-
-                Button(action: onSeePro) {
-                    Text("Track all \(totalCount) with Pro")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.inkTextMuted)
-                        .underline()
-                        .tapArea(.leading)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("waitingSeeProButton")
-            }
-        }
-    }
 }

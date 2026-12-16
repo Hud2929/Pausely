@@ -581,7 +581,8 @@ final class ScreenRulesTests: XCTestCase {
         try XCTSkipUnless(FileManager.default.fileExists(atPath: dashboard.path), "Sources aren't readable from this test run")
         let dashSource = try String(contentsOf: dashboard, encoding: .utf8)
         let compSource = try String(contentsOf: components, encoding: .utf8)
-        XCTAssertTrue(dashSource.contains("notInTotal: Self.notInTotal(Horizon.undated(store.subscriptions))"))
+        // Of what the free plan tracks (FreePlanWatch): the held ones are said in the row for what isn't watched.
+        XCTAssertTrue(dashSource.contains("notInTotal: Self.notInTotal(Horizon.undated(store.tracked))"))
         // Said right under the total it qualifies, before the line and the rows.
         let header = try XCTUnwrap(compSource.range(of: ".accessibilityAddTraits(.isHeader)"))
         let after = compSource[header.upperBound...]

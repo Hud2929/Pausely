@@ -19,7 +19,7 @@ struct DashboardView: View {
         case dates
         case inbox
         case screenshotImport
-        case freePicker
+        case freePicker(holding: Bool)
         case cards
         case pendingDecisions
         case detail(Subscription)
@@ -57,7 +57,7 @@ struct DashboardView: View {
     nonisolated static func totalLines(largeText: Bool) -> Int { largeText ? 2 : 1 }
 
     private var hasKept: Bool { !SavingsSummary.current().isEmpty }
-    private var charges: [Horizon.Charge] { Horizon.charges(for: store.subscriptions, now: Date()) }
+    private var charges: [Horizon.Charge] { Horizon.charges(for: store.tracked, now: Date()) }
     private var showPausePlan: Bool {
         PausePlanCard.isRelevant(plan: pausePlanStore.activePlan, subscriptions: store.subscriptions)
     }
@@ -97,8 +97,8 @@ struct DashboardView: View {
                     }
                     if !store.activeSubscriptions.isEmpty {
                         if Self.showsComingUp(hasCharges: !charges.isEmpty,
-                                              hasUndated: !Horizon.undated(store.subscriptions).isEmpty) {
-                            HorizonSection(charges: charges, notInTotal: Self.notInTotal(Horizon.undated(store.subscriptions)),
+                                              hasUndated: !Horizon.undated(store.tracked).isEmpty) {
+                            HorizonSection(charges: charges, notInTotal: Self.notInTotal(Horizon.undated(store.tracked)),
                                            currency: currencyManager.selectedCurrency, rates: currencyManager.rates,
                                            pendingKeys: Set(VerdictCenter.shared.pendingDecisions(rotating: pausePlanStore.activePlan).map { RenewalDecisions.key($0.subscriptionId, $0.date) }),
                                            onSelectCharge: { id in
@@ -141,13 +141,13 @@ struct DashboardView: View {
             case .receipt:
                 SavingsReceiptView()
             case .dates:
-                RenewalDatesSheet(subscriptions: Horizon.undated(store.subscriptions))
+                RenewalDatesSheet(subscriptions: Horizon.undated(store.tracked))
             case .inbox:
                 InboxImportView()
             case .screenshotImport:
                 ScreenshotImportView()
-            case .freePicker:
-                FreeLimitPickerSheet(store: store, currencyManager: currencyManager,
+            case .freePicker(let holding):
+                FreeLimitPickerSheet(store: store, currencyManager: currencyManager, holding: holding,
                                      onSeePro: { pendingPaywallFromPicker = true })
                     .presentationSizing(.page)
             case .cards:
@@ -287,7 +287,7 @@ struct DashboardView: View {
     @ViewBuilder private var countLine: some View {
         if !store.subscriptions.isEmpty {
             VStack(alignment: .leading, spacing: 2) {
-                Text(L10n.string("\(store.activeSubscriptions.count) subscriptions"))
+                Text(L10n.string("\(store.tracked.charging.count) subscriptions"))
                     .font(.subheadline)
                     .foregroundStyle(Color.inkTextMuted)
                     .lineLimit(1)
@@ -330,7 +330,7 @@ struct DashboardView: View {
             }
             : rawPending
         let waiting = waitingVersion >= 0 ? TallyImporter.waitingLines() : []
-        let rawUndated = Horizon.undated(store.subscriptions)
+        let rawUndated = Horizon.undated(store.tracked)
         let undated = profile.goal == .catchTrials
             ? rawUndated.sorted { ($0.status == .trial) && ($1.status != .trial) }
             : rawUndated
@@ -418,10 +418,13 @@ struct DashboardView: View {
                 Hairline()
             }
 
-            if !waiting.isEmpty, !paymentManager.isUnlocked(.unlimitedSubscriptions) {
+            // Kept for later: lines that never fitted, and listed ones the free plan holds since Pro ended.
+            let held = store.onHold.map(TallyLine.init(heldOnFreePlan:))
+            if !waiting.isEmpty || !held.isEmpty, !paymentManager.isUnlocked(.unlimitedSubscriptions) {
                 let room = FreeTier.room(in: store.subscriptions)
-                let one = waiting.count == 1 ? waiting[0].name : nil
-                let risk = PaywallCase.waitingRisk(lines: waiting, displayCurrency: currencyManager.selectedCurrency,
+                let unwatched = waiting + held
+                let one = unwatched.count == 1 ? unwatched[0].name : nil
+                let risk = PaywallCase.waitingRisk(lines: unwatched, displayCurrency: currencyManager.selectedCurrency,
                                                    proYearly: nil, proCurrency: nil, rates: currencyManager.rates)
                 let noRoom = risk.map {
                     let y = MoneyFormat.string($0.yearlyAmount, $0.currency, locale: L10n.locale, wholeUnits: true)
@@ -431,11 +434,11 @@ struct DashboardView: View {
                              title: room > 0 ? one.map { L10n.string("There's room for \($0)") }
                                                 ?? L10n.string("There's room for \(min(room, waiting.count)) of the \(waiting.count) you kept for later")
                                              : one.map { L10n.string("\($0) isn't tracked") }
-                                                ?? L10n.string("\(waiting.count) of your subscriptions aren't tracked"),
+                                                ?? L10n.string("\(unwatched.count) of your subscriptions aren't tracked"),
                              detail: room > 0 ? L10n.string("The free plan tracks \(FreeTier.subscriptionLimit). Choose which ones to track.") : noRoom,
                              action: room > 0 && waiting.count <= room ? L10n.string("Add") : L10n.string("Choose")) {
                     if room > 0 && waiting.count <= room { Task { await TallyImporter.importWaiting(into: store) } }
-                    else { activeSheet = .freePicker }
+                    else { activeSheet = .freePicker(holding: !held.isEmpty) }
                 }
                 .accessibilityIdentifier("waitingRow")
                 Hairline()

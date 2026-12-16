@@ -24,7 +24,8 @@ final class WidgetDataStore {
 
     func publish(subscriptions: [Subscription], now: Date = Date()) {
         let includePrivate = !SubscriptionStore.shared.isHidden
-        Self.feed(for: subscriptions, now: now, includeAccountDetails: includePrivate).write(to: defaults)
+        // What the free plan holds is left off the Home Screen too (FreePlanWatch).
+        Self.feed(for: FreePlanWatch.tracked(subscriptions), now: now, includeAccountDetails: includePrivate).write(to: defaults)
         reloadWidgets()
     }
 

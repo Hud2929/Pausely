@@ -41,7 +41,11 @@ final class ReminderScheduler {
         isRunning = false
     }
 
-    private func apply(_ subscriptions: [Subscription], now: Date) async {
+    private func apply(_ all: [Subscription], now: Date) async {
+        // What the free plan holds gets no reminders (FreePlanWatch); every caller goes through here.
+        let held = FreePlanWatch.onHold(in: all)
+        FreePlanWatch.heldInReminders = held
+        let subscriptions = all.filter { !held.contains($0.id) }
         let pending = await center.pendingNotificationRequests()
         let ours = pending.map(\.identifier).filter(Self.isPauselyReminder)
         center.removePendingNotificationRequests(withIdentifiers: ours)

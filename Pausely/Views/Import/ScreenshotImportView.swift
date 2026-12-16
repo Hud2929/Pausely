@@ -600,10 +600,9 @@ struct ScreenshotImportView: View {
             return
         }
         let room = FreeTier.room(in: store.subscriptions)
-        let newCount = lines.filter { line in
-            !store.subscriptions.charging.contains { ServiceName.same($0.name, line.name) }
-        }.count
-        if !payments.isUnlocked(.unlimitedSubscriptions), newCount > room {
+        let newCount = lines.filter { line in !store.subscriptions.charging.contains { ServiceName.same($0.name, line.name) } }.count
+        // Some held since Pro ended (FreePlanWatch): new ones wait too, as a swap deletes what it swaps out.
+        if !payments.isUnlocked(.unlimitedSubscriptions), newCount > room, store.onHold.isEmpty {
             showingFreePicker = true
             return
         }
@@ -621,6 +620,8 @@ struct ScreenshotImportView: View {
     }
 
     private func commitSwapImport(lines: [TallyLine], chosenActiveNames: Set<String>) async {
+        // Pro came back, or some are held now: nothing is swapped out.
+        guard !payments.isUnlocked(.unlimitedSubscriptions), store.onHold.isEmpty else { return await commitImport(lines: lines, preferredNames: []) }
         isAdding = true
         defer { isAdding = false }
         let beforeNames = Set(store.subscriptions.charging.map { $0.name.lowercased() })

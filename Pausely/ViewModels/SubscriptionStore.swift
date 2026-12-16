@@ -116,7 +116,7 @@ class SubscriptionStore: ObservableObject {
             .sink { [weak self] code in
                 guard let self else { return }
                 self.calculateTotals(in: code)
-                if !self.isHidden { WidgetDataStore.shared.publish(subscriptions: self.subscriptions) }
+                self.ratesMoved()
             }
             .store(in: &currencyCancellables)
         CurrencyManager.shared.$exchangeRates
@@ -125,7 +125,7 @@ class SubscriptionStore: ObservableObject {
             .sink { [weak self] _ in
                 guard let self else { return }
                 self.calculateTotals()
-                if !self.isHidden { WidgetDataStore.shared.publish(subscriptions: self.subscriptions) }
+                self.ratesMoved()
             }
             .store(in: &currencyCancellables)
         NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)
@@ -276,6 +276,8 @@ class SubscriptionStore: ObservableObject {
                                                 local: subscriptions,
                                                 pending: waiting,
                                                 firstSyncForUser: firstSync)
+        // The free plan's choice (FreePlanWatch) follows the guest's rows before the totals read it.
+        if !merge.remappedLocalIDs.isEmpty { FreePlanPicks.shared.set(FreePlanPicks.shared.ids.map { merge.remappedLocalIDs[$0] ?? $0 }) }
         subscriptions = merge.subscriptions
         listChanged()
         lastFetchDate = Date()
@@ -664,8 +666,8 @@ class SubscriptionStore: ObservableObject {
     /// Monthly and yearly totals of active subscriptions in the display currency. Unknown currencies
     /// are excluded and counted in `unconvertibleCount`; `totalIsConverted` is true only when a
     /// foreign subscription actually converted.
-    private func calculateTotals(in currency: String = CurrencyManager.shared.selectedCurrency) {
-        let charging = subscriptions.charging
+    func calculateTotals(in currency: String = CurrencyManager.shared.selectedCurrency) {
+        let charging = tracked.charging  // what the free plan holds is not in the totals (FreePlanWatch)
         let rates = CurrencyManager.shared.rates
         let display = MoneyFormat.normalizedCode(currency)
         var monthly: Decimal = 0

@@ -70,7 +70,8 @@ user; nothing reaches the server). `--reset-state` (UI tests) starts signed out 
 `--demo-loading`, `--demo-load-failed`, `--demo-reminders=ask|denied|on|hidden|late`, `--demo-form-problem`,
 `--demo-reset-code`, `--demo-store-offline`, `--demo-no-trial`, `--demo-appearance=light|dark` (the look of the launch;
 every demo, capture and UI-test launch without it is dark), `--demo-pro[=trial|ending|problem]`, `--demo-account[=named]`,
-`--demo-dates`, `--demo-waiting`, `--demo-guess=N`, `--demo-first-run-plan[=lead]` (the three setup questions over
+`--demo-dates`, `--demo-waiting`, `--demo-on-hold` (a demo list over five without Pro is held as after Pro
+ends; other demo launches keep every one tracked, `FreePlanWatch`), `--demo-guess=N`, `--demo-first-run-plan[=lead]` (the three setup questions over
 Home; `--demo-permission-answer=deny` makes the stand-in notification prompt refuse), `--demo-decide-later`,
 `--demo-checkin[=home]` (the monthly check-in, or Home with its row),
 `--demo-benchmark` (Insights' "Compared with others" with a made-up distribution; ignored with `--screenshots`),

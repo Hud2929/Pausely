@@ -72,7 +72,8 @@ struct InboxImportView: View {
                                   spoken: L10n.string("\(again) is already connected."), identifier: "alreadyConnectedNote")
                     }
                     if let outcome {
-                        InboxOutcome(outcome: outcome, list: store.subscriptions,
+                        InboxOutcome(outcome: outcome, list: store.tracked,  // as Home counts: held ones wait (FreePlanWatch)
+                                     waiting: TallyImporter.waitingLines() + store.onHold.map(TallyLine.init(heldOnFreePlan:)),
                                      onDone: { if let onFinished { onFinished() } else { dismiss() } },
                                      onSeePro: { showingPaywall = true })
                     } else if !scanner.hasAccounts {

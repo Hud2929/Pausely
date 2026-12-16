@@ -152,7 +152,7 @@ struct ProfileView: View {
             case .help: HelpSupportView()
             case .export: ExportDataView()
             case .whatsNew: WhatsNewSheet()
-            case .wrapped: SubscriptionWrappedView(subscriptions: store.subscriptions)
+            case .wrapped: SubscriptionWrappedView(subscriptions: store.tracked)
             case .inbox: InboxImportView()
             case .screenshots: ScreenshotImportView()
             case .language: LanguageSettingsView()
@@ -199,8 +199,9 @@ struct ProfileView: View {
     }
 
     private var freePlanStatusLine: String {
-        let waiting = waitingVersion >= 0 ? TallyImporter.waitingLines().count : 0
-        let used = FreeTier.used(by: store.subscriptions)
+        // Waiting: lines kept for later, and listed ones the free plan holds since Pro ended (FreePlanWatch).
+        let waiting = (waitingVersion >= 0 ? TallyImporter.waitingLines().count : 0) + store.onHold.count
+        let used = FreeTier.used(by: store.tracked)
         if waiting > 0 {
             return L10n.string("Free plan: \(used) of \(used + waiting) subscriptions tracked (\(waiting) waiting).")
         }
