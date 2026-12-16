@@ -31,7 +31,8 @@ extension ScreenshotHoldoutTests {
             rowNames: ["Netflix", "Tesco", "Gym Group", "John Lewis"])
         XCTAssertEqual(items.first { holds($0, "Netflix") }?.name, "Netflix", describe(items))
         assertRow(named(items, "Netflix"), "10.99", day(2026, 11, 23), currency: "GBP", items)
-        assertRow(named(items, "Gym Group"), "24.99", day(2026, 11, 22), items)
+        // Named as the catalog writes it since The Gym Group became a catalog row (2026-12-16), as Spotify's row is.
+        assertRow(named(items, "The Gym Group"), "24.99", day(2026, 11, 22), items)
         assertIfShown(items, ["tesco"], at: "5.99", orBill: true)
         XCTAssertFalse(containing(items, "tesco")?.name.hasPrefix("T ") ?? false, describe(items))
         assertIfShown(items, ["john lewis"], at: "20.01", orBill: true)

@@ -6967,46 +6967,6 @@
         }
       }
     },
-    "A bigger button on Home and in your list, so adding from a screenshot is easy to find.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "زر أكبر في الرئيسية وفي قائمتك، ليسهل إيجاد الإضافة من لقطة شاشة."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein größerer Knopf auf Start und in Ihrer Liste, damit Sie das Hinzufügen per Screenshot leicht finden."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un botón más grande en Inicio y en tu lista, para que añadir desde una captura sea fácil de encontrar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un bouton plus grand sur Accueil et dans votre liste, pour trouver facilement l’ajout par capture."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ホームとリストのボタンを大きくして、スクリーンショットからの追加を見つけやすくしました。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "홈과 목록의 버튼이 커져서 스크린샷으로 추가하기를 쉽게 찾을 수 있어요."
-          }
-        }
-      }
-    },
     "A bill rather than a subscription": {
       "localizations": {
         "ar": {
@@ -17373,46 +17333,6 @@
         }
       }
     },
-    "Choose light or dark in Profile, Appearance.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر الفاتح أو الداكن من الملف الشخصي، المظهر."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wählen Sie Hell oder Dunkel unter Profil, Erscheinungsbild."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige claro u oscuro en Perfil, Aspecto."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez clair ou sombre dans Profil, Apparence."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プロフィールの「外観モード」で、ライトかダークを選べます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "프로필의 화면 스타일에서 라이트 또는 다크를 고를 수 있어요."
-          }
-        }
-      }
-    },
     "Choose screenshots": {
       "localizations": {
         "ar": {
@@ -17785,6 +17705,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "무료로 받기"
+          }
+        }
+      }
+    },
+    "Claude Ultra and 75 more": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Claude Ultra وخمس وسبعون خدمة أخرى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Ultra und 75 weitere"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Ultra y 75 más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Ultra et 75 autres"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Ultraほか75サービス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Ultra 외 75개 서비스"
           }
         }
       }
@@ -23964,46 +23924,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "피트니스·헬스장"
-          }
-        }
-      }
-    },
-    "Five short pages on how everything works. Find it any time in Profile.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خمس صفحات قصيرة تشرح كيف يعمل كل شيء. تجدها في أي وقت في الملف الشخصي."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fünf kurze Seiten dazu, wie alles funktioniert. Jederzeit im Profil zu finden."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cinco páginas breves sobre cómo funciona todo. Encuéntralo cuando quieras en Perfil."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cinq pages courtes sur le fonctionnement de l’app. À retrouver à tout moment dans Profil."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使い方を5つの短いページで紹介します。プロフィールからいつでも見られます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모든 기능을 짧은 5페이지로 알려 드려요. 프로필에서 언제든지 볼 수 있어요."
           }
         }
       }
@@ -30507,46 +30427,6 @@
         }
       }
     },
-    "Light mode": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوضع الفاتح"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Heller Modus"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo claro"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mode clair"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ライトモード"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "라이트 모드"
-          }
-        }
-      }
-    },
     "Loading": {
       "localizations": {
         "ar": {
@@ -32472,6 +32352,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "새 비밀번호"
+          }
+        }
+      }
+    },
+    "New services to pick from, each with its logo. Services that closed are gone from the list.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خدمات جديدة تختار منها، ولكل منها شعارها. وأُزيلت من القائمة الخدمات التي توقفت."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Dienste zur Auswahl, jeweils mit Logo. Eingestellte Dienste sind nicht mehr in der Liste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevos servicios para elegir, cada uno con su logo. Los que cerraron ya no están en la lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De nouveaux services au choix, chacun avec son logo. Ceux qui ont fermé ne sont plus dans la liste."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいサービスを追加しました。どれもロゴ付きです。終了したサービスはリストから外しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로운 서비스를 로고와 함께 고를 수 있어요. 종료된 서비스는 목록에서 뺐어요."
           }
         }
       }
@@ -35863,6 +35783,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "지난달에는 결제가 없어서 점검할 내용이 없어요."
+          }
+        }
+      }
+    },
+    "Nothing you added is deleted. The free plan tracks five, and the rest wait for room on your list until you choose.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يُحذف شيء مما أضفته. تتابع الخطة المجانية خمسة، ويبقى الباقي بانتظار مكان في قائمتك حتى تختار."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts, was Sie hinzugefügt haben, wird gelöscht. Der kostenlose Plan erfasst fünf, die übrigen warten in Ihrer Liste auf einen freien Platz, bis Sie auswählen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se borra nada de lo que añadiste. El plan gratuito sigue cinco y los demás esperan espacio en tu lista hasta que elijas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien de ce que vous avez ajouté n’est supprimé. Le forfait gratuit en suit cinq, et les autres attendent une place dans votre liste jusqu’à ce que vous choisissiez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加したサブスクは削除されません。無料プランでは5件を管理し、残りは選ぶまでリストで空き待ちになります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가한 구독은 삭제되지 않아요. 무료 요금제는 5개까지 관리하고, 나머지는 고를 때까지 목록에서 자리를 기다려요."
           }
         }
       }
@@ -48017,46 +47977,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple 구독 페이지를 스크린샷으로 찍고 여기서 골라요. 또는 +를 눌러 서비스를 골라요."
-          }
-        }
-      }
-    },
-    "Screenshot import, up front": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستيراد من لقطات الشاشة في الواجهة"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Screenshot-Import ganz vorn"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar desde capturas, a la vista"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’import par capture, bien en vue"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スクリーンショット読み込みを目立つ場所に"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스크린샷 가져오기를 눈에 띄게"
           }
         }
       }
@@ -62929,6 +62849,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "구독 이름이 뭔가요?"
+          }
+        }
+      }
+    },
+    "When Pro ends": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند انتهاء Pro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn Pro endet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando termina Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand Pro prend fin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proが終了したとき"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro가 끝나면"
           }
         }
       }

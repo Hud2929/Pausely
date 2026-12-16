@@ -26,6 +26,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 RECORD = pathlib.Path(__file__).with_name("checked.json")
 SOURCES = ["Pausely/Services/ServiceDatabase.swift", "Pausely/Services/CatalogData.swift"]
 # A service: `cancelURL: "…"`. A catalog row: `.init("Name", .category, "…")`.
+HELP_SOURCES = ["Pausely/Services/ServiceMatcher.swift"]
+HELP_LINK = re.compile(r'static let (?:applesSubscriptions|googlePlaySubscriptions|amazonChannels) = URL\(string: "([^"]+)"\)')
 LINK = re.compile(r'cancelURL: "([^"]+)"|\.init\("(?:[^"\\]|\\.)*", \.\w+, "([^"]+)"\)')
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15"
 
@@ -35,6 +37,10 @@ def links():
     for source in SOURCES:
         text = (ROOT / source).read_text(encoding="utf-8")
         found.update(first or second for first, second in LINK.findall(text))
+    # The stores' own subscription pages, which CancelHelp offers for anything billed through them
+    # (LinkCheckTests counts them too; without them every run dropped their record).
+    for source in HELP_SOURCES:
+        found.update(HELP_LINK.findall((ROOT / source).read_text(encoding="utf-8")))
     return sorted(found)
 
 
@@ -100,7 +106,7 @@ def repair():
                 text, cleared = re.subn(r', "' + re.escape(url) + r'"\),', ", nil),", text)
                 removed += dropped + cleared
         path.write_text(text, encoding="utf-8")
-    RECORD.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+    RECORD.write_text(json.dumps(record, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
     print(f"{len(dead)} dead links: {replaced} uses now point at the site's front page, {removed} removed")
 
 
@@ -122,7 +128,7 @@ def main():
         for url, (result, status) in zip(todo, pool.map(ask, todo)):
             record[url] = {"result": result, "status": status, "checked": today}
     record = {url: record[url] for url in wanted if url in record}   # links no longer in the app are dropped
-    RECORD.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+    RECORD.write_text(json.dumps(record, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
     counts = {}
     for entry in record.values():
         counts[entry["result"]] = counts.get(entry["result"], 0) + 1

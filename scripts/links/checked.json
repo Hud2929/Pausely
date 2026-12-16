@@ -174,6 +174,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://accounts.wondershare.com/web/subscription": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://accounts.zoho.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -291,6 +296,11 @@
   },
   "https://analyze.intezer.com/account/billing": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://animestore.docomo.ne.jp/animestore/CF/help_qa_cancel": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -525,11 +535,6 @@
     "status": 200
   },
   "https://app.intercom.com/a/billing/": {
-    "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
-  },
-  "https://app.jasper.ai/account": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
@@ -848,11 +853,6 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
-  },
-  "https://atlasvpn.com/account/subscription": {
-    "checked": "2026-11-11",
-    "result": "unclear",
-    "status": 509
   },
   "https://attio.com/": {
     "checked": "2026-12-05",
@@ -1234,13 +1234,13 @@
     "result": "walled",
     "status": 403
   },
-  "https://claude.ai/": {
-    "checked": "2026-12-05",
+  "https://claude.ai/settings": {
+    "checked": "2026-11-11",
     "result": "walled",
     "status": 403
   },
-  "https://claude.ai/settings": {
-    "checked": "2026-11-11",
+  "https://claude.ai/settings/billing": {
+    "checked": "2026-12-16",
     "result": "walled",
     "status": 403
   },
@@ -1325,16 +1325,6 @@
     "status": 200
   },
   "https://coda.io/account": {
-    "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
-  },
-  "https://codeium.com/": {
-    "checked": "2026-12-05",
-    "result": "ok",
-    "status": 200
-  },
-  "https://codeium.com/account": {
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
@@ -1464,10 +1454,10 @@
     "result": "ok",
     "status": 200
   },
-  "https://cursor.sh/settings": {
-    "checked": "2026-11-11",
-    "result": "walled",
-    "status": 403
+  "https://cursor.com/dashboard": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
   },
   "https://customer.io/": {
     "checked": "2026-12-05",
@@ -1564,6 +1554,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://developer.apple.com/help/account/membership/renewal/": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
+  "https://devin.ai/pricing": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://dify.ai/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -1583,6 +1583,16 @@
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://docs.lovable.dev/introduction/manage-subscription": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
+  "https://docs.wisprflow.ai/articles/4152811715-manage-your-billing-invoices-company-details-payment-method-and-cancellation": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
   },
   "https://document360.com/": {
     "checked": "2026-12-05",
@@ -1626,6 +1636,11 @@
   },
   "https://drinklmnt.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/cancel-or-change-subscription": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -1726,6 +1741,11 @@
   },
   "https://fabfitfun.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://faq.bodi.com/us/en/answer?Id=9658&category_id=1708": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -1914,11 +1934,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://getpocket.com/premium/manage": {
-    "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
-  },
   "https://getrecharge.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2014,6 +2029,11 @@
     "result": "unclear",
     "status": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: "
   },
+  "https://ground.news/account/subscription": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://gumroad.com/settings": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2054,11 +2074,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://height.app/settings/billing": {
-    "checked": "2026-11-11",
-    "result": "unclear",
-    "status": "[Errno 54] Connection reset by peer"
-  },
   "https://hello.pricelabs.co/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2079,13 +2094,33 @@
     "result": "ok",
     "status": 200
   },
+  "https://help.careem.com/hc/en-us/articles/1500005893701-How-can-I-cancel-my-subscription": {
+    "checked": "2026-12-16",
+    "result": "walled",
+    "status": 403
+  },
   "https://help.laftel.net/hc/ko/articles/6011133529231": {
     "checked": "2026-12-06",
     "result": "walled",
     "status": 403
   },
+  "https://help.lingokids.com/hc/en-us/articles/115005569049-How-to-Cancel-Your-Lingokids-Subscription": {
+    "checked": "2026-12-16",
+    "result": "walled",
+    "status": 403
+  },
+  "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://help.salesforce.com/s/articleView?id=billing.htm": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://help.totalav.com/en/billing/-/cancel-a-subscription": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -2099,13 +2134,28 @@
     "result": "walled",
     "status": 403
   },
+  "https://help.yahoo.com/kb/sln2742.html": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://hex.tech/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
   },
+  "https://higgsfield.ai/creator-hub/help-center/refunds/how-do-i-cancel-my-subscription": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://hightouch.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://hily.com/billing/": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -2354,6 +2404,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://kb.parallels.com/en/123306": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://keap.com/": {
     "checked": "2026-12-05",
     "result": "unclear",
@@ -2459,6 +2514,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://ligue1.com/fr/legal/faq": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://line.me/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2554,11 +2614,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://lumalabs.ai/": {
-    "checked": "2026-12-05",
-    "result": "ok",
-    "status": 200
-  },
   "https://lumalabs.ai/dream-machine/subscription": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2591,6 +2646,11 @@
   },
   "https://makeheadway.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://manage.bostonglobe.com/cs/mc/login.aspx": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -2689,6 +2749,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://membership.latimes.com/subscription-info/cancel-sub": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://mention.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -2711,6 +2776,11 @@
   },
   "https://mhzchoice.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://midigi.digimobil.es": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -2766,6 +2836,11 @@
   },
   "https://molekule.com/account": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://monzo.com/help/monzo-perks/perks-cancellation-fee": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -2959,8 +3034,18 @@
     "result": "walled",
     "status": 403
   },
+  "https://my.norton.com/": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://my.norton.com/extspa/login": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://my.onepass.com.au/account/subscription-management": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -3629,11 +3714,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://runwayml.com/": {
-    "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
-  },
   "https://sakura.co/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -3641,11 +3721,6 @@
   },
   "https://savvycal.com/": {
     "checked": "2026-12-05",
-    "result": "ok",
-    "status": 200
-  },
-  "https://scottscheapflights.com/": {
-    "checked": "2026-11-11",
     "result": "ok",
     "status": 200
   },
@@ -3671,6 +3746,11 @@
   },
   "https://seats.aero/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://sec.theglobeandmail.com/myaccount/my-subscription": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -4044,8 +4124,38 @@
     "result": "ok",
     "status": 200
   },
+  "https://support.dmm.com/premium/article/47504": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
+  "https://support.google.com/googleone/answer/16476748?hl=en": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
+  "https://support.google.com/googleone/answer/16548195?hl=en": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
+  "https://support.picsart.com/hc/articles/360002231957": {
+    "checked": "2026-12-16",
+    "result": "walled",
+    "status": 403
+  },
   "https://support.simplisafe.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://support.thegymgroup.com/support/solutions/folders/44001244083": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
+  "https://support.truecaller.com/support/solutions/articles/81000392428-how-do-i-cancel-my-premium-subscription-ios-": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -4091,6 +4201,11 @@
   },
   "https://teamtreehouse.com/account/billing": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://telegram.org/faq_premium": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -4239,11 +4354,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://tv.apple.com/settings": {
-    "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
-  },
   "https://tv.youtube.com/manage/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -4359,11 +4469,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://vetcheck.app/account/plan": {
-    "checked": "2026-11-11",
-    "result": "unclear",
-    "status": "timed out"
-  },
   "https://viaplay.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -4409,6 +4514,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://web.meetcleo.com/faqs/en/articles/3325860-how-do-i-cancel-cleo-plus": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://web.mention.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -4436,6 +4546,11 @@
   },
   "https://wechat.com": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://wetransfer.com/help-center/subscriptions/cancel-subscription": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -4598,6 +4713,11 @@
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
+  },
+  "https://www.adac.de/mitgliedschaft/kuendigung/": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
   },
   "https://www.adalo.com/": {
     "checked": "2026-12-05",
@@ -4854,8 +4974,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.arrow-player.com/": {
-    "checked": "2026-12-05",
+  "https://www.arrowvideochannel.com/help": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -5424,6 +5544,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.chefsplate.com/about/how-to-cancel-chefsplate-subscription": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.chegg.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -5443,6 +5568,11 @@
     "checked": "2026-11-11",
     "result": "walled",
     "status": 429
+  },
+  "https://www.chewy.com/customer-care/chewy/creating-or-updating-chewy-rewards/cancel-chewy": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
   },
   "https://www.chilipiper.com/": {
     "checked": "2026-12-05",
@@ -5593,6 +5723,11 @@
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
+  },
+  "https://www.coles.com.au/help/coles-plus-delivery-and-coles-plus-saver/cancel-coles-plus": {
+    "checked": "2026-12-16",
+    "result": "walled",
+    "status": 403
   },
   "https://www.confluent.io/": {
     "checked": "2026-12-05",
@@ -5801,6 +5936,11 @@
   },
   "https://www.dailyharvest.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.dailywire.com/account/subscription": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -6274,6 +6414,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://www.facetuneapp.com/faq": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.factor75.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -6630,11 +6775,6 @@
     "status": 200
   },
   "https://www.getcensus.com/": {
-    "checked": "2026-12-05",
-    "result": "ok",
-    "status": 200
-  },
-  "https://www.getclockwise.com/": {
     "checked": "2026-12-05",
     "result": "ok",
     "status": 200
@@ -7151,6 +7291,11 @@
   },
   "https://www.ikonpass.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.illicoplus.ca/aide": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -8114,6 +8259,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.nikkei.com/help/feature/setup/subscribe/cancel/": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.ninjaone.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -8514,6 +8664,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.perplexity.ai/account/details": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.perplexity.ai/settings": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -8543,11 +8698,6 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
-  },
-  "https://www.phind.com/settings": {
-    "checked": "2026-11-11",
-    "result": "walled",
-    "status": 403
   },
   "https://www.photopea.com": {
     "checked": "2026-11-11",
@@ -8801,6 +8951,11 @@
   },
   "https://www.qustodio.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.rac.co.uk/breakdown-cover/breakdown-help/cancel-membership": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -9294,6 +9449,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.smartfit.com.mx/faqs/92-como-cancelar-meu-plano-smart": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.smartlead.ai/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -9704,6 +9864,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.telekom.de/kontakt/kuendigung": {
+    "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.telestream.net/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -9751,6 +9916,11 @@
   },
   "https://www.textmagic.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.theaa.com/help-support/contact-us-breakdown": {
+    "checked": "2026-12-16",
     "result": "ok",
     "status": 200
   },
@@ -10088,11 +10258,6 @@
     "checked": "2026-12-05",
     "result": "walled",
     "status": 403
-  },
-  "https://www.utomik.com/account": {
-    "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
   },
   "https://www.vagaro.com/": {
     "checked": "2026-12-05",

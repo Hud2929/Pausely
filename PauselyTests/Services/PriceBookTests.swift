@@ -258,7 +258,7 @@ final class PriceBookTests: XCTestCase {
                            expected, query)
         }
         XCTAssertEqual(SubscriptionCatalogService.shared.entry(named: "Millie's Library")?.category, .entertainment, "books, as Audible")
-        XCTAssertEqual(SubscriptionCatalogService.shared.entry(named: "Socar Passport")?.category, .travel)
+        XCTAssertNil(SubscriptionCatalogService.shared.entry(named: "Socar Passport"), "Socar ended Passport on 2025-08-11")
         XCTAssertNil(SubscriptionCatalogService.shared.entry(named: "Shinsegae Universe Club"), "it closes on 2026-12-31")
         XCTAssertNotNil(SubscriptionCatalogService.shared.entry(named: "Watcha"), "added with no price")
     }

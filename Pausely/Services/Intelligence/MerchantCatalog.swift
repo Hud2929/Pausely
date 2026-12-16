@@ -401,6 +401,7 @@ extension MerchantCatalog {
         pure("ChatGPT Team", "AI Tools", []),
         pure("Claude Pro", "AI Tools", ["anthropic.com", "claude.ai"], cancel: "https://claude.ai/settings/billing"),
         pure("Claude Max", "AI Tools", []),
+        pure("Claude Ultra", "AI Tools", []),
         pure("Midjourney", "AI Tools", ["midjourney.com"]),
         pure("Perplexity", "AI Tools", ["perplexity.ai"]),
         pure("Cursor", "AI Tools", ["cursor.com", "cursor.sh"]),

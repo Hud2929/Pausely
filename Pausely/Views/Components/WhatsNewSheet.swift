@@ -21,11 +21,9 @@ struct WhatsNewSheet: View {
 
                 // Only what this build really does.
                 VStack(alignment: .leading, spacing: 0) {
-                    item("Light mode", "Choose light or dark in Profile, Appearance.")
+                    item("Claude Ultra and 75 more", "New services to pick from, each with its logo. Services that closed are gone from the list.")
                     Hairline()
-                    item("Quick tour", "Five short pages on how everything works. Find it any time in Profile.")
-                    Hairline()
-                    item("Screenshot import, up front", "A bigger button on Home and in your list, so adding from a screenshot is easy to find.")
+                    item("When Pro ends", "Nothing you added is deleted. The free plan tracks five, and the rest wait for room on your list until you choose.")
                 }
                 .padding(.top, 20)
             }
@@ -74,7 +72,7 @@ struct WhatsNewSheetModifier: ViewModifier {
     @State private var showSheet = false
 
     /// Identifies the current What's New content. Bump it only when the sheet's content changes.
-    private let currentVersion = "1.16"
+    private let currentVersion = "1.17"
 
     func body(content: Content) -> some View {
         content
