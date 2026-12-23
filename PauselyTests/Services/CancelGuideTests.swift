@@ -138,6 +138,49 @@ final class CancelGuideTests: XCTestCase {
         XCTAssertFalse(try XCTUnwrap(book.guide(named: "Apple Music")).asksWhoBills, "Apple's own")
     }
 
+    /// "Flo" the period tracker was once shown the Korean music service FLO's steps.
+    func testCapitalsTellFloFromFLO() {
+        XCTAssertEqual(book.guide(named: "Flo")?.name, "Flo Premium")
+        XCTAssertEqual(book.guide(named: "flo")?.name, "Flo Premium")
+        XCTAssertEqual(book.guide(named: "FLO")?.name, "FLO")
+        XCTAssertEqual(book.guide(named: "플로")?.name, "FLO")
+    }
+
+    /// The sentence around a name is translated and the name is not, so what a step names is a name, a
+    /// number or an address: "Call the number on your membership card" once came out half in English.
+    func testAStepNamesAndNeverDescribes() {
+        for guide in book.guides {
+            for step in guide.steps {
+                guard let words = step.target else { continue }
+                let described = ["the ", "your ", "its ", "a ", "an "].contains { words.hasPrefix($0) }
+                switch step.action {
+                case .call: XCTAssertGreaterThanOrEqual(words.filter(\.isNumber).count, 3, "\(guide.name): \(words)")
+                case .email: XCTAssertNotNil(words.range(of: #"^[^@\s]+@[^@\s]+\.\w+$"#, options: .regularExpression), "\(guide.name): \(words)")
+                case .write: XCTAssertTrue(!described && words.contains(where: \.isNumber), "\(guide.name): \(words)")
+                case .pick: break
+                default: XCTAssertFalse(described, "\(guide.name): \(words)")
+                }
+            }
+        }
+    }
+
+    /// What Amazon bills is cancelled at Amazon, and only a video service among Prime Video's: NordVPN paid
+    /// through Amazon was sent to Prime Video, and in Canada to a page that is not there.
+    @MainActor
+    func testAmazonSendsVideoAndEverythingElseToTheirOwnPages() {
+        func help(_ name: String, _ biller: String) -> CancelHelp {
+            CancelHelp.find(for: Subscription(name: name, amount: 5, currency: "USD", billingFrequency: .monthly, paymentMethod: biller))
+        }
+        for name in ["NordVPN", "Seed", "One Medical", "Ring Protect", "MasterClass"] { XCTAssertEqual(help(name, "Amazon").kind, .amazon, name) }
+        for name in ["Paramount+", "Starz", "MLB.TV"] { XCTAssertEqual(help(name, "Amazon").kind, .amazonChannel, name) }
+        XCTAssertEqual(help("Anything at all", "Prime Video").kind, .amazonChannel)
+        XCTAssertEqual(CancelHelp.amazonLink(video: false, region: "CA")?.absoluteString, "https://www.amazon.ca/yourmembershipsandsubscriptions")
+        XCTAssertEqual(CancelHelp.amazonLink(video: true, region: "US")?.absoluteString, "https://www.amazon.com/myac")
+        XCTAssertEqual(CancelHelp.amazonLink(video: true, region: "CA")?.absoluteString, "https://www.primevideo.com/settings")
+        XCTAssertEqual(CancelHelp.amazonSteps(video: false, name: "NordVPN"),
+                       ["Sign in at Amazon.", "Open “Your Memberships & Subscriptions”.", "Choose NordVPN.", "Tap “Manage Subscription”.", "Tap “Cancel Subscription”."])
+    }
+
     /// An icon has no words on it to look for.
     func testNoStepQuotesAnIconAsIfItWereWritten() {
         for guide in book.guides {

@@ -27,7 +27,8 @@ RECORD = pathlib.Path(__file__).with_name("checked.json")
 SOURCES = ["Pausely/Services/ServiceDatabase.swift", "Pausely/Services/CatalogData.swift"]
 # A service: `cancelURL: "…"`. A catalog row: `.init("Name", .category, "…")`.
 HELP_SOURCES = ["Pausely/Services/ServiceMatcher.swift"]
-HELP_LINK = re.compile(r'static let (?:applesSubscriptions|googlePlaySubscriptions|amazonChannels) = URL\(string: "([^"]+)"\)')
+HELP_LINK = re.compile(r'static let (?:applesSubscriptions|googlePlaySubscriptions) = URL\(string: "([^"]+)"\)')
+AMAZON_LINK = re.compile(r'"(https://www\.(?:amazon|primevideo)\.[a-z.]+/[a-z]+)"')
 LINK = re.compile(r'cancelURL: "([^"]+)"|\.init\("(?:[^"\\]|\\.)*", \.\w+, "([^"]+)"\)')
 # The cancel guides' links (scripts/cancel/guides.py).
 GUIDES = "Pausely/Resources/CancelGuides.json"
@@ -42,7 +43,8 @@ def links():
     # The stores' own subscription pages, which CancelHelp offers for anything billed through them
     # (LinkCheckTests counts them too; without them every run dropped their record).
     for source in HELP_SOURCES:
-        found.update(HELP_LINK.findall((ROOT / source).read_text(encoding="utf-8")))
+        text = (ROOT / source).read_text(encoding="utf-8")
+        found.update(HELP_LINK.findall(text) + AMAZON_LINK.findall(text))
     found.update(guide["link"] for guide in json.loads((ROOT / GUIDES).read_text(encoding="utf-8"))["guides"])
     return sorted(found)
 

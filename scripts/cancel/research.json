@@ -411,8 +411,7 @@
   "source": "https://www.acg.aaa.com/aaa-membership/automatic-renewal.html",
   "steps": [
    {
-    "do": "call",
-    "on": "the number on your membership card"
+    "do": "card"
    },
    {
     "do": "ask"
@@ -684,7 +683,7 @@
   "steps": [
    {
     "do": "call",
-    "on": "ADT at the number on the linked page"
+    "on": "1-800-238-2727"
    },
    {
     "do": "ask"
@@ -982,8 +981,7 @@
     "on": "Close account"
    },
    {
-    "do": "type",
-    "on": "your account ID"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -3645,7 +3643,7 @@
     "on": "Your Orders"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the order that includes your service appointment"
    },
    {
@@ -5790,7 +5788,7 @@
     "on": "app.attio.com"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your workspace name"
    },
    {
@@ -5843,7 +5841,7 @@
     "on": "app.attio.com"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your workspace name"
    },
    {
@@ -7602,7 +7600,7 @@
     "on": "Dedicated Inference"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your model"
    },
    {
@@ -7610,7 +7608,7 @@
     "on": "Deployments"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the deployment"
    },
    {
@@ -8358,7 +8356,7 @@
     "on": "manage.bigcommerce.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the store name"
    },
    {
@@ -13878,7 +13876,7 @@
     "on": "Manage people"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the candidates you want to update"
    },
    {
@@ -14279,8 +14277,10 @@
     "on": "888-707-2469"
    },
    {
-    "do": "form",
-    "on": "the cancellation form they email you, then take the call they book"
+    "do": "mailedForm"
+   },
+   {
+    "do": "booked"
    },
    {
     "do": "ask"
@@ -15412,7 +15412,7 @@
   "steps": [
    {
     "do": "signIn",
-    "on": "clickhouse.cloud, then stop and delete every service"
+    "on": "clickhouse.cloud"
    },
    {
     "do": "tap",
@@ -15567,8 +15567,7 @@
     "do": "reason"
    },
    {
-    "do": "call",
-    "on": "Clio's support team at the number on the linked page"
+    "do": "number"
    },
    {
     "do": "confirm",
@@ -15792,8 +15791,8 @@
   "source": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/231983328-How-do-I-cancel-my-Cloudbeds-subscription",
   "steps": [
    {
-    "do": "signIn",
-    "on": "your Cloudbeds Billing Portal"
+    "do": "signInOwn",
+    "on": "Cloudbeds"
    },
    {
     "do": "open",
@@ -16264,7 +16263,7 @@
     "on": "cockroachlabs.cloud"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the name of the cluster"
    },
    {
@@ -16275,8 +16274,7 @@
     "on": "Delete cluster"
    },
    {
-    "do": "type",
-    "on": "the name of the cluster"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -16444,7 +16442,7 @@
     "on": "codesandbox.io"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your workspace"
    },
    {
@@ -16889,11 +16887,11 @@
     "on": "confluent.cloud"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your environment"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the cluster you want to delete"
    },
    {
@@ -16905,8 +16903,7 @@
     "on": "Delete cluster"
    },
    {
-    "do": "type",
-    "on": "the cluster name"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -21329,8 +21326,7 @@
     "on": "Destroy"
    },
    {
-    "do": "type",
-    "on": "the name of the Droplet"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -21438,8 +21434,8 @@
   "source": "https://meta.discourse.org/raw/306413/1",
   "steps": [
    {
-    "do": "signIn",
-    "on": "your Discourse site"
+    "do": "signInOwn",
+    "on": "Discourse"
    },
    {
     "do": "open",
@@ -21754,7 +21750,7 @@
     "on": "app.docker.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your organization account"
    },
    {
@@ -22247,7 +22243,10 @@
    },
    {
     "do": "chat",
-    "on": "ask for a live agent and book the short call they require"
+    "on": "live agent"
+   },
+   {
+    "do": "booked"
    },
    {
     "do": "form",
@@ -22331,8 +22330,11 @@
   "source": "https://docs.dovetail.com/help/update-your-subscription",
   "steps": [
    {
+    "do": "admin"
+   },
+   {
     "do": "signIn",
-    "on": "dovetail.com as a workspace admin"
+    "on": "dovetail.com"
    },
    {
     "do": "menu"
@@ -23122,8 +23124,11 @@
   "source": "https://docs.dust.tt/docs/user-documentation/admins/billing/subscriptions-and-payments",
   "steps": [
    {
+    "do": "admin"
+   },
+   {
     "do": "signIn",
-    "on": "app.dust.tt as a workspace admin"
+    "on": "app.dust.tt"
    },
    {
     "do": "open",
@@ -23288,8 +23293,7 @@
   "source": "https://ee.co.uk/help/profile/leaving-ee/leaving-ee-what-you-need-to-know",
   "steps": [
    {
-    "do": "call",
-    "on": "the number on EE's contact page"
+    "do": "number"
    },
    {
     "do": "ask"
@@ -23891,8 +23895,11 @@
   "source": "https://helpdesk.egnyte.com/hc/en-us/articles/201639424-Billing-FAQs",
   "steps": [
    {
-    "do": "signIn",
-    "on": "your Egnyte domain as an administrator"
+    "do": "admin"
+   },
+   {
+    "do": "signInOwn",
+    "on": "Egnyte"
    },
    {
     "do": "open",
@@ -24035,7 +24042,7 @@
   "steps": [
    {
     "do": "signIn",
-    "on": "cloud.elastic.co and repeat this for every deployment or project"
+    "on": "cloud.elastic.co"
    },
    {
     "do": "open",
@@ -24051,6 +24058,9 @@
    },
    {
     "do": "finish"
+   },
+   {
+    "do": "each"
    }
   ],
   "stores": [],
@@ -25893,7 +25903,7 @@
   "steps": [
    {
     "do": "signIn",
-    "on": "fairyloot.com (US and Canada: us.fairyloot.com)"
+    "on": "fairyloot.com"
    },
    {
     "do": "open",
@@ -27312,7 +27322,7 @@
     "on": "My Projects"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the project you want to manage"
    },
    {
@@ -29360,8 +29370,8 @@
   "source": "https://support.freshdesk.com/support/solutions/articles/225486-how-do-i-delete-or-cancel-my-account-",
   "steps": [
    {
-    "do": "signIn",
-    "on": "your Freshdesk site"
+    "do": "signInOwn",
+    "on": "Freshdesk"
    },
    {
     "do": "open",
@@ -30543,7 +30553,7 @@
     "on": "app.genially.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the team with the Premium plan"
    },
    {
@@ -31124,8 +31134,7 @@
     "on": "Delete this enterprise"
    },
    {
-    "do": "type",
-    "on": "the enterprise slug"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -31369,7 +31378,7 @@
     "on": "go.glideapps.com"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your organization name"
    },
    {
@@ -31569,8 +31578,7 @@
     "on": "Cancel Subscription"
    },
    {
-    "do": "form",
-    "on": "the cancellation form"
+    "do": "fill"
    },
    {
     "do": "finish"
@@ -31769,8 +31777,19 @@
   "source": "https://support.goto.com/connect/help/cancel-my-goto-connect-subscription",
   "steps": [
    {
-    "do": "form",
-    "on": "Contact Us: pick GoTo Connect, tap Next, then call the number it shows"
+    "do": "open",
+    "on": "Contact Us"
+   },
+   {
+    "do": "choose",
+    "on": "GoTo Connect"
+   },
+   {
+    "do": "tap",
+    "on": "Next"
+   },
+   {
+    "do": "number"
    },
    {
     "do": "ask"
@@ -32550,8 +32569,7 @@
     "do": "agree"
    },
    {
-    "do": "type",
-    "on": "your email address"
+    "do": "verify"
    },
    {
     "do": "confirm",
@@ -32605,8 +32623,7 @@
     "do": "agree"
    },
    {
-    "do": "type",
-    "on": "your email address"
+    "do": "verify"
    },
    {
     "do": "confirm",
@@ -33120,8 +33137,19 @@
     "do": "owner"
    },
    {
-    "do": "form",
-    "on": "Contact Us: pick Grasshopper, tap Next, then call the number it shows"
+    "do": "open",
+    "on": "Contact Us"
+   },
+   {
+    "do": "choose",
+    "on": "Grasshopper"
+   },
+   {
+    "do": "tap",
+    "on": "Next"
+   },
+   {
+    "do": "number"
    },
    {
     "do": "ask"
@@ -33680,8 +33708,7 @@
     "on": "Yes — have Gusto pay and file” / “No — I'll handle it myself"
    },
    {
-    "do": "type",
-    "on": "your company's name"
+    "do": "typeAsked"
    },
    {
     "do": "agree"
@@ -33733,8 +33760,7 @@
     "on": "Yes — have Gusto pay and file” / “No — I'll handle it myself"
    },
    {
-    "do": "type",
-    "on": "your company's name"
+    "do": "typeAsked"
    },
    {
     "do": "agree"
@@ -33857,7 +33883,7 @@
     "on": "app.hey.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your HEY email address"
    },
    {
@@ -35051,7 +35077,7 @@
     "on": "dashboard.heroku.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the app you want to delete"
    },
    {
@@ -35175,7 +35201,7 @@
     "on": "console.hetzner.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the project that contains the product"
    },
    {
@@ -35183,7 +35209,7 @@
     "on": "Server"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the server"
    },
    {
@@ -36838,7 +36864,7 @@
     "on": "app.hubstaff.com"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your organization name"
    },
    {
@@ -38343,7 +38369,7 @@
     "on": "dashboard.instatus.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the project"
    },
    {
@@ -38704,8 +38730,7 @@
   "source": "https://iterable.com/legal/master-services-agreement/",
   "steps": [
    {
-    "do": "write",
-    "on": "the attention of “General Counsel” at the recipient Party’s address"
+    "do": "contract"
    },
    {
     "do": "email",
@@ -38882,7 +38907,7 @@
     "on": "app.jasper.ai"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your workspace name"
    },
    {
@@ -42807,7 +42832,7 @@
     "on": "Show selector"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the show you want to manage"
    },
    {
@@ -43725,8 +43750,7 @@
     "do": "agree"
    },
    {
-    "do": "type",
-    "on": "your email address"
+    "do": "verify"
    },
    {
     "do": "confirm",
@@ -44008,8 +44032,8 @@
     "do": "owner"
    },
    {
-    "do": "signIn",
-    "on": "your LiveAgent address"
+    "do": "signInOwn",
+    "on": "LiveAgent"
    },
    {
     "do": "open",
@@ -44165,7 +44189,7 @@
     "on": "Billing"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the website you want to cancel the subscription for"
    },
    {
@@ -46512,8 +46536,7 @@
     "on": "Manage Subscription"
    },
    {
-    "do": "type",
-    "on": "your password"
+    "do": "verify"
    },
    {
     "do": "finish"
@@ -46667,7 +46690,7 @@
     "on": "app.maze.co"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the relevant team"
    },
    {
@@ -48545,7 +48568,7 @@
     "on": "miro.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the team associated with the subscription"
    },
    {
@@ -48810,15 +48833,18 @@
   "source": "https://success.mixmax.com/en/articles/8061944-how-to-cancel-mixmax-plans",
   "steps": [
    {
+    "do": "admin"
+   },
+   {
     "do": "signIn",
-    "on": "app.mixmax.com as a workspace admin"
+    "on": "app.mixmax.com"
    },
    {
     "do": "open",
     "on": "Team members"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the member"
    },
    {
@@ -48854,8 +48880,11 @@
   "source": "https://docs.mixpanel.com/docs/pricing",
   "steps": [
    {
+    "do": "admin"
+   },
+   {
     "do": "signIn",
-    "on": "mixpanel.com as Owner or Billing Admin"
+    "on": "mixpanel.com"
    },
    {
     "do": "gear"
@@ -48904,8 +48933,8 @@
     "do": "manager"
    },
    {
-    "do": "signIn",
-    "on": "your MoEngage dashboard"
+    "do": "signInOwn",
+    "on": "MoEngage"
    },
    {
     "do": "open",
@@ -49323,8 +49352,7 @@
     "on": "Terminate"
    },
    {
-    "do": "type",
-    "on": "the cluster name"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -49536,8 +49564,11 @@
   "source": "https://business.mosyle.com/legal/billing",
   "steps": [
    {
+    "do": "admin"
+   },
+   {
     "do": "signIn",
-    "on": "mybusiness.mosyle.com as an administrator"
+    "on": "mybusiness.mosyle.com"
    },
    {
     "do": "open",
@@ -51252,8 +51283,7 @@
   "source": "https://www.nationwide.com/personal/contact/",
   "steps": [
    {
-    "do": "call",
-    "on": "your Nationwide agent"
+    "do": "agent"
    },
    {
     "do": "ask"
@@ -52646,8 +52676,7 @@
     "on": "legal@northbeam.io"
    },
    {
-    "do": "write",
-    "on": "the address listed on the Cover Page"
+    "do": "contract"
    },
    {
     "do": "ask"
@@ -53037,7 +53066,7 @@
     "do": "menu"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your team name"
    },
    {
@@ -54349,8 +54378,7 @@
     "do": "manager"
    },
    {
-    "do": "write",
-    "on": "its address set forth in the Contracting Entities Table"
+    "do": "contract"
    },
    {
     "do": "email",
@@ -55094,8 +55122,7 @@
     "on": "Manage Subscription"
    },
    {
-    "do": "type",
-    "on": "your password"
+    "do": "verify"
    },
    {
     "do": "tap",
@@ -55782,8 +55809,7 @@
     "on": "paddle.net"
    },
    {
-    "do": "type",
-    "on": "your email or transaction details"
+    "do": "typeAsked"
    },
    {
     "do": "pickPlan"
@@ -56093,7 +56119,7 @@
     "on": "app.papermark.com"
    },
    {
-    "do": "tap",
+    "do": "pick",
     "on": "your team name"
    },
    {
@@ -57057,8 +57083,11 @@
   "source": "https://support.personio.de/hc/en-us/articles/5659436229277-Get-help-with-Personio",
   "steps": [
    {
-    "do": "signIn",
-    "on": "your company’s Personio address, as Contract Owner or administrator"
+    "do": "admin"
+   },
+   {
+    "do": "signInOwn",
+    "on": "Personio"
    },
    {
     "do": "open",
@@ -57066,7 +57095,7 @@
    },
    {
     "do": "chat",
-    "on": "Support AI, and ask it to connect you with someone"
+    "on": "Support AI"
    },
    {
     "do": "tap",
@@ -57825,7 +57854,7 @@
     "on": "pitch.com"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your workspace name"
    },
    {
@@ -58027,7 +58056,7 @@
     "on": "PlanetScale"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your database"
    },
    {
@@ -58043,8 +58072,7 @@
     "on": "Delete database"
    },
    {
-    "do": "type",
-    "on": "the database name"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -58075,7 +58103,7 @@
     "on": "PlanetScale"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your database"
    },
    {
@@ -58091,8 +58119,7 @@
     "on": "Delete database"
    },
    {
-    "do": "type",
-    "on": "the database name"
+    "do": "typeAsked"
    },
    {
     "do": "confirm",
@@ -61470,7 +61497,7 @@
     "on": "Products & billing"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your company name"
    },
    {
@@ -61512,7 +61539,7 @@
     "on": "Products & billing"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your company name"
    },
    {
@@ -61554,7 +61581,7 @@
     "on": "Products & billing"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your company name"
    },
    {
@@ -62963,7 +62990,7 @@
    },
    {
     "do": "email",
-    "on": "notices [at] recordedfuture [dot] com"
+    "on": "notices@recordedfuture.com"
    },
    {
     "do": "ask"
@@ -63135,7 +63162,7 @@
     "on": "Databases"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "the database"
    },
    {
@@ -63179,7 +63206,7 @@
     "on": "cloud.redpanda.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your cluster"
    },
    {
@@ -64498,7 +64525,7 @@
     "on": "account menu"
    },
    {
-    "do": "tap",
+    "do": "pick",
     "on": "your plan name"
    },
    {
@@ -64550,7 +64577,7 @@
     "on": "account menu"
    },
    {
-    "do": "tap",
+    "do": "pick",
     "on": "your plan name"
    },
    {
@@ -65844,7 +65871,7 @@
     "on": "app.sbc.sage.com"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your business name"
    },
    {
@@ -66523,8 +66550,11 @@
   "source": "https://support.scoro.com/hc/en-us/articles/12780143621517-Plan-add-ons-and-billing",
   "steps": [
    {
-    "do": "signIn",
-    "on": "your Scoro site as its administrator"
+    "do": "admin"
+   },
+   {
+    "do": "signInOwn",
+    "on": "Scoro"
    },
    {
     "do": "open",
@@ -67702,8 +67732,7 @@
     "do": "manager"
    },
    {
-    "do": "write",
-    "on": "the party’s address specified on the Order Form"
+    "do": "contract"
    },
    {
     "do": "ask"
@@ -68623,7 +68652,7 @@
     "on": "Donate to Signal"
    },
    {
-    "do": "tap",
+    "do": "pick",
     "on": "your subscription"
    },
    {
@@ -70921,7 +70950,7 @@
     "on": "SonarQube Cloud"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your organization"
    },
    {
@@ -71632,8 +71661,7 @@
   "source": "https://www.splunk.com/en_us/legal/splunk-general-terms.html",
   "steps": [
    {
-    "do": "write",
-    "on": "the addresses in the Order"
+    "do": "contract"
    },
    {
     "do": "ask"
@@ -72649,8 +72677,7 @@
   "source": "https://www.statefarm.com/help-center/account-management/account-essentials/cancel-policy-sf",
   "steps": [
    {
-    "do": "call",
-    "on": "your local State Farm agent"
+    "do": "agent"
    },
    {
     "do": "ask"
@@ -77676,7 +77703,7 @@
     "on": "Services"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the service you want to turn off"
    },
    {
@@ -78936,7 +78963,7 @@
     "on": "Trackers & Subscription Plans"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the desired tracker"
    },
    {
@@ -78985,7 +79012,7 @@
     "on": "Trackers & Subscription Plans"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the desired tracker"
    },
    {
@@ -80379,7 +80406,7 @@
   "steps": [
    {
     "do": "signIn",
-    "on": "console.twilio.com, then end any plan under Billing > Subscriptions"
+    "on": "console.twilio.com"
    },
    {
     "do": "open",
@@ -81461,7 +81488,7 @@
     "on": "Servers"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "the server"
    },
    {
@@ -81517,7 +81544,7 @@
     "on": "Billing"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your credit card"
    },
    {
@@ -81625,8 +81652,8 @@
     "do": "owner"
    },
    {
-    "do": "signIn",
-    "on": "your UserVoice admin console"
+    "do": "signInOwn",
+    "on": "UserVoice"
    },
    {
     "do": "gear"
@@ -81864,8 +81891,11 @@
   "source": "https://support.vagaro.com/hc/en-us/articles/204347110-Cancel-or-Pause-Your-Vagaro-Subscription",
   "steps": [
    {
+    "do": "owner"
+   },
+   {
     "do": "signIn",
-    "on": "vagaro.com, as the business owner"
+    "on": "vagaro.com"
    },
    {
     "do": "open",
@@ -81882,9 +81912,6 @@
    {
     "do": "tap",
     "on": "Cancel My Vagaro Subscription"
-   },
-   {
-    "do": "reason"
    },
    {
     "do": "agree"
@@ -84157,7 +84184,7 @@
     "on": "Cancel Membership"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your final month"
    },
    {
@@ -84226,7 +84253,7 @@
     "on": "DATABASE selector"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "a database"
    },
    {
@@ -84850,7 +84877,7 @@
     "on": "whimsical.com"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your workspace name"
    },
    {
@@ -86036,8 +86063,7 @@
     "do": "manager"
    },
    {
-    "do": "write",
-    "on": "the address shown in or linked from the Signature Document or Order Form"
+    "do": "contract"
    },
    {
     "do": "email",
@@ -87539,7 +87565,7 @@
    },
    {
     "do": "chat",
-    "on": "ZenBusiness support, for Registered Agent or Worry-Free Compliance"
+    "on": "ZenBusiness support"
    },
    {
     "do": "ask"
@@ -89505,7 +89531,7 @@
     "on": "iubenda.com"
    },
    {
-    "do": "choose",
+    "do": "pick",
     "on": "your website/app"
    },
    {
@@ -89877,7 +89903,7 @@
     "on": "smol"
    },
    {
-    "do": "open",
+    "do": "pick",
     "on": "your smol products"
    },
    {

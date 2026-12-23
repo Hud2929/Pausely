@@ -14177,6 +14177,126 @@
         }
       }
     },
+    "Call the number on your membership card.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل بالرقم المكتوب على بطاقة عضويتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rufen Sie die Nummer auf Ihrer Mitgliedskarte an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llama al número de tu tarjeta de socio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appelez le numéro inscrit sur votre carte de membre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会員カードに書かれた番号に電話します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "회원 카드에 적힌 번호로 전화하세요."
+          }
+        }
+      }
+    },
+    "Call the number shown on its page.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل بالرقم الظاهر في صفحته."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rufen Sie die Nummer an, die auf der Seite steht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llama al número que aparece en su página."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appelez le numéro indiqué sur sa page."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ページに載っている番号に電話します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페이지에 나온 번호로 전화하세요."
+          }
+        }
+      }
+    },
+    "Call your insurance agent.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل بوكيل التأمين الخاص بك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rufen Sie Ihren Versicherungsvertreter an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llama a tu agente de seguros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appelez votre agent d'assurance."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "担当の保険代理店に電話します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "담당 보험 설계사에게 전화하세요."
+          }
+        }
+      }
+    },
     "Camera access is off. Allow Pausely in Settings to take a photo.": {
       "localizations": {
         "ar": {
@@ -17369,6 +17489,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "고르기"
+          }
+        }
+      }
+    },
+    "Choose %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswählen: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택: %@."
           }
         }
       }
@@ -21307,6 +21467,46 @@
         }
       }
     },
+    "Do the same for each one you have.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كرّر ذلك لكل ما لديك منها."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholen Sie das für jeden weiteren Eintrag."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz lo mismo con cada uno que tengas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites de même pour chacun des vôtres."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかにもある場合は、それぞれ同じようにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가지고 있는 항목마다 똑같이 하세요."
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "ar": {
@@ -24244,6 +24444,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "스크린샷으로 날짜 채우기"
+          }
+        }
+      }
+    },
+    "Fill in the form it shows.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "املأ النموذج الذي يظهر."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füllen Sie das angezeigte Formular aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellena el formulario que aparece."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplissez le formulaire affiché."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示されたフォームに記入します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면에 나온 양식을 작성하세요."
+          }
+        }
+      }
+    },
+    "Fill in the form they email you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "املأ النموذج الذي يرسلونه إليك بالبريد الإلكتروني."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füllen Sie das Formular aus, das Sie per E-Mail erhalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellena el formulario que te envían por correo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplissez le formulaire qu'ils vous envoient par e-mail."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールで届くフォームに記入します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이메일로 받은 양식을 작성하세요."
           }
         }
       }
@@ -37597,6 +37877,46 @@
         }
       }
     },
+    "Only an administrator can cancel: sign in as one.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن للمسؤول فقط الإلغاء: سجّل الدخول بحساب مسؤول."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur ein Administrator kann kündigen: Melden Sie sich als solcher an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo un administrador puede cancelar: inicia sesión como tal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul un administrateur peut résilier : connectez-vous avec ce rôle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約できるのは管理者だけです。管理者としてサインインしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "관리자만 해지할 수 있어요. 관리자 계정으로 로그인하세요."
+          }
+        }
+      }
+    },
     "Only renewal and free-trial alerts — change anytime in Settings.": {
       "localizations": {
         "ar": {
@@ -37845,46 +38165,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "AOL 계정의 Account Security 페이지를 여세요."
-          }
-        }
-      }
-    },
-    "Open Amazon Channels": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح قنوات Amazon"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amazon Channels öffnen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir Amazon Channels"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir Amazon Channels"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amazonチャンネルを開く"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amazon Channels 열기"
           }
         }
       }
@@ -50118,6 +50398,46 @@
         }
       }
     },
+    "Send a letter to the address in your contract.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل خطابًا إلى العنوان المذكور في عقدك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schicken Sie einen Brief an die Adresse in Ihrem Vertrag."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía una carta a la dirección que figura en tu contrato."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez une lettre à l'adresse indiquée dans votre contrat."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "契約書に書かれた住所に手紙を送ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계약서에 적힌 주소로 편지를 보내세요."
+          }
+        }
+      }
+    },
     "Send a new code": {
       "localizations": {
         "ar": {
@@ -51364,6 +51684,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 사이트에 로그인하세요."
+          }
+        }
+      }
+    },
+    "Sign in at your own %@ address.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل الدخول من عنوان %@ الخاص بك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melden Sie sich unter Ihrer eigenen %@-Adresse an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión en tu propia dirección de %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous à votre propre adresse %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご自分の%@のアドレスでサインインします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "본인의 %@ 주소에서 로그인하세요."
           }
         }
       }
@@ -53918,6 +54278,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple 구독 페이지를 스크린샷으로 찍어요. 추가하기 전에 찾은 내용을 확인할 수 있어요."
+          }
+        }
+      }
+    },
+    "Take the call they book with you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أجب عن المكالمة التي يحددون موعدها معك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nehmen Sie den Anruf an, den sie mit Ihnen vereinbaren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atiende la llamada que acuerden contigo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prenez l'appel dont ils conviennent avec vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予約した電話に出ます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예약한 전화를 받으세요."
           }
         }
       }
@@ -60324,6 +60724,46 @@
         }
       }
     },
+    "Type what it asks for, to confirm.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب ما يُطلب منك للتأكيد."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie zur Bestätigung ein, wonach gefragt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe lo que te pida para confirmar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez ce qui est demandé pour confirmer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認のため、求められたものを入力します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인을 위해 요청하는 내용을 입력하세요."
+          }
+        }
+      }
+    },
     "Type “%@” when it asks.": {
       "localizations": {
         "ar": {
@@ -66175,46 +66615,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "아직 P⁠a⁠u⁠s⁠e⁠l⁠y를 쓸 수 없어요"
-          }
-        }
-      }
-    },
-    "You cancel in Amazon Prime Video: sign in, then open Channels & Subscriptions.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتم الإلغاء في Amazon Prime Video: سجّل الدخول ثم افتح القنوات والاشتراكات."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sie kündigen in Amazon Prime Video: Melden Sie sich an und öffnen Sie Channels & Abos."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se cancela en Amazon Prime Video: inicia sesión y abre Canales y suscripciones."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La résiliation se fait dans Amazon Prime Video : connectez-vous puis ouvrez Chaînes et abonnements."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amazon Prime Videoで解約します。サインインして「チャンネルと定期購入」を開いてください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amazon Prime Video에서 해지해요. 로그인한 뒤 '채널 및 구독'을 여세요."
           }
         }
       }

@@ -261,7 +261,7 @@ final class EverydayPowerTests: XCTestCase {
                                             billingFrequency: .monthly, paymentMethod: "Amazon Prime Video")
         let amazonHelp = CancelHelp.find(for: primeCrunchyroll)
         XCTAssertEqual(amazonHelp.kind, .amazonChannel)
-        XCTAssertEqual(amazonHelp.link?.absoluteString, "https://www.amazon.com/gp/video/settings/channels")
+        XCTAssertEqual(amazonHelp.link, CancelHelp.amazonLink(video: true))
 
         let googleSpotify = Subscription(name: "Spotify", category: "Music", amount: 11.99, currency: "USD",
                                          billingFrequency: .monthly, paymentMethod: "Google Play")

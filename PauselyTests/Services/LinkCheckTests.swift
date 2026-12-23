@@ -27,7 +27,8 @@ final class LinkCheckTests: XCTestCase {
         var links = Set(ServiceDatabase.services.map(\.cancelURL))
         links.formUnion(SubscriptionCatalogService.shared.catalog.compactMap(\.cancellationURL))
         links.formUnion(CancelGuideBook.shipped.guides.map(\.link.absoluteString))
-        links.formUnion([CancelHelp.applesSubscriptions, CancelHelp.googlePlaySubscriptions, CancelHelp.amazonChannels].compactMap { $0?.absoluteString })
+        links.formUnion([CancelHelp.applesSubscriptions, CancelHelp.googlePlaySubscriptions].compactMap { $0?.absoluteString })
+        links.formUnion(Array(CancelHelp.amazonMemberships.values) + Array(CancelHelp.primeVideoSubscriptions.values) + [CancelHelp.primeVideoElsewhere])
         XCTAssertGreaterThan(links.count, 800)
 
         let neverChecked = links.filter { record[$0] == nil }.sorted()

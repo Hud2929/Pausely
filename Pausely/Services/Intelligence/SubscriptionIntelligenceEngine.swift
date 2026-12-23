@@ -372,7 +372,7 @@ struct SubscriptionIntelligenceEngine {
         }
         let amazonDomains = signals.contains { MerchantCatalog.registrableDomain($0.senderDomain).hasPrefix("amazon.") }
         if amazonDomains, !merchant.key.contains("amazon"), !merchant.key.contains("prime"),
-           let url = CancelHelp.amazonChannels?.absoluteString {
+           let url = CancelHelp.amazonLink(video: false)?.absoluteString {
             return ("Amazon", url)
         }
         return nil

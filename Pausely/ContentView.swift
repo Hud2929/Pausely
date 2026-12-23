@@ -273,6 +273,10 @@ struct RootView: View {
             // Starts listening for App Store transactions and fetches the plans' prices.
             await StoreKitManager.shared.loadProducts()
         }
+        .task {
+            // The cancel guides are read off the main thread, so the first screen that shows one doesn't wait.
+            await Task.detached(priority: .utility) { _ = CancelGuideBook.shipped }.value
+        }
         .onAppear {
             #if DEBUG
             DebugLaunchRouter.applyDemoModifiers(authManager: authManager)

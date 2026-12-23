@@ -36,9 +36,10 @@ final class AppLockUITests: XCTestCase {
         XCTAssertTrue(app.tab("tabHome").waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["appLockUnlock"].waitForExistence(timeout: 3), "back within 30 seconds: no lock")
 
-        // More than 30 seconds away, it asks again.
+        // More than 30 seconds away, it asks again. The time counts from when iOS puts the app in the background,
+        // which a busy simulator has been seen to do 4.5 seconds after the press.
         XCUIDevice.shared.press(.home)
-        sleep(33)
+        sleep(45)
         app.activate()
         XCTAssertTrue(app.buttons["appLockUnlock"].waitForExistence(timeout: 10), "back after 30 seconds: locked")
     }

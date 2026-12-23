@@ -77,8 +77,10 @@ struct CancelHelp: Equatable {
         case appleSubscription
         /// Billed through Google Play: cancelled in Google Play Payments & subscriptions.
         case googlePlay
-        /// Billed through Amazon Prime Video Channels: cancelled in Amazon Channels settings.
+        /// A video subscription added to Prime Video: cancelled among Prime Video's subscriptions.
         case amazonChannel
+        /// Anything else Amazon bills for (an app, a VPN, a membership): in Your Memberships & Subscriptions.
+        case amazon
         /// Billed by the service itself, and Pausely has its guide: the exact page and the exact steps.
         case guide
         /// Nothing known: a web search for how to cancel it, said to be one.
@@ -96,8 +98,57 @@ struct CancelHelp: Equatable {
         matcher.service(for: name)
     }
 
-    /// Amazon's Prime Video Channels management page and Google Play's subscriptions page.
-    static let amazonChannels = URL(string: "https://www.amazon.com/gp/video/settings/channels")
+    // Amazon's own pages, by the country a person shops in: a subscription is held by that country's Amazon.
+    // The addresses and the steps are Amazon's help pages' (read 2026-12-23); each address was asked for, and
+    // the one used before (gp/video/settings/channels) is not found in Canada, France and six more.
+    static let amazonMemberships: [String: String] = [
+        "US": "https://www.amazon.com/yourmembershipsandsubscriptions",
+        "CA": "https://www.amazon.ca/yourmembershipsandsubscriptions",
+        "GB": "https://www.amazon.co.uk/yourmembershipsandsubscriptions",
+        "IE": "https://www.amazon.ie/yourmembershipsandsubscriptions",
+        "DE": "https://www.amazon.de/yourmembershipsandsubscriptions",
+        "AT": "https://www.amazon.de/yourmembershipsandsubscriptions",
+        "FR": "https://www.amazon.fr/yourmembershipsandsubscriptions",
+        "ES": "https://www.amazon.es/yourmembershipsandsubscriptions",
+        "IT": "https://www.amazon.it/yourmembershipsandsubscriptions",
+        "NL": "https://www.amazon.nl/yourmembershipsandsubscriptions",
+        "BE": "https://www.amazon.com.be/yourmembershipsandsubscriptions",
+        "SE": "https://www.amazon.se/yourmembershipsandsubscriptions",
+        "PL": "https://www.amazon.pl/yourmembershipsandsubscriptions",
+        "AU": "https://www.amazon.com.au/yourmembershipsandsubscriptions",
+        "JP": "https://www.amazon.co.jp/yourmembershipsandsubscriptions",
+        "MX": "https://www.amazon.com.mx/yourmembershipsandsubscriptions",
+        "BR": "https://www.amazon.com.br/yourmembershipsandsubscriptions",
+        "IN": "https://www.amazon.in/yourmembershipsandsubscriptions",
+        "SA": "https://www.amazon.sa/yourmembershipsandsubscriptions",
+        "AE": "https://www.amazon.ae/yourmembershipsandsubscriptions",
+        "EG": "https://www.amazon.eg/yourmembershipsandsubscriptions"
+    ]
+    /// Where Prime Video add-ons are cancelled. Everywhere else it is Prime Video's own settings.
+    static let primeVideoSubscriptions: [String: String] = [
+        "US": "https://www.amazon.com/myac",
+        "GB": "https://www.amazon.co.uk/myac",
+        "DE": "https://www.amazon.de/myac",
+        "AT": "https://www.amazon.de/myac",
+        "JP": "https://www.amazon.co.jp/myac"
+    ]
+    static let primeVideoElsewhere = "https://www.primevideo.com/settings"
+
+    static func amazonLink(video: Bool, region: String? = Locale.current.region?.identifier) -> URL? {
+        let region = region ?? "US"
+        return URL(string: video ? primeVideoSubscriptions[region] ?? primeVideoElsewhere
+                                 : amazonMemberships[region] ?? "https://www.amazon.com/yourmembershipsandsubscriptions")
+    }
+
+    /// Amazon's own steps, for something Amazon bills for.
+    static func amazonSteps(video: Bool, name: String) -> [String] {
+        let steps: [(CancelGuide.Step.Action, String)] = video
+            ? [(.signIn, "Amazon"), (.open, "Subscriptions"), (.pick, name), (.tap, "Cancel")]
+            : [(.signIn, "Amazon"), (.open, "Your Memberships & Subscriptions"), (.pick, name), (.tap, "Manage Subscription"), (.tap, "Cancel Subscription")]
+        return steps.map { CancelGuide.Step(action: $0.0, target: $0.1).sentence }
+    }
+
+    /// Google Play's subscriptions page.
     static let googlePlaySubscriptions = URL(string: "https://play.google.com/store/account/subscriptions")
 
     private static let appleBillerNames: Set<String> = [
@@ -124,7 +175,8 @@ struct CancelHelp: Equatable {
                 let isFirstParty = (matchedID.map { amazonFirstPartyIDs.contains($0) } ?? false)
                     || lowerName.contains("amazon") || lowerName.contains("kindle") || lowerName.contains("audible")
                 if !isFirstParty {
-                    return CancelHelp(kind: .amazonChannel, link: amazonChannels)
+                    let video = billedBy != "amazon" || isVideo(subscription)
+                    return CancelHelp(kind: video ? .amazonChannel : .amazon, link: amazonLink(video: video))
                 }
             }
             if googlePlayBillerNames.contains(billedBy) {
@@ -152,9 +204,8 @@ struct CancelHelp: Equatable {
         case .googlePlay:
             guard let url = help.link ?? googlePlaySubscriptions else { return nil }
             return (url, false)
-        case .amazonChannel:
-            guard let url = help.link ?? amazonChannels else { return nil }
-            return (url, false)
+        case .amazonChannel, .amazon:
+            return help.link.map { ($0, false) }
         case .guide:
             // The service's own site, from the catalog: a guide's link can be a help centre or a page about cancelling.
             guard let site = siteLink(named: subscription.name) ?? help.guide.flatMap({ siteLink(named: $0.name) }) ?? help.link,
@@ -169,6 +220,13 @@ struct CancelHelp: Equatable {
         case .search:
             return nil
         }
+    }
+
+    /// Whether Amazon would sell it inside Prime Video: a film, series or sports service.
+    @MainActor
+    private static func isVideo(_ subscription: Subscription) -> Bool {
+        if let entry = SubscriptionCatalogService.shared.entry(named: subscription.name) { return [.entertainment, .sports].contains(entry.category) }
+        return ["entertainment", "sports", "streaming"].contains((subscription.category ?? "").lowercased())
     }
 
     @MainActor

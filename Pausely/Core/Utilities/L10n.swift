@@ -50,6 +50,12 @@ enum L10n {
         words.replacingOccurrences(of: " ", with: "\u{00A0}")
     }
 
+    /// A phone number or a postal address set into a sentence: in Arabic its groups of digits would
+    /// otherwise change places ("0800 783 1401" read "1401 783 0800").
+    static func leftToRight(_ words: String) -> String {
+        isRightToLeft ?? (Locale.current.language.characterDirection == .rightToLeft) ? "\u{2066}\(words)\u{2069}" : words
+    }
+
     /// A line of parts joined by " · " breaks after a dot, never before one. With `whole` parts it
     /// reads "Nov 24 ·" above "In 12 days"; it used to end "Nov 24 · In" with "12 days" under it.
     static func breakingAfterDots(_ line: String) -> String {

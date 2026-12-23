@@ -44,13 +44,22 @@ OPENS = {"cancel": "the page where cancelling happens", "account": "the signed-i
 EVIDENCE = {"page": "the company's own page was read", "search": "the company's page refuses programs; its words came from a search result",
             "contact": "the company publishes no way to cancel; this is its own support contact", "none": "nothing recurring to cancel"}
 # do → whether it takes "on". The app has one translated sentence for each (CancelGuide.swift).
-STEPS = {"signIn": True, "openApp": True, "open": True, "tap": True, "arrow": True, "choose": True, "scroll": True, "turnOff": True, "confirm": True, "type": True,
+STEPS = {"signIn": True, "signInOwn": True, "pick": True, "openApp": True, "open": True, "tap": True, "arrow": True, "choose": True, "scroll": True, "turnOff": True, "confirm": True, "type": True,
          "menu": False, "profile": False, "gear": False, "more": False, "pencil": False, "pickPlan": False, "reason": False, "finish": False,
          "resume": False, "agree": False, "save": False, "owner": False, "browser": False, "desktop": False, "verify": False, "call": True, "email": True, "chat": True, "form": True, "write": True,
-         "visit": False, "ask": False, "manager": False, "return": False}
+         "visit": False, "ask": False, "manager": False, "return": False,
+         "admin": False, "each": False, "number": False, "card": False, "agent": False, "contract": False, "typeAsked": False, "fill": False, "mailedForm": False, "booked": False}
 QUOTED = {"type", "open", "tap", "arrow", "choose", "scroll", "turnOff", "confirm"}
 CONTACTS = {"call", "email", "write"}
 SWIFT_ROW = re.compile(r'\.init\("((?:[^"\\]|\\.)*)", \.(\w+), (nil|"[^"]*")\)')
+
+
+def unnamed(do, on):
+    """Whether "on" describes something instead of naming it: the sentence around it is translated, "on" never is."""
+    described = re.match(r"(the|your|its|a|an)\s", on)   # "Your Account" is a heading, "your account" is not
+    return (do == "call" and len(re.sub(r"\D", "", on)) < 3 or do == "email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.\w+", on)
+            or do == "write" and (described or not re.search(r"\d", on)) or do in ("signIn", "form", "chat") and described
+            or do in ("open", "tap", "choose", "type") and described or do == "signIn" and re.search(r"\bas\b|,| and ", on))
 
 
 def catalog():
@@ -120,6 +129,7 @@ def problems(guide, names):
         if do not in STEPS: say(f"step {do!r} is not one of {list(STEPS)}"); continue
         if STEPS[do] != bool(on): say(f"step {do!r} " + ("needs" if STEPS[do] else "takes no") + ' "on"')
         if on and (len(on) > 70 or "\n" in on) and do != "write": say(f"{on!r} is too long for a button's name")
+        if on and unnamed(do, on): say(f"{do} {on!r} describes it: use a step that says so (number, card, agent, contract, fill, signInOwn, admin, pick, typeAsked, verify)")
     if len(steps) > 9: say("more than 9 steps: keep the ones a person needs")
     if way in ("none", "store"):
         if steps: say(f"way {way!r} takes no steps: the app says it itself")

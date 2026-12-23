@@ -11,6 +11,7 @@ struct NumberedSteps: View {
                     .font(.proof(.footnote, weight: .bold))
                 Text(verbatim: step)
                     .font(.footnote)
+                    .textSelection(.enabled)   // an address or a number can be copied
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)

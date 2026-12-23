@@ -44,18 +44,19 @@ struct CancelSubscriptionFlow: View {
 
     private var help: CancelHelp { CancelHelp.find(for: current) }
     private var conciergeUnlocked: Bool { paymentManager.isUnlocked(.cancelConcierge) }
+    private var isAmazonBilled: Bool { help.kind == .amazonChannel || help.kind == .amazon }
     private var isStoreBilled: Bool {
-        help.kind == .appleSubscription || help.kind == .googlePlay || help.kind == .amazonChannel
+        help.kind == .appleSubscription || help.kind == .googlePlay || isAmazonBilled
     }
 
     /// What the main button does when the service is cancelled by calling or writing to it.
     private var direct: (link: URL, label: String)? {
         guard help.kind == .guide, let guide = help.guide else { return nil }
         if let phone = guide.phoneLink, let number = guide.target(of: .call) {
-            return (phone, L10n.string("Call \(L10n.whole(number))"))
+            return (phone, L10n.string("Call \(L10n.leftToRight(L10n.whole(number)))"))
         }
         if guide.way == .email, let address = guide.emailAddress, let link = URL(string: "mailto:\(address)") {
-            return (link, L10n.string("Write to \(address)"))
+            return (link, L10n.string("Write to \(L10n.leftToRight(address))"))
         }
         return nil
     }
@@ -167,11 +168,10 @@ struct CancelSubscriptionFlow: View {
                             Text("You cancel in Google Play: sign in, then open Payments & subscriptions.")
                                 .font(.footnote)
                                 .fixedSize(horizontal: false, vertical: true)
-                        case .amazonChannel:
+                        case .amazonChannel, .amazon:
                             Perforation()
-                            Text("You cancel in Amazon Prime Video: sign in, then open Channels & Subscriptions.")
-                                .font(.footnote)
-                                .fixedSize(horizontal: false, vertical: true)
+                            Text("How to cancel").font(.footnote.weight(.semibold))
+                            NumberedSteps(steps: CancelHelp.amazonSteps(video: help.kind == .amazonChannel, name: current.name))
                         case .guide:
                             if let guide = help.guide {
                                 Perforation()
@@ -193,6 +193,22 @@ struct CancelSubscriptionFlow: View {
                 }
                 .padding(.top, 4)
 
+                // The button calls or writes; the page that says so stays within reach.
+                if direct != nil, let guide = help.guide {
+                    Button { safariLink = SafariLink(url: guide.link) } label: {
+                        HStack(spacing: 12) {
+                            Text(verbatim: guide.openLabel).font(.body).foregroundStyle(Color.inkText).multilineTextAlignment(.leading)
+                            Spacer(minLength: 8)
+                            RowChevron()
+                        }
+                        .padding(.vertical, 12)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("openGuidePageRow")
+                    .padding(.top, 12)
+                }
+
                 if asksWhoBills {
                     let onlyInStores = ownGuide?.isSoldOnlyInStores == true
                     PaidThroughQuestion(name: current.name, stores: billingStores, offersItself: !onlyInStores,
@@ -200,7 +216,7 @@ struct CancelSubscriptionFlow: View {
                         .padding(.top, 20)
                 }
 
-                if help.kind != .googlePlay && help.kind != .amazonChannel {
+                if help.kind != .googlePlay && !isAmazonBilled {
                     conciergeSection.padding(.top, 20)
                 }
 
@@ -219,8 +235,10 @@ struct CancelSubscriptionFlow: View {
                     // Apple's link opens the person's subscriptions in Settings, a number or an address opens
                     // the phone or the mail app; the rest open here.
                     if let direct {
-                        openURL(direct.link)
-                        didOpenPage = true
+                        // An iPad without a phone, a phone without a mail app: its page then, never nothing.
+                        openURL(direct.link) { opened in
+                            if opened { didOpenPage = true } else if let page = help.link { safariLink = SafariLink(url: page) }
+                        }
                     } else if help.kind == .appleSubscription, let link = help.link {
                         openURL(link)
                         didOpenPage = true
@@ -261,7 +279,7 @@ struct CancelSubscriptionFlow: View {
         switch help.kind {
         case .appleSubscription: return L10n.string("Open your subscriptions")
         case .googlePlay: return L10n.string("Open Google Play subscriptions")
-        case .amazonChannel: return L10n.string("Open Amazon Channels")
+        case .amazonChannel, .amazon: return L10n.string("Open your subscriptions")
         case .guide: return direct?.label ?? help.guide?.openLabel ?? L10n.string("Open website")
         case .search: return L10n.string("Search how to cancel")
         }

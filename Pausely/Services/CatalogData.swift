@@ -2241,6 +2241,7 @@ enum CatalogData {
     /// Other names a service is searched by, beside its own: Korean services by their Korean names
     /// (from the price research, which gave each its English and Korean name).
     static let otherNames: [String: [String]] = [
+        "Flo Premium": ["Flo", "flo"],
         "Coupang Wow": ["쿠팡 와우", "쿠팡 와우 멤버십", "쿠팡"],
         "Naver Plus Membership": ["네이버플러스 멤버십", "네이버플러스"],
         "Kurly Members": ["컬리멤버스", "컬리"],

@@ -47,16 +47,19 @@ struct CancelGuide: Decodable, Equatable {
 
     struct Step: Decodable, Equatable {
         enum Action: String, Decodable, CaseIterable {
-            case signIn, openApp, open, tap, arrow, choose, scroll, turnOff, confirm, type
-            case menu, profile, gear, more, pencil, pickPlan, reason, finish, resume, agree, save, owner, browser, desktop, verify
+            case signIn, signInOwn, openApp, open, tap, arrow, choose, pick, scroll, turnOff, confirm, type
+            case menu, profile, gear, more, pencil, pickPlan, reason, finish, resume, agree, save, owner, admin, each, browser, desktop, verify
             case call, email, chat, form, write, visit, ask, manager
+            // How to reach them, where the page gives no number, address or form of its own to name.
+            case number, card, agent, contract, typeAsked, fill, mailedForm, booked
             case returnItems = "return"
 
             /// Whether the step names something: a button, an address, a number.
             var namesSomething: Bool {
                 switch self {
-                case .signIn, .openApp, .open, .tap, .arrow, .choose, .scroll, .turnOff, .confirm, .type, .call, .email, .chat, .form, .write: return true
-                case .menu, .profile, .gear, .more, .pencil, .pickPlan, .reason, .finish, .resume, .agree, .save, .owner, .browser, .desktop, .verify, .visit, .ask, .manager, .returnItems: return false
+                case .signIn, .signInOwn, .openApp, .open, .tap, .arrow, .choose, .pick, .scroll, .turnOff, .confirm, .type, .call, .email, .chat, .form, .write: return true
+                case .menu, .profile, .gear, .more, .pencil, .pickPlan, .reason, .finish, .resume, .agree, .save, .owner, .admin, .each, .browser, .desktop, .verify, .visit, .ask, .manager, .returnItems,
+                     .number, .card, .agent, .contract, .typeAsked, .fill, .mailedForm, .booked: return false
                 }
             }
 
@@ -125,8 +128,6 @@ struct CancelGuide: Decodable, Equatable {
     func target(of action: Step.Action) -> String? { steps.first { $0.action == action }?.target }
 }
 
-// MARK: - The book
-
 // MARK: - Who bills for it
 
 extension CancelGuide {
@@ -151,8 +152,11 @@ extension CancelGuide {
     var asksWhoBills: Bool { billers.count > (isSoldOnlyInStores ? 1 : 0) }
 }
 
+// MARK: - The book
+
 struct CancelGuideBook: Decodable {
     let guides: [CancelGuide]
+    /// By the name exactly as written, a service's own before another's second name.
     private let byName: [String: CancelGuide]
     private let matcher: ServiceMatcher
 
@@ -164,7 +168,9 @@ struct CancelGuideBook: Decodable {
 
     init(guides: [CancelGuide]) {
         self.guides = guides
-        byName = Dictionary(guides.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
+        // "Flo" is the period tracker and "FLO" the Korean music service: only the capitals tell them apart.
+        byName = Dictionary(guides.map { ($0.name, $0) } + guides.flatMap { guide in (CatalogData.otherNames[guide.name] ?? []).map { ($0, guide) } },
+                            uniquingKeysWith: { first, _ in first })
         // The names people use for a service: the catalog's other names, and the known services' (their
         // plans too, "Netflix Premium"), all by the one matcher that never takes a name that only resembles.
         let known = Dictionary(ServiceDatabase.services.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
@@ -198,6 +204,18 @@ extension CancelGuide.Step {
         let words = target ?? ""
         switch action {
         case .signIn: return L10n.string("Sign in at \(words).")
+        case .signInOwn: return L10n.string("Sign in at your own \(words) address.")
+        case .pick: return L10n.string("Choose \(words).")
+        case .admin: return L10n.string("Only an administrator can cancel: sign in as one.")
+        case .each: return L10n.string("Do the same for each one you have.")
+        case .number: return L10n.string("Call the number shown on its page.")
+        case .card: return L10n.string("Call the number on your membership card.")
+        case .agent: return L10n.string("Call your insurance agent.")
+        case .contract: return L10n.string("Send a letter to the address in your contract.")
+        case .typeAsked: return L10n.string("Type what it asks for, to confirm.")
+        case .fill: return L10n.string("Fill in the form it shows.")
+        case .mailedForm: return L10n.string("Fill in the form they email you.")
+        case .booked: return L10n.string("Take the call they book with you.")
         case .openApp: return L10n.string("Open the \(words) app and sign in.")
         case .open: return L10n.string("Open “\(words)”.")
         case .tap: return L10n.string("Tap “\(words)”.")
@@ -222,11 +240,11 @@ extension CancelGuide.Step {
         case .browser: return L10n.string("Use a web browser. Its app can't cancel.")
         case .desktop: return L10n.string("Ask for the desktop website in the browser's page menu.")
         case .verify: return L10n.string("Enter your password or email address again if it asks.")
-        case .call: return L10n.string("Call \(words).")
-        case .email: return L10n.string("Write to \(words).")
+        case .call: return L10n.string("Call \(L10n.leftToRight(words)).")
+        case .email: return L10n.string("Write to \(L10n.leftToRight(words)).")
         case .chat: return L10n.string("Open the chat: \(words).")
         case .form: return L10n.string("Fill in the form: \(words).")
-        case .write: return L10n.string("Send a letter to \(words).")
+        case .write: return L10n.string("Send a letter to \(L10n.leftToRight(words)).")
         case .visit: return L10n.string("Go to your club or branch in person.")
         case .ask: return L10n.string("Ask them to cancel it and to confirm that in writing.")
         case .manager: return L10n.string("Tell your account manager in writing that you won't renew.")

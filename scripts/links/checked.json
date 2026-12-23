@@ -11234,6 +11234,56 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.ae/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.ca/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.co.jp/myac": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.co.jp/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.co.uk/myac": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.co.uk/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.au/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.be/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.br/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.mx/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -11258,11 +11308,6 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
-  },
-  "https://www.amazon.com/gp/video/settings/channels": {
-    "checked": "2026-11-27",
-    "result": "walled",
-    "status": 503
   },
   "https://www.amazon.com/hz5/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
@@ -11300,6 +11345,66 @@
     "status": 200
   },
   "https://www.amazon.com/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.de/myac": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.de/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.eg/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.es/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.fr/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 202
+  },
+  "https://www.amazon.ie/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.in/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.it/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.nl/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.pl/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.sa/yourmembershipsandsubscriptions": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.se/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200

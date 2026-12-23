@@ -82,6 +82,10 @@ What makes a guide right:
 - **It has to work on an iPhone.** `page.py probe` says when a phone is sent to a front page instead.
 - **Look for the deadline** ("the day before your next billing date", "5 days before delivery"): that is
   `notice`. And for the stores the company names: that is `stores`. Both were the commonest gaps.
+- **A step names, it never describes**: the sentence is translated and what it names is not. With no number on the page
+  use `number`, `card` or `agent`; an address that stands in the contract is `contract`; a site of the customer's own is
+  `signInOwn` with the company's name; an administrator is `admin`; "the server", "your workspace" is `pick`;
+  a name to type is `typeAsked`, a password or email `verify`. The check refuses the rest.
 - **An icon has no words**: a pencil is `pencil`, three dots `more`, a gear `gear`, an arrow or caret beside a button
   `arrow` on that button's words. Never "pencil icon" as if it were written there.
 - **A box to tick** is `agree`, a Save button without a name `save`, a word to type `type`, a password or address asked again `verify`,
