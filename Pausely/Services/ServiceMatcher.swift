@@ -185,10 +185,6 @@ struct CancelHelp: Equatable {
     /// Apple's own page for a person's subscriptions. iOS opens it in Settings.
     static let applesSubscriptions = URL(string: "https://apps.apple.com/account/subscriptions")
 
-    static func isFrontPage(_ url: URL) -> Bool {
-        url.path.isEmpty || url.path == "/"
-    }
-
     static func isApples(_ address: String) -> Bool {
         URL(string: address)?.host == "apps.apple.com"
     }

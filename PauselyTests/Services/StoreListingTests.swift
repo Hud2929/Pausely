@@ -97,13 +97,8 @@ final class StoreListingTests: XCTestCase {
         XCTAssertLessThanOrEqual(services, CatalogData.entries.count)
         XCTAssertGreaterThan(services + 100, CatalogData.entries.count, "the catalog has grown past what the listing says")
 
-        // A page on the service's own site where it is cancelled; a link to a front page is not one.
-        func isAPage(_ address: String?) -> Bool {
-            guard let address, let url = URL(string: address) else { return false }
-            return !CancelHelp.isFrontPage(url)
-        }
-        let pages = Set(ServiceDatabase.services.filter { isAPage($0.cancelURL) }.map { $0.name.lowercased() })
-            .union(CatalogData.entries.filter { isAPage($0.cancellationURL) }.map { $0.name.lowercased() })
+        // The page on the service's own site where it is cancelled: the cancel page, or the account page it is on.
+        let pages = CancelGuideBook.shipped.guides.filter { $0.opens == .cancel || $0.opens == .account }
         XCTAssertLessThanOrEqual(try number(#"cancellation page of \d+\+ services"#, in: text), pages.count)
 
         XCTAssertEqual(try number(#"\d+ currencies"#, in: text), CurrencyManager.shared.allCurrencies.count)

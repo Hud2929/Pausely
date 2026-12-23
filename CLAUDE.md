@@ -111,6 +111,13 @@ All pure and unit-tested; they take `now` and a `Calendar`.
 - `SubscriptionLifecycle`: trials that ended, renewals that passed; runs on load and on foreground.
 - `LifecycleEventLog`: on-device event history (added, kept, cancelled, reactivated, price changes).
 - `RenewalDecisions`, `VerdictFacts`: what's waiting for a keep-or-cancel decision, and its facts.
+- `CancelGuide` (`Core/Cancelling/`): how each service is cancelled. `Resources/CancelGuides.json` holds one guide per
+  service (every catalog row and known service; `CancelGuideTests` fails without one): the way (online, app, email, phone,
+  letter, account manager…), the deepest page that can be linked and what it opens, the steps in the company's own button
+  names, notice, access and which stores also bill it. `CancelHelp.find` (ServiceMatcher.swift) picks Apple's, Google
+  Play's or Amazon's steps when that is who bills, else the guide. It is built, never edited:
+  `scripts/cancel/research.json` (with sources and quotes) → `python3 scripts/cancel/guides.py build`. A new or changed
+  service goes through the `pausely-new-service` skill; a catalog row's own link is the service's site, never a cancel page.
 - `SavingsLedger`: the Savings Receipt (charges each cancellation avoided over 12 months).
 - `PausePlan`: rotation schedule, savings estimate and its reminders.
 

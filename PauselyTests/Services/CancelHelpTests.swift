@@ -109,12 +109,6 @@ final class CancelHelpTests: XCTestCase {
         XCTAssertEqual(help.link?.host, "www.netflix.com")
     }
 
-    func testAFrontPageIsToldFromAPage() {
-        XCTAssertTrue(CancelHelp.isFrontPage(URL(string: "https://www.example.com")!))
-        XCTAssertTrue(CancelHelp.isFrontPage(URL(string: "https://www.example.com/")!))
-        XCTAssertFalse(CancelHelp.isFrontPage(URL(string: "https://www.example.com/account/cancel")!))
-    }
-
     /// Anything Apple bills is cancelled in Settings by the same steps, so it gets those steps and
     /// Apple's own link, whether Pausely knows it as a service or only from the catalog.
     func testASubscriptionBilledByAppleGetsApplesSteps() {

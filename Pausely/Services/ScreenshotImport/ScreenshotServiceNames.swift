@@ -71,7 +71,7 @@ extension ScreenshotParser {
     /// things (G8), decided one by one from the catalog's 248 one-word names. For these, a town or a store's number in
     /// the row means a shop, unless something in it says subscription (`sharedNameMeansTheService`).
     static let sharedNames: [String] = [
-        "Abode", "Audible", "Beacons", "Box", "Brilliant", "Bumble", "CLEAR", "Calm", "Carvana", "Coda", "Copilot", "Costco",
+        "Abode", "Audible", "Beacons", "Box", "Brilliant", "Bumble", "CLEAR", "Calm", "Coda", "Copilot", "Costco",
         "Crave", "Cursor", "Drip", "Dropout", "Ecobee", "Factor", "Ghost", "Greenhouse", "Hallow", "Hinge", "Hopper",
         "Hostelworld", "Keeper", "Keeps", "Lattice", "Lemonade", "Lever", "Lime", "Linear", "Loom", "Max", "Medium",
         "Molekule", "Nebula", "Notion", "Oura", "Pandora", "Peacock", "Peloton", "Pi", "Prodigy", "Progressive", "Remote",

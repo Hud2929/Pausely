@@ -26,7 +26,7 @@ CACHE = pathlib.Path(os.environ.get("PAUSELY_PAGE_CACHE", pathlib.Path.home() / 
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15"
 IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1"
 # A page that only says a program may not look. Its words are not the company's.
-WALL = re.compile(r"just a moment|attention required|verify you are (?:a )?human|enable javascript and cookies|access denied|pardon our interruption|checking your browser|unusual traffic", re.I)
+WALL = re.compile(r"just a moment|attention required|verify you are (?:a )?human|enable javascript and cookies|access denied|pardon our interruption|checking your browser|unusual traffic|we(?:.re| are) (?:having|experiencing) (?:a )?technical (?:issue|difficult)|^technical issue", re.I)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 KEEP = 14 * 86400
 ABOUT = r"cancel|unsubscri|terminat|auto-?renew|turn off|downgrad|deactivat|end (?:your|my) (?:sub|plan|member)|kündig|résili|resili|annul|disdi|disdett|opzeg|avslut|uppsäg|opsig|oppsig|解約|退会|해지|취소|取消|退订|إلغاء|отмен"
@@ -38,7 +38,7 @@ def fetch(url, timeout=20, agent=AGENT):
     key = CACHE / hashlib.sha256((url if agent == AGENT else "iphone " + url).encode()).hexdigest()[:32]
     if key.exists() and time.time() - key.stat().st_mtime < KEEP:
         saved = json.loads(gzip.decompress(key.read_bytes()))
-        if not saved["body"].startswith("\x1f\ufffd"): return saved["status"], saved["final"], saved["body"]
+        if not saved["body"].startswith(("\x1f\ufffd", "%PDF-")): return saved["status"], saved["final"], saved["body"]
     try:
         safe = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
         request = urllib.request.Request(safe, headers={
@@ -49,6 +49,7 @@ def fetch(url, timeout=20, agent=AGENT):
             except http.client.IncompleteRead as cut: raw = cut.partial
             if raw[:2] == b"\x1f\x8b":   # some servers zip a page nobody asked to have zipped
                 raw = gzip.decompress(raw)
+            if raw[:5] == b"%PDF-": raw, charset = pdf_text(raw), "utf-8"
             try: body = raw.decode(charset, "replace")
             except LookupError: body = raw.decode("utf-8", "replace")
             status, final = answer.status, answer.geturl()
@@ -62,6 +63,17 @@ def fetch(url, timeout=20, agent=AGENT):
     if isinstance(status, int) or status == "no such domain":
         save(key, status, final, body)
     return status, final, body
+
+
+def pdf_text(raw):
+    """A PDF's words as a bare page, read by macOS's own PDFKit."""
+    with tempfile.TemporaryDirectory() as folder:
+        file = pathlib.Path(folder) / "page.pdf"; file.write_bytes(raw)
+        reader = pathlib.Path(folder) / "read.swift"
+        reader.write_text('import PDFKit\nprint(PDFDocument(url: URL(fileURLWithPath: CommandLine.arguments[1]))?.string ?? "")')
+        done = subprocess.run(["xcrun", "swift", str(reader), str(file)], capture_output=True, timeout=90)
+    words = re.sub(r"\s+", " ", done.stdout.decode("utf-8", "replace"))
+    return ("<html><body>" + "".join(f"<p>{html.escape(s)}</p>" for s in re.split(r"(?<=[.;:])\s", words)) + "</body></html>").encode()
 
 
 def save(key, status, final, body):

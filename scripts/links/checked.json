@@ -430,7 +430,7 @@
     "status": 200
   },
   "https://accounts.nintendo.com": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -1824,6 +1824,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://app.rippling.com/tos": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
   "https://app.rocketmoney.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -2045,7 +2050,7 @@
     "status": 200
   },
   "https://app.tillerhq.com/settings/billing": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: "
   },
@@ -2433,11 +2438,6 @@
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
-  },
-  "https://billing.pluralsight.com/": {
-    "checked": "2026-12-23",
-    "result": "walled",
-    "status": 403
   },
   "https://billing.purevpn.com/index.php": {
     "checked": "2026-11-11",
@@ -3529,11 +3529,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://customer.appsmith.com/": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
   "https://customer.io/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -3675,6 +3670,11 @@
     "status": 200
   },
   "https://dashboard.mailerlite.com/billing": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://dashboard.mux.com/login": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -3880,6 +3880,11 @@
     "status": 200
   },
   "https://docs.abtasty.com/help-center": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://docs.appsmith.com/getting-started/setup/manage-plans/downgrade-plan": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -4192,7 +4197,7 @@
   "https://erosnow.com/account": {
     "checked": "2026-12-23",
     "result": "unclear",
-    "status": "_ssl.c:1112: The handshake operation timed out"
+    "status": "timed out"
   },
   "https://erosnow.com/account/subscription": {
     "checked": "2026-11-11",
@@ -4435,11 +4440,6 @@
     "status": 200
   },
   "https://fly.io/user/deactivate": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
-  "https://fortitude-re.com/contact-us/": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -4704,7 +4704,7 @@
     "result": "ok",
     "status": 200
   },
-  "https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/stack-plans/": {
+  "https://grafana.com/auth/sign-in/": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -4725,7 +4725,7 @@
     "status": 200
   },
   "https://greenblender.com/account": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: "
   },
@@ -4765,9 +4765,9 @@
     "status": 200
   },
   "https://hallow.com/account": {
-    "checked": "2026-11-11",
-    "result": "unclear",
-    "status": "The read operation timed out"
+    "checked": "2026-12-23",
+    "result": "gone",
+    "status": 404
   },
   "https://hallow.com/settings/subscription/": {
     "checked": "2026-12-23",
@@ -4790,7 +4790,7 @@
     "status": 200
   },
   "https://havenlife.com/account": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[Errno 61] Connection refused"
   },
@@ -5068,11 +5068,6 @@
     "checked": "2026-12-23",
     "result": "walled",
     "status": 403
-  },
-  "https://help.gladly.com/product-docs/pages/en/contact-gladly-support-team": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
   },
   "https://help.goabode.com/en/articles/8941016-cancel-your-abode-plan": {
     "checked": "2026-12-23",
@@ -5394,11 +5389,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://help.rippling.com": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
   "https://help.runn.io/en/articles/7130277-how-do-i-cancel-my-runn-account": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -5428,11 +5418,6 @@
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
-  },
-  "https://help.samsclub.com/app/answers/detail/a_id/2563": {
-    "checked": "2026-12-23",
-    "result": "walled",
-    "status": 403
   },
   "https://help.savagex.com/hc/en-ca/articles/360040652051-What-s-the-commitment-Can-I-cancel-my-Savage-X-Rewards-Membership": {
     "checked": "2026-12-23",
@@ -5625,6 +5610,11 @@
     "status": 403
   },
   "https://help.whatagraph.com/en/articles/3417393-how-to-cancel-your-subscription-with-whatagraph": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://help.wrike.com/hc/en-us/articles/25097464163607-Contact-Wrike-Customer-Support": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -6160,7 +6150,7 @@
     "status": 403
   },
   "https://keap.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -7059,6 +7049,11 @@
     "result": "walled",
     "status": 403
   },
+  "https://muckrack.com/terms": {
+    "checked": "2026-12-23",
+    "result": "walled",
+    "status": 403
+  },
   "https://mudwtr.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -7100,7 +7095,7 @@
     "status": "[Errno 54] Connection reset by peer"
   },
   "https://music.bugs.co.kr/pay/public": {
-    "checked": "2026-12-06",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[Errno 54] Connection reset by peer"
   },
@@ -7745,7 +7740,7 @@
     "status": 200
   },
   "https://niftypm.com/account/billing": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -8055,7 +8050,7 @@
     "status": 200
   },
   "https://piktochart.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -8070,12 +8065,12 @@
     "status": 200
   },
   "https://pipedream.com/": {
-    "checked": "2026-12-05",
-    "result": "unclear",
-    "status": 503
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
   },
   "https://pitch.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -8435,7 +8430,7 @@
     "status": 200
   },
   "https://quickbooks.intuit.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -9330,7 +9325,7 @@
     "status": 200
   },
   "https://stamped.io/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -9968,11 +9963,6 @@
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
-  },
-  "https://support.rover.com/hc/en-us/articles/203062400-Is-Rover-free": {
-    "checked": "2026-12-23",
-    "result": "walled",
-    "status": 403
   },
   "https://support.sastrify.com/support/solutions/articles/101000473522-sastrify-app-support-get-help-give-feedback": {
     "checked": "2026-12-23",
@@ -11134,7 +11124,7 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.affinity.co/contact-us": {
+  "https://www.affinity.co/legal/master-terms": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -11214,7 +11204,7 @@
     "result": "walled",
     "status": 403
   },
-  "https://www.allianztravelinsurance.com/account/policies/home": {
+  "https://www.allianztravelinsurance.com/travel/insurance-101/free-look-period.htm": {
     "checked": "2026-12-23",
     "result": "walled",
     "status": 403
@@ -11406,6 +11396,11 @@
   },
   "https://www.anytimefitness.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.anytimefitness.com/contact": {
+    "checked": "2026-12-23",
     "result": "ok",
     "status": 200
   },
@@ -11800,7 +11795,7 @@
     "status": 403
   },
   "https://www.bestbuy.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -11910,7 +11905,7 @@
     "status": 200
   },
   "https://www.blinkfitness.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": 525
   },
@@ -11970,7 +11965,7 @@
     "status": 200
   },
   "https://www.bmwusa.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -12105,7 +12100,7 @@
     "status": 200
   },
   "https://www.brightlocal.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -12299,16 +12294,6 @@
     "result": "walled",
     "status": 401
   },
-  "https://www.carvana.com/": {
-    "checked": "2026-11-11",
-    "result": "walled",
-    "status": 403
-  },
-  "https://www.carvana.com/help/purchasing-a-car/how-do-i-contact-carvana/": {
-    "checked": "2026-12-23",
-    "result": "walled",
-    "status": 403
-  },
   "https://www.celigo.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -12416,6 +12401,11 @@
   },
   "https://www.chewy.com/app/content/autoship": {
     "checked": "2026-11-11",
+    "result": "walled",
+    "status": 429
+  },
+  "https://www.chewy.com/app/membership/dashboard": {
+    "checked": "2026-12-23",
     "result": "walled",
     "status": 429
   },
@@ -12874,7 +12864,7 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.cricketwireless.com/contactus": {
+  "https://www.cricketwireless.com/manageautopay": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -13014,11 +13004,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.dayforward.com/account": {
-    "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
-  },
   "https://www.dazn.com/account/subscription": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -13135,12 +13120,12 @@
     "status": 200
   },
   "https://www.discoveryplus.com/account": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error"
   },
   "https://www.discoveryplus.com/my-account": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error"
   },
@@ -13504,7 +13489,7 @@
     "result": "walled",
     "status": 403
   },
-  "https://www.epicgames.com/help/en-US/c-Category_Fortnite/c-Fortnite_Billingandpayment/how-can-i-cancel-my-fortnite-crew-subscription-a000085124": {
+  "https://www.epicgames.com/account/subscriptions": {
     "checked": "2026-12-23",
     "result": "walled",
     "status": 403
@@ -14304,6 +14289,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.gladly.ai/terms-of-service/": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.gladly.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -15080,7 +15070,7 @@
     "status": 200
   },
   "https://www.itv.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -15360,9 +15350,9 @@
     "status": 200
   },
   "https://www.kroger.com/": {
-    "checked": "2026-12-05",
-    "result": "unclear",
-    "status": "The read operation timed out"
+    "checked": "2026-12-23",
+    "result": "walled",
+    "status": 403
   },
   "https://www.kroger.com/pr/boost/faq": {
     "checked": "2026-12-23",
@@ -15435,7 +15425,7 @@
     "status": 200
   },
   "https://www.learnworlds.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -15775,7 +15765,7 @@
     "status": 200
   },
   "https://www.manscaped.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -15935,7 +15925,7 @@
     "status": 200
   },
   "https://www.metromile.com/account/": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -15965,12 +15955,12 @@
     "status": 200
   },
   "https://www.midjourney.com/account": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
   "https://www.midjourney.com/account/": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -16159,11 +16149,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.mux.com/terms": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
   "https://www.mycase.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -16304,7 +16289,7 @@
     "result": "walled",
     "status": 403
   },
-  "https://www.neverbounce.com/help/growth-plan": {
+  "https://www.neverbounce.com/contact": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -16625,7 +16610,7 @@
     "status": 200
   },
   "https://www.omnisend.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -16690,12 +16675,12 @@
     "status": 200
   },
   "https://www.openphone.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
   "https://www.opentable.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -17589,11 +17574,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.rover.com/account/": {
-    "checked": "2026-11-11",
-    "result": "walled",
-    "status": 403
-  },
   "https://www.rover.com/account/inbox/upcoming/": {
     "checked": "2026-12-23",
     "result": "walled",
@@ -17694,6 +17674,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.samsclub.com/account": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.sanctuaryworld.co/": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -17740,7 +17725,7 @@
     "status": 200
   },
   "https://www.scentbird.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -17835,9 +17820,9 @@
     "status": 200
   },
   "https://www.servicenow.com/": {
-    "checked": "2026-12-05",
-    "result": "unclear",
-    "status": "The read operation timed out"
+    "checked": "2026-12-23",
+    "result": "walled",
+    "status": 403
   },
   "https://www.servicenow.com/upgrade-schedules.html": {
     "checked": "2026-12-23",
@@ -18104,7 +18089,7 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.sky.com/mysky/tv": {
+  "https://www.sky.com/help/articles/change-your-package-2": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -18250,7 +18235,7 @@
     "status": 200
   },
   "https://www.sophos.com/": {
-    "checked": "2026-12-05",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -18645,7 +18630,7 @@
     "status": 200
   },
   "https://www.tabnine.com/account": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": 502
   },
@@ -18739,15 +18724,15 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.telekom.de/hilfe/vertrag-rechnung/vertrag/kuendigen/magenta-tv": {
+    "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.telekom.de/kontakt/kuendigung": {
     "checked": "2026-12-16",
     "result": "ok",
     "status": 200
-  },
-  "https://www.telekom.de/mein-magenta-kundencenter/vertraege": {
-    "checked": "2026-12-23",
-    "result": "walled",
-    "status": 302
   },
   "https://www.telestream.net/": {
     "checked": "2026-11-11",
@@ -18875,7 +18860,7 @@
     "status": 200
   },
   "https://www.thinkific.com/billing": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
@@ -19590,12 +19575,12 @@
     "status": "The read operation timed out"
   },
   "https://www.washingtonpost.com/subscribe/manage/": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
   "https://www.washingtonpost.com/subscriptionmanagement": {
-    "checked": "2026-11-11",
+    "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
   },
@@ -19765,11 +19750,6 @@
     "status": 200
   },
   "https://www.wowtv.de/hilfe/schnell-kuendigung": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
-  "https://www.wrike.com/security/terms/": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200

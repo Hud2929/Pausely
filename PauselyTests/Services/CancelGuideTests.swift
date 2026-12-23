@@ -67,14 +67,16 @@ final class CancelGuideTests: XCTestCase {
     }
 
     /// A front page is never called a cancellation page, an account page or instructions.
+    private func isFrontPage(_ url: URL) -> Bool { ["", "/"].contains(url.path) && url.fragment == nil }
+
     func testAFrontPageIsNeverCalledACancellationPage() {
         for guide in book.guides where [.cancel, .account, .help].contains(guide.opens) {
-            let isWWWFrontPage = CancelHelp.isFrontPage(guide.link) && guide.link.fragment == nil && guide.link.host?.hasPrefix("www.") == true
+            let isWWWFrontPage = isFrontPage(guide.link) && guide.link.host?.hasPrefix("www.") == true
             XCTAssertFalse(isWWWFrontPage, "\(guide.name): \(guide.link)")
         }
         // A site kept for cancelling alone may have it on its front page (Ligue 1+'s, Paddle's paddle.net):
         // it is then never the address the catalog gives for the service itself.
-        for guide in book.guides where guide.opens == .cancel && CancelHelp.isFrontPage(guide.link) && guide.link.fragment == nil {
+        for guide in book.guides where guide.opens == .cancel && isFrontPage(guide.link) {
             let site = CatalogData.entries.first { $0.name == guide.name }?.cancellationURL.flatMap(URL.init(string:))?.host
             XCTAssertNotEqual(guide.link.host, site, "\(guide.name): \(guide.link)")
         }
