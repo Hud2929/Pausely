@@ -737,6 +737,86 @@
         }
       }
     },
+    "%@ doesn't charge again, so there's nothing to cancel.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يفرض %@ رسومًا متكررة، فلا يوجد ما يُلغى."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bucht nichts erneut ab, es gibt also nichts zu kündigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ no vuelve a cobrar, así que no hay nada que cancelar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne prélève rien de nouveau : il n’y a rien à résilier."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@は繰り返し請求されないため、解約するものはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 서비스는 다시 청구되지 않아서 해지할 것이 없어요."
+          }
+        }
+      }
+    },
+    "%@ doesn't say on its site how to cancel. This is its own support contact.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوضّح موقع %@ كيفية الإلغاء. هذه جهة الدعم الخاصة به."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ erklärt auf der eigenen Website nicht, wie man kündigt. Dies ist der eigene Support-Kontakt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ no explica en su sitio cómo cancelar. Este es su propio contacto de soporte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ n’explique pas sur son site comment résilier. Voici son propre contact d’assistance."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のサイトには解約方法の説明がありません。これは公式のサポート窓口です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 웹사이트에는 해지 방법이 나와 있지 않아요. 이곳은 공식 고객센터예요."
+          }
+        }
+      }
+    },
     "%@ every 2 weeks": {
       "localizations": {
         "ar": {
@@ -12017,6 +12097,46 @@
         }
       }
     },
+    "Ask them to cancel it and to confirm that in writing.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اطلب منهم الإلغاء وتأكيده كتابيًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitten Sie um die Kündigung und um eine schriftliche Bestätigung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pide que la cancelen y que te lo confirmen por escrito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demandez la résiliation et une confirmation écrite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約を依頼し、書面での確認を求めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지를 요청하고 서면으로 확인해 달라고 하세요."
+          }
+        }
+      }
+    },
     "Asks for %@ when you open Pausely, or come back after 30 seconds away. Widgets, reminders, Spotlight and Shortcuts are not locked.": {
       "localizations": {
         "ar": {
@@ -13933,6 +14053,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "캘린더"
+          }
+        }
+      }
+    },
+    "Call %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاتصال بالرقم %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ anrufen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar al %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appeler le %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@に電話する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 번호로 전화하기"
+          }
+        }
+      }
+    },
+    "Call %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل بالرقم %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rufen Sie %@ an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llama al %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appelez le %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@に電話します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 번호로 전화하세요."
           }
         }
       }
@@ -17253,6 +17453,46 @@
         }
       }
     },
+    "Choose a reason if it asks.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر سببًا إذا طُلب منك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie einen Grund, falls danach gefragt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un motivo si lo pide."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un motif si on vous le demande."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "理由を聞かれたら選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이유를 물으면 선택하세요."
+          }
+        }
+      }
+    },
     "Choose a screenshot": {
       "localizations": {
         "ar": {
@@ -17369,6 +17609,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "스크린샷 고르기"
+          }
+        }
+      }
+    },
+    "Choose the plan you want to cancel.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر الخطة التي تريد إلغاءها."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie den Tarif, den Sie kündigen möchten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el plan que quieres cancelar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez la formule à résilier."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約するプランを選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지할 요금제를 선택하세요."
           }
         }
       }
@@ -17529,6 +17809,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "이메일 서비스를 고르거나 IMAP 서버를 입력하세요."
+          }
+        }
+      }
+    },
+    "Choose “%@”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'%@' 항목을 선택하세요."
           }
         }
       }
@@ -18317,6 +18637,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "P⁠a⁠u⁠s⁠e⁠l⁠y를 잠그려면 본인 확인이 필요해요"
+          }
+        }
+      }
+    },
+    "Confirm with “%@”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكّد بالضغط على «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestätigen Sie mit „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirma con «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmez avec « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」で確定します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'%@' 버튼을 눌러 확인하세요."
           }
         }
       }
@@ -23768,6 +24128,46 @@
         }
       }
     },
+    "Fill in the form: %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "املأ النموذج: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füllen Sie das Formular aus: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellena el formulario: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplissez le formulaire : %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォームに記入します：%@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "양식을 작성하세요: %@."
+          }
+        }
+      }
+    },
     "Finance": {
       "localizations": {
         "ar": {
@@ -23964,6 +24364,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "단기 결제와 장기 약정"
+          }
+        }
+      }
+    },
+    "Follow the last steps until it says it's cancelled.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تابع الخطوات الأخيرة حتى تظهر رسالة بأنه أُلغي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folgen Sie den letzten Schritten, bis die Kündigung bestätigt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue los últimos pasos hasta que diga que está cancelada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivez les dernières étapes jusqu’à la confirmation de la résiliation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約完了と表示されるまで、残りの手順に従います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지되었다고 나올 때까지 남은 단계를 따라 하세요."
           }
         }
       }
@@ -25698,6 +26138,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "'로그인 및 보안'에서 '앱 암호'를 선택하세요."
+          }
+        }
+      }
+    },
+    "Go to your club or branch in person.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذهب بنفسك إلى النادي أو الفرع."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehen Sie persönlich in Ihr Studio oder Ihre Filiale."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve en persona a tu club o sucursal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendez-vous en personne dans votre club ou votre agence."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラブまたは店舗に直接行きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이용 중인 지점에 직접 방문하세요."
           }
         }
       }
@@ -27665,6 +28145,46 @@
         }
       }
     },
+    "If it's paused, resume it first.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا كان متوقفًا مؤقتًا، فاستأنفه أولًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falls es pausiert ist, setzen Sie es zuerst fort."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si está en pausa, reanúdala primero."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S’il est en pause, réactivez-le d’abord."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時停止中の場合は、先に再開します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일시 정지 중이라면 먼저 다시 시작하세요."
+          }
+        }
+      }
+    },
     "If the list is long, scroll down and take another.": {
       "localizations": {
         "ar": {
@@ -28667,6 +29187,46 @@
         }
       }
     },
+    "It keeps working until the end of the time you paid for.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستمر في العمل حتى نهاية المدة التي دفعت مقابلها."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es läuft bis zum Ende des bezahlten Zeitraums weiter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue funcionando hasta el final del periodo que pagaste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il reste actif jusqu’à la fin de la période payée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払い済みの期間が終わるまで使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제한 기간이 끝날 때까지 계속 쓸 수 있어요."
+          }
+        }
+      }
+    },
     "It may have been removed from Pausely.": {
       "localizations": {
         "ar": {
@@ -28829,6 +29389,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "내일 갱신되고 %@ 결제돼요. 오늘 해지하면 차례가 될 때 다시 시작할 수 있어요."
+          }
+        }
+      }
+    },
+    "It stops working as soon as it's cancelled.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتوقف عن العمل فور الإلغاء."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es endet sofort mit der Kündigung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja de funcionar en cuanto se cancela."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s’arrête dès la résiliation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約するとすぐに使えなくなります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지하면 바로 쓸 수 없게 돼요."
           }
         }
       }
@@ -35827,6 +36427,46 @@
         }
       }
     },
+    "Notice needed before it renews: %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مهلة الإشعار المطلوبة قبل التجديد: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kündigungsfrist vor der Verlängerung: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso necesario antes de la renovación: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préavis nécessaire avant le renouvellement : %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新前に必要な通知期間：%@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "갱신 전에 미리 알려야 하는 기간: %@."
+          }
+        }
+      }
+    },
     "Notifications": {
       "localizations": {
         "ar": {
@@ -36877,6 +37517,46 @@
         }
       }
     },
+    "Only the account's owner can cancel: sign in as the owner.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن إلا لمالك الحساب الإلغاء: سجّل الدخول بحساب المالك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur der Kontoinhaber kann kündigen: Melden Sie sich als Inhaber an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo el titular de la cuenta puede cancelar: inicia sesión como titular."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul le propriétaire du compte peut résilier : connectez-vous avec son compte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約できるのはアカウントの所有者だけです。所有者としてサインインします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정 소유자만 해지할 수 있어요. 소유자 계정으로 로그인하세요."
+          }
+        }
+      }
+    },
     "Only what the free plan tracks is counted here.": {
       "localizations": {
         "ar": {
@@ -37617,6 +38297,86 @@
         }
       }
     },
+    "Open its cancellation instructions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح تعليمات الإلغاء"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kündigungsanleitung öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir sus instrucciones de cancelación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir ses instructions de résiliation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約手順のページを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지 안내 페이지 열기"
+          }
+        }
+      }
+    },
+    "Open its contact page": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح صفحة الاتصال"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontaktseite öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir su página de contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir sa page de contact"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "問い合わせページを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문의 페이지 열기"
+          }
+        }
+      }
+    },
     "Open myaccount.google.com/apppasswords and create one named Pausely.": {
       "localizations": {
         "ar": {
@@ -37653,6 +38413,126 @@
           "stringUnit": {
             "state": "translated",
             "value": "myaccount.google.com/apppasswords를 열고 이름이 P⁠a⁠u⁠s⁠e⁠l⁠y인 앱 비밀번호를 만드세요."
+          }
+        }
+      }
+    },
+    "Open the %@ app and sign in.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح تطبيق %@ وسجّل الدخول."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie die App „%@“ und melden Sie sich an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la app de %@ e inicia sesión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez l’app %@ et connectez-vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@アプリを開いてサインインします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 앱을 열고 로그인하세요."
+          }
+        }
+      }
+    },
+    "Open the chat: %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الدردشة: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie den Chat: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el chat: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le chat : %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャットを開きます：%@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채팅을 여세요: %@."
+          }
+        }
+      }
+    },
+    "Open the menu.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح القائمة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie das Menü."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el menú."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le menu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューを開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메뉴를 여세요."
           }
         }
       }
@@ -37737,6 +38617,46 @@
         }
       }
     },
+    "Open your account page": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح صفحة حسابك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontoseite öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la página de tu cuenta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la page de votre compte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウントページを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정 페이지 열기"
+          }
+        }
+      }
+    },
     "Open your subscriptions": {
       "localizations": {
         "ar": {
@@ -37773,6 +38693,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "구독 목록 열기"
+          }
+        }
+      }
+    },
+    "Open “%@”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」を開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'%@' 메뉴를 여세요."
           }
         }
       }
@@ -46197,6 +47157,46 @@
         }
       }
     },
+    "Return any equipment they lent you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعد أي أجهزة أعاروك إياها."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie geliehene Geräte zurück."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devuelve los equipos que te hayan prestado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendez le matériel prêté."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "借りている機器を返却します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빌린 장비가 있으면 반납하세요."
+          }
+        }
+      }
+    },
     "Return reminder": {
       "localizations": {
         "ar": {
@@ -47441,6 +48441,46 @@
         }
       }
     },
+    "Save the change.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ التغيير."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern Sie die Änderung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda el cambio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez la modification."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更を保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변경 내용을 저장하세요."
+          }
+        }
+      }
+    },
     "Saved by rotating so far": {
       "localizations": {
         "ar": {
@@ -48107,6 +49147,46 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Scroll down to “%@”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرّر لأسفل إلى «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollen Sie nach unten bis „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplázate hacia abajo hasta «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites défiler jusqu’à « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」まで下にスクロールします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'%@' 항목이 나올 때까지 아래로 스크롤하세요."
           }
         }
       }
@@ -48874,6 +49954,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "태어난 연도, 월, 일을 선택하세요"
+          }
+        }
+      }
+    },
+    "Send a letter to %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل خطابًا إلى %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden Sie einen Brief an %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía una carta a %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez un courrier à %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@宛てに手紙を送ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 주소로 편지를 보내세요: %@."
           }
         }
       }
@@ -50084,6 +51204,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "로그인"
+          }
+        }
+      }
+    },
+    "Sign in at %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل الدخول إلى %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melden Sie sich bei %@ an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión en %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous sur %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@にサインインします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 사이트에 로그인하세요."
           }
         }
       }
@@ -52972,6 +54132,86 @@
         }
       }
     },
+    "Tap the settings icon.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على أيقونة الإعدادات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf das Einstellungssymbol."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el icono de ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez l’icône des réglages."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定アイコンをタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 아이콘을 탭하세요."
+          }
+        }
+      }
+    },
+    "Tap the three dots.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على النقاط الثلاث."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf die drei Punkte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca los tres puntos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez les trois points."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3つの点をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "점 세 개를 탭하세요."
+          }
+        }
+      }
+    },
     "Tap your plan, or type what you pay.": {
       "localizations": {
         "ar": {
@@ -53012,6 +54252,86 @@
         }
       }
     },
+    "Tap your profile picture or name.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على صورة ملفك الشخصي أو اسمك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf Ihr Profilbild oder Ihren Namen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca tu foto de perfil o tu nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez votre photo de profil ou votre nom."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロフィール写真または名前をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필 사진이나 이름을 탭하세요."
+          }
+        }
+      }
+    },
+    "Tap “%@”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'%@' 버튼을 탭하세요."
+          }
+        }
+      }
+    },
     "Team chat & meetings": {
       "localizations": {
         "ar": {
@@ -53048,6 +54368,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "팀 채팅·회의"
+          }
+        }
+      }
+    },
+    "Tell your account manager in writing that you won't renew.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخبر مدير حسابك كتابيًا بأنك لن تجدّد."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen Sie Ihrem Kundenbetreuer schriftlich mit, dass Sie nicht verlängern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comunica por escrito a tu gestor de cuenta que no vas a renovar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informez par écrit votre gestionnaire de compte que vous ne renouvellerez pas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新しないことを担当者に書面で伝えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "담당 매니저에게 갱신하지 않겠다고 서면으로 알리세요."
           }
         }
       }
@@ -55692,6 +57052,46 @@
         }
       }
     },
+    "These steps are for %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الخطوات خاصة بـ%@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Schritte gelten für %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estos pasos son para %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces étapes concernent le pays suivant : %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この手順は%@向けです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 단계는 다음 국가 기준이에요: %@."
+          }
+        }
+      }
+    },
     "They emailed about new pricing. Check what you'll pay next billing.": {
       "localizations": {
         "ar": {
@@ -56602,6 +58002,86 @@
         }
       }
     },
+    "Through %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عبر %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A través de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Via %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@経由"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 통해 결제"
+          }
+        }
+      }
+    },
+    "Tick the box to agree.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضع علامة في المربع للموافقة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setzen Sie das Häkchen, um zuzustimmen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca la casilla para aceptar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cochez la case pour accepter."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェックを入れて同意します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동의 칸에 체크하세요."
+          }
+        }
+      }
+    },
     "Timed out connecting.": {
       "localizations": {
         "ar": {
@@ -56638,6 +58118,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결 시간이 초과됐어요."
+          }
+        }
+      }
+    },
+    "To %@ itself": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى %@ مباشرة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkt an %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Directamente a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Directement à %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@に直接"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 직접 결제"
           }
         }
       }
@@ -58284,6 +59804,46 @@
         }
       }
     },
+    "Turn off “%@”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقف «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalten Sie „%@“ aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactiva «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivez « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」をオフにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'%@' 설정을 끄세요."
+          }
+        }
+      }
+    },
     "Turn on": {
       "localizations": {
         "ar": {
@@ -58560,6 +60120,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금까지 결제 2번. 한 번 더 있으면 확실해져요"
+          }
+        }
+      }
+    },
+    "Type “%@” when it asks.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب «%@» عندما يُطلب منك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie „%@“ ein, wenn danach gefragt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe «%@» cuando lo pida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez « %@ » quand on vous le demande."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "求められたら「%@」と入力します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "입력하라고 하면 '%@' 단어를 입력하세요."
           }
         }
       }
@@ -60406,6 +62006,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "스크린샷 사용하기"
+          }
+        }
+      }
+    },
+    "Use a web browser. Its app can't cancel.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم متصفح ويب. لا يمكن الإلغاء من تطبيقه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwenden Sie einen Webbrowser. In der App ist keine Kündigung möglich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa un navegador web. Su app no permite cancelar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez un navigateur web. Son app ne permet pas de résilier."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウェブブラウザを使います。アプリでは解約できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "웹 브라우저를 사용하세요. 앱에서는 해지할 수 없어요."
           }
         }
       }
@@ -63295,6 +64935,46 @@
         }
       }
     },
+    "Where do you pay for %@?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أين تدفع مقابل %@؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worüber bezahlen Sie %@?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Dónde pagas %@?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où payez-vous %@ ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@はどこで支払っていますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 요금은 어디에서 결제하나요?"
+          }
+        }
+      }
+    },
     "Where it goes": {
       "localizations": {
         "ar": {
@@ -63661,6 +65341,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인해 볼 만한 항목"
+          }
+        }
+      }
+    },
+    "Write to %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكتابة إلى %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An %@ schreiben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrire à %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@にメールを送る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 주소로 메일 보내기"
+          }
+        }
+      }
+    },
+    "Write to %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب إلى %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreiben Sie an %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe a %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrivez à %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@にメールを送ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 주소로 메일을 보내세요."
           }
         }
       }
@@ -64295,46 +66055,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google Play에서 해지해요. 로그인한 뒤 '결제 및 정기 결제'를 여세요."
-          }
-        }
-      }
-    },
-    "You cancel on %@'s own site: sign in, then look under account or billing.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتم الإلغاء على موقع %@ نفسه: سجّل الدخول ثم ابحث في إعدادات الحساب أو الفوترة."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gekündigt wird auf der Website von %@: Melden Sie sich an und sehen Sie unter Konto oder Abrechnung nach."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se cancela en el sitio de %@: inicia sesión y busca en los ajustes de cuenta o facturación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La résiliation se fait sur le site de %@ : connectez-vous, puis regardez dans les réglages du compte ou de la facturation."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解約は%@のサイトで行います。サインインして、アカウントまたは請求の設定を確認してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 웹사이트에서 해지해요. 로그인한 뒤 계정이나 결제 메뉴를 찾아보세요."
           }
         }
       }

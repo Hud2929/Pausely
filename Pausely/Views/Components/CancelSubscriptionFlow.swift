@@ -48,6 +48,46 @@ struct CancelSubscriptionFlow: View {
         help.kind == .appleSubscription || help.kind == .googlePlay || help.kind == .amazonChannel
     }
 
+    /// What the main button does when the service is cancelled by calling or writing to it.
+    private var direct: (link: URL, label: String)? {
+        guard help.kind == .guide, let guide = help.guide else { return nil }
+        if let phone = guide.phoneLink, let number = guide.target(of: .call) {
+            return (phone, L10n.string("Call \(L10n.whole(number))"))
+        }
+        if guide.way == .email, let address = guide.emailAddress, let link = URL(string: "mailto:\(address)") {
+            return (link, L10n.string("Write to \(address)"))
+        }
+        return nil
+    }
+
+    // MARK: Who bills for it
+    // The same service can be billed by a store, and then its own page can't cancel it. Asked only where the
+    // company says a store may bill for it and the person has not said how they pay; the answer is kept as "Billed to".
+
+    /// The stores Pausely has the steps for, by the names "Billed to" uses.
+    private var billingStores: [String] {
+        guard let guide = CancelGuideBook.shipped.guide(named: current.name) else { return [] }
+        return guide.stores.compactMap { store in
+            switch store {
+            case .apple: return "Apple"
+            case .google: return "Google Play"
+            case .amazon: return "Amazon"
+            case .roku: return nil
+            }
+        }
+    }
+    private var billedBy: String? { billingStores.first { $0.caseInsensitiveCompare(current.paymentMethod ?? "") == .orderedSame } }
+    private var asksWhoBills: Bool {
+        !billingStores.isEmpty && ((current.paymentMethod ?? "").trimmingCharacters(in: .whitespaces).isEmpty || billedBy != nil)
+    }
+
+    private func payThrough(_ biller: String?) {
+        guard biller != billedBy, var changed = store.subscriptions.first(where: { $0.id == subscription.id }) else { return }
+        changed.paymentMethod = biller
+        didOpenPage = false
+        store.change(changed)
+    }
+
     /// Apple's own steps for a subscription it bills, as published on 29 September 2026
     /// (support.apple.com/118428). The same for every Apple subscription, so they can be checked.
     private var appleSteps: [String] {
@@ -127,16 +167,7 @@ struct CancelSubscriptionFlow: View {
                         case .appleSubscription:
                             Perforation()
                             Text("How to cancel").font(.footnote.weight(.semibold))
-                            ForEach(Array(appleSteps.enumerated()), id: \.offset) { index, step in
-                                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                    Text(verbatim: L10n.number(index + 1))
-                                        .font(.proof(.footnote, weight: .bold))
-                                    Text(verbatim: step)
-                                        .font(.footnote)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                }
-                                .accessibilityElement(children: .combine)
-                            }
+                            NumberedSteps(steps: appleSteps)
                             Text("If there's no Cancel button, it's already cancelled.")
                                 .font(.footnote)
                                 .foregroundStyle(Color.paperMuted)
@@ -151,11 +182,11 @@ struct CancelSubscriptionFlow: View {
                             Text("You cancel in Amazon Prime Video: sign in, then open Channels & Subscriptions.")
                                 .font(.footnote)
                                 .fixedSize(horizontal: false, vertical: true)
-                        case .cancellationPage, .website:
-                            Perforation()
-                            Text(L10n.string("You cancel on \(current.name)'s own site: sign in, then look under account or billing."))
-                                .font(.footnote)
-                                .fixedSize(horizontal: false, vertical: true)
+                        case .guide:
+                            if let guide = help.guide {
+                                Perforation()
+                                CancelGuideSteps(guide: guide)
+                            }
                         case .search:
                             EmptyView()
                         }
@@ -171,6 +202,11 @@ struct CancelSubscriptionFlow: View {
                     }
                 }
                 .padding(.top, 4)
+
+                if asksWhoBills {
+                    PaidThroughQuestion(name: current.name, stores: billingStores, answer: billedBy) { payThrough($0) }
+                        .padding(.top, 20)
+                }
 
                 if help.kind != .googlePlay && help.kind != .amazonChannel {
                     conciergeSection.padding(.top, 20)
@@ -188,8 +224,12 @@ struct CancelSubscriptionFlow: View {
             VStack(spacing: 10) {
                 // The button says what it opens: the service's cancellation page, its website, or a search.
                 Button {
-                    // Apple's link opens the person's subscriptions in Settings; the rest open here.
-                    if help.kind == .appleSubscription, let link = help.link {
+                    // Apple's link opens the person's subscriptions in Settings, a number or an address opens
+                    // the phone or the mail app; the rest open here.
+                    if let direct {
+                        openURL(direct.link)
+                        didOpenPage = true
+                    } else if help.kind == .appleSubscription, let link = help.link {
                         openURL(link)
                         didOpenPage = true
                     } else if let link = help.link {
@@ -230,8 +270,7 @@ struct CancelSubscriptionFlow: View {
         case .appleSubscription: return L10n.string("Open your subscriptions")
         case .googlePlay: return L10n.string("Open Google Play subscriptions")
         case .amazonChannel: return L10n.string("Open Amazon Channels")
-        case .cancellationPage: return L10n.string("Open cancellation page")
-        case .website: return L10n.string("Open website")
+        case .guide: return direct?.label ?? help.guide?.openLabel ?? L10n.string("Open website")
         case .search: return L10n.string("Search how to cancel")
         }
     }

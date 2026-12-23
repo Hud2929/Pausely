@@ -1,0 +1,4077 @@
+{
+ "ABEMA": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://abema.tv/account"
+  },
+  "name": "ABEMA",
+  "note": "Web sign-ups. 24 hours before the plan's expiry. If the plan shows 無料, the person is in another account (アカウントを切り替える). App Store, Google Play and Fire TV sign-ups cancel there. /account is titled アカウント管理, where the article puts 視聴プラン.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "最終確認画面が表示されたら再度［解約する］をクリックする",
+  "region": "JP",
+  "source": "https://help.abema.tv/hc/ja/articles/360013441412",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "abema.tv"
+   },
+   {
+    "do": "open",
+    "on": "アカウント・設定"
+   },
+   {
+    "do": "tap",
+    "on": "登録/解約する"
+   },
+   {
+    "do": "tap",
+    "on": "解約に進む"
+   },
+   {
+    "do": "tap",
+    "on": "解約を続ける"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "tap",
+    "on": "解約する"
+   },
+   {
+    "do": "confirm",
+    "on": "解約する"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google",
+   "amazon"
+  ],
+  "way": "online"
+ },
+ "AMC Stubs A-List": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "search",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 403; the site answers a made-up address the same way",
+   "url": "https://www.amctheatres.com/faqs/amc-stubs-a-list?_h=billing--cancel-your-membership--how-do-i-cancel-my-membership"
+  },
+  "name": "AMC Stubs A-List",
+  "note": "amctheatres.com answers 403 to programs, so the words are from search results of its FAQ. The FAQ asks for five BUSINESS days before the next billing date, given here as 7 days; the current A-List terms say five calendar days. Three-month minimum: cancelling inside it still costs the rest of it. The terms call the place 'Manage My Plan', in the AMC app or at amctheatres.com/amcstubs; that address could not be proven here.",
+  "notice": {
+   "count": 7,
+   "unit": "day"
+  },
+  "quote": "open View and Manage Your Plan on your A-List dashboard, click on Cancel Membership, and follow the instructions provided",
+  "region": "US",
+  "source": "https://www.amctheatres.com/faqs/amc-stubs-a-list?_h=billing--cancel-your-membership--how-do-i-cancel-my-membership",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "amctheatres.com"
+   },
+   {
+    "do": "open",
+    "on": "View and Manage Your Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Membership"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Adobe Creative Cloud": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://account.adobe.com/plans"
+  },
+  "name": "Adobe Creative Cloud",
+  "note": "helpx.adobe.com refuses programs; the source is the answer of an Adobe Community Manager of 28 Oct 2026 on Adobe's own forum. The helpx article (search results) has the same steps, then a reason, Continue, and 'Confirm cancellation', says access lasts to the end of the billing period, and sends Apple, Google and Microsoft purchases to those stores. Annual plan billed monthly: fee after 14 days.",
+  "notice": null,
+  "quote": "Review your plan’s details, then select Continue to cancel.",
+  "region": null,
+  "source": "https://community.adobe.com/questions-624/how-to-cancel-subscription-1653358",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "account.adobe.com/plans"
+   },
+   {
+    "do": "tap",
+    "on": "Manage plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel your plan"
+   },
+   {
+    "do": "tap",
+    "on": "Continue to cancel"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Adobe Creative Cloud All Apps": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://account.adobe.com/plans"
+  },
+  "name": "Adobe Creative Cloud All Apps",
+  "note": "Written by an Adobe Community Manager; Adobe's help article (helpx.adobe.com/account/individual/subscriptions-and-plans/renewals-and-cancellations/cancel-adobe-subscription.html) refuses programs, and search results quote the same steps from it, ending in a reason, Continue and 'Confirm cancellation', with access to the end of the billing period. A yearly plan billed monthly has a fee after 14 days.",
+  "notice": null,
+  "quote": "Select Manage plan for the plan you want to cancel. Select Cancel your plan. Review your plan’s details, then select Continue to cancel.",
+  "region": null,
+  "source": "https://community.adobe.com/questions-624/how-to-cancel-subscription-1653358",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "account.adobe.com/plans"
+   },
+   {
+    "do": "tap",
+    "on": "Manage plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel your plan"
+   },
+   {
+    "do": "tap",
+    "on": "Continue to cancel"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Alamo Season Pass": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 200; the site answers a made-up address the same way",
+   "url": "https://drafthouse.com/victory/seasonpass-faqs"
+  },
+  "name": "Alamo Season Pass",
+  "note": "Two ways: the app's settings (no button named, no steps published) or this email. The pass is also sold on the web, so the email is given. Access to the monthly anniversary: drafthouse.com/nyc/policies/season-pass; per-ticket fees up to then are still owed.",
+  "notice": null,
+  "quote": "You can cancel your Alamo Season Pass through the mobile app in your settings. You can also email seasonpass@drafthouse.com.",
+  "region": "US",
+  "source": "https://drafthouse.com/victory/seasonpass-faqs",
+  "steps": [
+   {
+    "do": "email",
+    "on": "seasonpass@drafthouse.com"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "email"
+ },
+ "Angel Studios Guild": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.angel.com/account"
+  },
+  "name": "Angel Studios Guild",
+  "note": "Bought at shop.angel.com: cancelled at shop.angel.com/tools/recurring/login (Manage Subscriptions). Bought in a store: the last button only leads to that store. Gifted memberships are cancelled separately.",
+  "notice": null,
+  "quote": "Click on \"Cancel Membership\". Select \"Cancel Membership\" at the bottom.",
+  "region": null,
+  "source": "https://support.angel.com/hc/en-us/articles/18440401061783-How-Do-I-Cancel-My-Guild-Membership",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "angel.com/account"
+   },
+   {
+    "do": "open",
+    "on": "Membership & Payments"
+   },
+   {
+    "do": "open",
+    "on": "Manage Membership"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Membership"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel Membership"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google",
+   "amazon",
+   "roku"
+  ],
+  "way": "online"
+ },
+ "Apple Music": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://account.apple.com/account/manage/section/subscriptions"
+  },
+  "name": "Apple Music",
+  "note": "Steps are the iPhone ones; the link is the web page the same article gives. https://apps.apple.com/account/subscriptions opens the same list on the phone but no page here names it. support.apple.com/en-us/118399 (needs scripts) has the music.apple.com route and says it works until it expires. A trial must be cancelled 24 hours before it ends.",
+  "notice": null,
+  "quote": "Tap Cancel Subscription. You might need to scroll down to find the Cancel Subscription button.",
+  "region": null,
+  "source": "https://support.apple.com/en-us/118428",
+  "steps": [
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Subscriptions"
+   },
+   {
+    "do": "choose",
+    "on": "Apple Music"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   }
+  ],
+  "stores": [
+   "google"
+  ],
+  "way": "online"
+ },
+ "Arrow Video Channel": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.arrowvideochannel.com/settings/billing"
+  },
+  "name": "Arrow Video Channel",
+  "note": "Website sign-ups can only cancel on the website. 'Manage Subscription' is on the Billing and Subscription settings page. The first pop-up offers a pause.",
+  "notice": null,
+  "quote": "To finalize the cancelation, select Confirm Cancellation.",
+  "region": null,
+  "source": "https://www.arrowvideochannel.com/help/articles/how-do-i-cancel-my-subscription",
+  "steps": [
+   {
+    "do": "browser"
+   },
+   {
+    "do": "signIn",
+    "on": "arrowvideochannel.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Manage Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "cancel subscription"
+   },
+   {
+    "do": "choose",
+    "on": "No thanks, I want to cancel"
+   },
+   {
+    "do": "tap",
+    "on": "Continue"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Confirm Cancellation"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google",
+   "amazon",
+   "roku"
+  ],
+  "way": "online"
+ },
+ "Audible": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://www.audible.com/account/membership/cancel/benefits-reminder-offers"
+  },
+  "name": "Audible",
+  "note": "Mobile web steps. The link is the article's own 'Cancel membership' link; signed out it goes through Amazon's sign-in and back. The catalog's old https://www.audible.com/account/cancellation is a 404. Memberships of other marketplaces (audible.co.uk, .de ...) are cancelled on their own site. Unused credits are lost.",
+  "notice": null,
+  "quote": "Select Membership details. Select Cancel membership. Select Confirm cancellation.",
+  "region": null,
+  "source": "https://www.audible.com/help/article/cancel-membership?language=en_US",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "audible.com"
+   },
+   {
+    "do": "menu"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Membership details"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel membership"
+   },
+   {
+    "do": "confirm",
+    "on": "Confirm cancellation"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "BET+": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.paramountplus.com/sneak-peak/how-to-watch-bet-plus-shows-on-paramount-plus/"
+  },
+  "name": "BET+",
+  "note": "CLOSED in June 2026 and not moved over automatically to Paramount+. bet.plus now leads to Paramount+, its old help centre is 404 and help.bet.com has no billing or contact page. No official page says in words that billing stopped; a charge still seen would be with the store that bills it.",
+  "notice": null,
+  "quote": "After the BET+ service is discontinued in June 2026, all new seasons and shows will premiere on Paramount+",
+  "region": "US",
+  "source": "https://www.paramountplus.com/sneak-peak/how-to-watch-bet-plus-shows-on-paramount-plus/",
+  "steps": [],
+  "stores": [],
+  "way": "none"
+ },
+ "BFI Player": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://player.bfi.org.uk/account/subscription"
+  },
+  "name": "BFI Player",
+  "note": "player.bfi.org.uk/help says it can't be done in the BFI Player app and links 'Account page' to /account/subscription. Amazon and Apple TV channel subscriptions are cancelled there.",
+  "notice": null,
+  "quote": "To cancel, go to your Account / Subscription tab on BFI Player’s top navigation bar, and follow the instructions for cancellation.",
+  "region": "GB",
+  "source": "https://player.bfi.org.uk/terms-of-use",
+  "steps": [
+   {
+    "do": "browser"
+   },
+   {
+    "do": "signIn",
+    "on": "player.bfi.org.uk"
+   },
+   {
+    "do": "open",
+    "on": "Account"
+   },
+   {
+    "do": "open",
+    "on": "Subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "amazon"
+  ],
+  "way": "online"
+ },
+ "BandLab": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.bandlab.com/settings/membership"
+  },
+  "name": "BandLab",
+  "note": "Web purchases are billed through Paddle. It recommends 24 hours before the next billing period; its refund policy (10985932700569) requires at least 30 minutes.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "you can cancel it directly from your Membership Settings. Click Change Plan, and select Cancel Subscription.",
+  "region": null,
+  "source": "https://help.bandlab.com/hc/en-us/articles/61321024101017-Manage-your-Subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "bandlab.com"
+   },
+   {
+    "do": "open",
+    "on": "Membership Settings"
+   },
+   {
+    "do": "tap",
+    "on": "Change Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Banfield Optimum Wellness": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "contact",
+   "proof": "named on the source page",
+   "url": "https://www.banfield.com/about-banfield/Contact-us"
+  },
+  "name": "Banfield Optimum Wellness",
+  "note": "Phone or text. shop.banfield.com/banfield-wellness-plans/plansummary says 'Please call us at 1-888-649-2716 with any questions or to cancel your plan', and that a balance may be owed when cancelling before the 12 months end. The plan page also says automatic renewal of a monthly-paid plan can be turned off in the MyBanfield account, without naming the button; that stops next year's plan, not this year's payments.",
+  "notice": null,
+  "quote": "Plan cancellations and general questions",
+  "region": "US",
+  "source": "https://www.banfield.com/about-banfield/Contact-us",
+  "steps": [
+   {
+    "do": "call",
+    "on": "888-649-2716"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "phone"
+ },
+ "Bean Box": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://beanbox.com/account"
+  },
+  "name": "Bean Box",
+  "note": "Cut-off for the next delivery: 1 PM Pacific on the Wednesday before it ships. An annual plan's unused deliveries come back as Bean Box Credit.",
+  "notice": null,
+  "quote": "Scroll to the bottom of the page, select Cancel Coffee Plan and follow the prompts.",
+  "region": null,
+  "source": "https://beanbox.com/faq/how-do-i-cancel-my-bean-box-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "beanbox.com"
+   },
+   {
+    "do": "open",
+    "on": "Manage Your Coffee Plan"
+   },
+   {
+    "do": "scroll",
+    "on": "Cancel Coffee Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Coffee Plan"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Beatport Streaming": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.beatport.com/my-subscriptions"
+  },
+  "name": "Beatport Streaming",
+  "note": "It asks for 24 to 48 hours before renewal, so two days. For an annual plan the Yearly tab must be selected before Cancel Plan shows.",
+  "notice": {
+   "count": 2,
+   "unit": "day"
+  },
+  "quote": "After selecting \"Continue Cancellation\", your confirmation will be required to complete the cancellation of your subscription.",
+  "region": null,
+  "source": "https://support.beatport.com/hc/en-us/articles/4412624512020-How-can-I-cancel-my-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "beatport.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "My Subscriptions"
+   },
+   {
+    "do": "tap",
+    "on": "Change Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Continue Cancellation"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Bilibili": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://www.bilibili.tv/vip/contract"
+  },
+  "name": "Bilibili",
+  "note": "The international bilibili.tv, not the Chinese bilibili.com. The purchase page links 'Manage Subscription' to /vip/contract. That page's own code (read 2026-12-23) puts a 'Cancel Subscription' button on each subscription, then asks 'Are You Sure to Close Automatic Renewal?' with 'Cancel Subscription' or 'Keep Active'; those names are not on the cited page, so 'finish' stands for them. Paid by PayPal: the Premium Service Agreement also points to PayPal's automatic payments. Access to the end and the store routes: the same agreement.",
+  "notice": null,
+  "quote": "Renewed automatically It can be canceled anytime",
+  "region": null,
+  "source": "https://www.bilibili.tv/vip/en/purchase",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "bilibili.tv"
+   },
+   {
+    "do": "open",
+    "on": "Manage Subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Binge": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://binge.com.au/en-AU/myaccount"
+  },
+  "name": "Binge",
+  "note": "Direct-billed customers. No Cancel button means Apple bills it. Trouble: the Chat icon in BINGE Help, type 'Cancel'.",
+  "notice": null,
+  "quote": "Click Cancel Subscription at the bottom of the screen, click Continue.",
+  "region": "AU",
+  "source": "https://binge.com.au/en-AU/help/articles/31655274083229-how-do-i-cancel-binge",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "binge.com.au"
+   },
+   {
+    "do": "open",
+    "on": "Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Continue"
+   },
+   {
+    "do": "confirm",
+    "on": "Complete"
+   }
+  ],
+  "stores": [
+   "apple"
+  ],
+  "way": "online"
+ },
+ "Bite Toothpaste": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://bitetoothpastebits.com/account"
+  },
+  "name": "Bite Toothpaste",
+  "note": "The portal link comes by email after the address used for the order is entered. Each item is cancelled separately: repeat for all. The notice is one full business day before the next box ships. hello@bitetoothpastebits.com also takes cancellations, up to five business days.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "To cancel, scroll down until you see \"Cancel Subscription.\" Select that link and follow the steps on the next page to cancel your subscription",
+  "region": null,
+  "source": "https://bitetoothpastebits.com/pages/frequently-asked-questions",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "bitetoothpastebits.com"
+   },
+   {
+    "do": "open",
+    "on": "Manage Subscriptions"
+   },
+   {
+    "do": "open",
+    "on": "link to your account portal"
+   },
+   {
+    "do": "tap",
+    "on": "Manage"
+   },
+   {
+    "do": "scroll",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Bouygues Telecom": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://www.bouyguestelecom.fr/mon-compte/demande-resiliation?contexte=LEGAL"
+  },
+  "name": "Bouygues Telecom",
+  "note": "The link is the site's own 'Résilier mon contrat', in the footer of every page. The source is the 4G/5G box article, the one that gives the presses for an ordinary cancellation; the force majeure article gives the same presses for mobile and Bbox lines, and the mobile and Bbox articles both say 'Gérer ma ligne'. Notice: the pages say 10 days without weekends and public holidays, which is 14 calendar days. A plan that includes a phone is cancelled through customer service except for force majeure. Online is free; a B&YOU or SIM-only plan cancelled by customer service costs 7.50 euros. Keeping the number: the new operator cancels it with the RIO. A 4G/5G box not returned within a month is billed 75 or 250 euros.",
+  "notice": {
+   "count": 14,
+   "unit": "day"
+  },
+  "quote": "Dans \"Administration\" je clique sur \"Je n'ai plus besoin de ma ligne\" et je me laisse guider",
+  "region": null,
+  "source": "https://www.assistance.bouyguestelecom.fr/s/article/resilier-4G-box-bouygues-telecom",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "Bouygues Telecom"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "open",
+    "on": "Gérer ma ligne"
+   },
+   {
+    "do": "open",
+    "on": "Administration"
+   },
+   {
+    "do": "choose",
+    "on": "Je n'ai plus besoin de ma ligne"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   },
+   {
+    "do": "return"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Brevo": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://app.brevo.com/billing/my-plan"
+  },
+  "name": "Brevo",
+  "note": "A yearly Professional plan is cancelled by support ticket only. A dedicated IP is cancelled separately by ticket. Owner, or a user with permission to manage plan and billing.",
+  "notice": null,
+  "quote": "At the bottom of the page, click Cancel subscription.",
+  "region": null,
+  "source": "https://help.brevo.com/hc/en-us/articles/208593449-Cancel-your-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.brevo.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "My plan"
+   },
+   {
+    "do": "resume"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "tap",
+    "on": "No, cancel my subscription"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Yes, I want to cancel my subscription"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Bugs": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://music.bugs.co.kr/m/help/nextbugs?category=16"
+  },
+  "name": "Bugs",
+  "note": "The company's own steps for an iPhone (its mobile site). A member of a crew plan can't cancel: the crew's leader does. Some promotions can't be cancelled before the fourth payment. Google in-app passes are named in its FAQ category 11 (애플/ 구글 인앱).",
+  "notice": null,
+  "quote": "자동결제 이용권 > 해지예약 클릭",
+  "region": null,
+  "source": "https://music.bugs.co.kr/m/help/nextbugs?category=16",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "m.bugs.co.kr"
+   },
+   {
+    "do": "menu"
+   },
+   {
+    "do": "open",
+    "on": "이용권 구매"
+   },
+   {
+    "do": "open",
+    "on": "MY"
+   },
+   {
+    "do": "open",
+    "on": "자동결제 이용권"
+   },
+   {
+    "do": "tap",
+    "on": "해지예약"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Bugsnag": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://docs.bugsnag.com/product/account-and-security/#how-do-i-cancel-my-subscription"
+  },
+  "name": "Bugsnag",
+  "note": "Its newer plan guide (docs.bugsnag.com/product/plans-and-billing/changing-your-plan/) reaches the same settings with the gear icon, top right, and calls the entry 'Plans and billing'. Only organization admins; accounts paid by invoice go through the account manager or support.",
+  "notice": null,
+  "quote": "In your dashboard, go to your organization’s settings (shortcut: go) and select Manage billing > Cancel my subscription.",
+  "region": null,
+  "source": "https://docs.bugsnag.com/product/account-and-security/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.bugsnag.com"
+   },
+   {
+    "do": "gear"
+   },
+   {
+    "do": "open",
+    "on": "Manage billing"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel my subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Buildertrend": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "contact",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://buildertrend.com/contact-us/"
+  },
+  "name": "Buildertrend",
+  "note": "Terms 4.4: cancel before the renewal date, no number of days given; it ends on the next renewal date and instalments stay owed. The chat behind '?' in the account says who the account manager is.",
+  "notice": null,
+  "quote": "TO INITIATE A CANCELLATION, CUSTOMER OR AN ADMINISTRATOR ON CUSTOMER’S ACCOUNT MUST NOTIFY THEIR DESIGNATED ACCOUNT MANAGER BY PHONE OR EMAIL.",
+  "region": null,
+  "source": "https://buildertrend.com/terms-and-conditions/",
+  "steps": [
+   {
+    "do": "manager"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "manager"
+ },
+ "Buildkite": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "contact",
+  "link": {
+   "opens": "contact",
+   "proof": "exists: goes to https://buildkite.com/about/contact/; a made-up one goes to https://buildkite.com/about/company/",
+   "url": "https://buildkite.com/about/contact/"
+  },
+  "name": "Buildkite",
+  "note": "No page says how a plan is cancelled. docs/platform/pricing-and-plans says the subscription is managed under Settings (Billing). Terms of service: notices in writing, by email or post to the address in the order form.",
+  "notice": null,
+  "quote": "Contact Buildkite support at support@buildkite.com",
+  "region": null,
+  "source": "https://buildkite.com/docs/platform/limits",
+  "steps": [
+   {
+    "do": "email",
+    "on": "support@buildkite.com"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "email"
+ },
+ "BuiltWith": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://kb.builtwith.com/account-management/how-to-cancel-a-subscription/"
+  },
+  "name": "BuiltWith",
+  "note": "payments.builtwith.com, the billing screen its receipts article names, sends someone signed out to the front page, so the article is the link. Access to the end: kb.builtwith.com/account-management/cancellation-policy.",
+  "notice": null,
+  "quote": "You can cancel your BuiltWith Subscription easily by clicking the 'Billing' option under the 'Account' menu item on your dashboard. Then select the Stripe or Braintree billing portal and cancel your subscription.",
+  "region": null,
+  "source": "https://kb.builtwith.com/account-management/how-to-cancel-a-subscription/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "builtwith.com"
+   },
+   {
+    "do": "open",
+    "on": "Account"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "choose",
+    "on": "billing portal"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Bumble": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 403; the site answers a made-up address the same way",
+   "url": "https://support.bumble.com/hc/en-us/articles/28534541366045-Canceling-subscriptions"
+  },
+  "name": "Bumble",
+  "note": "These are Bumble's steps for a plan paid by card, PayPal or Apple Pay; it gives none for its website. The 24 hours before renewal is from its article 31155672473117, Managing your subscription.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "Select 'Subscription details', then tap 'Manage your subscription'",
+  "region": null,
+  "source": "https://support.bumble.com/hc/en-us/articles/28534541366045-Canceling-subscriptions",
+  "steps": [
+   {
+    "do": "openApp",
+    "on": "Bumble"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Subscription details"
+   },
+   {
+    "do": "tap",
+    "on": "Manage your subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "app"
+ },
+ "Bunny.net": {
+  "access": "now",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://bunny.net/docs/account/close-account"
+  },
+  "name": "Bunny.net",
+  "note": "Prepaid credit, no plan to cancel: closing the account is how it ends. All Pull Zones, Storage Zones and video libraries must be deleted first or the button stays grey (bunny.net/faq), and the balance is not refunded. No step can say that, so the link is the article, which does and which links to dash.bunny.net/account/settings/close.",
+  "notice": null,
+  "quote": "Click Close My Account Forever to complete the account closure.",
+  "region": null,
+  "source": "https://bunny.net/docs/account/close-account",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "dash.bunny.net"
+   },
+   {
+    "do": "open",
+    "on": "Account Settings"
+   },
+   {
+    "do": "tap",
+    "on": "Close My Account"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Close My Account Forever"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Cal.com": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://app.cal.com/settings/billing"
+  },
+  "name": "Cal.com",
+  "note": "cal.com/terms 7.2: cancel through account settings or by contacting support, takes effect at the end of the billing period. Organizations: Organization Settings instead of Team Settings. Quarterly plans have a committed term and are changed through support.",
+  "notice": null,
+  "quote": "Select Billing portal to open Stripe, where you can update your payment method, view invoices, or make changes to your subscription.",
+  "region": null,
+  "source": "https://cal.com/help/billing-and-usage/seat-billing",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.cal.com"
+   },
+   {
+    "do": "open",
+    "on": "Team Settings"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "tap",
+    "on": "Billing portal"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Calendly Standard": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://calendly.com/app/admin/billing"
+  },
+  "name": "Calendly Standard",
+  "note": "The link is the article's own 'Billing page'. Owners and admins only. Apple: calendly.com/help/how-to-upgrade-your-subscription-from-the-mobile-app.",
+  "notice": null,
+  "quote": "From the available options, select the Free plan.",
+  "region": null,
+  "source": "https://calendly.com/help/how-to-cancel-your-calendly-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "calendly.com"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "tap",
+    "on": "Change plan"
+   },
+   {
+    "do": "choose",
+    "on": "Upgrade/Downgrade"
+   },
+   {
+    "do": "choose",
+    "on": "Free plan"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple"
+  ],
+  "way": "online"
+ },
+ "Canny": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://canny.io/redirect?to=%2Fadmin%2Fsettings%2Fbilling"
+  },
+  "name": "Canny",
+  "note": "The article's pictures show the link and the last button with the same words. Business plans go through the account manager, chat or success@canny.io.",
+  "notice": null,
+  "quote": "Select a reason, and add any additional comments, then click the ‘Cancel subscription’ button",
+  "region": null,
+  "source": "https://help.canny.io/en/articles/10082976-canceling-your-canny-account",
+  "steps": [
+   {
+    "do": "owner"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "scroll",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel subscription"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Capsule CRM": {
+  "access": "now",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://capsulecrm.com/support/account-and-security/exporting-and-canceling-your-account/#canceling-your-account"
+  },
+  "name": "Capsule CRM",
+  "note": "Only the Super Administrator. Every account has its own address, so no link reaches the page. capsulecrm.com/deletion: inaccessible immediately, deleted after 14 days. No notice period.",
+  "notice": null,
+  "quote": "On the Account Cancellation page, review the account information. All checkboxes must be ticked to move forward.",
+  "region": null,
+  "source": "https://capsulecrm.com/support/account-and-security/exporting-and-canceling-your-account/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "capsulecrm.com"
+   },
+   {
+    "do": "owner"
+   },
+   {
+    "do": "open",
+    "on": "Account Settings"
+   },
+   {
+    "do": "open",
+    "on": "Account and Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Account"
+   },
+   {
+    "do": "agree"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel account"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Carta": {
+  "access": "now",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://support.carta.com/kb/guide/en/how-to-cancel-your-carta-subscription-ZsWsvQe2pn/Steps/3724403"
+  },
+  "name": "Carta",
+  "note": "Not final, and still billed, until the offboarding form is submitted by someone with Full access. The three dots are under Active Subscriptions in Subscription Summary; boxes are ticked before the form, and booking a call can be skipped. 15 days before renewal: the article and the Master Subscription Agreement (notices@carta.com). Submitting ends administrative access.",
+  "notice": {
+   "count": 15,
+   "unit": "day"
+  },
+  "quote": "Select Cancel Subscription from the dropdown to initiate the Offboarding Request.",
+  "region": null,
+  "source": "https://support.carta.com/kb/guide/en/how-to-cancel-your-carta-subscription-ZsWsvQe2pn/Steps/3997677",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.carta.com"
+   },
+   {
+    "do": "open",
+    "on": "Company Settings"
+   },
+   {
+    "do": "open",
+    "on": "Subscription Details"
+   },
+   {
+    "do": "more"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "form",
+    "on": "Offboarding form"
+   },
+   {
+    "do": "tap",
+    "on": "Submit"
+   },
+   {
+    "do": "confirm",
+    "on": "OK"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Castos": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://app.castos.com/billing"
+  },
+  "name": "Castos",
+  "note": "A trial ends at once. After a failed renewal the article says to write to support.",
+  "notice": null,
+  "quote": "Click the Billing tab → Cancel Account",
+  "region": null,
+  "source": "https://support.castos.com/article/142-cancel-your-castos-hosting-account",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.castos.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Account Settings"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Account"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Castro Plus": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://maplemedia.io/terms-of-service/"
+  },
+  "name": "Castro Plus",
+  "note": "Castro is an iPhone and iPad app from Maple Media; Castro Plus is sold only inside it, billed by Apple. castro.fm's own Terms link goes to these terms. Its help centre (support.player.fm, category 54703016164123) has no article on cancelling Plus; support@castro.fm answers questions.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "unless you have deactivated the automatic renewal in your iTunes account settings",
+  "region": null,
+  "source": "https://maplemedia.io/terms-of-service/",
+  "steps": [
+   {
+    "do": "openApp",
+    "on": "App Store"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Subscriptions"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple"
+  ],
+  "way": "app"
+ },
+ "Celigo": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "contact",
+   "proof": "named on the source page",
+   "url": "https://www.celigo.com/contact-us/"
+  },
+  "name": "Celigo",
+  "note": "Bought from Celigo it ends with the term unless a new quote is signed. Bought through Oracle NetSuite, the agreement at celigo.com/legal/ssa-ns/ renews yearly unless written notice is sent 30 days before the end. Renewals go through the account executive or Celigo Support.",
+  "notice": null,
+  "quote": "Upon expiration of the Subscription Term of a Quote, the Subscription Term will terminate unless it is renewed by the issuance of another Quote which is signed by both parties.",
+  "region": null,
+  "source": "https://www.celigo.com/terms-of-service/",
+  "steps": [
+   {
+    "do": "manager"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "manager"
+ },
+ "ChatGPT Go": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://chatgpt.com/#settings/Billing"
+  },
+  "name": "ChatGPT Go",
+  "note": "The link is OpenAI's own 'Settings > Billing' link in help.openai.com/en/articles/11989085-what-is-chatgpt-go. 24 hours before the next billing date.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "Under Cancel plan, select Cancel.",
+  "region": null,
+  "source": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "chatgpt.com"
+   },
+   {
+    "do": "menu"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "scroll",
+    "on": "Cancel plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Chordify": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://chordify.net/user/subscription"
+  },
+  "name": "Chordify",
+  "note": "Access to the end of the paid time is from article 360002273338.",
+  "notice": null,
+  "quote": "you can cancel the subscription by opening the My Premium page, then clicking Manage subscription > Unsubscribe",
+  "region": null,
+  "source": "https://support.chordify.net/hc/en-us/articles/360002125138-How-do-I-cancel-my-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "chordify.net"
+   },
+   {
+    "do": "open",
+    "on": "My Premium"
+   },
+   {
+    "do": "tap",
+    "on": "Manage subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Unsubscribe"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Close Startup": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "exists: goes to https://app.close.com/settings/billing/plan/; a made-up one goes to https://app.close.com/settings/billing/zq-no-such-page-7731/",
+   "url": "https://app.close.com/settings/billing/plan/"
+  },
+  "name": "Close Startup",
+  "note": "Startup is a plan of Close. Needs the Admin role. The address is a route in the web app's own public manifest (screens/settings.billing.plan/index).",
+  "notice": null,
+  "quote": "To cancel your account, go to Settings > Billing > Plan and scroll down to Cancel account.",
+  "region": null,
+  "source": "https://help.close.com/account-management/plans-and-billing/adding-and-removing-users",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.close.com"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "open",
+    "on": "Plan"
+   },
+   {
+    "do": "scroll",
+    "on": "Cancel account"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel account"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Cognism": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.cognism.com/customer-terms/gtc"
+  },
+  "name": "Cognism",
+  "note": "Sections 10.1 and 11.10: notices by email to connect@cognism.com with a copy to legal@cognism.com. An Order can set other terms.",
+  "notice": {
+   "count": 60,
+   "unit": "day"
+  },
+  "quote": "shall automatically renew for a period equal to the length of the Initial Term or one year, whichever is longer (each a “Renewal Term”), unless and until either party gives the other written notice of non-renewal at least sixty (60) days prior to the end of the then-current Subscription Term",
+  "region": null,
+  "source": "https://www.cognism.com/customer-terms/gtc",
+  "steps": [
+   {
+    "do": "email",
+    "on": "connect@cognism.com"
+   },
+   {
+    "do": "email",
+    "on": "legal@cognism.com"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "email"
+ },
+ "DistroKid": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://distrokid.com/leave/"
+  },
+  "name": "DistroKid",
+  "note": "The membership itself. DistroVid and DistroKid Direct are separate and cancelled through support. Its App Store listing (id1548832265) sells the plans as in-app purchases; its help centre does not mention that.",
+  "notice": null,
+  "quote": "Scroll to the bottom and click \"Manage.\" Click \"Cancel membership.\"",
+  "region": null,
+  "source": "https://support.distrokid.com/hc/en-us/articles/360013535374-How-Do-I-Cancel-My-DistroKid-Account",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "distrokid.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Account"
+   },
+   {
+    "do": "tap",
+    "on": "Manage"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel membership"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple"
+  ],
+  "way": "online"
+ },
+ "DragonPass": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://www.dragonpass.com/faqs"
+  },
+  "name": "DragonPass",
+  "note": "A one-year membership that ends by itself; a new one is bought by hand. A refund is possible within 14 days if unused. A membership from a bank or card is that company's. en.dragonpass.com.cn now leads to dragonpass.com.",
+  "notice": null,
+  "quote": "The self-purchased membership does not renew.",
+  "region": null,
+  "source": "https://www.dragonpass.com/faqs",
+  "steps": [],
+  "stores": [],
+  "way": "none"
+ },
+ "Drumeo": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.musora.com/drumeo/profile/settings/account"
+  },
+  "name": "Drumeo",
+  "note": "Drumeo is part of Musora; this is Musora's article (updated 2026-12-17). Manage Subscription really is pressed twice: at the top right of Your Subscription, then next to the plan. After the reason comes Next (part of 'finish'). The account address leads to app.musora.com/settings/membership; it, the access to the end of the cycle and 'before the day' of renewal are from the terms at drumeo.com/terms.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "Scroll down and click Cancel Subscription. Under the pause options, click Cancel Membership.",
+  "region": null,
+  "source": "https://help.musora.com/article/403-is-there-a-contract-with-singeo",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "musora.com"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Membership & Purchases"
+   },
+   {
+    "do": "tap",
+    "on": "Manage Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Manage Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Membership"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "DuckDuckGo Subscription": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://duckduckgo.com/pro/manage"
+  },
+  "name": "DuckDuckGo Subscription",
+  "note": "For a subscription bought on the website. In the DuckDuckGo browser: 3-line menu > Settings > Subscription Settings > Update Plan or Cancel. The manage page shows a program nothing, so its buttons are not named here. 'Until the end of the current billing period' is from duckduckgo.com/pro/privacy-terms/us; yearly plans in Canada, UK and EU end at the next monthly anniversary with a prorated refund. Access is left out because it differs: end of the billing period in general, the next monthly anniversary for yearly plans in Canada, UK and EU, at once inside their 14-day withdrawal period (refunds-and-cancellations-canada-uk-and-eu).",
+  "notice": null,
+  "quote": "If you don't have the DuckDuckGo browser, you can cancel your subscription here: https://duckduckgo.com/pro/manage",
+  "region": null,
+  "source": "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/cancel-or-change-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "duckduckgo.com/pro/manage"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Evernote": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://accounts.evernote.com/settings/account/manage-plans"
+  },
+  "name": "Evernote",
+  "note": "With more than one device connected it then asks for 'Disconnect and cancel plan'. If Manage plan does not open: Billing, 'Cancel subscription' at the bottom, 'Continue to cancel', a reason, 'Cancel subscription'. Teams and Enterprise have their own article.",
+  "notice": null,
+  "quote": "Scroll to the bottom of the page and click Cancel and lose all benefits.",
+  "region": null,
+  "source": "https://help.evernote.com/hc/en-us/articles/115005949208-How-to-cancel-your-Evernote-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "accounts.evernote.com"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "tap",
+    "on": "Manage"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel and lose all benefits"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "FLO": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 200; the site answers a made-up address the same way",
+   "url": "https://web.music-flo.com/purchase"
+  },
+  "name": "FLO",
+  "note": "The page needs its scripts to show (read with --render). It doesn't name the last button; the site's own program calls the next page 해지예약, asks for a reason there, says no charge follows from the next payment date and that the pass can be kept until its period ends, and sends Google Play passes to Google. /purchase/my sends a signed-out visitor back to /purchase. A pass that comes with an SKT plan is ended with SKT.",
+  "notice": null,
+  "quote": "[Web]이용권 메뉴 >나의 이용권>상세보기에서 가능합니다",
+  "region": null,
+  "source": "https://web.music-flo.com/purchase",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "music-flo.com"
+   },
+   {
+    "do": "open",
+    "on": "이용권"
+   },
+   {
+    "do": "open",
+    "on": "나의 이용권"
+   },
+   {
+    "do": "open",
+    "on": "상세보기"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Fender Play": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 403; the site answers a made-up address the same way",
+   "url": "https://play-support.fender.com/hc/en-us/articles/44539397426587-How-do-I-cancel-my-subscription"
+  },
+  "name": "Fender Play",
+  "note": "The article's steps for a phone's browser. The profile step is the menu line 'Hi, Your Name'.",
+  "notice": null,
+  "quote": "Tap Cancel Auto-Renew. Select, 'Yes, I want to cancel' from the confirmation screen.",
+  "region": null,
+  "source": "https://play-support.fender.com/hc/en-us/articles/44539397426587-How-do-I-cancel-my-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "fender.com"
+   },
+   {
+    "do": "menu"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Info"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Auto-Renew"
+   },
+   {
+    "do": "confirm",
+    "on": "Yes, I want to cancel"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Firebase Blaze Plan": {
+  "access": "now",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://console.cloud.google.com/billing/projects"
+  },
+  "name": "Firebase Blaze Plan",
+  "note": "The same page: disabling billing on a Firebase project downgrades it from Blaze to the no-cost Spark plan; Firebase's pricing-plans page says unlinking the billing account does so too. It also says the plan can be changed in the Firebase console, but names no buttons. The three dots are in the project's own row. Usage up to then is still billed.",
+  "notice": null,
+  "quote": "select Disable billing. You're prompted to confirm that you want to disable billing for this project.",
+  "region": null,
+  "source": "https://docs.cloud.google.com/billing/docs/how-to/modify-project",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "console.cloud.google.com"
+   },
+   {
+    "do": "open",
+    "on": "My Projects"
+   },
+   {
+    "do": "more"
+   },
+   {
+    "do": "choose",
+    "on": "Disable billing"
+   },
+   {
+    "do": "confirm",
+    "on": "Disable billing"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Flat.io": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://flat.io/settings/account/cancel-subscription"
+  },
+  "name": "Flat.io",
+  "note": "Flat for Education licences don't renew by themselves.",
+  "notice": null,
+  "quote": "You can access this page anytime from your Account settings > Billing > Cancel my subscription.",
+  "region": null,
+  "source": "https://help.flat.io/en/general/cancel-subscriptions-free-trial/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "flat.io"
+   },
+   {
+    "do": "open",
+    "on": "Account settings"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel my subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Framer Basic": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it gives 308",
+   "url": "https://framer.com/projects/"
+  },
+  "name": "Framer Basic",
+  "note": "Basic is a site plan of Framer: same guide as Framer. The link is Framer's dashboard (signed out it goes to the sign-in with redirect=framer.com/projects/). Editor seats end when the last site plan in the workspace is cancelled.",
+  "notice": null,
+  "quote": "Click the three-dot menu next to the site you want to cancel.",
+  "region": null,
+  "source": "https://www.framer.com/help/articles/cancel-your-framer-plan/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "Framer"
+   },
+   {
+    "do": "open",
+    "on": "workspace settings"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "more"
+   },
+   {
+    "do": "choose",
+    "on": "Cancel Plan"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Gaia GPS": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://www.gaiagps.com/user/subscriptions/"
+  },
+  "name": "Gaia GPS",
+  "note": "",
+  "notice": null,
+  "quote": "you can do so by clicking the \"Cancel\" button from your subscriptions page here",
+  "region": null,
+  "source": "https://help.gaiagps.com/hc/en-us/articles/115003639128-How-do-I-cancel-or-change-my-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "gaiagps.com"
+   },
+   {
+    "do": "open",
+    "on": "My Subscriptions"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Genie Music": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://mw.genie.co.kr/login/login?rtnURL=https%3A%2F%2Fpay.genie.co.kr%2Fcancel%2FmyProductCancel"
+  },
+  "name": "Genie Music",
+  "note": "On an iPhone every www.genie.co.kr address (myProductCancel and the help articles too) is sent to the mobile front page mw.genie.co.kr, so the PC route (프로필(마이뮤직) > 이용권 내역 > 이용권 해지/취소 신청, helpView?ct=6&fi=1) can't be followed there. pay.genie.co.kr/cancel/myProductCancel is the phone page (titled 지니 정기결제 해지/취소 신청); signed out it shows an empty list, so the link is Genie's own sign-in with that page as its return address, the form its fnGoLogin() builds. Not seen signed in: the first button beside the plan. In the app: 내정보 > 정기 결제 설정 > 해지 신청. Stores are named on pay.genie.co.kr/product/productMain (Google Play, App Store, ONE store). KT and LG U+ add-ons are cancelled with the phone company (114). Passes with a minimum term: customer centre 1577-5337.",
+  "notice": null,
+  "quote": "자동 결제를 해지하더라도 이용권 만료일까지 사용할 수 있습니다.",
+  "region": "KR",
+  "source": "https://pay.genie.co.kr/cancel/myProductCancel",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "genie.co.kr"
+   },
+   {
+    "do": "open",
+    "on": "정기결제 해지/취소 신청"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "tap",
+    "on": "해지 계속"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Google AI Plus": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://one.google.com/settings"
+  },
+  "name": "Google AI Plus",
+  "note": "Google AI Plus is a Google One plan; stores and end of access are from googleone/answer/9056360.",
+  "notice": null,
+  "quote": "At the top right, click Settings. Click Cancel membership Cancel. To confirm, click Cancel membership.",
+  "region": null,
+  "source": "https://support.google.com/googleone/answer/16548195?hl=en",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "one.google.com"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel membership"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel membership"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Google AI Pro": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://one.google.com/settings"
+  },
+  "name": "Google AI Pro",
+  "note": "Google AI Pro is a Google One plan; stores and end of access are from googleone/answer/9056360. The article reaches the same settings from gemini.google.com > Settings > Manage subscription, and links this address. The Google One and Google AI Plus articles show one more press on the same settings page (confirm with Cancel membership), hence 'finish'.",
+  "notice": null,
+  "quote": "This opens Google One settings, where you can cancel your plan. Click Cancel membership Cancel.",
+  "region": null,
+  "source": "https://support.google.com/googleone/answer/16476811?hl=en",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "one.google.com"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel membership"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Google AI Ultra": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://one.google.com/settings"
+  },
+  "name": "Google AI Ultra",
+  "note": "Google AI Ultra is a Google One plan; end of access and Google Play are from googleone/answer/9056360. Apple also bills it: the iPhone tab of this article (same address with &co=GENIE.Platform%3DiOS) upgrades to Ultra through 'Go to Apple Settings' and says a plan bought in the Google app is cancelled in Apple settings. The Google One and Google AI Plus articles show one more press on the same settings page (confirm with Cancel membership), hence 'finish'.",
+  "notice": null,
+  "quote": "This opens Google One settings, where you can cancel your plan. Click Cancel membership Cancel.",
+  "region": null,
+  "source": "https://support.google.com/googleone/answer/16476748?hl=en",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "one.google.com"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel membership"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Google Cloud": {
+  "access": "now",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://console.cloud.google.com/billing/manage"
+  },
+  "name": "Google Cloud",
+  "note": "Pay as you go, so closing the billing account is what stops charges; it stops every service in all linked projects. Needs the Billing Account Administrator role. A single project: Disable billing (modify-project). Invoiced accounts ask Google.",
+  "notice": null,
+  "quote": "Close billing account. After you close your Cloud Billing account, we'll bill you for the usage costs you accrued prior to canceling your account.",
+  "region": null,
+  "source": "https://docs.cloud.google.com/billing/docs/how-to/close-or-reopen-billing-account",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "console.cloud.google.com"
+   },
+   {
+    "do": "open",
+    "on": "Account management"
+   },
+   {
+    "do": "choose",
+    "on": "Cloud Billing account"
+   },
+   {
+    "do": "tap",
+    "on": "Close billing account"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Google Fiber": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "contact",
+   "proof": "named on the source page",
+   "url": "https://gfiber.com/support/en/#contact-us"
+  },
+  "name": "Google Fiber",
+  "note": "Now called gFiber. The Support PIN is in the account profile and is asked for. The support page has 'Chat with us', 'Call us', 'Schedule a call' and an email form (gfiber.com/forms/en/contact-gfiber/). Equipment back within 60 days. Unused prepaid days are refunded, so the page gives no single end date. The link is the article's own, straight to the contact choices. The PIN is under Account info on the web and 'Service PIN' in the app (support/en/answer/1836).",
+  "notice": null,
+  "quote": "Contact a gFiber representative directly by your preferred contact method (live chat, email, or phone). Inform the representative that you wish to cancel your service.",
+  "region": null,
+  "source": "https://gfiber.com/support/en/answer/1844/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "gfiber.com"
+   },
+   {
+    "do": "open",
+    "on": "Support PIN"
+   },
+   {
+    "do": "chat",
+    "on": "gfiber.com/support"
+   },
+   {
+    "do": "ask"
+   },
+   {
+    "do": "return"
+   }
+  ],
+  "stores": [],
+  "way": "chat"
+ },
+ "Google One": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://one.google.com/settings"
+  },
+  "name": "Google One",
+  "note": "This article says 'computer or phone'; googleone/answer/9056360 (Desktop) has the same steps, says storage lasts to the end of the billing cycle, and names the Play Store and App Store. A plan from a phone company is cancelled there; Pixel Pass is cancelled as Pixel Pass.",
+  "notice": null,
+  "quote": "On your computer or phone, go to Google One. Select Settings Cancel membership. To confirm, select Cancel membership.",
+  "region": null,
+  "source": "https://support.google.com/store/answer/11264766?hl=en",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "one.google.com"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel membership"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel membership"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Google Play Pass": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://play.google.com/store/account/subscriptions"
+  },
+  "name": "Google Play Pass",
+  "note": "Google Play is the seller itself. The Play Pass article (googleplay/answer/9473027) gives only the Android app route; this is the browser route. In a family, the family manager cancels.",
+  "notice": null,
+  "quote": "For the subscription you want to cancel, click Manage. Click Cancel subscription. Within the confirmation pop-up, select a reason. Click Continue.",
+  "region": null,
+  "source": "https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DDesktop",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "play.google.com"
+   },
+   {
+    "do": "choose",
+    "on": "Play Pass"
+   },
+   {
+    "do": "tap",
+    "on": "Manage"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "tap",
+    "on": "Continue"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Green Chef": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.greenchef.com/cancellation"
+  },
+  "name": "Green Chef",
+  "note": "The FAQ's 'you can do so by clicking HERE' points at /cancellation (in the page's data, so not listed as a link). Cutoff 11:59 pm PST 5 days before delivery; the older how-to-cancel page still says 7 days.",
+  "notice": {
+   "count": 5,
+   "unit": "day"
+  },
+  "quote": "Scroll down to the \"Account\" Section and click on \"Deactivate your Plan\". Enter reason for cancellation and click on \"Deactivate now\".",
+  "region": null,
+  "source": "https://www.greenchef.com/about/faq",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "greenchef.com"
+   },
+   {
+    "do": "menu"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "scroll",
+    "on": "Account"
+   },
+   {
+    "do": "tap",
+    "on": "Deactivate your Plan"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Deactivate now"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Handy Cleaning Plan": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.handy.com/users/me/edit"
+  },
+  "name": "Handy Cleaning Plan",
+  "note": "Terms: cancel more than 24 hours before the next cleaning to avoid its fee. A 3, 6 or 12 month minimum term has an early fee ($99 US and Canada, 60 pounds UK). The page needs scripts: read with --render.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "Select Cleaning Plan you want to cancel",
+  "region": null,
+  "source": "https://help.handy.com/handysupport/s/article/Cancel-my-cleaning-plan-Account---Booking-Management",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "handy.com"
+   },
+   {
+    "do": "open",
+    "on": "Account"
+   },
+   {
+    "do": "open",
+    "on": "Manage Cleaning Plan"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Plan"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Hootsuite": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://hootsuite.com/login"
+  },
+  "name": "Hootsuite",
+  "note": "In an organization only a Super Admin can do it. An overdue account must be paid first. Enterprise plans go through Hootsuite, not this page. The article does not name the buttons after 'Update subscription'. Link is the sign-in, which opens the dashboard with Account in it: hootsuite.com/dashboard sends a signed-out visitor to the marketing front page.",
+  "notice": null,
+  "quote": "Select Update subscription to cancel your subscription.",
+  "region": null,
+  "source": "https://help.hootsuite.com/s/article/plan-account?language=en_US",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "hootsuite.com"
+   },
+   {
+    "do": "open",
+    "on": "Account"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Plan and billing"
+   },
+   {
+    "do": "tap",
+    "on": "Update subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Hulu": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://secure.hulu.com/account/cancel"
+  },
+  "name": "Hulu",
+  "note": "The link sends a signed-out visitor to Hulu's sign-in with next=secure.hulu.com/account/cancel; a made-up address beside it is 404. From the Account page the first press is Cancel under Your Subscription. Continue to Cancel only shows when a pause is offered. Bundles bought from Disney+ or HBO Max, and plans billed by Xfinity, Verizon, T-Mobile, Spotify and others, are cancelled there. Hulu + Live TV free trials end at once. The notice is from the Disney+, ESPN and Hulu Subscriber Agreement (section 2(e), read through search results): cancel before 11:59 p.m. Eastern on the day before the next billing date. Google billing is closed to new subscribers but still runs for old ones (help.hulu.com/article/hulu-manage-google).",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "Next, you may be presented with the option to pause your subscription — select Continue to Cancel if you’re not interested",
+  "region": "US",
+  "source": "https://help.hulu.com/article/hulu-cancel-hulu-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "Hulu"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "tap",
+    "on": "Continue to Cancel"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel Subscription"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google",
+   "amazon",
+   "roku"
+  ],
+  "way": "online"
+ },
+ "IDrive": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.idrive.com/idrive/login/loginForm"
+  },
+  "name": "IDrive",
+  "note": "Turning off auto-renewal is how a paid plan ends at its term; it can be done from 15 days after the account was made. These are the steps for accounts made before 25 Sep 2026, which most still are; newer accounts have the same button under My Account > Profile Details (online-backup-billing-faq), so 'Profile' leads there too. Files are deleted when the term ends. To end before the term the FAQ says to contact support; idrive.com/idrive/login/cancelUserForm cancels the whole account. Terms: cancel before the renewal date; no period stated. idrive.com/mobile-faq says the Android app makes in-app purchases through the Play Store.",
+  "notice": null,
+  "quote": "Select 'Profile' under 'Account' section, and click the 'Cancel my Auto-renewal' button.",
+  "region": null,
+  "source": "https://www.idrive.com/online-backup-billing-faq-25092026",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "idrive.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Profile"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel my Auto-renewal"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "google"
+  ],
+  "way": "online"
+ },
+ "IDrive Personal": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.idrive.com/idrive/login/loginForm"
+  },
+  "name": "IDrive Personal",
+  "note": "Turning off auto-renewal is how a paid plan ends at its term; it can be done from 15 days after the account was made. These are the steps for accounts made before 25 Sep 2026, which most still are; newer accounts have the same button under My Account > Profile Details (online-backup-billing-faq), so 'Profile' leads there too. Files are deleted when the term ends. To end before the term the FAQ says to contact support; idrive.com/idrive/login/cancelUserForm cancels the whole account. Terms: cancel before the renewal date; no period stated. idrive.com/mobile-faq says the Android app makes in-app purchases through the Play Store.",
+  "notice": null,
+  "quote": "Select 'Profile' under 'Account' section, and click the 'Cancel my Auto-renewal' button.",
+  "region": null,
+  "source": "https://www.idrive.com/online-backup-billing-faq-25092026",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "idrive.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Profile"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel my Auto-renewal"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "google"
+  ],
+  "way": "online"
+ },
+ "Icedrive": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://icedrive.net/dashboard/"
+  },
+  "name": "Icedrive",
+  "note": "Lifetime plans are one-time purchases.",
+  "notice": null,
+  "quote": "Click the \"Cancel Subscription\" button",
+  "region": null,
+  "source": "https://icedrive.net/help/billing/cancelling-a-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "icedrive.net"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Juro": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://juro.com/terms/msa-standard"
+  },
+  "name": "Juro",
+  "note": "Clause 13.1: notices to Juro must be in writing by email to support@juro.com. The US agreement (/terms/msa-us) says the same. The order form can set other terms.",
+  "notice": {
+   "count": 30,
+   "unit": "day"
+  },
+  "quote": "unless either party gives the other at least 30 days’ notice before the end of the then-current Term",
+  "region": null,
+  "source": "https://juro.com/terms/msa-standard",
+  "steps": [
+   {
+    "do": "email",
+    "on": "support@juro.com"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "email"
+ },
+ "LegalShield": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.legalshield.com/legalshield-how-cancel-your-plan"
+  },
+  "name": "LegalShield",
+  "note": "The FAQ asks for name, membership number and phone number in the email. The linked cancel page (the one the terms of service point to) gives 'call or submit a written request': 1-844-714-8494, Mon-Fri 7-7 Central, or One Pre-Paid Way, Ada, Oklahoma 74820; the email satisfies both pages, a call alone may not. Annual memberships: after the first 12 months. The 5 days are in the terms of service: 'at least five (5) days prior to renewal'.",
+  "notice": {
+   "count": 5,
+   "unit": "day"
+  },
+  "quote": "Per our company policy, all cancellation requests must be provided in writing. The easiest way to cancel is by emailing us at",
+  "region": null,
+  "source": "https://www.legalshield.com/faq",
+  "steps": [
+   {
+    "do": "email",
+    "on": "support@legalshieldcorp.com"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "email"
+ },
+ "LinkSquares": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "exists: 200; a made-up address beside it gives 308",
+   "url": "https://linksquares.com/saas-terms-of-service/"
+  },
+  "name": "LinkSquares",
+  "note": "Terms 12.6: a notice under any Order Form counts only in writing, naming Section 12.6, by hand, overnight courier or registered/certified mail to this address; an email to support does not. The term and any non-renewal deadline are in the customer's Order Form (8.1); early ending only for an uncured material breach (8.2). support@linksquares.com is for finding out who the account manager is.",
+  "notice": null,
+  "quote": "must be made in writing and specifically reference this Section 12.6., must be delivered by hand in person, or by express overnight courier service, or by registered or certified mail",
+  "region": null,
+  "source": "https://linksquares.com/saas-terms-of-service/",
+  "steps": [
+   {
+    "do": "manager"
+   },
+   {
+    "do": "write",
+    "on": "60 State Street, 12th Floor, Boston, MA 02109, Attn: Legal"
+   }
+  ],
+  "stores": [],
+  "way": "letter"
+ },
+ "Looker Studio Pro": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://datastudio.google.com/"
+  },
+  "name": "Looker Studio Pro",
+  "note": "Now called Data Studio Pro. The dialog asks for the word Cancel to be typed. Needs the Owner role on the project. Also from console.cloud.google.com/looker-studio/home (Cancel Subscription, type cancel, Confirm). Bought through Google Workspace: in the Admin console. Monthly active user subscriptions: through Google Cloud sales. 30 days to move content out. The page lists projects: find the one with the subscription first (pickPlan). No step type exists for typing a word; the dialog itself asks for it.",
+  "notice": null,
+  "quote": "In the dialog that appears, enter Cancel. Note: You must enter the word exactly as shown, in English and with a capital C. Click Cancel subscription.",
+  "region": null,
+  "source": "https://docs.cloud.google.com/data-studio/cancel-a-pro-subscription",
+  "steps": [
+   {
+    "do": "owner"
+   },
+   {
+    "do": "signIn",
+    "on": "datastudio.google.com"
+   },
+   {
+    "do": "open",
+    "on": "Pro subscription"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel subscription"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Microsoft Teams": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200, the front page",
+   "url": "https://admin.cloud.microsoft/#/subscriptions"
+  },
+  "name": "Microsoft Teams",
+  "note": "Turning recurring billing off is the route open at any time on every kind of billing account; it works to the end of the term and is not renewed. The cancel article (learn.microsoft.com/en-us/microsoft-365/commerce/cancel-your-subscription) has 'Cancel subscription' on the same page, which on a Microsoft Customer Agreement works only in the first 7 days (prorated refund) and after that sends people to this setting; on the older agreement (MOSA) it can end at once with a prorated refund, with 25 or fewer licences. A yearly term paid monthly is charged to its end. Needs a billing admin or the person who signed up; in the Simplified view, Billing alone. Bought through a partner: the partner cancels. Same procedure as Microsoft Teams Essentials.",
+  "notice": null,
+  "quote": "In the Edit recurring billing pane, select On or Off, then select Save.",
+  "region": null,
+  "source": "https://learn.microsoft.com/en-us/microsoft-365/commerce/renew-your-subscription?view=o365-worldwide",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "admin.cloud.microsoft"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "open",
+    "on": "Your products"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "tap",
+    "on": "Edit recurring billing"
+   },
+   {
+    "do": "choose",
+    "on": "Off"
+   },
+   {
+    "do": "confirm",
+    "on": "Save"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "MindMeister": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://accounts.meister.co/plans"
+  },
+  "name": "MindMeister",
+  "note": "Plans is in the left sidebar of the Meister accounts page, which the link opens after sign-in; from inside MindMeister it is avatar > Account > Plans (article 360000036440; the source article leaves 'Account' out). mindmeister.com/account/plan sends a signed-out visitor to sign-up, so it is not the link. 'agree to all cancellation effects' is the article's description of a box that must be ticked, not its exact label. Store billing: article 360000036440.",
+  "notice": null,
+  "quote": "Click on cancel subscription. Check the box to agree to all cancellation effects. Click Continue to Cancel.",
+  "region": null,
+  "source": "https://support.mindmeister.com/hc/en-us/articles/25567719205010-Cancel-subscription-and-delete-account-Pro-and-Business-plan",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "accounts.meister.co/plans"
+   },
+   {
+    "do": "open",
+    "on": "Plans"
+   },
+   {
+    "do": "tap",
+    "on": "cancel subscription"
+   },
+   {
+    "do": "choose",
+    "on": "agree to all cancellation effects"
+   },
+   {
+    "do": "tap",
+    "on": "Continue to Cancel"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Continue to Cancel"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Nest Aware": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://store.google.com/subscriptions"
+  },
+  "name": "Nest Aware",
+  "note": "Nest Aware is now called Google Home Premium. Plans bought on Google Play are cancelled there (googlehome/answer/16581647); from a partner, by the partner; old 1st gen plans from the Nest Store in the Nest website or app (store/answer/15315856).",
+  "notice": null,
+  "quote": "On the “Subscriptions” page, select the subscription you want to cancel. Select Cancel subscription. Follow the on-screen instructions to confirm your cancellation.",
+  "region": null,
+  "source": "https://support.google.com/store/answer/11264766?hl=en",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "store.google.com/subscriptions"
+   },
+   {
+    "do": "choose",
+    "on": "Google Home Premium"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "google"
+  ],
+  "way": "online"
+ },
+ "Netflix": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://www.netflix.com/cancelplan"
+  },
+  "name": "Netflix",
+  "note": "The article's own 'Manage your membership' link is /cancelplan. People billed by a partner (package, phone company) see no Cancel button and cancel with the partner.",
+  "notice": null,
+  "quote": "Under Cancel, tap or click Finish Cancellation.",
+  "region": null,
+  "source": "https://help.netflix.com/en/node/407",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "netflix.com"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "confirm",
+    "on": "Finish Cancellation"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Nikkei": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://regist.nikkei.com/support/"
+  },
+  "name": "Nikkei",
+  "note": "The link is the page the source calls ご購読サポートトップ. Someone with the paper as well picks 日経電子版を解約 or 日経電子版と宅配を同時に解約 there. Works to the end of the month it is cancelled in, no refund; closed on the 1st of each month from 0:00 to 6:00. Paper paid to a newsagent is stopped with the newsagent; company contracts by the 20th of the last month. The apps for App Store and Google Play are separate subscriptions cancelled in the store (nikkei.com/help/subscribe/ios/ and /googleplay/). A free trial must be cancelled by midnight at the end of its last day.",
+  "notice": null,
+  "quote": "「ご購読サポートトップ」画面の「契約内容の確認・変更・解約」からの受け付けとなります",
+  "region": null,
+  "source": "https://www.nikkei.com/help/feature/setup/subscribe/cancel/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "日経ID"
+   },
+   {
+    "do": "open",
+    "on": "契約内容の確認・変更・解約"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Okendo": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "search",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 403; the site answers a made-up address the same way",
+   "url": "https://help.shopify.com/en/manual/apps/uninstalling-apps"
+  },
+  "name": "Okendo",
+  "note": "Okendo publishes no cancel steps. Its plan is approved and billed in Shopify (support.okendo.io/en/articles/6338425-activating-your-okendo-plan: 'redirect you to the Approve subscription page in your Shopify account'), and Shopify, which bills it, says billing stops when the app is uninstalled from Settings > Apps (its page refuses programs; read through search results). Menu is the one beside Okendo in the list. Okendo's pricing page: monthly plans can be cancelled any time, platform and bundle plans normally have annual terms, and its Enterprise agreement needs the notice in the order form. Uninstalling does not end an annual contract or anything billed outside Shopify: those need Okendo itself.",
+  "notice": null,
+  "quote": "For the app that you want to uninstall, click Menu > Uninstall",
+  "region": null,
+  "source": "https://help.shopify.com/en/manual/apps/uninstalling-apps",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "Shopify"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Apps"
+   },
+   {
+    "do": "choose",
+    "on": "Okendo"
+   },
+   {
+    "do": "open",
+    "on": "Menu"
+   },
+   {
+    "do": "tap",
+    "on": "Uninstall"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Uninstall"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Output Arcade": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://account.output.com"
+  },
+  "name": "Output Arcade",
+  "note": "Monthly plans may first be offered a pause or a free month: 'Cancel Subscription' on each goes on. Not for Yamaha Creator Pass. With a past-due payment access stops at once.",
+  "notice": null,
+  "quote": "Review the confirmation screen, which shows the date your access ends. Click Cancel Subscription to confirm.",
+  "region": null,
+  "source": "https://support.output.com/en/articles/10297743-cancel-your-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "account.output.com"
+   },
+   {
+    "do": "open",
+    "on": "Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel Subscription"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "PBS Kids": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.amazon.com/myac"
+  },
+  "name": "PBS Kids",
+  "note": "PBS KIDS' own apps and site are free. The only thing that charges is the PBS KIDS channel on Prime Video, which PBS says is found exclusively on Amazon (help.pbs.org article 12000060278), so these are Amazon's steps; the link is its Manage Your Subscriptions page and PBS KIDS is the add-on to pick. Amazon's page says an add-on can be paid through Apple, and is then cancelled at least 24 hours before renewal.",
+  "notice": null,
+  "quote": "Find the add-on subscription that you want to cancel. Select Cancel and confirm.",
+  "region": null,
+  "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=G8637923FFWAR2YH",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "amazon.com"
+   },
+   {
+    "do": "open",
+    "on": "Subscriptions"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple"
+  ],
+  "way": "online"
+ },
+ "Planet Fitness": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "search",
+  "link": {
+   "opens": "site",
+   "proof": "unproven: 403; the site answers a made-up address the same way",
+   "url": "https://www.planetfitness.com/login"
+  },
+  "name": "Planet Fitness",
+  "note": "The link is the member portal's sign-in ('My Account'; its search entry says it is where changes to a membership are made). The FAQ is https://www.planetfitness.com/about-planet-fitness/customer-service/ and gives the club and letter routes for a club that shows no online cancel. The site answers programs with 403 (plain and rendered), so this was read from search results only, last on 2026-12-23. Its US FAQ gives three ways: written notice mailed to the home club, in person at the club, or the member portal on the website. Portal button names are not published. 7 days before the next billing date, for the monthly and the annual fee; a buyout fee on commitment plans. Some clubs may show no online cancel. Australia is a separate site with its own rules. A person's look in a browser is still worth having.",
+  "notice": {
+   "count": 7,
+   "unit": "day"
+  },
+  "quote": "visit your home club in person, or log into your account online through the member portal on the website",
+  "region": "US",
+  "source": "https://www.planetfitness.com/about-planet-fitness/customer-service/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "planetfitness.com"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Pluralsight Skills": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 403, the front page",
+   "url": "https://billing.pluralsight.com/"
+  },
+  "name": "Pluralsight Skills",
+  "note": "The article has two tabs. Other regions: Subscription & Billing > Manage plan > Cancel > Submit feedback or Continue with cancellation > Confirm cancellation. A free trial stops at once when cancelled. billing.pluralsight.com is named 'Pluralsight billing page' in article 24357243818388.",
+  "notice": null,
+  "quote": "Click the Subscription & Billing tab. Click Cancel. Click Yes, cancel my plan. Click Confirm cancellation.",
+  "region": "US",
+  "source": "https://help.pluralsight.com/hc/en-us/articles/24357203231508-Canceling-an-individual-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.pluralsight.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Account settings"
+   },
+   {
+    "do": "open",
+    "on": "Subscription & Billing"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "tap",
+    "on": "Yes, cancel my plan"
+   },
+   {
+    "do": "confirm",
+    "on": "Confirm cancellation"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Pluto TV": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "none",
+  "link": {
+   "opens": "site",
+   "proof": "named on the source page",
+   "url": "https://pluto.tv/"
+  },
+  "name": "Pluto TV",
+  "note": "Free with ads; the same FAQ says 'No credit cards required. Pay never.'",
+  "notice": null,
+  "quote": "Pluto TV is a completely free streaming service.",
+  "region": null,
+  "source": "https://pluto.tv/",
+  "steps": [],
+  "stores": [],
+  "way": "none"
+ },
+ "Pure Barre": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "search",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 403; the site answers a made-up address the same way",
+   "url": "https://help.purebarre.com/hc/en-us/articles/18438862694167-How-can-I-freeze-or-cancel-my-membership"
+  },
+  "name": "Pure Barre",
+  "note": "The article says 'contact your local studio', which may also be by phone or email; 'visit' is the nearest step the format has. The article sends members to their state's membership agreement addendum or their local studio, so any notice period is in the member's own agreement. purebarre.com refuses programs; the words came from search results. Access to the end of the paid period is from purebarre.com/terms. Pure Barre GO bought on the site or in its app is cancelled there instead, and Xponential+ has its own article.",
+  "notice": null,
+  "quote": "individually owned and operated, this will need to be handled at the studio level",
+  "region": null,
+  "source": "https://help.purebarre.com/hc/en-us/articles/18438862694167-How-can-I-freeze-or-cancel-my-membership",
+  "steps": [
+   {
+    "do": "visit"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "person"
+ },
+ "Remote": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://remote.com/policy/terms-of-service"
+  },
+  "name": "Remote",
+  "note": "The link is the terms (updated August 3, 2026). Clause 7.2 is the quote; clause 8.2: 'Any legal notices sent under these Terms to: Remote - will be in writing to legal-notices@remote.com'. Payroll Services need 90 days (their clause 4.1). Remote Recruit alone is cancelled with 'Cancel subscription' on its own dashboard, to the end of the billing cycle. Remote's help article (support.remote.com/platform/client-offboarding/how-can-my-company-cancel-our-remote-contract) names no address or button; it says employees hired through Remote must be off-boarded first. Remote Perform had its own button (Company settings, Pricing Plans, Perform, cancel plan) in an article that is now gone.",
+  "notice": {
+   "count": 30,
+   "unit": "day"
+  },
+  "quote": "You or We may terminate these Terms, a Service, and/or an Order Form at any time, by providing at least 30 days’ prior written notice.",
+  "region": null,
+  "source": "https://remote.com/policy/terms-of-service",
+  "steps": [
+   {
+    "do": "email",
+    "on": "legal-notices@remote.com"
+   },
+   {
+    "do": "ask"
+   }
+  ],
+  "stores": [],
+  "way": "email"
+ },
+ "Roblox Premium": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.roblox.com/my/account#!/subscriptions"
+  },
+  "name": "Roblox Premium",
+  "note": "No longer sold since April 30, 2026: once cancelled it can't be bought again. Bought in the Windows or Amazon store it doesn't renew.",
+  "notice": null,
+  "quote": "Open Settings and select Subscriptions. Click the \"Cancel Renewal\" button and follow the prompts to confirm.",
+  "region": null,
+  "source": "https://en.help.roblox.com/hc/en-us/articles/360024256251-Roblox-Premium-Membership",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "roblox.com"
+   },
+   {
+    "do": "gear"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Subscriptions"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Renewal"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Rocket Money": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://app.rocketmoney.com/cancel-premium"
+  },
+  "name": "Rocket Money",
+  "note": "The page asks for the account's email (maybe an old Truebill one), checks access to that inbox, then cancels; no sign-in. Signed in on the website or app: settings icon > Membership > Cancel membership.",
+  "notice": null,
+  "quote": "You don't need to log in to cancel Rocket Money Premium or Premium+. Go to app.rocketmoney.com/cancel-premium",
+  "region": null,
+  "source": "https://help.rocketmoney.com/en/articles/19194444-rocket-money-s-ftc-settlement-refunds-and-canceling-premium",
+  "steps": [
+   {
+    "do": "form",
+    "on": "app.rocketmoney.com/cancel-premium"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "Shopify": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://admin.shopify.com/settings/plan"
+  },
+  "name": "Shopify",
+  "note": "The last steps are Continue, the password and Cancel plan again. In a trial the button is 'Cancel trial'. The Shopify app can do it too. Shopify Plus is cancelled through its Customer Success Manager.",
+  "notice": null,
+  "quote": "If your store is on a paid plan, then click Cancel plan.",
+  "region": null,
+  "source": "https://help.shopify.com/en/manual/your-account/manage-orgs-and-stores/manage-pricing-plan/deactivate-store",
+  "steps": [
+   {
+    "do": "owner"
+   },
+   {
+    "do": "signIn",
+    "on": "admin.shopify.com"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel plan"
+   },
+   {
+    "do": "choose",
+    "on": "Cancel my plan and uninstall all apps"
+   },
+   {
+    "do": "tap",
+    "on": "Continue"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "SonarCloud": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/changing-plan"
+  },
+  "name": "SonarCloud",
+  "note": "SonarCloud is now SonarQube Cloud. These are the Team plan's steps; the organization's name is typed before the last button, and the Free plan allows 5 members. The signed-in address holds the organization's own key, so there is no one link to it: sonarcloud.io answers every address alike. Enterprise is arranged with Sonar.",
+  "notice": null,
+  "quote": "Select Modify your plan, then Compare all plans to access the compare plans page. Select Downgrade to free",
+  "region": null,
+  "source": "https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/changing-plan",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "SonarQube Cloud"
+   },
+   {
+    "do": "choose",
+    "on": "your organization"
+   },
+   {
+    "do": "open",
+    "on": "Billing and usage"
+   },
+   {
+    "do": "open",
+    "on": "Modify your plan"
+   },
+   {
+    "do": "open",
+    "on": "Compare all plans"
+   },
+   {
+    "do": "choose",
+    "on": "Downgrade to free"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "confirm",
+    "on": "Downgrade organization"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Spotify": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.spotify.com/account/subscription/manage/"
+  },
+  "name": "Spotify",
+  "note": "Google Play billing: support.spotify.com/us/article/google-play-help/. A plan through a phone or internet company is cancelled with that company. A free trial stops at once.",
+  "notice": null,
+  "quote": "Go to Manage your plan. Select Cancel subscription.",
+  "region": null,
+  "source": "https://support.spotify.com/us/article/cancel-premium/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "spotify.com/account"
+   },
+   {
+    "do": "open",
+    "on": "Manage your plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "google"
+  ],
+  "way": "online"
+ },
+ "Supermetrics": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://hub.supermetrics.com/subscriptions"
+  },
+  "name": "Supermetrics",
+  "note": "Needs the Owner, Admin or Finance role. Subscriptions bought through the sales team are cancelled as their signed agreement says, which may set a notice period.",
+  "notice": null,
+  "quote": "Scroll down to the very bottom of the page.",
+  "region": null,
+  "source": "https://docs.supermetrics.com/docs/how-to-cancel-a-supermetrics-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "hub.supermetrics.com"
+   },
+   {
+    "do": "open",
+    "on": "Subscriptions"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "scroll",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel subscription"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "TVING": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.tving.com/account/membership"
+  },
+  "name": "TVING",
+  "note": "/account/membership is where the help centre's own '정기결제 해지하러 가기' button leads (read from its script); the page is titled 이용권 관리 and its button is written '정기 결제 해지', then '정기 결제 해지하기'. 중도 해지 (ending at once with a refund) is a separate request through 고객문의. Plans from KT, LG U+ and other partners are cancelled with them.",
+  "notice": null,
+  "quote": "정기결제 해지는 MY > 나의 이용권에서 신청 가능하며",
+  "region": "KR",
+  "source": "https://www.tving.com/help",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "tving.com"
+   },
+   {
+    "do": "open",
+    "on": "MY"
+   },
+   {
+    "do": "open",
+    "on": "나의 이용권"
+   },
+   {
+    "do": "tap",
+    "on": "정기결제 해지"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "The League": {
+  "access": null,
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "unproven: 403; the site answers a made-up address the same way",
+   "url": "https://theleague-help.zendesk.com/hc/en-us/articles/42695706888475-How-to-Upgrade-or-Cancel-Your-Membership"
+  },
+  "name": "The League",
+  "note": "These are the steps for a card paid through Stripe in the app (select markets); the same menu leads to the App Store or Play Store for those billed there.",
+  "notice": null,
+  "quote": "From The League app: Open the app then tap on Account Settings (bottom right navigation icon) > Support > Manage Subscriptions Tap Cancel Subscription",
+  "region": null,
+  "source": "https://theleague-help.zendesk.com/hc/en-us/articles/42695706888475-How-to-Upgrade-or-Cancel-Your-Membership",
+  "steps": [
+   {
+    "do": "openApp",
+    "on": "The League"
+   },
+   {
+    "do": "open",
+    "on": "Account Settings"
+   },
+   {
+    "do": "open",
+    "on": "Support"
+   },
+   {
+    "do": "open",
+    "on": "Manage Subscriptions"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "app"
+ },
+ "Topaz Labs": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://app.topazlabs.com/account"
+  },
+  "name": "Topaz Labs",
+  "note": "The second Cancel Subscription is in the panel the first one opens. Works for annual (paid upfront) and month-to-month plans; an annual plan billed monthly can't be cancelled this way, and leaving it within its 12 months costs a fee (support@topazlabs.com). Topaz recommends, without requiring, 24 hours before renewal.",
+  "notice": null,
+  "quote": "Review the confirmation screen and select Cancel anyway.",
+  "region": null,
+  "source": "https://docs.topazlabs.com/sales-account-licensing/your-account/managing-your-subscriptions2.20",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.topazlabs.com"
+   },
+   {
+    "do": "scroll",
+    "on": "Billing & Licenses"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel anyway"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "tap",
+    "on": "Done"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Wolfram|Alpha Pro": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: its own title: My Products - Wolfram Account",
+   "url": "https://account.wolfram.com/products"
+  },
+  "name": "Wolfram|Alpha Pro",
+  "note": "The FAQ names the account but not the button. support.wolfram.com/12562 gives steps for Wolfram Cloud products in the same account (Products & Services, the product, 'Stop billing'); it does not mention Pro, so those names are not used. Access to the end of the cycle: wolframalpha.com/termsofuse/pro.",
+  "notice": null,
+  "quote": "If you purchased on the web, you may change or cancel your Pro plan by visiting account.wolfram.com.",
+  "region": null,
+  "source": "https://www.wolframalpha.com/faqs?scrollTo=wolfram-alpha-pro",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "account.wolfram.com"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "WordPress.com": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://my.wordpress.com/me/billing/purchases"
+  },
+  "name": "WordPress.com",
+  "note": "The checkbox is described, not named, by the article. The Cancel button is at the bottom of the purchase page. Only the person who bought it can cancel. Cancelling gives no refund; a refund goes through 'Remove plan and claim refund'.",
+  "notice": null,
+  "quote": "On the next screen, review what you will lose, select the confirmation checkbox, then click the “Cancel subscription” button",
+  "region": null,
+  "source": "https://wordpress.com/support/manage-purchases/cancel-a-purchase/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "wordpress.com"
+   },
+   {
+    "do": "open",
+    "on": "Billing"
+   },
+   {
+    "do": "open",
+    "on": "Active upgrades"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel"
+   },
+   {
+    "do": "agree"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel subscription"
+   },
+   {
+    "do": "reason"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "YouTube TV": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "cancel",
+   "proof": "named on the source page",
+   "url": "https://tv.youtube.com/settings/subscriptions?setac=cancel"
+  },
+  "name": "YouTube TV",
+  "note": "The link is the article's own link for these steps. It can also be paused there.",
+  "notice": null,
+  "quote": "Go to YouTube TV using a computer or your mobile web browser.",
+  "region": null,
+  "source": "https://support.google.com/youtubetv/answer/7129668?hl=en&co=GENIE.Platform%3DiOS",
+  "steps": [
+   {
+    "do": "browser"
+   },
+   {
+    "do": "signIn",
+    "on": "tv.youtube.com"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "open",
+    "on": "Membership"
+   },
+   {
+    "do": "tap",
+    "on": "Manage"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel membership"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "Zero To Mastery Pro": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 403; a made-up address beside it is 404",
+   "url": "https://academy.zerotomastery.io/current_user/subscriptions"
+  },
+  "name": "Zero To Mastery Pro",
+  "note": "The site names no buttons. The academy runs on Teachable, whose subscriptions page is /current_user/subscriptions: it answers 403 signed out where a made-up address is 404; not seen signed in. Help: support@zerotomastery.io.",
+  "notice": null,
+  "quote": "you can definitely cancel anytime, from within your own account. If you cancel, your plan will simply expire at the end of your current billing period",
+  "region": null,
+  "source": "https://zerotomastery.io/academy/",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "academy.zerotomastery.io"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "atresplayer": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "exists: 200; a made-up address beside it is 404",
+   "url": "https://www.atresplayer.com/usuario/"
+  },
+  "name": "atresplayer",
+  "note": "The terms linked from atresplayer.com's own footer; they accept no letter or other channel and name no button after 'Mi cuenta'. Paid through Movistar, Vodafone or Orange: with the operator. A confirmation email follows.",
+  "notice": null,
+  "quote": "La baja del servicio únicamente podrá gestionarse a través del área personal del usuario en la web o aplicación de atresplayer (sección “Mi cuenta”).",
+  "region": null,
+  "source": "https://statics.atresmedia.com/atresplayer/assets/legal/condiciones-de-participacion.html",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "atresplayer.com"
+   },
+   {
+    "do": "open",
+    "on": "Mi cuenta"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google",
+   "amazon"
+  ],
+  "way": "online"
+ },
+ "flowkey": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "help",
+   "proof": "named on the source page",
+   "url": "https://help.flowkey.com/en/articles/4466433-how-do-i-unsubscribe-from-flowkey-premium"
+  },
+  "name": "flowkey",
+  "note": "The article describes the browser app on a computer. The terms (June 2026) call the button 'Cancel now' and also accept an email to support@flowkey.com with the subject 'Cancellation'. The 24 hours and access to the end are from article 4466337. The live web app's own text (2026-12-23) still says 'Unsubscribe' on the Account page.",
+  "notice": {
+   "count": 1,
+   "unit": "day"
+  },
+  "quote": "This will open the Settings menu. Click on Account. Click on Unsubscribe.",
+  "region": null,
+  "source": "https://help.flowkey.com/en/articles/4466433-how-do-i-unsubscribe-from-flowkey-premium",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "app.flowkey.com"
+   },
+   {
+    "do": "gear"
+   },
+   {
+    "do": "open",
+    "on": "Account"
+   },
+   {
+    "do": "tap",
+    "on": "Unsubscribe"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google"
+  ],
+  "way": "online"
+ },
+ "iCloud+": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://account.apple.com/account/manage/section/subscriptions"
+  },
+  "name": "iCloud+",
+  "note": "Apple's own iCloud+ article, support.apple.com/en-us/108318 (read 2026-12-23 with curl; it answers 404 to page.py because of the application/json in its Accept header), gives the same: Settings, your name, Subscriptions, iCloud+ under Active, Cancel Subscription (iOS 18.4 and later), and says the change takes effect after the current billing period. Before iOS 18.4: Settings, name, iCloud, Manage Plan or Manage Account Storage. After Cancel Subscription a message about storage appears, hence 'finish'. The link is Apple's web list of subscriptions; for someone without a device Apple's iCloud+ article (121290) names reportaproblem.apple.com instead.",
+  "notice": null,
+  "quote": "Tap Subscriptions. Tap the subscription. Tap Cancel Subscription.",
+  "region": null,
+  "source": "https://support.apple.com/en-us/118428",
+  "steps": [
+   {
+    "do": "open",
+    "on": "Settings"
+   },
+   {
+    "do": "profile"
+   },
+   {
+    "do": "open",
+    "on": "Subscriptions"
+   },
+   {
+    "do": "pickPlan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "finish"
+   }
+  ],
+  "stores": [],
+  "way": "online"
+ },
+ "iHeartRadio All Access": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.iheart.com/my/settings/"
+  },
+  "name": "iHeartRadio All Access",
+  "note": "Plus and All Access are cancelled the same way. Steps are for a subscription bought on iHeart.com; the page says a mobile browser works.",
+  "notice": null,
+  "quote": "Select, Cancel Subscription. Next, select Cancel Plan to confirm your cancellation",
+  "region": null,
+  "source": "https://help.iheart.com/hc/en-us/articles/235720307-How-do-I-cancel-my-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "iheart.com"
+   },
+   {
+    "do": "tap",
+    "on": "Change Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel Plan"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google",
+   "amazon",
+   "roku"
+  ],
+  "way": "online"
+ },
+ "iHeartRadio Plus": {
+  "access": "end",
+  "checked": "2026-12-23",
+  "evidence": "page",
+  "link": {
+   "opens": "account",
+   "proof": "named on the source page",
+   "url": "https://www.iheart.com/my/settings/"
+  },
+  "name": "iHeartRadio Plus",
+  "note": "Plus and All Access are cancelled the same way. Steps are for a subscription bought on iHeart.com; the page says a mobile browser works.",
+  "notice": null,
+  "quote": "Select, Cancel Subscription. Next, select Cancel Plan to confirm your cancellation",
+  "region": null,
+  "source": "https://help.iheart.com/hc/en-us/articles/235720307-How-do-I-cancel-my-subscription",
+  "steps": [
+   {
+    "do": "signIn",
+    "on": "iheart.com"
+   },
+   {
+    "do": "tap",
+    "on": "Change Plan"
+   },
+   {
+    "do": "tap",
+    "on": "Cancel Subscription"
+   },
+   {
+    "do": "confirm",
+    "on": "Cancel Plan"
+   }
+  ],
+  "stores": [
+   "apple",
+   "google",
+   "amazon",
+   "roku"
+  ],
+  "way": "online"
+ }
+}

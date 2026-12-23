@@ -79,16 +79,15 @@ struct CancelHelp: Equatable {
         case googlePlay
         /// Billed through Amazon Prime Video Channels: cancelled in Amazon Channels settings.
         case amazonChannel
-        /// A service Pausely knows: its own cancellation page.
-        case cancellationPage
-        /// The service's own site, from the catalog entry of exactly this name.
-        case website
+        /// Billed by the service itself, and Pausely has its guide: the exact page and the exact steps.
+        case guide
         /// Nothing known: a web search for how to cancel it, said to be one.
         case search
     }
 
     let kind: Kind
     let link: URL?
+    var guide: CancelGuide?
 
     private static let matcher = ServiceMatcher(services: ServiceDatabase.services)
 
@@ -132,15 +131,10 @@ struct CancelHelp: Equatable {
                 return CancelHelp(kind: .googlePlay, link: googlePlaySubscriptions)
             }
         }
-        if let service = service(named: subscription.name), let page = URL(string: service.cancelURL) {
-            if service.isBilledByApple { return CancelHelp(kind: .appleSubscription, link: page) }
-            if page == googlePlaySubscriptions { return CancelHelp(kind: .googlePlay, link: page) }
-            // A link to a site's front page is its website, not its cancellation page: said as that.
-            return CancelHelp(kind: isFrontPage(page) ? .website : .cancellationPage, link: page)
-        }
-        if let listed = SubscriptionCatalogService.shared.entry(named: subscription.name)?.cancellationURL,
-           let site = URL(string: listed), site.scheme == "https", site.host != nil {
-            return CancelHelp(kind: isApples(listed) ? .appleSubscription : .website, link: isApples(listed) ? applesSubscriptions : site)
+        if let guide = CancelGuideBook.shipped.guide(named: subscription.name) {
+            // Apple's own services, and apps sold nowhere but in the App Store.
+            if isBilledOnlyByApple(guide.name) { return CancelHelp(kind: .appleSubscription, link: applesSubscriptions) }
+            return CancelHelp(kind: .guide, link: guide.link, guide: guide)
         }
         return CancelHelp(kind: .search, link: searchURL(for: subscription.name))
     }
@@ -161,8 +155,10 @@ struct CancelHelp: Equatable {
         case .amazonChannel:
             guard let url = help.link ?? amazonChannels else { return nil }
             return (url, false)
-        case .cancellationPage, .website:
-            guard let link = help.link, var components = URLComponents(url: link, resolvingAgainstBaseURL: false),
+        case .guide:
+            // The service's own site, from the catalog: a guide's link can be a help centre or a page about cancelling.
+            guard let site = siteLink(named: subscription.name) ?? help.guide.flatMap { siteLink(named: $0.name) } ?? help.link,
+                  var components = URLComponents(url: site, resolvingAgainstBaseURL: false),
                   let host = components.host, !host.isEmpty else { return nil }
             components.scheme = "https"
             components.path = ""
@@ -173,6 +169,17 @@ struct CancelHelp: Equatable {
         case .search:
             return nil
         }
+    }
+
+    @MainActor
+    private static func isBilledOnlyByApple(_ name: String) -> Bool {
+        service(named: name)?.isBilledByApple == true
+            || isApples(SubscriptionCatalogService.shared.entry(named: name)?.cancellationURL ?? "")
+    }
+
+    @MainActor
+    private static func siteLink(named name: String) -> URL? {
+        (SubscriptionCatalogService.shared.entry(named: name)?.cancellationURL ?? service(named: name)?.cancelURL).flatMap(URL.init(string:))
     }
 
     /// Apple's own page for a person's subscriptions. iOS opens it in Settings.

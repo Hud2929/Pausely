@@ -75,13 +75,7 @@ struct PriceBook: Decodable {
         }
 
         /// The day the prices were read, at noon UTC so it is the same day everywhere.
-        var checkedDate: Date? {
-            let parts = checked.split(separator: "-").compactMap { Int($0) }
-            guard parts.count == 3 else { return nil }
-            var utc = Calendar(identifier: .gregorian)
-            utc.timeZone = TimeZone(identifier: "UTC") ?? .gmt
-            return utc.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12))
-        }
+        var checkedDate: Date? { PriceBook.day(checked) }
     }
 
     struct Service: Decodable, Equatable {
@@ -95,6 +89,15 @@ struct PriceBook: Decodable {
 
     /// The language a country's pages are read in, for the countries the book reads that are not English.
     static let marketLanguages = ["KR": "ko", "JP": "ja", "MX": "es", "ES": "es", "DE": "de", "FR": "fr"]
+
+    /// "2026-12-06" as a day, at noon UTC. The cancel guides keep their days the same way.
+    static func day(_ text: String) -> Date? {
+        let parts = text.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        return utc.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12))
+    }
 
     private enum CodingKeys: String, CodingKey { case services }
 

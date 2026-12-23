@@ -103,17 +103,13 @@ final class CancelHelpTests: XCTestCase {
 
     func testAKnownServiceGetsItsOwnCancellationPage() {
         let help = CancelHelp.find(for: TestFactories.makeSubscription(name: "Netflix Premium"))
-        XCTAssertEqual(help, CancelHelp(kind: .cancellationPage, link: URL(string: "https://www.netflix.com/cancelplan")))
+        XCTAssertEqual(help.kind, .guide)
+        XCTAssertEqual(help.guide?.name, "Netflix")
+        XCTAssertEqual(help.link, help.guide?.link)
+        XCTAssertEqual(help.link?.host, "www.netflix.com")
     }
 
-    /// Where the page Pausely had for a service turned out not to exist, the link is the service's
-    /// front page, and the screen calls it a website, not a cancellation page.
-    func testALinkToAFrontPageIsCalledAWebsite() throws {
-        let frontPage = try XCTUnwrap(ServiceDatabase.services.first {
-            !$0.isBilledByApple && URL(string: $0.cancelURL).map(CancelHelp.isFrontPage) == true
-        })
-        let help = CancelHelp.find(for: TestFactories.makeSubscription(name: frontPage.name))
-        XCTAssertEqual(help, CancelHelp(kind: .website, link: URL(string: frontPage.cancelURL)))
+    func testAFrontPageIsToldFromAPage() {
         XCTAssertTrue(CancelHelp.isFrontPage(URL(string: "https://www.example.com")!))
         XCTAssertTrue(CancelHelp.isFrontPage(URL(string: "https://www.example.com/")!))
         XCTAssertFalse(CancelHelp.isFrontPage(URL(string: "https://www.example.com/account/cancel")!))
@@ -147,13 +143,11 @@ final class CancelHelpTests: XCTestCase {
                        ["Apple Arcade", "Apple Fitness+", "Apple Music", "Apple News+", "Apple One", "Apple TV+", "iCloud+"])
     }
 
-    /// In the catalog under exactly this name, but not a service with steps: the catalog's own link,
-    /// which is the service's site. Called a website, with no steps claimed.
-    func testACatalogNameGetsTheCatalogsLinkForExactlyThatName() {
+    /// A catalog name in any case gets that service's own guide.
+    func testACatalogNameGetsItsGuide() {
         let help = CancelHelp.find(for: TestFactories.makeSubscription(name: "barkbox"))
-        XCTAssertEqual(help.kind, .website)
-        XCTAssertEqual(help.link?.host, URL(string: SubscriptionCatalogService.shared.entry(named: "BarkBox")?.cancellationURL ?? "")?.host)
-        XCTAssertNotNil(help.link?.host)
+        XCTAssertEqual(help.kind, .guide)
+        XCTAssertEqual(help.guide?.name, "BarkBox")
     }
 
     /// Unknown: a search, called a search. The name goes in whole ("&" used to cut the question short).

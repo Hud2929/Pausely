@@ -29,6 +29,8 @@ SOURCES = ["Pausely/Services/ServiceDatabase.swift", "Pausely/Services/CatalogDa
 HELP_SOURCES = ["Pausely/Services/ServiceMatcher.swift"]
 HELP_LINK = re.compile(r'static let (?:applesSubscriptions|googlePlaySubscriptions|amazonChannels) = URL\(string: "([^"]+)"\)')
 LINK = re.compile(r'cancelURL: "([^"]+)"|\.init\("(?:[^"\\]|\\.)*", \.\w+, "([^"]+)"\)')
+# The cancel guides' links (scripts/cancel/guides.py).
+GUIDES = "Pausely/Resources/CancelGuides.json"
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15"
 
 
@@ -41,6 +43,7 @@ def links():
     # (LinkCheckTests counts them too; without them every run dropped their record).
     for source in HELP_SOURCES:
         found.update(HELP_LINK.findall((ROOT / source).read_text(encoding="utf-8")))
+    found.update(guide["link"] for guide in json.loads((ROOT / GUIDES).read_text(encoding="utf-8"))["guides"])
     return sorted(found)
 
 
