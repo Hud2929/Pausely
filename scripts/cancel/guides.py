@@ -56,7 +56,7 @@ SWIFT_ROW = re.compile(r'\.init\("((?:[^"\\]|\\.)*)", \.(\w+), (nil|"[^"]*")\)')
 def catalog():
     """Every service the app names: the catalog's rows, then known services the catalog has no row for."""
     text = (ROOT / "Pausely/Services/CatalogData.swift").read_text(encoding="utf-8")
-    rows = [{"name": n.replace('\\"', '"'), "category": c, "link": None if l == "nil" else l.strip('"')} for n, c, l in SWIFT_ROW.findall(text)]
+    rows = [{"name": re.sub(r'\\(.)', r'\1', n), "category": c, "link": None if l == "nil" else l.strip('"')} for n, c, l in SWIFT_ROW.findall(text)]
     known = (ROOT / "Pausely/Services/ServiceDatabase.swift").read_text(encoding="utf-8")
     have = {plain(row["name"]) for row in rows}
     for name, link in re.findall(r'name: "([^"]+)"(?:, cancelURL: "([^"]+)")?', known):

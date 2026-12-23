@@ -73,7 +73,7 @@ extension ScreenshotParser {
     static let sharedNames: [String] = [
         "Abode", "Audible", "Beacons", "Box", "Brilliant", "Bumble", "CLEAR", "Calm", "Carvana", "Coda", "Copilot", "Costco",
         "Crave", "Cursor", "Drip", "Dropout", "Ecobee", "Factor", "Ghost", "Greenhouse", "Hallow", "Hinge", "Hopper",
-        "Hostelworld", "Jump", "Keeper", "Keeps", "Lattice", "Lemonade", "Lever", "Lime", "Linear", "Loom", "Max", "Medium",
+        "Hostelworld", "Keeper", "Keeps", "Lattice", "Lemonade", "Lever", "Lime", "Linear", "Loom", "Max", "Medium",
         "Molekule", "Nebula", "Notion", "Oura", "Pandora", "Peacock", "Peloton", "Pi", "Prodigy", "Progressive", "Remote",
         "Rover", "Runway", "Sanctuary", "Sentry", "Shortcut", "Sketch", "Slack", "Thistle", "Tidal", "Tinder", "Twitch",
         "Visible", "Warp", "Whistle", "Whoop", "Wired", "Zoom",

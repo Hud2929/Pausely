@@ -161,7 +161,8 @@ enum ScreenshotImportSupport {
     /// charges" (`otherCharge`) a day reads "Charged …" and the doubt that the heading already says is left out, except
     /// in the row's spoken summary (`spoken`).
     static func detailLine(for item: Item, existing: Subscription?, fillsDate: Bool, updatesPrice: Bool,
-                           keptForLater: Bool, otherCharge: Bool = false, ticked: Bool = true, spoken: Bool = false) -> String? {
+                           keptForLater: Bool, otherCharge: Bool = false, ticked: Bool = true, spoken: Bool = false,
+                           now: Date = Date()) -> String? {
         let item = decided(item, against: existing)
         var parts: [String] = []
         let seen = item.seenOn.sorted()
@@ -178,7 +179,7 @@ enum ScreenshotImportSupport {
             // A bank row's day is the day it was charged, today's too: never a renewal still to come.
             parts.append(charged(day))
         } else if let renewal = item.renewalDate {
-            parts.append(renewal < Calendar.billing.startOfDay(for: Date()) ? charged(renewal) : L10n.string("Renews \(L10n.day(renewal))"))
+            parts.append(renewal < Calendar.billing.startOfDay(for: now) ? charged(renewal) : L10n.string("Renews \(L10n.day(renewal))"))
         }
         // A price the screenshot did not show: where the usual one comes from, so the person checks it.
         if let site = item.usualPriceSite { parts.append(L10n.string("Usual price on \(site)")) }

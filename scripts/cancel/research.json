@@ -2547,25 +2547,6 @@
   "stores": [],
   "way": "online"
  },
- "Adore Me": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "unproven: 403; the site answers a made-up address the same way",
-   "url": "https://help.adoreme.com/hc/en-us/articles/38425310590103-Important-VIP-Membership-Updates-for-Our-U-S-Customers"
-  },
-  "name": "Adore Me",
-  "note": "The monthly VIP membership ended on February 28, 2026, in the US and Canada; the last charge was February 6. What came after, Adore Me Premier ($12.95 a year), does not renew by itself and its enrolments are suspended (help article 38764311824279). Candidate for removal from the catalog. For a charge still seen: help@adoreme.com or +1 800 433 2367.",
-  "notice": null,
-  "quote": "No, there will be no recurring monthly charges anymore.",
-  "region": null,
-  "source": "https://help.adoreme.com/hc/en-us/articles/38425310590103-Important-VIP-Membership-Updates-for-Our-U-S-Customers",
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "Adyen": {
   "access": null,
   "checked": "2026-12-23",
@@ -5894,25 +5875,6 @@
   "stores": [],
   "way": "online"
  },
- "Audacy Premium": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "unproven: 403; the site answers a made-up address the same way",
-   "url": "https://support.audacy.com/hc/en-us/articles/13767116748059-Is-Audacy-Free"
-  },
-  "name": "Audacy Premium",
-  "note": "No paid plan is offered any more: the help centre has no article on a premium plan and audacy.com/premium is 404. Candidate for removal from the catalog. A charge still seen would be with the store that bills it. Audacy's general terms (audacyinc.com/terms-and-conditions, clause 13) still say any paid service may need cancelling 10 days before renewal, but name none; its App Store page lists no in-app purchases.",
-  "notice": null,
-  "quote": "Audacy is 100% free to enjoy with no subscription fees.",
-  "region": null,
-  "source": "https://support.audacy.com/hc/en-us/articles/13680722090523-How-Do-I-Delete-My-Account",
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "Audi connect": {
   "access": "end",
   "checked": "2026-12-23",
@@ -6655,25 +6617,6 @@
   ],
   "stores": [],
   "way": "online"
- },
- "BET+": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://www.paramountplus.com/sneak-peak/how-to-watch-bet-plus-shows-on-paramount-plus/"
-  },
-  "name": "BET+",
-  "note": "CLOSED in June 2026 and not moved over automatically to Paramount+. bet.plus now leads to Paramount+, its old help centre is 404 and help.bet.com has no billing or contact page. No official page says in words that billing stopped; a charge still seen would be with the store that bills it.",
-  "notice": null,
-  "quote": "After the BET+ service is discontinued in June 2026, all new seasons and shows will premiere on Paramount+",
-  "region": "US",
-  "source": "https://www.paramountplus.com/sneak-peak/how-to-watch-bet-plus-shows-on-paramount-plus/",
-  "steps": [],
-  "stores": [],
-  "way": "none"
  },
  "BFI Player": {
   "access": "end",
@@ -9300,25 +9243,6 @@
   ],
   "stores": [],
   "way": "email"
- },
- "Bloomscape": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://support.bloomscape.com/cancellation-policy"
-  },
-  "name": "Bloomscape",
-  "note": "A shop that sells plants one order at a time. Its FAQ, help topics, terms (May 2024) and lists of products and pages name no subscription, club or membership, and its Vera plant care page names no paid plan. Candidate for removal from the catalog.",
-  "notice": null,
-  "quote": "We are not able to accommodate order cancellations or change requests once an order has been placed.",
-  "region": null,
-  "source": "https://support.bloomscape.com/cancellation-policy",
-  "steps": [],
-  "stores": [],
-  "way": "none"
  },
  "Blue Apron": {
   "access": null,
@@ -20859,25 +20783,6 @@
   "stores": [],
   "way": "online"
  },
- "Delighted": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "site",
-   "proof": "named on the source page",
-   "url": "https://www.qualtrics.com/delighted/"
-  },
-  "name": "Delighted",
-  "note": "CLOSED: delighted.com now leads to this Qualtrics page and its help centre's address is gone. The page does not say what happened to subscriptions; a charge still seen is a question for Qualtrics.",
-  "notice": null,
-  "quote": "Thank you for your interest in Delighted. It’s no longer available",
-  "region": null,
-  "source": "https://www.qualtrics.com/delighted/",
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "Deliveroo Plus": {
   "access": "end",
   "checked": "2026-12-23",
@@ -31378,25 +31283,6 @@
   ],
   "stores": [],
   "way": "online"
- },
- "Gitpod": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://ona.com/stories/ona-core-shutdown"
-  },
-  "name": "Gitpod",
-  "note": "CLOSED for individuals. Gitpod became Ona (gitpod.io leads to ona.com), joined OpenAI, and Ona Cloud ended on October 31, 2026, with October payments and unused credits refunded. ona.com/docs/ona/billing/overview: 'Ona Cloud is retired.' Only enterprise contracts go on (ona.com/legal/terms-of-service; an order's own email address takes notices). A charge still seen: contact@ona.com. Candidate for removal from the catalog.",
-  "notice": null,
-  "quote": "we will be winding down Ona Cloud on October 31, 2026",
-  "region": null,
-  "source": "https://ona.com/stories/ona-core-shutdown",
-  "steps": [],
-  "stores": [],
-  "way": "none"
  },
  "Gladly": {
   "access": null,
@@ -44933,42 +44819,6 @@
   ],
   "way": "online"
  },
- "LoungeBuddy": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "none",
-  "link": {
-   "opens": "site",
-   "url": "https://www.loungebuddy.com/"
-  },
-  "name": "LoungeBuddy",
-  "note": "LoungeBuddy has closed: American Express says on its pages (found by search, 2026-12-23) that the service ended on January 30, 2025, and every loungebuddy.com address now only forwards to American Express's lounge finder (americanexpress.com refuses programs). It sold single lounge visits, so nothing is charged any more. There is no page left to quote. Candidate for removal from the catalog, with its twin row.",
-  "notice": null,
-  "quote": null,
-  "region": null,
-  "source": null,
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
- "LoungeBuddy Access": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "none",
-  "link": {
-   "opens": "site",
-   "url": "https://www.loungebuddy.com/"
-  },
-  "name": "LoungeBuddy Access",
-  "note": "LoungeBuddy has closed: American Express says on its pages (found by search, 2026-12-23) that the service ended on January 30, 2025, and every loungebuddy.com address now only forwards to American Express's lounge finder (americanexpress.com refuses programs). It sold single lounge visits, so nothing is charged any more. There is no page left to quote. Candidate for removal from the catalog, with its twin row.",
-  "notice": null,
-  "quote": null,
-  "region": null,
-  "source": null,
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "LoungeKey Membership": {
   "access": null,
   "checked": "2026-12-23",
@@ -45676,7 +45526,7 @@
   "stores": [],
   "way": "manager"
  },
- "MUD\\\\WTR": {
+ "MUD\\WTR": {
   "access": "end",
   "checked": "2026-12-23",
   "evidence": "page",
@@ -45685,7 +45535,7 @@
    "proof": "named on the source page",
    "url": "https://mudwtr.com/tools/recurring/get-subscription-access"
   },
-  "name": "MUD\\\\WTR",
+  "name": "MUD\\WTR",
   "note": "The link is the site's own 'Login', its subscription sign-in. What is pressed after that is not published: the help centre (mudwtr.customerdesk.io) shows a program nothing. drink@mudwtr.com is the other way the terms give. No cut-off in days. The terms say the products are sold only in the United States.",
   "notice": null,
   "quote": "To change or cancel your Subscription Services at any time, go to your account or email us at drink@mudwtr.com.",
@@ -46514,25 +46364,6 @@
   "stores": [],
   "way": "none"
  },
- "Marvel Unlimited": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "unproven: 200; the site answers a made-up address the same way",
-   "url": "https://help.marvel.com/article/marvel-whats-happening-to-marvel-unlimited"
-  },
-  "name": "Marvel Unlimited",
-  "note": "CLOSED on 2026-12-07. Marvel's help page says every active subscription gets an automatic prorated refund on or around 2026-11-16 (3 to 5 business days), and store-billed ones are asked about at Apple or Google. The successor, 'Marvel Comics powered by WEBTOON', is a separate app run by WEBTOON. A charge still seen: Get in touch on help.marvel.com. The pages need --render. Marvel takes billing questions about it until 2026-12-31, 5:30 PM CT.",
-  "notice": null,
-  "quote": "Marvel Unlimited will sunset as of 12/7/2026",
-  "region": null,
-  "source": "https://help.marvel.com/article/marvel-whats-happening-to-marvel-unlimited",
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "MasterClass": {
   "access": "end",
   "checked": "2026-12-23",
@@ -47298,25 +47129,6 @@
   ],
   "stores": [],
   "way": "manager"
- },
- "Mem AI": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://get.mem.ai/blog/mem-is-shutting-down"
-  },
-  "name": "Mem AI",
-  "note": "Mem closes on January 15, 2027 (announced November 16, 2026); notes are read-only since December 18, 2026 and must be downloaded before it closes: help.mem.ai/migration. Candidate for removal from the catalog. Before, it was cancelled under Settings, Subscription Management (terms of service).",
-  "notice": null,
-  "quote": "You won’t be charged again. All charging has been paused.",
-  "region": null,
-  "source": "https://get.mem.ai/blog/mem-is-shutting-down",
-  "steps": [],
-  "stores": [],
-  "way": "none"
  },
  "MemberSpace": {
   "access": null,
@@ -75635,25 +75447,6 @@
   "stores": [],
   "way": "online"
  },
- "TaskRabbit Elite": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it gives 400",
-   "url": "https://support.taskrabbit.com/hc/en-us/articles/46260521586715-What-s-Required-to-Become-an-Elite-Tasker"
-  },
-  "name": "TaskRabbit Elite",
-  "note": "Elite is a status Taskers earn by their work, not a paid plan; no fee is named in either Elite article, the terms or the help centre. The catalog's address taskrabbit.com/account/subscription is unproven (it answers like a made-up one). Candidate for removal from the catalog.",
-  "notice": null,
-  "quote": "To achieve Elite status, you must meet all the following criteria: 7 tasks per month (any category)",
-  "region": null,
-  "source": "https://support.taskrabbit.com/hc/en-us/articles/46260521586715-What-s-Required-to-Become-an-Elite-Tasker",
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "Tavour": {
   "access": "end",
   "checked": "2026-12-23",
@@ -79798,25 +79591,6 @@
   ],
   "way": "online"
  },
- "Tripadvisor Plus": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "none",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://www.tripadvisorsupport.com/en-US/hc/traveler"
-  },
-  "name": "Tripadvisor Plus",
-  "note": "Closed: Tripadvisor ended Plus in spring 2024 (Travel Weekly, Skift and The Caterer, March 2024: plans running past April 15, 2024 were refunded pro rata). Its terms page (tripadvisor.mediaroom.com/us-tripadvisor-plus-subscription-terms) answers 404, and neither the current terms of use nor the help centre's account topics name Plus. tripadvisor.com refuses programs (403). The quote only shows that membership today is free. Candidate for removal from the catalog.",
-  "notice": null,
-  "quote": "The best part? It’s free to join.",
-  "region": null,
-  "source": "https://apps.apple.com/us/app/tripadvisor-plan-book-trips/id284876795",
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "Triple Whale": {
   "access": "end",
   "checked": "2026-12-23",
@@ -80479,25 +80253,6 @@
   ],
   "stores": [],
   "way": "app"
- },
- "Turo All-Star Host": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://help.turo.com/en_us/all-star-host-program-r18TBExV5"
-  },
-  "name": "Turo All-Star Host",
-  "note": "Not a subscription: a status Turo awards by itself each quarter, with no fee named anywhere on the page. The catalog's link (turo.com/us/en/account/subscription) refuses programs and could not be proven. Candidate for removal from the catalog. The page is bare without scripts.",
-  "notice": null,
-  "quote": "No application is needed for the All-Star Host program. If you meet the qualifications, we’ll automatically award you All-Star Host status on the next quarterly review date.",
-  "region": null,
-  "source": "https://help.turo.com/en_us/all-star-host-program-r18TBExV5",
-  "steps": [],
-  "stores": [],
-  "way": "none"
  },
  "Turso": {
   "access": null,
@@ -84152,25 +83907,6 @@
   ],
   "way": "online"
  },
- "Waze Carpool": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://support.google.com/waze/answer/12664247"
-  },
-  "name": "Waze Carpool",
-  "note": "Closed in 2022, and it was paid by the ride, never by subscription. Waze itself is free (waze.com/faq). Candidate for removal from the catalog.",
-  "notice": null,
-  "quote": "Waze Carpool will be retired by October 31, 2022.",
-  "region": null,
-  "source": "https://support.google.com/waze/answer/12664247",
-  "steps": [],
-  "stores": [],
-  "way": "none"
- },
  "WeChat": {
   "access": null,
   "checked": "2026-12-23",
@@ -87563,25 +87299,6 @@
   ],
   "stores": [],
   "way": "online"
- },
- "Youper Premium": {
-  "access": null,
-  "checked": "2026-12-23",
-  "evidence": "page",
-  "link": {
-   "opens": "help",
-   "proof": "exists: 200; a made-up address beside it is 404",
-   "url": "https://www.youper.ai/faq/how-to-delete-my-account"
-  },
-  "name": "Youper Premium",
-  "note": "CLOSED on 2026-09-30, as the banner on every page of its site says. No page says in words that billing stopped; a charge still seen would be with Apple or Google if bought in the app.",
-  "notice": null,
-  "quote": "Youper discontinued its services on September 30, 2026",
-  "region": null,
-  "source": "https://www.youper.ai/faq/how-to-delete-my-account",
-  "steps": [],
-  "stores": [],
-  "way": "none"
  },
  "Yousician": {
   "access": "end",

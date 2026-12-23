@@ -153,7 +153,8 @@ struct CancelGuideBook: Decodable {
     /// The guide for a subscription with this name: the service itself, under any of its names, with or
     /// without its plan. Another company's guide is worse than none (see `ServiceMatcher`).
     func guide(named name: String) -> CancelGuide? {
-        matcher.service(for: name).flatMap { byName[$0.name] }
+        // Its own name first: "Brevo" and "Brevo Starter" are both rows, and two spellings of one name are one to the matcher.
+        byName[name.trimmingCharacters(in: .whitespaces)] ?? matcher.service(for: name).flatMap { byName[$0.name] }
     }
 
     /// The book the app ships. Empty if the file is missing or unreadable, which a test rules out.

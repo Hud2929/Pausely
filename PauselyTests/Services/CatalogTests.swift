@@ -10,12 +10,14 @@ final class CatalogTests: XCTestCase {
     /// A row is a name, a category and a checked link. One row per service: no name twice, and no
     /// row that is only another row's plan ("iCloud+ 200GB", "Spotify Family").
     func testOneRowPerService() {
-        // 2,232 consumer & business services (with 790+ dedicated Business subscriptions): 2,154, and
+        // 2,214 consumer & business services (with 789 dedicated Business subscriptions): 2,154, and
         // 24 Korean services from the price research of 2026-12-06, then on 2026-12-16 Claude Ultra (the
         // renamed Max 20x) and 75 services found missing, less 21 rows of services that ended or repeated another.
-        XCTAssertEqual(catalog.count, 2232)
+        // On 2026-12-23 18 more went, found while writing the cancel guides: closed (Marvel Unlimited, BET+), or never
+        // a paid plan (Turo All-Star Host).
+        XCTAssertEqual(catalog.count, 2214)
         XCTAssertEqual(Set(catalog.map { $0.name.lowercased() }).count, catalog.count)
-        XCTAssertGreaterThanOrEqual(catalog.filter { $0.category == .business }.count, 790)
+        XCTAssertGreaterThanOrEqual(catalog.filter { $0.category == .business }.count, 789)
         let names = Set(catalog.map(\.name))
         for gone in ["iCloud+ 200GB", "Spotify Family", "Netflix Premium", "Google One 2TB", "ChatGPT Pro ($100)", "Dropbox Plus"] {
             XCTAssertFalse(names.contains(gone), gone)

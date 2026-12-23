@@ -258,7 +258,7 @@ final class ScreenshotHoldoutTests: XCTestCase {
         XCTAssertEqual(gym?.periodAssumed, false, "the screen says yearly: \(describe(items))")
         if let netflix {
             let line = ScreenshotImportSupport.detailLine(for: netflix, existing: nil, fillsDate: false, updatesPrice: false,
-                                                          keptForLater: false).map(plain) ?? ""
+                                                          keptForLater: false, now: now).map(plain) ?? ""
             XCTAssertTrue(line.contains(plain(L10n.string("Renews \(L10n.day(day(2026, 12, 19)))"))), "Netflix's line: \(line)")
             XCTAssertFalse(line.contains("Last charged"), "Netflix's line: \(line)")
             XCTAssertFalse(line.contains(L10n.string("Counted as monthly")), "Netflix's line: \(line)")

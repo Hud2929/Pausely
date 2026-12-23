@@ -72,8 +72,11 @@ final class CancelGuideTests: XCTestCase {
             let isWWWFrontPage = CancelHelp.isFrontPage(guide.link) && guide.link.fragment == nil && guide.link.host?.hasPrefix("www.") == true
             XCTAssertFalse(isWWWFrontPage, "\(guide.name): \(guide.link)")
         }
-        for guide in book.guides where guide.opens == .cancel {
-            XCTAssertFalse(CancelHelp.isFrontPage(guide.link) && guide.link.fragment == nil, "\(guide.name): \(guide.link)")
+        // A site kept for cancelling alone may have it on its front page (Ligue 1+'s, Paddle's paddle.net):
+        // it is then never the address the catalog gives for the service itself.
+        for guide in book.guides where guide.opens == .cancel && CancelHelp.isFrontPage(guide.link) && guide.link.fragment == nil {
+            let site = CatalogData.entries.first { $0.name == guide.name }?.cancellationURL.flatMap(URL.init(string:))?.host
+            XCTAssertNotEqual(guide.link.host, site, "\(guide.name): \(guide.link)")
         }
     }
 
@@ -93,7 +96,9 @@ final class CancelGuideTests: XCTestCase {
     func testANameWithItsPlanGetsThatServicesGuideAndALookalikeGetsNone() {
         XCTAssertEqual(book.guide(named: "netflix premium")?.name, "Netflix")
         XCTAssertEqual(book.guide(named: "Spotify Family (yearly)")?.name, "Spotify")
-        XCTAssertEqual(book.guide(named: "Brevo Starter")?.name, "Brevo")
+        XCTAssertEqual(book.guide(named: "Brevo Starter")?.name, "Brevo Starter", "a row of its own")
+        XCTAssertEqual(book.guide(named: "brevo premium")?.name, "Brevo")
+        XCTAssertEqual(book.guide(named: "Reclaim.ai")?.name, "Reclaim.ai")
         XCTAssertEqual(book.guide(named: "쿠팡 와우")?.name, "Coupang Wow")
         for name in ["Netflix Party", "Tom & Ann's Gym #2", "Dropbox Sign Company", ""] {
             XCTAssertNil(book.guide(named: name), name)
