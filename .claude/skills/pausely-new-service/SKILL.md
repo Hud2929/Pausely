@@ -50,6 +50,8 @@ the first that gives an answer:
    "written notice 30 days before the end of the term", and how to give it.
 6. **Its contact page**, when it publishes no way to cancel: `evidence: "contact"`, `way` email, form, chat or
    phone, the address from that page, and `{"do":"ask"}`. That is an honest answer. A guess is not.
+   Only after its terms, its FAQ (folded answers need `--render`) and its account address have been read: "no published
+   way" was the commonest mistake in the first 1,200 guides, and the answer usually stood in the terms.
 
 What makes a guide right:
 
