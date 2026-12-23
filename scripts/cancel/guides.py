@@ -44,11 +44,11 @@ OPENS = {"cancel": "the page where cancelling happens", "account": "the signed-i
 EVIDENCE = {"page": "the company's own page was read", "search": "the company's page refuses programs; its words came from a search result",
             "contact": "the company publishes no way to cancel; this is its own support contact", "none": "nothing recurring to cancel"}
 # do → whether it takes "on". The app has one translated sentence for each (CancelGuide.swift).
-STEPS = {"signIn": True, "openApp": True, "open": True, "tap": True, "choose": True, "scroll": True, "turnOff": True, "confirm": True, "type": True,
-         "menu": False, "profile": False, "gear": False, "more": False, "pickPlan": False, "reason": False, "finish": False,
+STEPS = {"signIn": True, "openApp": True, "open": True, "tap": True, "arrow": True, "choose": True, "scroll": True, "turnOff": True, "confirm": True, "type": True,
+         "menu": False, "profile": False, "gear": False, "more": False, "pencil": False, "pickPlan": False, "reason": False, "finish": False,
          "resume": False, "agree": False, "save": False, "owner": False, "browser": False, "desktop": False, "verify": False, "call": True, "email": True, "chat": True, "form": True, "write": True,
          "visit": False, "ask": False, "manager": False, "return": False}
-QUOTED = {"type", "open", "tap", "choose", "scroll", "turnOff", "confirm"}
+QUOTED = {"type", "open", "tap", "arrow", "choose", "scroll", "turnOff", "confirm"}
 CONTACTS = {"call", "email", "write"}
 SWIFT_ROW = re.compile(r'\.init\("((?:[^"\\]|\\.)*)", \.(\w+), (nil|"[^"]*")\)')
 

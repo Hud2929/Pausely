@@ -1547,8 +1547,7 @@
     "on": "Payment & Invoices"
    },
    {
-    "do": "tap",
-    "on": "pencil icon"
+    "do": "pencil"
    },
    {
     "do": "choose",
@@ -1600,8 +1599,7 @@
     "on": "Payment & Invoices"
    },
    {
-    "do": "tap",
-    "on": "pencil icon"
+    "do": "pencil"
    },
    {
     "do": "choose",
@@ -1653,8 +1651,7 @@
     "on": "Payment & Invoices"
    },
    {
-    "do": "tap",
-    "on": "pencil icon"
+    "do": "pencil"
    },
    {
     "do": "choose",
@@ -18068,7 +18065,7 @@
   "steps": [
    {
     "do": "signIn",
-    "on": "쿠팡"
+    "on": "coupang.com"
    },
    {
     "do": "open",
@@ -26541,8 +26538,7 @@
     "on": "memberships.fitracking.com/manage"
    },
    {
-    "do": "tap",
-    "on": "pencil icon"
+    "do": "pencil"
    },
    {
     "do": "scroll",
@@ -26586,8 +26582,7 @@
     "on": "memberships.fitracking.com/manage"
    },
    {
-    "do": "tap",
-    "on": "pencil icon"
+    "do": "pencil"
    },
    {
     "do": "scroll",
@@ -35342,8 +35337,8 @@
     "on": "Plan & Billing"
    },
    {
-    "do": "tap",
-    "on": "down arrow next to the Manage Billing button"
+    "do": "arrow",
+    "on": "Manage Billing"
    },
    {
     "do": "tap",
@@ -75279,8 +75274,7 @@
     "on": "vehicle"
    },
    {
-    "do": "tap",
-    "on": "pencil icon"
+    "do": "pencil"
    },
    {
     "do": "tap",
@@ -78553,8 +78547,8 @@
     "on": "vehicle"
    },
    {
-    "do": "tap",
-    "on": "down arrow next to 'modify'"
+    "do": "arrow",
+    "on": "modify"
    },
    {
     "do": "tap",
@@ -81479,8 +81473,8 @@
     "on": "Shut down"
    },
    {
-    "do": "tap",
-    "on": "arrow next to the Start button"
+    "do": "arrow",
+    "on": "Start"
    },
    {
     "do": "choose",

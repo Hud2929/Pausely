@@ -20101,6 +20101,46 @@
         }
       }
     },
+    "Country these steps are for: %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البلد الذي تنطبق عليه هذه الخطوات: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Land, für das diese Schritte gelten: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "País para el que valen estos pasos: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces étapes concernent le pays suivant : %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この手順の対象国：%@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 단계는 다음 국가 기준이에요: %@."
+          }
+        }
+      }
+    },
     "Create a new app password with IMAP access and paste it here.": {
       "localizations": {
         "ar": {
@@ -54212,6 +54252,86 @@
         }
       }
     },
+    "Tap the arrow beside “%@”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على السهم بجانب «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf den Pfeil neben „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca la flecha que está junto a «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez la flèche à côté de « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」の横にある矢印をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'%@' 옆의 화살표를 탭하세요."
+          }
+        }
+      }
+    },
+    "Tap the pencil, which means edit.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على رمز القلم، ومعناه التعديل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf den Stift zum Bearbeiten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el lápiz, que sirve para editar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez le crayon, qui sert à modifier."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "編集を表す鉛筆のマークをタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "편집을 뜻하는 연필 모양을 탭하세요."
+          }
+        }
+      }
+    },
     "Tap the settings icon.": {
       "localizations": {
         "ar": {
@@ -57168,46 +57288,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "대략적인 가격이에요. 하나를 탭하거나 내는 금액을 입력하세요."
-          }
-        }
-      }
-    },
-    "These steps are for %@.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هذه الخطوات خاصة بـ%@."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diese Schritte gelten für %@."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estos pasos son para %@."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ces étapes concernent le pays suivant : %@."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この手順は%@向けです。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 단계는 다음 국가 기준이에요: %@."
           }
         }
       }

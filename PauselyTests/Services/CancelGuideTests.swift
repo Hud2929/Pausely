@@ -124,6 +124,27 @@ final class CancelGuideTests: XCTestCase {
         }
     }
 
+    /// "Where do you pay for it?" is asked only when there is more than one answer: Castro Plus, sold by Apple
+    /// alone, was once shown with "To Castro Plus itself" ticked.
+    func testWhoBillsIsAskedOnlyWhenThereIsAChoice() throws {
+        let castro = try XCTUnwrap(book.guide(named: "Castro Plus"))
+        XCTAssertEqual(castro.billers, ["Apple"])
+        XCTAssertFalse(castro.asksWhoBills)
+        let spotify = try XCTUnwrap(book.guide(named: "Spotify"))
+        XCTAssertEqual(spotify.billers, ["Google Play"])
+        XCTAssertFalse(spotify.isSoldOnlyInStores)
+        XCTAssertTrue(spotify.asksWhoBills)
+        XCTAssertFalse(try XCTUnwrap(book.guide(named: "Netflix")).asksWhoBills)
+        XCTAssertFalse(try XCTUnwrap(book.guide(named: "Apple Music")).asksWhoBills, "Apple's own")
+    }
+
+    /// An icon has no words on it to look for.
+    func testNoStepQuotesAnIconAsIfItWereWritten() {
+        for guide in book.guides {
+            for step in guide.steps where step.target?.lowercased().contains("pencil icon") == true { XCTFail("\(guide.name): \(step.sentence)") }
+        }
+    }
+
     // MARK: In words
 
     /// Each press has its own sentence, around the button's own words.
@@ -152,7 +173,7 @@ final class CancelGuideTests: XCTestCase {
         let full = try sample(more: #","access":"end","notice":{"count":30,"unit":"day"},"region":"DE""#)
         XCTAssertEqual(full.facts(readerRegion: "US", locale: english),
                        ["Notice needed before it renews: 30 days.", "It keeps working until the end of the time you paid for.",
-                        "These steps are for Germany."])
+                        "Country these steps are for: Germany."])
         XCTAssertEqual(full.facts(readerRegion: "DE", locale: english).count, 2)
         let quoting = try sample(steps: #"[{"do":"signIn","on":"calm.com"},{"do":"tap","on":"Cancel plan"}]"#)
         XCTAssertEqual(quoting.facts(readerRegion: "US", locale: english), [])

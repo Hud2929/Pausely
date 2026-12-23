@@ -218,7 +218,11 @@ enum DebugLaunchRouter {
     private static func demoSubscription(_ name: String) -> Subscription {
         let list = SubscriptionStore.shared.subscriptions
         if !name.isEmpty, let named = list.first(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame }) { return named }
-        return list.first { $0.name == "Netflix" } ?? DemoSubscriptions.netflix
+        var demo = list.first { $0.name == "Netflix" } ?? DemoSubscriptions.netflix
+        // Any service with a cancel guide can be shown (`--demo-cancel=ADT`), not only those on the demo list.
+        // With an id of its own: the screens look a subscription up again by id, and would find Netflix.
+        if let service = CancelGuideBook.shipped.guide(named: name)?.name, service != demo.name { demo.id = UUID(); demo.name = service }
+        return demo
     }
 
     /// Seeds state flags that ride along on whichever demo screen is opened.

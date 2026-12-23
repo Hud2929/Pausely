@@ -133,7 +133,7 @@ struct CancelHelp: Equatable {
         }
         if let guide = CancelGuideBook.shipped.guide(named: subscription.name) {
             // Apple's own services, and apps sold nowhere but in the App Store.
-            if guide.way == .store || isBilledOnlyByApple(guide.name) { return CancelHelp(kind: .appleSubscription, link: applesSubscriptions) }
+            if guide.isSoldOnlyInStores { return CancelHelp(kind: .appleSubscription, link: applesSubscriptions) }
             return CancelHelp(kind: .guide, link: guide.link, guide: guide)
         }
         return CancelHelp(kind: .search, link: searchURL(for: subscription.name))
@@ -172,7 +172,7 @@ struct CancelHelp: Equatable {
     }
 
     @MainActor
-    private static func isBilledOnlyByApple(_ name: String) -> Bool {
+    static func isBilledOnlyByApple(_ name: String) -> Bool {
         service(named: name)?.isBilledByApple == true
             || isApples(SubscriptionCatalogService.shared.entry(named: name)?.cancellationURL ?? "")
     }

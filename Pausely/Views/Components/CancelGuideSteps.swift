@@ -51,6 +51,8 @@ struct CancelGuideSteps: View {
 struct PaidThroughQuestion: View {
     let name: String
     let stores: [String]
+    /// Whether the service bills people itself as well. One sold only in its phone app does not.
+    var offersItself = true
     /// The store chosen, or nil for the service itself.
     let answer: String?
     let choose: (String?) -> Void
@@ -63,9 +65,9 @@ struct PaidThroughQuestion: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.bottom, 6)
                 .accessibilityAddTraits(.isHeader)
-            row(L10n.string("To \(name) itself"), store: nil)
+            if offersItself { row(L10n.string("To \(name) itself"), store: nil) }
             ForEach(stores, id: \.self) { store in
-                Hairline()
+                if offersItself || store != stores.first { Hairline() }
                 row(L10n.string("Through \(store)"), store: store)
             }
         }

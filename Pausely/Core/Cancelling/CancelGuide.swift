@@ -47,21 +47,21 @@ struct CancelGuide: Decodable, Equatable {
 
     struct Step: Decodable, Equatable {
         enum Action: String, Decodable, CaseIterable {
-            case signIn, openApp, open, tap, choose, scroll, turnOff, confirm, type
-            case menu, profile, gear, more, pickPlan, reason, finish, resume, agree, save, owner, browser, desktop, verify
+            case signIn, openApp, open, tap, arrow, choose, scroll, turnOff, confirm, type
+            case menu, profile, gear, more, pencil, pickPlan, reason, finish, resume, agree, save, owner, browser, desktop, verify
             case call, email, chat, form, write, visit, ask, manager
             case returnItems = "return"
 
             /// Whether the step names something: a button, an address, a number.
             var namesSomething: Bool {
                 switch self {
-                case .signIn, .openApp, .open, .tap, .choose, .scroll, .turnOff, .confirm, .type, .call, .email, .chat, .form, .write: return true
-                case .menu, .profile, .gear, .more, .pickPlan, .reason, .finish, .resume, .agree, .save, .owner, .browser, .desktop, .verify, .visit, .ask, .manager, .returnItems: return false
+                case .signIn, .openApp, .open, .tap, .arrow, .choose, .scroll, .turnOff, .confirm, .type, .call, .email, .chat, .form, .write: return true
+                case .menu, .profile, .gear, .more, .pencil, .pickPlan, .reason, .finish, .resume, .agree, .save, .owner, .browser, .desktop, .verify, .visit, .ask, .manager, .returnItems: return false
                 }
             }
 
             /// Whether what it names is written on a button or a heading.
-            var quotesAButton: Bool { [.open, .tap, .choose, .scroll, .turnOff, .confirm, .type].contains(self) }
+            var quotesAButton: Bool { [.open, .tap, .arrow, .choose, .scroll, .turnOff, .confirm, .type].contains(self) }
         }
 
         let action: Action
@@ -127,6 +127,30 @@ struct CancelGuide: Decodable, Equatable {
 
 // MARK: - The book
 
+// MARK: - Who bills for it
+
+extension CancelGuide {
+    /// The stores that may bill for it and that Pausely has the steps for, by the names "Billed to" uses.
+    var billers: [String] {
+        stores.compactMap { store in
+            switch store {
+            case .apple: return "Apple"
+            case .google: return "Google Play"
+            case .amazon: return "Amazon"
+            case .roku: return nil
+            }
+        }
+    }
+
+    /// Sold only in its phone app: the service itself bills nobody.
+    @MainActor
+    var isSoldOnlyInStores: Bool { way == .store || CancelHelp.isBilledOnlyByApple(name) }
+
+    /// Whether there is anything to ask: a store beside the service itself, or more than one store.
+    @MainActor
+    var asksWhoBills: Bool { billers.count > (isSoldOnlyInStores ? 1 : 0) }
+}
+
 struct CancelGuideBook: Decodable {
     let guides: [CancelGuide]
     private let byName: [String: CancelGuide]
@@ -186,6 +210,8 @@ extension CancelGuide.Step {
         case .profile: return L10n.string("Tap your profile picture or name.")
         case .gear: return L10n.string("Tap the settings icon.")
         case .more: return L10n.string("Tap the three dots.")
+        case .pencil: return L10n.string("Tap the pencil, which means edit.")
+        case .arrow: return L10n.string("Tap the arrow beside “\(words)”.")
         case .pickPlan: return L10n.string("Choose the plan you want to cancel.")
         case .reason: return L10n.string("Choose a reason if it asks.")
         case .finish: return L10n.string("Follow the last steps until it says it's cancelled.")
@@ -243,7 +269,7 @@ extension CancelGuide {
                                        : L10n.string("It stops working as soon as it's cancelled."))
         }
         if let region, region != readerRegion, let country = locale.localizedString(forRegionCode: region) {
-            facts.append(L10n.string("These steps are for \(country)."))
+            facts.append(L10n.string("Country these steps are for: \(country)."))
         }
         // The names are as the page that was read writes them, mostly in English; the site may greet a
         // German reader in German.

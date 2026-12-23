@@ -64,21 +64,11 @@ struct CancelSubscriptionFlow: View {
     // The same service can be billed by a store, and then its own page can't cancel it. Asked only where the
     // company says a store may bill for it and the person has not said how they pay; the answer is kept as "Billed to".
 
-    /// The stores Pausely has the steps for, by the names "Billed to" uses.
-    private var billingStores: [String] {
-        guard let guide = CancelGuideBook.shipped.guide(named: current.name) else { return [] }
-        return guide.stores.compactMap { store in
-            switch store {
-            case .apple: return "Apple"
-            case .google: return "Google Play"
-            case .amazon: return "Amazon"
-            case .roku: return nil
-            }
-        }
-    }
+    private var ownGuide: CancelGuide? { CancelGuideBook.shipped.guide(named: current.name) }
+    private var billingStores: [String] { ownGuide?.billers ?? [] }
     private var billedBy: String? { billingStores.first { $0.caseInsensitiveCompare(current.paymentMethod ?? "") == .orderedSame } }
     private var asksWhoBills: Bool {
-        !billingStores.isEmpty && ((current.paymentMethod ?? "").trimmingCharacters(in: .whitespaces).isEmpty || billedBy != nil)
+        ownGuide?.asksWhoBills == true && ((current.paymentMethod ?? "").trimmingCharacters(in: .whitespaces).isEmpty || billedBy != nil)
     }
 
     private func payThrough(_ biller: String?) {
@@ -204,7 +194,9 @@ struct CancelSubscriptionFlow: View {
                 .padding(.top, 4)
 
                 if asksWhoBills {
-                    PaidThroughQuestion(name: current.name, stores: billingStores, answer: billedBy) { payThrough($0) }
+                    let onlyInStores = ownGuide?.isSoldOnlyInStores == true
+                    PaidThroughQuestion(name: current.name, stores: billingStores, offersItself: !onlyInStores,
+                                        answer: billedBy ?? (onlyInStores ? billingStores.first : nil)) { payThrough($0) }
                         .padding(.top, 20)
                 }
 
@@ -332,6 +324,7 @@ struct CancelSubscriptionFlow: View {
                     Image(systemName: icon)
                         .font(.body)
                         .foregroundStyle(Color.inkTextMuted)
+                        .frame(minWidth: 24)   // the envelope is wider than the arrow: the words start together
                         .accessibilityHidden(true)
                 } words: {
                     VStack(alignment: .leading, spacing: 2) {
