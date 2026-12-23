@@ -8,6 +8,9 @@
     python3 scripts/cancel/page.py help HOST "cancel subscription"
         Searches a help centre that runs on Zendesk through its public article API
         (HOST such as help.brevo.com). Prints each article's address, title and the lines about cancelling.
+    python3 scripts/cancel/page.py sitemap DOMAIN
+        The site's own list of its pages (robots.txt, sitemap.xml, on its help subdomains too): those about
+        cancelling first, then billing, membership, terms and contact.
     python3 scripts/cancel/page.py probe URL …
         Whether an address exists: asks for it and for a made-up address beside it. "exists" when the
         two answer differently, "unproven" when the site answers everything alike (a sign-in wall or a
@@ -35,7 +38,7 @@ def fetch(url, timeout=20, agent=AGENT):
     key = CACHE / hashlib.sha256((url if agent == AGENT else "iphone " + url).encode()).hexdigest()[:32]
     if key.exists() and time.time() - key.stat().st_mtime < KEEP:
         saved = json.loads(gzip.decompress(key.read_bytes()))
-        return saved["status"], saved["final"], saved["body"]
+        if not saved["body"].startswith("\x1f\ufffd"): return saved["status"], saved["final"], saved["body"]
     try:
         safe = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
         request = urllib.request.Request(safe, headers={
@@ -44,6 +47,8 @@ def fetch(url, timeout=20, agent=AGENT):
             charset = answer.headers.get_content_charset() or "utf-8"
             try: raw = answer.read(6_000_000)
             except http.client.IncompleteRead as cut: raw = cut.partial
+            if raw[:2] == b"\x1f\x8b":   # some servers zip a page nobody asked to have zipped
+                raw = gzip.decompress(raw)
             try: body = raw.decode(charset, "replace")
             except LookupError: body = raw.decode("utf-8", "replace")
             status, final = answer.status, answer.geturl()
@@ -227,6 +232,36 @@ def search_help(host, query):
         print("\n".join(line[:500] for line in near(lines, ABOUT, 3))[:2500])
 
 
+def sitemap(domain):
+    """[address] of a site's own pages about cancelling and what is near it, most to the point first."""
+    found, waiting, read = {}, [], set()
+    for host in (domain, f"www.{domain}", f"help.{domain}", f"support.{domain}"):
+        status, _, body = fetch(f"https://{host}/robots.txt", 10)
+        if status == "no such domain": continue
+        named = re.findall(r"(?im)^\s*sitemap:\s*(https?://\S+)", body) if status == 200 else []
+        waiting += named or [f"https://{host}/sitemap.xml"]
+    useful = lambda address: not re.search(r"help|support|faq|article|page|legal|kb|docs|post_type=page", address, re.I)
+    waiting = sorted(dict.fromkeys(waiting), key=useful)
+    while waiting and len(read) < 14:
+        address = waiting.pop(0)
+        if address in read: continue
+        read.add(address)
+        status, _, body = fetch(address, 12)
+        if status != 200: continue
+        inside = [html.unescape(u.strip()) for u in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)", body)]
+        if "<sitemapindex" in body[:3000]:
+            english = [u for u in inside if not re.search(r"[/_-](?:de|fr|es|it|pt|ja|ko|nl|pl|sv|tr|zh|ru|da|fi|nb|cs)(?:[-_/.]|$)", u, re.I)]
+            waiting = sorted(dict.fromkeys(waiting + (english or inside)), key=useful)
+            continue
+        for u in inside:
+            path = urllib.parse.urlsplit(u).path + "?" + urllib.parse.urlsplit(u).query
+            rank = 0 if re.search(r"cancel|k[uü]e?ndig|r[eé]sili|unsubscri|opzeg|disdi|auto-?renew|\u89e3\u7d04|\ud574\uc9c0", path, re.I) else \
+                   1 if re.search(r"billing|subscription|membership|manage-(?:my|your)|abo(?:nn?ement)?\b", path, re.I) else \
+                   2 if re.search(r"terms|conditions|agb|cgv|contact|faq", path, re.I) else 3
+            if rank < 3 and len(path) < 200: found.setdefault(u, rank + ("/blog" in path or "/news" in path) * 3)
+    return sorted(found, key=lambda u: (found[u], len(u)))
+
+
 def probe(url):
     """One of exists, unproven, gone, unclear, with why."""
     status, final, body = fetch(url)
@@ -254,6 +289,7 @@ def main():
         words = rest[rest.index("--find") + 1:] if "--find" in rest else []
         show(rest[0], [w for w in words if not w.startswith("--")], "--render" in rest, "--all" in rest)
     elif command == "help": search_help(rest[0], rest[1] if len(rest) > 1 else "cancel subscription")
+    elif command == "sitemap": print("\n".join(sitemap(rest[0])[:30]) or "no sitemap, or nothing about cancelling in it")
     elif command == "probe":
         for url in rest: print(*probe(url), url, on_an_iphone(url) or "same on an iPhone", sep=" | ")
     else: sys.exit(__doc__)

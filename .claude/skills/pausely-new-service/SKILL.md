@@ -41,12 +41,14 @@ the first that gives an answer:
 1. **Leads**, if you were given some: `guides.py brief FILE.in.json` prints what they say. Otherwise `python3 scripts/cancel/harvest.py leads.json "Name"`.
 2. **The company's own article on cancelling**: `page.py read URL`, with `--render` when it comes back
    bare; `page.py help HOST "cancel subscription"` where the help centre is a Zendesk one.
-3. **WebSearch** (`mode: "standard"`): `<service> how to cancel subscription`, with `allowed_domains` set to
+3. **The site's own list of pages**: `page.py sitemap DOMAIN` finds articles the front page does not link.
+4. **WebSearch** (`mode: "standard"`): `<service> how to cancel subscription`, with `allowed_domains` set to
    the company's domain when the first results are other people's pages. Search in the country's language
-   for a service of one country (解約, 해지, kündigen, résilier).
-4. **Its terms**: the clause on cancelling, ending or not renewing. This is where a business service says
+   for a service of one country (解約, 해지, kündigen, résilier). A session has 1,000 searches,
+   shared by all its agents, and gets about 100 back an hour: keep them for sites that refuse programs.
+5. **Its terms**: the clause on cancelling, ending or not renewing. This is where a business service says
    "written notice 30 days before the end of the term", and how to give it.
-5. **Its contact page**, when it publishes no way to cancel: `evidence: "contact"`, `way` email, form, chat or
+6. **Its contact page**, when it publishes no way to cancel: `evidence: "contact"`, `way` email, form, chat or
    phone, the address from that page, and `{"do":"ask"}`. That is an honest answer. A guess is not.
 
 What makes a guide right:
@@ -64,6 +66,8 @@ What makes a guide right:
   is `app`, with `{"do":"openApp"}`, only when the company bills by itself and cancels nowhere but in its app.
 - **For a phone's browser.** When the article gives several routes (phone, desktop, app), take the one that
   works in a browser on an iPhone. `{"do":"browser"}` first when its app can't cancel.
+- **Ending the plan, not the account.** Deleting an account can destroy data or lose a balance. Use it only when the
+  company says that is how the plan ends. For pay-as-you-go, what stops the charges is the way.
 - **The button's exact words**, in the language of the page, in the order they are pressed, from signing in to
   the last confirmation. Not "go to settings" but `{"do":"open","on":"Settings"}`. Leave out advice, offers and
   surveys; `reason` covers "tell us why", `finish` "follow the rest until it says cancelled".
@@ -76,7 +80,8 @@ What makes a guide right:
 - **It has to work on an iPhone.** `page.py probe` says when a phone is sent to a front page instead.
 - **Look for the deadline** ("the day before your next billing date", "5 days before delivery"): that is
   `notice`. And for the stores the company names: that is `stores`. Both were the commonest gaps.
-- **A box to tick** is `agree`, a Save button without a name `save`, a word to type `type`.
+- **A box to tick** is `agree`, a Save button without a name `save`, a word to type `type`, a password or address asked again `verify`,
+  a page that only works as the desktop website `desktop`.
 - **Business days** become calendar days that are never too few (5 business days: 7).
 - **Accounts of different ages** can have different buttons: take the ones most people see.
 - **`none`** only for something that never charges again: a free service, a free loyalty card, a one-time

@@ -157,7 +157,7 @@ struct CancelHelp: Equatable {
             return (url, false)
         case .guide:
             // The service's own site, from the catalog: a guide's link can be a help centre or a page about cancelling.
-            guard let site = siteLink(named: subscription.name) ?? help.guide.flatMap { siteLink(named: $0.name) } ?? help.link,
+            guard let site = siteLink(named: subscription.name) ?? help.guide.flatMap({ siteLink(named: $0.name) }) ?? help.link,
                   var components = URLComponents(url: site, resolvingAgainstBaseURL: false),
                   let host = components.host, !host.isEmpty else { return nil }
             components.scheme = "https"

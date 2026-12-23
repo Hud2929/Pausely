@@ -27,7 +27,7 @@ A guide (FILE.json is a list of them):
 `check` reads the cited page again and fails a guide whose quote or button names are not on it, whose link
 is gone, or whose "cancel" or "account" link nothing proves. That is why nobody can write one from memory.
 """
-import datetime, difflib, html, json, pathlib, re, sys, unicodedata, urllib.parse
+import concurrent.futures, datetime, difflib, html, json, pathlib, re, sys, unicodedata, urllib.parse
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import page
 
@@ -46,7 +46,7 @@ EVIDENCE = {"page": "the company's own page was read", "search": "the company's 
 # do → whether it takes "on". The app has one translated sentence for each (CancelGuide.swift).
 STEPS = {"signIn": True, "openApp": True, "open": True, "tap": True, "choose": True, "scroll": True, "turnOff": True, "confirm": True, "type": True,
          "menu": False, "profile": False, "gear": False, "more": False, "pickPlan": False, "reason": False, "finish": False,
-         "resume": False, "agree": False, "save": False, "owner": False, "browser": False, "call": True, "email": True, "chat": True, "form": True, "write": True,
+         "resume": False, "agree": False, "save": False, "owner": False, "browser": False, "desktop": False, "verify": False, "call": True, "email": True, "chat": True, "form": True, "write": True,
          "visit": False, "ask": False, "manager": False, "return": False}
 QUOTED = {"type", "open", "tap", "choose", "scroll", "turnOff", "confirm"}
 CONTACTS = {"call", "email", "write"}
@@ -195,16 +195,24 @@ def check(path):
     return failed == 0
 
 
+def judged(path):
+    """A file's guides with what is wrong with each, checked now."""
+    names = {row["name"] for row in catalog()}
+    return [(guide, problems(guide, names)) for guide in load(path)]
+
+
 def merge(paths):
     research = load(RESEARCH) if RESEARCH.exists() else {}
-    names, today, kept, refused = {row["name"] for row in catalog()}, datetime.date.today().isoformat(), 0, []
-    for path in paths:
-        for guide in load(path):
-            if problems(guide, names): refused.append(guide.get("name")); continue
-            guide.pop("problems", None); guide.setdefault("checked", today)
-            research[guide["name"]] = guide; kept += 1
+    today, kept, refused = datetime.date.today().isoformat(), 0, []
+    with concurrent.futures.ProcessPoolExecutor(5) as pool:
+        for path, results in zip(paths, pool.map(judged, paths)):
+            for guide, bad in results:
+                if bad: refused.append(f"{guide.get('name')} ({pathlib.Path(path).name}): {bad[0]}"); continue
+                guide.pop("problems", None); guide.setdefault("checked", today)
+                research[guide["name"]] = guide; kept += 1
     RESEARCH.write_text(json.dumps(research, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"{kept} merged, {len(refused)} refused {refused[:40]}; {len(research)} in all")
+    print(f"{kept} merged, {len(refused)} refused; {len(research)} in all")
+    print("\n".join("  " + line for line in refused))
 
 
 def build():

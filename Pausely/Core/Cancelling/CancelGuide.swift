@@ -48,7 +48,7 @@ struct CancelGuide: Decodable, Equatable {
     struct Step: Decodable, Equatable {
         enum Action: String, Decodable, CaseIterable {
             case signIn, openApp, open, tap, choose, scroll, turnOff, confirm, type
-            case menu, profile, gear, more, pickPlan, reason, finish, resume, agree, save, owner, browser
+            case menu, profile, gear, more, pickPlan, reason, finish, resume, agree, save, owner, browser, desktop, verify
             case call, email, chat, form, write, visit, ask, manager
             case returnItems = "return"
 
@@ -56,7 +56,7 @@ struct CancelGuide: Decodable, Equatable {
             var namesSomething: Bool {
                 switch self {
                 case .signIn, .openApp, .open, .tap, .choose, .scroll, .turnOff, .confirm, .type, .call, .email, .chat, .form, .write: return true
-                case .menu, .profile, .gear, .more, .pickPlan, .reason, .finish, .resume, .agree, .save, .owner, .browser, .visit, .ask, .manager, .returnItems: return false
+                case .menu, .profile, .gear, .more, .pickPlan, .reason, .finish, .resume, .agree, .save, .owner, .browser, .desktop, .verify, .visit, .ask, .manager, .returnItems: return false
                 }
             }
 
@@ -193,6 +193,8 @@ extension CancelGuide.Step {
         case .save: return L10n.string("Save the change.")
         case .owner: return L10n.string("Only the account's owner can cancel: sign in as the owner.")
         case .browser: return L10n.string("Use a web browser. Its app can't cancel.")
+        case .desktop: return L10n.string("Ask for the desktop website in the browser's page menu.")
+        case .verify: return L10n.string("Enter your password or email address again if it asks.")
         case .call: return L10n.string("Call \(words).")
         case .email: return L10n.string("Write to \(words).")
         case .chat: return L10n.string("Open the chat: \(words).")

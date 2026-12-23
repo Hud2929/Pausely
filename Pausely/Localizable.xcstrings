@@ -12097,6 +12097,46 @@
         }
       }
     },
+    "Ask for the desktop website in the browser's page menu.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اطلب موقع سطح المكتب من قائمة الصفحة في المتصفح."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fordern Sie im Seitenmenü des Browsers die Desktop-Website an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pide el sitio de escritorio en el menú de página del navegador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demandez la version pour ordinateur dans le menu de page du navigateur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブラウザのページメニューで「デスクトップ用Webサイトを表示」を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "브라우저의 페이지 메뉴에서 데스크탑 웹 사이트를 요청하세요."
+          }
+        }
+      }
+    },
     "Ask them to cancel it and to confirm that in writing.": {
       "localizations": {
         "ar": {
@@ -23142,6 +23182,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "이메일 주소를 전부 입력하세요."
+          }
+        }
+      }
+    },
+    "Enter your password or email address again if it asks.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل كلمة السر أو عنوان بريدك الإلكتروني مرة أخرى إذا طُلب منك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie Ihr Passwort oder Ihre E-Mail-Adresse erneut ein, falls danach gefragt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a introducir tu contraseña o tu correo si lo pide."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez de nouveau votre mot de passe ou votre adresse e-mail si on vous le demande."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "求められたら、パスワードまたはメールアドレスをもう一度入力します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "물으면 비밀번호나 이메일 주소를 다시 입력하세요."
           }
         }
       }
