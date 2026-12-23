@@ -38,7 +38,7 @@ SHIPPED = ROOT / "Pausely/Resources/CancelGuides.json"
 WAYS = {"online": "in a browser, by the person", "app": "only inside the service's own app",
         "email": "by writing to an address", "phone": "by calling", "chat": "through live chat",
         "form": "with a form or a support ticket", "letter": "by post", "person": "at a branch or club",
-        "manager": "through the account manager or by contract notice", "none": "nothing recurring to cancel"}
+        "manager": "through the account manager or by contract notice", "store": "sold only inside its phone app, so only Apple or Google bills it", "none": "nothing recurring to cancel"}
 OPENS = {"cancel": "the page where cancelling happens", "account": "the signed-in page that has the cancel button or leads to it",
          "help": "the company's page that says how", "contact": "the company's contact page or form", "site": "its front page or sign-in"}
 EVIDENCE = {"page": "the company's own page was read", "search": "the company's page refuses programs; its words came from a search result",
@@ -121,8 +121,9 @@ def problems(guide, names):
         if STEPS[do] != bool(on): say(f"step {do!r} " + ("needs" if STEPS[do] else "takes no") + ' "on"')
         if on and (len(on) > 70 or "\n" in on) and do != "write": say(f"{on!r} is too long for a button's name")
     if len(steps) > 9: say("more than 9 steps: keep the ones a person needs")
-    if way == "none":
-        if steps: say("nothing to cancel, so no steps")
+    if way in ("none", "store"):
+        if steps: say(f"way {way!r} takes no steps: the app says it itself")
+        if way == "store" and "apple" not in (guide.get("stores") or []): say("a store-only app on iPhone has apple among its stores")
     elif len(steps) < 2: say("a guide needs at least 2 steps")
     notice = guide.get("notice")
     if notice and (notice.get("unit") not in ("day", "month") or not isinstance(notice.get("count"), int)): say("notice is {count, unit: day|month}")

@@ -16,6 +16,8 @@ struct CancelGuide: Decodable, Equatable {
     /// How the company lets someone cancel.
     enum Way: String, Decodable {
         case online, app, email, phone, chat, form, letter, person, manager
+        /// Sold only inside its phone app: a store bills it, and the store's steps are the steps.
+        case store
         /// Free, or paid once: it never charges again.
         case none
     }
@@ -57,6 +59,9 @@ struct CancelGuide: Decodable, Equatable {
                 case .menu, .profile, .gear, .more, .pickPlan, .reason, .finish, .resume, .agree, .save, .owner, .browser, .visit, .ask, .manager, .returnItems: return false
                 }
             }
+
+            /// Whether what it names is written on a button or a heading.
+            var quotesAButton: Bool { [.open, .tap, .choose, .scroll, .turnOff, .confirm, .type].contains(self) }
         }
 
         let action: Action
@@ -236,6 +241,11 @@ extension CancelGuide {
         }
         if let region, region != readerRegion, let country = locale.localizedString(forRegionCode: region) {
             facts.append(L10n.string("These steps are for \(country)."))
+        }
+        // The names are as the page that was read writes them, mostly in English; the site may greet a
+        // German reader in German.
+        if locale.language.languageCode?.identifier != "en", steps.contains(where: \.action.quotesAButton) {
+            facts.append(L10n.string("The button names are the ones on its help page. You may see them in your language."))
         }
         return facts
     }

@@ -58,8 +58,10 @@ What makes a guide right:
   deeper can be proven. Look at the `link:` lines `page.py read` prints: the article's own "Go to your Account
   page" is usually the best link there is. Try likely addresses with `page.py probe`.
 - **Billed by the company itself.** The app already gives the steps for anything billed by Apple, Google Play
-  or Amazon. Write the steps for someone who pays the company directly and list the stores in `stores`. Only
-  when the company sells it nowhere but in its phone app is the way `app`, with `{"do":"openApp"}`.
+  or Amazon. Write the steps for someone who pays the company directly and list the stores in `stores`. When
+  it is sold only inside its phone app and so billed only by Apple or Google, the way is `store`: no steps (the app
+  shows Apple's own), `stores` filled in, the link and quote from the company's page or its App Store page. The way
+  is `app`, with `{"do":"openApp"}`, only when the company bills by itself and cancels nowhere but in its app.
 - **For a phone's browser.** When the article gives several routes (phone, desktop, app), take the one that
   works in a browser on an iPhone. `{"do":"browser"}` first when its app can't cancel.
 - **The button's exact words**, in the language of the page, in the order they are pressed, from signing in to

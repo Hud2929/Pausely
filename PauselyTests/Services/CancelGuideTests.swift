@@ -54,7 +54,7 @@ final class CancelGuideTests: XCTestCase {
             XCTAssertNotNil(guide.source.host, guide.name)
             XCTAssertNotNil(guide.checkedDate, guide.name)
             XCTAssertLessThan(guide.checkedDate ?? .distantFuture, Date().addingTimeInterval(86_400), guide.name)
-            if guide.way == .none {
+            if [.none, .store].contains(guide.way) {
                 XCTAssertEqual(guide.steps, [], guide.name)
             } else {
                 XCTAssertGreaterThanOrEqual(guide.steps.count, 2, guide.name)
@@ -108,6 +108,15 @@ final class CancelGuideTests: XCTestCase {
         XCTAssertEqual(CancelHelp.find(for: spotify), CancelHelp(kind: .appleSubscription, link: CancelHelp.applesSubscriptions))
     }
 
+    /// An app sold nowhere but in the App Store is cancelled in Settings, by Apple's steps.
+    func testAStoreOnlyAppGetsApplesSteps() {
+        let apples = CancelHelp(kind: .appleSubscription, link: CancelHelp.applesSubscriptions)
+        XCTAssertEqual(CancelHelp.find(for: TestFactories.makeSubscription(name: "Castro Plus")), apples)
+        for guide in book.guides where guide.way == .store {
+            XCTAssertTrue(guide.stores.contains(.apple), guide.name)
+        }
+    }
+
     // MARK: In words
 
     /// Each press has its own sentence, around the button's own words.
@@ -138,6 +147,9 @@ final class CancelGuideTests: XCTestCase {
                        ["Notice needed before it renews: 30 days.", "It keeps working until the end of the time you paid for.",
                         "These steps are for Germany."])
         XCTAssertEqual(full.facts(readerRegion: "DE", locale: english).count, 2)
+        let quoting = try sample(steps: #"[{"do":"signIn","on":"calm.com"},{"do":"tap","on":"Cancel plan"}]"#)
+        XCTAssertEqual(quoting.facts(readerRegion: "US", locale: english), [])
+        XCTAssertEqual(quoting.facts(readerRegion: "DE", locale: Locale(identifier: "de_DE")).count, 1, "whose language the buttons are in")
         XCTAssertEqual(CancelGuide.length(try XCTUnwrap(full.notice), locale: Locale(identifier: "de_DE")), "30 Tage")
     }
 

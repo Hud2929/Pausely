@@ -1407,29 +1407,11 @@
   "quote": "unless you have deactivated the automatic renewal in your iTunes account settings",
   "region": null,
   "source": "https://maplemedia.io/terms-of-service/",
-  "steps": [
-   {
-    "do": "openApp",
-    "on": "App Store"
-   },
-   {
-    "do": "profile"
-   },
-   {
-    "do": "open",
-    "on": "Subscriptions"
-   },
-   {
-    "do": "pickPlan"
-   },
-   {
-    "do": "finish"
-   }
-  ],
+  "steps": [],
   "stores": [
    "apple"
   ],
-  "way": "app"
+  "way": "store"
  },
  "Celigo": {
   "access": "end",

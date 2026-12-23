@@ -55332,6 +55332,46 @@
         }
       }
     },
+    "The button names are the ones on its help page. You may see them in your language.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسماء الأزرار كما وردت في صفحة المساعدة. قد تظهر لك بلغتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Namen der Tasten stammen von der Hilfeseite. Bei Ihnen können sie in Ihrer Sprache erscheinen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los nombres de los botones son los de su página de ayuda. Puede que los veas en tu idioma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les noms des boutons sont ceux de sa page d’aide. Ils peuvent s’afficher dans votre langue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボタン名はヘルプページの表記です。実際には日本語で表示されることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버튼 이름은 도움말 페이지에 적힌 그대로예요. 실제로는 한국어로 보일 수 있어요."
+          }
+        }
+      }
+    },
     "The charges aren't evenly spaced": {
       "localizations": {
         "ar": {
