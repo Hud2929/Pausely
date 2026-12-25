@@ -127,6 +127,26 @@ final class LiveAccountTests: XCTestCase {
         return false
     }
 
+    /// What meets someone new on Home: iOS asks about notifications, then the three setup questions (once the
+    /// App Store has given its prices, so some seconds later), then the quick tour. Each is left the way a person
+    /// in a hurry would. Before 1.1.3 this test did not know the tour, and a late question sheet took its next tap.
+    private func leaveTheWelcome() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let questions = app.buttons["curateCloseButton"].firstMatch, skip = app.buttons["quickTourSkip"].firstMatch
+        let deadline = Date().addingTimeInterval(90)
+        while Date() < deadline {
+            let allow = springboard.alerts.buttons["Allow"].firstMatch
+            if allow.exists { allow.tap() }
+            if questions.exists, questions.isHittable { questions.tap(until: !questions.exists) }
+            if skip.exists, skip.isHittable {
+                XCTAssertTrue(skip.tap(until: !skip.exists), "the quick tour can be skipped")
+                return
+            }
+            sleep(1)
+        }
+        XCTFail("someone new is shown the quick tour")
+    }
+
     private func reach(_ element: XCUIElement) {
         for _ in 0..<6 where !(element.exists && element.isHittable) { app.swipeUp() }
         XCTAssertTrue(element.exists && element.isHittable, "\(element.identifier) can be reached by scrolling")
@@ -174,9 +194,11 @@ final class LiveAccountTests: XCTestCase {
         XCTAssertTrue(landsInTheApp(within: 60), "a confirmed account lands in the app")
         sleep(3)
         capture("home")
+        leaveTheWelcome()
 
         // The slip made before signing up is the account's list, and it reaches the database.
-        app.tab("tabSubscriptions").tap()
+        let list = app.tab("tabSubscriptions")
+        XCTAssertTrue(list.tap(until: list.isSelected), "the list opens")   // the tour, leaving, goes back to Home
         for name in ["Spotify", "Apple Music"] {
             let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 15), "\(name) from the first run is in the list")
@@ -186,9 +208,8 @@ final class LiveAccountTests: XCTestCase {
         XCTAssertNotNil(handedOver("server_checked.txt", within: 90), "the script looked at the database")
 
         // Profile, Privacy & security, Delete account: the way the review notes describe it.
-        app.tab("tabProfile").tap()
         let privacy = app.buttons["privacySecurityButton"]
-        XCTAssertTrue(privacy.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.tab("tabProfile").tap(until: privacy.exists, within: 10), "Profile opens")
         reach(privacy)
         privacy.tap()
         let delete = app.buttons["deleteAccountButton"]
