@@ -249,17 +249,15 @@ final class LiveAccountTests: XCTestCase {
             passTheAgeCheckIfAsked(within: 15)
         }
         XCTAssertTrue(landsInTheApp(within: 60), "the review account lands in the app")
+        leaveTheWelcome()
         sleep(3)
         capture("home")
-        app.tab("tabSubscriptions").tap()
-        sleep(2)
-        capture("list")
-        app.tab("tabAnalysis").tap()
-        sleep(2)
-        capture("analysis")
-        app.tab("tabProfile").tap()
-        sleep(2)
-        capture("profile")
+        for (id, name) in [("tabSubscriptions", "list"), ("tabAnalysis", "analysis"), ("tabProfile", "profile")] {
+            let tab = app.tab(id)
+            XCTAssertTrue(tab.tap(until: tab.isSelected), "\(name) opens")
+            sleep(2)
+            capture(name)
+        }
 
         // Out again, so the simulator is left without a session.
         let signOut = app.buttons["signOutButton"]
