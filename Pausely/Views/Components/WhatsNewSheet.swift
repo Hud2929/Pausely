@@ -21,9 +21,11 @@ struct WhatsNewSheet: View {
 
                 // Only what this build really does.
                 VStack(alignment: .leading, spacing: 0) {
-                    item("Claude Ultra and 75 more", "New services to pick from, each with its logo. Services that closed are gone from the list.")
+                    item("How to cancel, step by step", "Every service on the list now shows the page to open and the steps to take.")
                     Hairline()
-                    item("When Pro ends", "Nothing you added is deleted. The free plan tracks five, and the rest wait for room on your list until you choose.")
+                    item("Billed by a store?", "Say where you pay, and the steps change to that store's.")
+                    Hairline()
+                    item("The day to cancel by", "Some services want to hear weeks before they renew. Pausely now counts back and shows the day.")
                 }
                 .padding(.top, 20)
             }
@@ -72,7 +74,7 @@ struct WhatsNewSheetModifier: ViewModifier {
     @State private var showSheet = false
 
     /// Identifies the current What's New content. Bump it only when the sheet's content changes.
-    private let currentVersion = "1.17"
+    private let currentVersion = "1.18"
 
     func body(content: Content) -> some View {
         content

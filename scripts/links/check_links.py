@@ -27,7 +27,7 @@ RECORD = pathlib.Path(__file__).with_name("checked.json")
 SOURCES = ["Pausely/Services/ServiceDatabase.swift", "Pausely/Services/CatalogData.swift"]
 # A service: `cancelURL: "…"`. A catalog row: `.init("Name", .category, "…")`.
 HELP_SOURCES = ["Pausely/Services/ServiceMatcher.swift"]
-HELP_LINK = re.compile(r'static let (?:applesSubscriptions|googlePlaySubscriptions) = URL\(string: "([^"]+)"\)')
+HELP_LINK = re.compile(r'static let (?:applesSubscriptions|googlePlaySubscriptions|rokuSubscriptions) = URL\(string: "([^"]+)"\)')
 AMAZON_LINK = re.compile(r'"(https://www\.(?:amazon|primevideo)\.[a-z.]+/[a-z]+)"')
 LINK = re.compile(r'cancelURL: "([^"]+)"|\.init\("(?:[^"\\]|\\.)*", \.\w+, "([^"]+)"\)')
 # The cancel guides' links (scripts/cancel/guides.py).
@@ -45,7 +45,10 @@ def links():
     for source in HELP_SOURCES:
         text = (ROOT / source).read_text(encoding="utf-8")
         found.update(HELP_LINK.findall(text) + AMAZON_LINK.findall(text))
-    found.update(guide["link"] for guide in json.loads((ROOT / GUIDES).read_text(encoding="utf-8"))["guides"])
+    for guide in json.loads((ROOT / GUIDES).read_text(encoding="utf-8"))["guides"]:
+        found.add(guide["link"])
+        # The same page on the service's own site in each country it names (CancelGuide.inCountry).
+        found.update(urllib.parse.urlsplit(guide["link"])._replace(netloc=site).geturl() for site in guide.get("sites", {}).values())
     return sorted(found)
 
 

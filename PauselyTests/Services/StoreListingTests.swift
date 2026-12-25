@@ -141,6 +141,8 @@ final class StoreListingTests: XCTestCase {
         if try !shipsInRelease("microsoftImportEnabled") { neverSaid += ["outlook", "hotmail", "microsoft"] }
         for listing in try listings() where listing.language == "en" {
             let said = [listing.description, listing.whatsNew, listing.promo, listing.subtitle].joined(separator: "\n").lowercased()
+            // Guideline 2.3.10: no other phone's shop in this one's listing (1.1.3's first notes named it in all eleven).
+            for shop in ["google play", "android"] { XCTAssertFalse(said.contains(shop), "\(listing.locale) names \(shop)") }
             XCTAssertEqual(neverSaid.filter { said.contains($0) }, [], listing.locale)
             // An import is never said to happen by itself: the person picks, checks and ticks.
             for line in said.components(separatedBy: "\n") where line.contains("import") {

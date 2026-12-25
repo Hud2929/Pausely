@@ -46,7 +46,7 @@ struct CancelSubscriptionFlow: View {
     private var conciergeUnlocked: Bool { paymentManager.isUnlocked(.cancelConcierge) }
     private var isAmazonBilled: Bool { help.kind == .amazonChannel || help.kind == .amazon }
     private var isStoreBilled: Bool {
-        help.kind == .appleSubscription || help.kind == .googlePlay || isAmazonBilled
+        help.kind == .appleSubscription || help.kind == .googlePlay || help.kind == .roku || isAmazonBilled
     }
 
     /// What the main button does when the service is cancelled by calling or writing to it.
@@ -75,8 +75,13 @@ struct CancelSubscriptionFlow: View {
     private func payThrough(_ biller: String?) {
         guard biller != billedBy, var changed = store.subscriptions.first(where: { $0.id == subscription.id }) else { return }
         changed.paymentMethod = biller
+        let before = help
         didOpenPage = false
         store.change(changed)
+        // The steps above and the button below changed; VoiceOver is on the row that was tapped.
+        guard help != before else { return }
+        let through = biller.map { L10n.string("Through \($0)") } ?? L10n.string("To \(current.name) itself")
+        UIAccessibility.post(notification: .announcement, argument: [L10n.string("How to cancel"), through, openLabel].joined(separator: ", "))
     }
 
     /// Apple's own steps for a subscription it bills, as published on 29 September 2026
@@ -165,13 +170,19 @@ struct CancelSubscriptionFlow: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         case .googlePlay:
                             Perforation()
-                            Text("You cancel in Google Play: sign in, then open Payments & subscriptions.")
-                                .font(.footnote)
-                                .fixedSize(horizontal: false, vertical: true)
+                            if let guide = help.guide {
+                                CancelGuideSteps(guide: guide)
+                            } else {
+                                Text("You cancel in Google Play: sign in, then open Payments & subscriptions.")
+                                    .font(.footnote)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         case .amazonChannel, .amazon:
                             Perforation()
-                            Text("How to cancel").font(.footnote.weight(.semibold))
-                            NumberedSteps(steps: CancelHelp.amazonSteps(video: help.kind == .amazonChannel, name: current.name))
+                            storeSteps(CancelHelp.amazonSteps(video: help.kind == .amazonChannel, name: current.name))
+                        case .roku:
+                            Perforation()
+                            storeSteps(CancelHelp.rokuSteps(name: current.name))
                         case .guide:
                             if let guide = help.guide {
                                 Perforation()
@@ -216,7 +227,8 @@ struct CancelSubscriptionFlow: View {
                         .padding(.top, 20)
                 }
 
-                if help.kind != .googlePlay && !isAmazonBilled {
+                // Only Apple has a refund page of its own to send someone to; the other stores' steps are above.
+                if !isStoreBilled || help.kind == .appleSubscription {
                     conciergeSection.padding(.top, 20)
                 }
 
@@ -275,11 +287,24 @@ struct CancelSubscriptionFlow: View {
         }
     }
 
+    /// A store's own steps, with the note about the buttons' language.
+    @ViewBuilder
+    private func storeSteps(_ steps: [String]) -> some View {
+        Text("How to cancel").font(.footnote.weight(.semibold))
+        NumberedSteps(steps: steps)
+        if let note = CancelGuide.buttonLanguageNote() {
+            Text(verbatim: note)
+                .font(.footnote)
+                .foregroundStyle(Color.paperMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     private var openLabel: String {
         switch help.kind {
         case .appleSubscription: return L10n.string("Open your subscriptions")
         case .googlePlay: return L10n.string("Open Google Play subscriptions")
-        case .amazonChannel, .amazon: return L10n.string("Open your subscriptions")
+        case .amazonChannel, .amazon, .roku: return L10n.string("Open your subscriptions")
         case .guide: return direct?.label ?? help.guide?.openLabel ?? L10n.string("Open website")
         case .search: return L10n.string("Search how to cancel")
         }
@@ -293,7 +318,8 @@ struct CancelSubscriptionFlow: View {
                 .padding(.bottom, 6)
                 .accessibilityAddTraits(.isHeader)
 
-            if !isStoreBilled {
+            // Nothing to cancel, no letter about cancelling.
+            if !isStoreBilled && help.guide?.way != CancelGuide.Way.none {
                 conciergeRow(
                     icon: "envelope",
                     title: L10n.string("Draft cancellation email"),
@@ -301,7 +327,8 @@ struct CancelSubscriptionFlow: View {
                     isPro: !conciergeUnlocked,
                     id: "draftCancelEmailButton"
                 ) {
-                    openEmailDraft(CancelConcierge.cancellationDraft(for: current, accountEmail: authManager.currentUser?.email))
+                    openEmailDraft(CancelConcierge.cancellationDraft(for: current, accountEmail: authManager.currentUser?.email,
+                                                                      recipient: help.guide?.emailAddress))
                 }
 
                 Hairline()
@@ -411,6 +438,8 @@ struct CancelSubscriptionFlow: View {
             }
             store.change(dated)
         }
+        // Removed on another device while this screen was open: there is nothing left to mark.
+        guard store.subscriptions.contains(where: { $0.id == subscription.id }) else { dismiss(); return }
         // On this iPhone now; the reminders and the account follow while the outcome shows.
         store.changeStatus(id: subscription.id, to: .cancelled)
         if showsOutcome {

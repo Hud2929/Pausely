@@ -101,6 +101,11 @@ final class AuditRegressionTests: XCTestCase {
         let absolute = url?.absoluteString ?? ""
         XCTAssertTrue(absolute.contains("Cancel%20A%2BB"), absolute)
         XCTAssertTrue(absolute.contains("%0D%0A"), absolute)
+        XCTAssertTrue(absolute.hasPrefix("mailto:?"), "no address known, none made up: \(absolute)")
+        // The address its cancel guide gives goes in the To field.
+        var addressed = sample
+        addressed.recipient = "cancel@example.com"
+        XCTAssertEqual(CancelConcierge.mailtoURL(for: addressed)?.absoluteString.hasPrefix("mailto:cancel@example.com?subject="), true)
 
         let trial = Subscription(
             name: "StreamCo", category: "Entertainment", amount: Decimal(string: "12.99")!,

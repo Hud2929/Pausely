@@ -227,17 +227,8 @@ struct RenewalVerdictView: View {
             if let usage = usageText(sub) { factLine(usage) }
 
             if let charge {
-                let days = daysUntil(charge.date)
-                let isApple = CancelHelp.find(for: sub).kind == .appleSubscription
-                if days <= 0 {
-                    factLine(charge.isTrialEnd
-                             ? L10n.string("Your free trial ends today — cancel right away if you don't want to be charged.")
-                             : L10n.string("Today is the renewal day — cancel right away if it hasn't charged yet."),
-                             color: .paperDue)
-                } else if isApple {
-                    factLine(L10n.string("Apple needs at least 24 hours' notice before \(DayText.date(charge.date, locale: L10n.locale)) so it won't charge."))
-                } else {
-                    factLine(L10n.string("Cancel before \(DayText.date(charge.date, locale: L10n.locale)) and you won't be charged."))
+                if let timing = CancelTiming.line(for: charge, help: CancelHelp.find(for: sub)) {
+                    factLine(timing.text, color: timing.isUrgent ? .paperDue : .paperInk)
                 }
             } else {
                 factLine(L10n.string("Add the date and Pausely will ask you before it charges."))

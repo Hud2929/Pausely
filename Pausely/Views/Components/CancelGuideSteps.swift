@@ -26,10 +26,20 @@ struct CancelGuideSteps: View {
 
     var body: some View {
         if guide.way == .none {
-            Text(L10n.string("\(guide.name) doesn't charge again, so there's nothing to cancel."))
+            // Said flatly only where its page says so.
+            Text(guide.evidence == .page
+                 ? L10n.string("\(guide.name) doesn't charge again, so there's nothing to cancel.")
+                 : L10n.string("Pausely found no plan here that charges again. If you are being charged, ask its support."))
                 .font(.footnote)
                 .fixedSize(horizontal: false, vertical: true)
         } else {
+            if let warning = guide.warning {
+                Text(verbatim: warning)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.paperDue)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("erasesWarning")
+            }
             Text("How to cancel").font(.footnote.weight(.semibold))
             NumberedSteps(steps: guide.steps.map(\.sentence))
             ForEach(guide.facts(readerRegion: Locale.current.region?.identifier), id: \.self) { fact in
@@ -68,7 +78,6 @@ struct PaidThroughQuestion: View {
                 .accessibilityAddTraits(.isHeader)
             if offersItself { row(L10n.string("To \(name) itself"), store: nil) }
             ForEach(stores, id: \.self) { store in
-                if offersItself || store != stores.first { Hairline() }
                 row(L10n.string("Through \(store)"), store: store)
             }
         }

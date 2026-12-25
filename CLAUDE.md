@@ -115,7 +115,9 @@ All pure and unit-tested; they take `now` and a `Calendar`.
   service (every catalog row and known service; `CancelGuideTests` fails without one): the way (online, app, email, phone,
   letter, account manager…), the deepest page that can be linked and what it opens, the steps in the company's own button
   names, notice, access and which stores also bill it. `CancelHelp.find` (ServiceMatcher.swift) picks Apple's, Google
-  Play's or Amazon's steps when that is who bills, else the guide. It is built, never edited:
+  Play's, Amazon's or Roku's steps when that is who bills, else the guide, on the reader's own country's site where there is one
+  (`sites`). `CancelTiming` is the one sentence about when to cancel by: a guide's notice is counted back from the charge, and
+  "you won't be charged" is said only where the page or the store supports it. The guides are built, never edited:
   `scripts/cancel/research.json` (with sources and quotes) → `python3 scripts/cancel/guides.py build`. A new or changed
   service goes through the `pausely-new-service` skill; a catalog row's own link is the service's site, never a cancel page.
 - `SavingsLedger`: the Savings Receipt (charges each cancellation avoided over 12 months).

@@ -66,7 +66,9 @@ struct ServiceMatcher {
         "individual", "personal", "family", "families", "duo", "student", "students", "person", "people",
         "monthly", "month", "annual", "annually", "yearly", "year",
         "plan", "subscription", "membership", "member", "tier", "trial",
-        "ads", "ad", "with", "without", "no", "free", "supported"
+        "ads", "ad", "with", "without", "no", "free", "supported",
+        // "iCloud+ 2 TB", and the plans as the services write them in the app's other languages.
+        "gb", "tb", "familie", "familia", "famille", "familiar", "estandar", "basico", "mit", "werbung", "con", "anuncios", "avec", "pub"
     ]
 }
 
@@ -81,6 +83,8 @@ struct CancelHelp: Equatable {
         case amazonChannel
         /// Anything else Amazon bills for (an app, a VPN, a membership): in Your Memberships & Subscriptions.
         case amazon
+        /// Billed by Roku: cancelled on Roku's site.
+        case roku
         /// Billed by the service itself, and Pausely has its guide: the exact page and the exact steps.
         case guide
         /// Nothing known: a web search for how to cancel it, said to be one.
@@ -140,6 +144,15 @@ struct CancelHelp: Equatable {
                                  : amazonMemberships[region] ?? "https://www.amazon.com/yourmembershipsandsubscriptions")
     }
 
+    /// Roku's page for a person's subscriptions, and its own steps (support.roku.com/article/manage-or-cancel-subscriptions,
+    /// read 2026-12-25). Disney+, Hulu, ESPN and Sling are cancelled with them even when Roku bills: their guides don't list it.
+    static let rokuSubscriptions = URL(string: "https://my.roku.com/subscriptions")
+
+    static func rokuSteps(name: String) -> [String] {
+        let steps: [(CancelGuide.Step.Action, String)] = [(.signIn, "my.roku.com/subscriptions"), (.open, "My subscriptions"), (.pick, name), (.tap, "Turn off auto-renew")]
+        return steps.map { CancelGuide.Step(action: $0.0, target: $0.1).sentence }
+    }
+
     /// Amazon's own steps, for something Amazon bills for.
     static func amazonSteps(video: Bool, name: String) -> [String] {
         let steps: [(CancelGuide.Step.Action, String)] = video
@@ -160,7 +173,8 @@ struct CancelHelp: Equatable {
     private static let googlePlayBillerNames: Set<String> = ["google play", "googleplay", "google play store"]
 
     @MainActor
-    static func find(for subscription: Subscription) -> CancelHelp {
+    static func find(for subscription: Subscription, region: String? = Locale.current.region?.identifier) -> CancelHelp {
+        let guide = CancelGuideBook.shipped.guide(named: subscription.name)?.inCountry(region)
         // Store-billed subscriptions must be cancelled through the store that bills them (T11),
         // even when the app itself has its own cancellation page.
         if let billedBy = subscription.paymentMethod?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), !billedBy.isEmpty {
@@ -176,16 +190,24 @@ struct CancelHelp: Equatable {
                     || lowerName.contains("amazon") || lowerName.contains("kindle") || lowerName.contains("audible")
                 if !isFirstParty {
                     let video = billedBy != "amazon" || isVideo(subscription)
-                    return CancelHelp(kind: video ? .amazonChannel : .amazon, link: amazonLink(video: video))
+                    return CancelHelp(kind: video ? .amazonChannel : .amazon, link: amazonLink(video: video, region: region))
                 }
+                // "Amazon Kids+": Amazon's own, with no guide of its own.
+                if guide == nil { return CancelHelp(kind: .amazon, link: amazonLink(video: false, region: region)) }
             }
             if googlePlayBillerNames.contains(billedBy) {
                 return CancelHelp(kind: .googlePlay, link: googlePlaySubscriptions)
             }
+            // A guide that doesn't list Roku is one Roku sends people back to: it can't cancel that one.
+            if billedBy == "roku", guide == nil || guide?.billers.contains("Roku") == true {
+                return CancelHelp(kind: .roku, link: rokuSubscriptions)
+            }
         }
-        if let guide = CancelGuideBook.shipped.guide(named: subscription.name) {
+        if let guide {
             // Apple's own services, and apps sold nowhere but in the App Store.
             if guide.isSoldOnlyInStores { return CancelHelp(kind: .appleSubscription, link: applesSubscriptions) }
+            // Google's own (Play Pass): cancelled among the Google Play subscriptions, by steps of its own.
+            if guide.link == googlePlaySubscriptions { return CancelHelp(kind: .googlePlay, link: guide.link, guide: guide) }
             return CancelHelp(kind: .guide, link: guide.link, guide: guide)
         }
         return CancelHelp(kind: .search, link: searchURL(for: subscription.name))
@@ -195,8 +217,8 @@ struct CancelHelp: Equatable {
     /// plans, the full store subscription screen for Google Play / Amazon Channels, or the service's
     /// clean origin homepage (`https://<host>`) for web services (never a `/cancel*` path or Google search).
     @MainActor
-    static func resubscribeLink(for subscription: Subscription) -> (url: URL, openInSystem: Bool)? {
-        let help = find(for: subscription)
+    static func resubscribeLink(for subscription: Subscription, region: String? = Locale.current.region?.identifier) -> (url: URL, openInSystem: Bool)? {
+        let help = find(for: subscription, region: region)
         switch help.kind {
         case .appleSubscription:
             guard let url = help.link ?? applesSubscriptions else { return nil }
@@ -204,10 +226,11 @@ struct CancelHelp: Equatable {
         case .googlePlay:
             guard let url = help.link ?? googlePlaySubscriptions else { return nil }
             return (url, false)
-        case .amazonChannel, .amazon:
+        case .amazonChannel, .amazon, .roku:
             return help.link.map { ($0, false) }
         case .guide:
             // The service's own site, from the catalog: a guide's link can be a help centre or a page about cancelling.
+            if let own = help.guide.flatMap({ guide in guide.region.flatMap { guide.sites[$0] } }), let there = URL(string: "https://\(own)") { return (there, false) }
             guard let site = siteLink(named: subscription.name) ?? help.guide.flatMap({ siteLink(named: $0.name) }) ?? help.link,
                   var components = URLComponents(url: site, resolvingAgainstBaseURL: false),
                   let host = components.host, !host.isEmpty else { return nil }

@@ -83,7 +83,8 @@ final class CancelHelpTests: XCTestCase {
             "Apple Music Student": "Apple Music", "ProtonVPN Plus": "Proton VPN",
             "Xbox Game Pass Ultimate": "Xbox Game Pass", "PlayStation Plus Extra": "PlayStation Plus",
             "1Password Families": "1Password", "New York Times Digital": "New York Times",
-            "Apple One Family": "Apple One"
+            "Apple One Family": "Apple One", "iCloud+ 2 TB": "iCloud+", "Google One 100 GB": "Google One",
+            "Netflix Standard mit Werbung": "Netflix", "Netflix Estándar con anuncios": "Netflix", "Spotify Familie": "Spotify", "Spotify Famille": "Spotify"
         ]
         for (name, wanted) in expected.sorted(by: { $0.key < $1.key }) {
             XCTAssertEqual(service(name), wanted, name)

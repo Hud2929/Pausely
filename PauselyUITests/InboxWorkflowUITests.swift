@@ -135,8 +135,7 @@ final class InboxWorkflowUITests: XCTestCase {
         if overLimit { XCTAssertTrue(limitNote.label.contains("The free plan tracks"), limitNote.label) }
 
         // 5. Add. The screen says what was added and what waits; nothing is dropped unsaid.
-        importButton.tap()
-        XCTAssertTrue(app.buttons["importDoneButton"].waitForExistence(timeout: 20), "adding should finish")
+        XCTAssertTrue(importButton.tap(until: app.buttons["importDoneButton"].exists, within: 20), "adding should finish")
         let title = app.staticTexts["importOutcomeTitle"]
         XCTAssertTrue(title.exists)
         snap("6-added")
@@ -156,7 +155,12 @@ final class InboxWorkflowUITests: XCTestCase {
         let inbox = app.descendants(matching: .any)["inboxRow"]
         XCTAssertTrue(inbox.waitForExistence(timeout: 5), "the connected inbox is listed")
         let options = app.buttons["inboxOptions"]
-        for _ in 0..<6 where !options.isHittable { app.swipeUp() }
+        // Clear of the bar pinned at the foot, and at rest: a tap on a row still gliding landed on "Add 5".
+        let bar = app.buttons["importSelectedButton"], note = app.staticTexts["freeLimitNote"]
+        func foot() -> CGFloat { note.exists ? note.frame.minY : bar.exists ? bar.frame.minY : app.windows.firstMatch.frame.maxY }
+        for _ in 0..<8 where !options.isHittable || options.frame.maxY > foot() { app.swipeUp() }
+        var last = CGRect.null
+        for _ in 0..<10 where options.frame != last { last = options.frame; Thread.sleep(forTimeInterval: 0.5) }
         XCTAssertTrue(inbox.label.hasPrefix(user), "the row is read by its address: \(inbox.label)")
         snap("7-connected")
         let disconnect = app.buttons["disconnectInbox"]

@@ -524,7 +524,7 @@ enum ServiceDomains {
     static func domain(for serviceName: String) -> String? {
         let key = serviceName.trimmingCharacters(in: .whitespaces).lowercased()
         if let known = domains[key] { return known }
-        guard let link = SubscriptionCatalogService.shared.entry(named: key)?.cancellationURL else { return nil }
+        guard let link = SubscriptionCatalogService.shared.entry(named: serviceName)?.cancellationURL else { return nil }
         return siteDomain(ofLink: link)
     }
 

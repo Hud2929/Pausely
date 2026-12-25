@@ -77,6 +77,11 @@ struct SubscriptionBrowserView: View {
         let prefixOptions: String.CompareOptions = [.anchored, .caseInsensitive, .diacriticInsensitive, .widthInsensitive]
         let singleCharacter = query.count == 1
 
+        // Each category's name is translated once, not once per service.
+        let matchingCategories = Set(SubscriptionCategory.allCases.filter {
+            $0.localizedName.range(of: query, options: baseOptions, locale: locale) != nil
+        })
+
         // A service is found by its own name and by its other names ("티빙" finds TVING).
         func matchRank(for entry: CatalogEntry) -> Int? {
             let names = [entry.name] + entry.otherNames
@@ -93,7 +98,7 @@ struct SubscriptionBrowserView: View {
             if names.contains(where: { $0.range(of: query, options: baseOptions, locale: locale) != nil }) {
                 return 2
             }
-            if entry.category.localizedName.range(of: query, options: baseOptions, locale: locale) != nil {
+            if matchingCategories.contains(entry.category) {
                 return 3
             }
             return nil

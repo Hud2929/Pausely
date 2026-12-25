@@ -25,6 +25,7 @@ struct SafariView: UIViewControllerRepresentable {
 struct MailComposeSheet: UIViewControllerRepresentable {
     let subject: String
     let body: String
+    var recipient: String?
     var onDismiss: () -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(onDismiss: onDismiss) }
@@ -32,6 +33,7 @@ struct MailComposeSheet: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> MFMailComposeViewController {
         let controller = MFMailComposeViewController()
         controller.mailComposeDelegate = context.coordinator
+        if let recipient { controller.setToRecipients([recipient]) }
         controller.setSubject(subject)
         controller.setMessageBody(body, isHTML: false)
         return controller
@@ -72,7 +74,8 @@ struct EmailDraftSheet: View {
     private var isLocked: Bool { locked && !paymentManager.isUnlocked(.cancelConcierge) }
 
     private var fullText: String {
-        "\(draft.subject)\n\n\(draft.body)"
+        // The address first, a line apart, as it is not part of the subject below it.
+        [draft.recipient, draft.subject, draft.body].compactMap { $0 }.joined(separator: "\n\n")
     }
 
     private var splitBody: (preview: String, rest: String) {
@@ -102,6 +105,20 @@ struct EmailDraftSheet: View {
 
                 PaperSlip(tornTop: true, tornBottom: true) {
                     VStack(alignment: .leading, spacing: 12) {
+                        if let recipient = draft.recipient {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(L10n.string("Send to"))
+                                    .font(.proof(.caption, weight: .semibold))
+                                    .foregroundStyle(Color.paperMuted)
+                                Text(verbatim: L10n.leftToRight(recipient))
+                                    .font(.body.weight(.semibold))
+                                    .foregroundStyle(Color.paperInk)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .textSelection(.enabled)
+                            }
+                            .accessibilityElement(children: .combine)
+                            .accessibilityIdentifier("emailDraftRecipient")
+                        }
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Subject")
                                 .font(.proof(.caption, weight: .semibold))
@@ -139,11 +156,13 @@ struct EmailDraftSheet: View {
                                 .foregroundStyle(Color.paperInk)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .textSelection(.enabled)
-                            Perforation()
-                            Text("Add the service's support address in the To field before sending.")
-                                .font(.footnote)
-                                .foregroundStyle(Color.paperMuted)
-                                .fixedSize(horizontal: false, vertical: true)
+                            if draft.recipient == nil {
+                                Perforation()
+                                Text("Add the service's support address in the To field before sending.")
+                                    .font(.footnote)
+                                    .foregroundStyle(Color.paperMuted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
                     }
                 }
@@ -210,7 +229,7 @@ struct EmailDraftSheet: View {
         .inkScreen()
         .presentationSizing(.page)
         .sheet(isPresented: $showingMailCompose) {
-            MailComposeSheet(subject: draft.subject, body: draft.body) {
+            MailComposeSheet(subject: draft.subject, body: draft.body, recipient: draft.recipient) {
                 showingMailCompose = false
             }
         }

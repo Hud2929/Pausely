@@ -7,6 +7,8 @@ enum CancelConcierge {
     struct Draft: Equatable, Sendable {
         let subject: String
         let body: String
+        /// The address its cancel guide gives, or nil: then the person fills it in.
+        var recipient: String?
     }
 
     /// Apple's official refund portal for App Store billed subscriptions.
@@ -36,6 +38,7 @@ enum CancelConcierge {
     static func mailtoURL(for draft: Draft) -> URL? {
         var components = URLComponents()
         components.scheme = "mailto"
+        components.path = draft.recipient ?? ""
         let crlfBody = draft.body
             .replacingOccurrences(of: "\r\n", with: "\n")
             .replacingOccurrences(of: "\r", with: "\n")
@@ -53,6 +56,7 @@ enum CancelConcierge {
     /// Generates a clear, dated cancellation request email in the reader's chosen language.
     static func cancellationDraft(for subscription: Subscription,
                                   accountEmail: String? = nil,
+                                  recipient: String? = nil,
                                   now: Date = Date(),
                                   calendar: Calendar = .billing,
                                   locale: Locale = L10n.locale) -> Draft {
@@ -82,7 +86,7 @@ enum CancelConcierge {
             paragraphs.append(L10n.string("Billed to: \(method)"))
         }
         paragraphs.append(L10n.string("Thank you."))
-        return Draft(subject: subject, body: paragraphs.joined(separator: "\n\n"))
+        return Draft(subject: subject, body: paragraphs.joined(separator: "\n\n"), recipient: recipient)
     }
 
     /// Generates a polite refund request email for an unexpected or unwanted renewal charge.

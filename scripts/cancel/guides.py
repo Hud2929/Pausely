@@ -22,6 +22,9 @@ A guide (FILE.json is a list of them):
      "evidence": "page",                 see EVIDENCE
      "quote": "…",                       its own words, copied exactly, that prove the way and the last step
      "region": "US" or null,             when the steps hold for one country only
+     "sites": {"CA": "www.audible.ca"},  countries whose own site cancels at the same path (optional)
+     "erases": true | false,             required when a step deletes or closes something: whether what the person
+                                         keeps there (files, passwords, servers, records) is gone for good
      "note": "…"}                        for the next researcher; never shown
 
 `check` reads the cited page again and fails a guide whose quote or button names are not on it, whose link
@@ -48,7 +51,12 @@ STEPS = {"signIn": True, "signInOwn": True, "pick": True, "openApp": True, "open
          "menu": False, "profile": False, "gear": False, "more": False, "pencil": False, "pickPlan": False, "reason": False, "finish": False,
          "resume": False, "agree": False, "save": False, "owner": False, "browser": False, "desktop": False, "verify": False, "call": True, "email": True, "chat": True, "form": True, "write": True,
          "visit": False, "ask": False, "manager": False, "return": False,
-         "admin": False, "each": False, "number": False, "card": False, "agent": False, "contract": False, "typeAsked": False, "fill": False, "mailedForm": False, "booked": False}
+         "admin": False, "each": False, "number": False, "card": False, "agent": False, "contract": False, "typeAsked": False, "fill": False, "mailedForm": False, "booked": False,
+         "emailedLink": False, "pickOne": False, "pickAccount": False, "newAgent": False, "registered": False, "subject": True, "sms": True}
+# Only the app's own Amazon steps name what is picked: in a guide it was always a description, in English for everyone.
+APP_ONLY = {"pick"}
+ERASING = re.compile(r"\bdelet|clos\w* (my |your |the )?(account|company|organi)|terminat|destroy|deactivat|erase|remove (my |your )?account", re.I)
+DESCRIBES = re.compile(r"\b(icon|avatar|logo|toggle for|next to|login link|confirmation link|options on|link (in|to|from))\b|^(organi[sz]ation|workspace|company) name$|^(click )?here$|[“”\[\]]", re.I)
 QUOTED = {"type", "open", "tap", "arrow", "choose", "scroll", "turnOff", "confirm"}
 CONTACTS = {"call", "email", "write"}
 SWIFT_ROW = re.compile(r'\.init\("((?:[^"\\]|\\.)*)", \.(\w+), (nil|"[^"]*")\)')
@@ -57,9 +65,9 @@ SWIFT_ROW = re.compile(r'\.init\("((?:[^"\\]|\\.)*)", \.(\w+), (nil|"[^"]*")\)')
 def unnamed(do, on):
     """Whether "on" describes something instead of naming it: the sentence around it is translated, "on" never is."""
     described = re.match(r"(the|your|its|a|an)\s", on)   # "Your Account" is a heading, "your account" is not
-    return (do == "call" and len(re.sub(r"\D", "", on)) < 3 or do == "email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.\w+", on)
+    return (do == "call" and (len(re.sub(r"\D", "", on)) < 3 or re.search(r"\bext|\bx ?\d|,", on, re.I)) or do == "email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.\w+", on)
             or do == "write" and (described or not re.search(r"\d", on)) or do in ("signIn", "form", "chat") and described
-            or do in ("open", "tap", "choose", "type") and described or do == "signIn" and re.search(r"\bas\b|,| and ", on))
+            or do in ("open", "tap", "choose", "type") and (described or DESCRIBES.search(on)) or do in ("form", "chat") and re.search(r"[“”]|\.(com|net|co|de)\b", on) or do == "signIn" and re.search(r"\bas\b|,| and ", on))
 
 
 def catalog():
@@ -99,7 +107,7 @@ def base(host):
 
 def squeeze(text):
     text = html.unescape(unicodedata.normalize("NFKC", text)).lower()
-    return re.sub(r"[^\w@+]+", " ", text.replace("’", "'").replace("'", "")).strip()
+    return re.sub(r"[^\w@+]+", " ", re.sub("[’‘']", "", text)).strip()
 
 
 def text_of(url):
@@ -127,14 +135,22 @@ def problems(guide, names):
     for step in steps:
         do, on = step.get("do"), step.get("on")
         if do not in STEPS: say(f"step {do!r} is not one of {list(STEPS)}"); continue
+        if do in APP_ONLY: say(f"{do} is the app's own: use pickOne, pickAccount or pickPlan"); continue
         if STEPS[do] != bool(on): say(f"step {do!r} " + ("needs" if STEPS[do] else "takes no") + ' "on"')
         if on and (len(on) > 70 or "\n" in on) and do != "write": say(f"{on!r} is too long for a button's name")
-        if on and unnamed(do, on): say(f"{do} {on!r} describes it: use a step that says so (number, card, agent, contract, fill, signInOwn, admin, pick, typeAsked, verify)")
+        if on and unnamed(do, on): say(f"{do} {on!r} describes it: use a step that says so (number, card, agent, contract, fill, signInOwn, admin, pickOne, pickAccount, typeAsked, emailedLink, verify)")
     if len(steps) > 9: say("more than 9 steps: keep the ones a person needs")
     if way in ("none", "store"):
         if steps: say(f"way {way!r} takes no steps: the app says it itself")
         if way == "store" and "apple" not in (guide.get("stores") or []): say("a store-only app on iPhone has apple among its stores")
     elif len(steps) < 2: say("a guide needs at least 2 steps")
+    if any(ERASING.search(step.get("on") or "") for step in steps) and not isinstance(guide.get("erases"), bool):
+        say("a step deletes or closes something: say in erases whether what is kept there is gone for good")
+    needs = {"phone": {"call", "number", "card", "agent"}, "email": {"email"}, "form": {"form", "fill", "mailedForm"}, "chat": {"chat", "sms"},
+             "manager": {"manager", "email", "write"}, "letter": {"write", "contract"}, "person": {"visit"}}.get(way)
+    if needs and not needs & {step.get("do") for step in steps}: say(f"way {way!r} needs one of these steps: {sorted(needs)}")
+    if any(step.get("do") == "finish" for step in steps[:-1]) and steps[-1].get("do") not in ("each", "return", "ask", "save"): say("finish says it is cancelled: nothing but each, return or ask comes after it")
+    if set((link or {}).get("url", "").split("/")[-1:]) & {"pricing", "buy"} and link.get("opens") == "help": say("a price or shop page is opens 'site'")
     notice = guide.get("notice")
     if notice and (notice.get("unit") not in ("day", "month") or not isinstance(notice.get("count"), int)): say("notice is {count, unit: day|month}")
     if guide.get("access") not in ("end", "now", None): say("access is end, now or null")
@@ -228,7 +244,7 @@ def merge(paths):
 def build():
     research, rows = load(RESEARCH), catalog()
     names = {row["name"] for row in rows}
-    fields = ("way", "steps", "notice", "access", "stores", "source", "evidence", "region", "checked")
+    fields = ("way", "steps", "notice", "access", "stores", "source", "evidence", "region", "sites", "erases", "checked")
     guides = []
     for name in sorted(names & set(research)):
         guide = research[name]

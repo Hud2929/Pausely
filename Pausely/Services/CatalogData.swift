@@ -52,11 +52,11 @@ enum CatalogData {
         .init("Kurly Members", .shopping, nil),
         .init("TVING", .entertainment, "https://www.tving.com/bill/subscription/plan"),
         .init("Wavve", .entertainment, "https://www.wavve.com/voucher/?voucher-type=wavve"),
-        .init("Watcha", .entertainment, "https://help.watcha.com/hc/ko/sections/900000399183"),
-        .init("Laftel", .entertainment, "https://help.laftel.net/hc/ko/articles/6011133529231"),
+        .init("Watcha", .entertainment, "https://watcha.com/"),
+        .init("Laftel", .entertainment, "https://laftel.net/"),
         // Books by subscription: filed with Audible and Kindle Unlimited (Pausely has no "reading").
         .init("Millie's Library", .entertainment, "https://www.millie.co.kr/v3/customer/faq/868?type=category"),
-        .init("Ridi Select", .entertainment, "https://ridihelp.ridibooks.com/support/solutions/articles/154000208053"),
+        .init("Ridi Select", .entertainment, "https://ridibooks.com/"),
         .init("Welaaa", .entertainment, "https://www.welaaa.com/membership"),
         .init("Melon", .music, "https://www.melon.com/buy/pamphlet/all.htm"),
         .init("Genie Music", .music, "https://www.genie.co.kr/member/product/myProductCancel"),
@@ -506,7 +506,7 @@ enum CatalogData {
         .init("Quicken Premier", .finance, "https://www.quicken.com/"),
         .init("Experian CreditWorks", .finance, "https://www.experian.com/"),
         .init("Tiller Money", .finance, "https://app.tillerhq.com/settings/billing"),
-        .init("Copilot Money", .finance, "https://apps.apple.com/account/subscriptions"),
+        .init("Copilot Money", .finance, "https://www.copilot.money/"),
         .init("Lunch Money", .finance, "https://my.lunchmoney.app/billing"),
         .init("Simplifi by Quicken", .finance, "https://app.simplifimoney.com/settings/account"),
         .init("Peloton All-Access", .healthFitness, "https://www.onepeloton.com/profile/overview"),
@@ -590,7 +590,7 @@ enum CatalogData {
         .init("Dollar Flight Club Premium", .travel, "https://app.dollarflightclub.com/account"),
         .init("Roadtrippers Plus", .travel, "https://roadtrippers.com/"),
         .init("Hipcamp", .travel, "https://www.hipcamp.com/"),
-        .init("PackPoint Premium", .travel, "https://apps.apple.com/account/subscriptions"),
+        .init("PackPoint Premium", .travel, "https://www.packpnt.com/"),
         .init("TravelSpend", .travel, "https://travel-spend.com/"),
         .init("Ancestry World Explorer", .other, "https://www.ancestry.com/"),
         .init("23andMe Health+Ancestry", .other, "https://you.23andme.com/user/membership/"),
@@ -2183,7 +2183,7 @@ enum CatalogData {
         .init("Hily Premium", .dating, "https://hily.com/billing/"),
         .init("Apple Developer Program", .developerTools, "https://developer.apple.com/help/account/membership/renewal/"),
         .init("d Anime Store", .entertainment, "https://animestore.docomo.ne.jp/animestore/CF/help_qa_cancel"),
-        .init("DMM TV", .entertainment, "https://support.dmm.com/premium/article/47504"),
+        .init("DMM TV", .entertainment, "https://tv.dmm.com/"),
         .init("illico+", .entertainment, "https://www.illicoplus.ca/aide"),
         .init("MagentaTV", .entertainment, "https://www.telekom.de/kontakt/kuendigung"),
         .init("Cleo Plus", .finance, "https://web.meetcleo.com/faqs/en/articles/3325860-how-do-i-cancel-cleo-plus"),
@@ -2241,7 +2241,10 @@ enum CatalogData {
     /// Other names a service is searched by, beside its own: Korean services by their Korean names
     /// (from the price research, which gave each its English and Korean name).
     static let otherNames: [String: [String]] = [
-        "Flo Premium": ["Flo", "flo"],
+        // Written so, it is the period tracker; "flo" and "FLO" are the Korean music service.
+        "Flo Premium": ["Flo"],
+        "Hulu": ["Hulu + Live TV", "Hulu Live TV"],
+        "Crunchyroll": ["Crunchyroll Fan", "Crunchyroll Mega Fan", "Crunchyroll Ultimate Fan"],
         "Coupang Wow": ["쿠팡 와우", "쿠팡 와우 멤버십", "쿠팡"],
         "Naver Plus Membership": ["네이버플러스 멤버십", "네이버플러스"],
         "Kurly Members": ["컬리멤버스", "컬리"],

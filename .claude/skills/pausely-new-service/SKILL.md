@@ -70,6 +70,10 @@ What makes a guide right:
   works in a browser on an iPhone. `{"do":"browser"}` first when its app can't cancel.
 - **Ending the plan, not the account.** Deleting an account can destroy data or lose a balance. Use it only when the
   company says that is how the plan ends. For pay-as-you-go, what stops the charges is the way.
+- **`erases`** is asked for whenever a step deletes or closes something. `true`: files, passwords, backups, servers,
+  podcasts, client records kept there are gone for good, and the app says so in red above the steps. Set it too when no
+  step says delete but the company says ending the plan deletes what is kept ("deleted 30 days after the end"). `false`: only a plan,
+  a seat or an empty account ends (a meal kit, YouTube's "Deactivate"). Look first for a way that ends the plan and keeps them.
 - **The button's exact words**, in the language of the page, in the order they are pressed, from signing in to
   the last confirmation. Not "go to settings" but `{"do":"open","on":"Settings"}`. Leave out advice, offers and
   surveys; `reason` covers "tell us why", `finish` "follow the rest until it says cancelled".
@@ -84,12 +88,19 @@ What makes a guide right:
   `notice`. And for the stores the company names: that is `stores`. Both were the commonest gaps.
 - **A step names, it never describes**: the sentence is translated and what it names is not. With no number on the page
   use `number`, `card` or `agent`; an address that stands in the contract is `contract`; a site of the customer's own is
-  `signInOwn` with the company's name; an administrator is `admin`; "the server", "your workspace" is `pick`;
-  a name to type is `typeAsked`, a password or email `verify`. The check refuses the rest.
+  `signInOwn` with the company's name; an administrator is `admin`; one server, project or show among several is `pickOne`,
+  "your workspace" or company `pickAccount`; a link that comes by mail `emailedLink`; a name to type is `typeAsked`, a password
+  or email `verify`. A subject line it asks for is `subject`, a text message `sms`, registered post `registered`. The check refuses the rest.
 - **An icon has no words**: a pencil is `pencil`, three dots `more`, a gear `gear`, an arrow or caret beside a button
   `arrow` on that button's words. Never "pencil icon" as if it were written there.
 - **A box to tick** is `agree`, a Save button without a name `save`, a word to type `type`, a password or address asked again `verify`,
   a page that only works as the desktop website `desktop`.
+- **`notice` counts back in the app**: "Cancel by Apr 10. It renews on May 10 and asks for notice before that: 30 days." So it is
+  what the page asks for before a renewal, never how long the end of the contract takes afterwards.
+- **`region` and `sites`**: steps read on one country's site carry its `region`. Where the company has a site of its own in other
+  countries with the same cancel path (Audible, Amazon), `sites` names each host, and only those that were seen to work.
+- **`roku` in `stores`** only if the service says Roku can bill it *and* lets Roku cancel it. Disney+, Hulu, ESPN and Sling are
+  cancelled with themselves even then (support.roku.com/article/manage-or-cancel-subscriptions).
 - **Business days** become calendar days that are never too few (5 business days: 7).
 - **Accounts of different ages** can have different buttons: take the ones most people see.
 - **`none`** only for something that never charges again: a free service, a free loyalty card, a one-time

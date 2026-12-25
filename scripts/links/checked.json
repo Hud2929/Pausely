@@ -1099,6 +1099,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://app.excalidraw.com": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://app.fastmail.com/settings/plan": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -2004,11 +2009,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://app.tenantcloud.com/": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
   "https://app.termly.io/": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -2215,16 +2215,6 @@
     "status": 200
   },
   "https://apps.apple.com/us/app/bear-markdown-notes-journal/id1016366447": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
-  "https://apps.apple.com/us/app/expedia-hotels-flights-cars/id427916203": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
-  "https://apps.apple.com/us/app/hipcamp-camping-rvs-cabins/id1440066037": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
@@ -2746,6 +2736,11 @@
   },
   "https://business.trustpilot.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://business.turbotenant.com/": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -3794,8 +3789,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://deepnote.com/docs/pricing": {
-    "checked": "2026-12-23",
+  "https://deepnote.com/docs/pricing#how-do-i-downgrade-or-cancel-my-plan": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -3964,6 +3959,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://docs.sucuri.net/billing/how-do-i-cancel-my-account/": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://docs.surferseo.com/en/articles/5700345-how-can-i-cancel-my-subscription": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -4073,11 +4073,6 @@
     "checked": "2026-12-23",
     "result": "walled",
     "status": 429
-  },
-  "https://driver.chargepoint.com/login": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
   },
   "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/cancel-or-change-subscription": {
     "checked": "2026-12-16",
@@ -4441,6 +4436,11 @@
   },
   "https://fly.io/user/deactivate": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://forms.lgamerica.com/LP153": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -5174,11 +5174,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://help.laftel.net/hc/ko/articles/6011133529231": {
-    "checked": "2026-12-06",
-    "result": "walled",
-    "status": 403
-  },
   "https://help.li.me/hc/en-us/articles/55792513550363-How-to-cancel-a-LimePrime-subscription": {
     "checked": "2026-12-23",
     "result": "walled",
@@ -5439,11 +5434,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://help.simplecast.com/hc/en-us/articles/21953594851997-How-to-Delete-a-Show-Podcast-from-Your-Account": {
-    "checked": "2026-12-23",
-    "result": "walled",
-    "status": 403
-  },
   "https://help.simpletexting.com/en/articles/6363871-how-to-pause-or-cancel-your-simpletexting-account": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -5604,11 +5594,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://help.watcha.com/hc/ko/sections/900000399183": {
-    "checked": "2026-12-06",
-    "result": "walled",
-    "status": 403
-  },
   "https://help.whatagraph.com/en/articles/3417393-how-to-cancel-your-subscription-with-whatagraph": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -5633,6 +5618,11 @@
     "checked": "2026-12-23",
     "result": "walled",
     "status": 403
+  },
+  "https://help.zenbusiness.com/about-zenbusiness/cancel-subscription": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
   },
   "https://help.zenefits.com/Getting_Started/Website/Troubleshooting_Website_Issues/TriNet_Customer_Support": {
     "checked": "2026-12-23",
@@ -6209,6 +6199,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://laftel.net/": {
+    "checked": "2026-12-25",
+    "result": "walled",
+    "status": 403
+  },
   "https://laftel.net/membership/manage": {
     "checked": "2026-12-23",
     "result": "walled",
@@ -6326,6 +6321,11 @@
   },
   "https://legal.podium.com/": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://legal.spotdraft.com/software-services-agreement-consolidated/software-services-agreement-consolidated-including-all-ai-services-d9229ebe": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -6469,11 +6469,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://login.sucuri.net/settings/billing/": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
   "https://login.yahoo.com/myaccount/subscriptions/": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -6611,11 +6606,6 @@
   },
   "https://manage.fastly.com/account/billing": {
     "checked": "2026-11-11",
-    "result": "ok",
-    "status": 200
-  },
-  "https://manage.fastly.com/account/company": {
-    "checked": "2026-12-23",
     "result": "ok",
     "status": 200
   },
@@ -7464,6 +7454,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://my.roku.com/subscriptions": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://my.sakura.co": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -8144,11 +8139,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://plus.excalidraw.com/pricing": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
   "https://plus.rtl.de/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -8624,10 +8614,10 @@
     "result": "ok",
     "status": 200
   },
-  "https://ridihelp.ridibooks.com/support/solutions/articles/154000208053": {
-    "checked": "2026-12-06",
-    "result": "ok",
-    "status": 200
+  "https://ridibooks.com/": {
+    "checked": "2026-12-25",
+    "result": "walled",
+    "status": 403
   },
   "https://ring.com/users/sign_in": {
     "checked": "2026-12-23",
@@ -8739,8 +8729,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://safetywing.com/contact": {
-    "checked": "2026-12-23",
+  "https://safetywing.com/login": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -9659,11 +9649,6 @@
     "result": "walled",
     "status": 403
   },
-  "https://support.dmm.com/premium/article/47504": {
-    "checked": "2026-12-16",
-    "result": "ok",
-    "status": 200
-  },
   "https://support.dotloop.com/s/article/Subscription-Management": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -9693,11 +9678,6 @@
     "checked": "2026-12-23",
     "result": "walled",
     "status": 403
-  },
-  "https://support.freshdesk.com/support/solutions/articles/225486-how-do-i-delete-or-cancel-my-account-": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
   },
   "https://support.getharvest.com/hc/en-us/articles/26117908840845-Version-2-billing-and-Free-accounts-Cancelling-your-subscription-or-closing-your-account": {
     "checked": "2026-12-23",
@@ -9800,11 +9780,6 @@
     "status": 403
   },
   "https://support.ladderlife.com/hc/en-us/articles/360001768167-How-do-I-cancel-my-policy": {
-    "checked": "2026-12-23",
-    "result": "walled",
-    "status": 403
-  },
-  "https://support.languagedrops.com/hc/en-us/articles/19370768653331-How-do-I-cancel-my-subscription": {
     "checked": "2026-12-23",
     "result": "walled",
     "status": 403
@@ -10111,6 +10086,11 @@
   },
   "https://support.truecaller.com/support/solutions/articles/81000392428-how-do-i-cancel-my-premium-subscription-ios-": {
     "checked": "2026-12-16",
+    "result": "ok",
+    "status": 200
+  },
+  "https://support.truecaller.com/support/tickets/new": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -10469,6 +10449,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://tv.dmm.com/": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://tv.youtube.com/manage/account": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -10721,6 +10706,11 @@
   },
   "https://watch.sling.com/": {
     "checked": "2026-11-11",
+    "result": "ok",
+    "status": 200
+  },
+  "https://watcha.com/": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11234,13 +11224,48 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.ae/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.ae/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.ca/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.ca/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.ca/music/settings": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.ca/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.co.jp/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.co.jp/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.co.jp/music/settings": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11254,6 +11279,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.co.uk/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 202
+  },
+  "https://www.amazon.co.uk/music/settings": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 202
+  },
   "https://www.amazon.co.uk/myac": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -11261,6 +11296,16 @@
   },
   "https://www.amazon.co.uk/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.au/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.au/music/settings": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11274,13 +11319,48 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.com.br/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.br/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.br/music/settings": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.com.br/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.com.mx/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.mx/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.mx/music/settings": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.com.mx/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.com.tr/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11349,6 +11429,16 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.de/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.de/music/settings": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.de/myac": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -11359,8 +11449,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.eg/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.eg/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.es/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.es/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.es/music/settings": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11368,6 +11478,21 @@
     "checked": "2026-12-23",
     "result": "ok",
     "status": 200
+  },
+  "https://www.amazon.fr/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 202
+  },
+  "https://www.amazon.fr/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 202
+  },
+  "https://www.amazon.fr/music/settings": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 202
   },
   "https://www.amazon.fr/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
@@ -11379,8 +11504,28 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.amazon.in/music/settings": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.amazon.in/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.it/kindle-dbs/hz/cancel": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.it/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.it/music/settings": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11396,6 +11541,11 @@
   },
   "https://www.amazon.pl/yourmembershipsandsubscriptions": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.amazon.sa/mm/pipeline/cancellation": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11669,6 +11819,31 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.audible.ca/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.co.jp/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.co.uk/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.com.au/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.com.br/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.audible.com/": {
     "checked": "2026-12-23",
     "result": "ok",
@@ -11681,6 +11856,31 @@
   },
   "https://www.audible.com/ep/wondery": {
     "checked": "2026-12-23",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.de/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.es/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.fr/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.in/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.audible.it/account/membership/cancel/benefits-reminder-offers": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -11794,11 +11994,6 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.bannerlife.com/about-us/contact": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
-  },
   "https://www.bark.us/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -11908,11 +12103,6 @@
     "checked": "2026-12-23",
     "result": "unclear",
     "status": "The read operation timed out"
-  },
-  "https://www.bestow.com/contact": {
-    "checked": "2026-12-23",
-    "result": "ok",
-    "status": 200
   },
   "https://www.betterhelp.com/": {
     "checked": "2026-11-11",
@@ -12449,6 +12639,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.chargepoint.com/support/faqs": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.chatbase.co/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -12549,8 +12744,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.cigna.com/contact-us": {
-    "checked": "2026-12-23",
+  "https://www.cigna.com/individuals-families/shop-plans/state-policy-disclosures": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -12793,6 +12988,11 @@
     "checked": "2026-11-11",
     "result": "ok",
     "status": 200
+  },
+  "https://www.copilot.money/": {
+    "checked": "2026-12-25",
+    "result": "unclear",
+    "status": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol ver"
   },
   "https://www.copper.com/": {
     "checked": "2026-12-05",
@@ -13744,6 +13944,11 @@
     "result": "walled",
     "status": 429
   },
+  "https://www.expedia.com/welcome-one-key": {
+    "checked": "2026-12-25",
+    "result": "walled",
+    "status": 429
+  },
   "https://www.expensify.com/": {
     "checked": "2026-11-11",
     "result": "ok",
@@ -13831,6 +14036,11 @@
   },
   "https://www.fastly.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.fastly.com/documentation/guides/organizations-and-accounts/billing/canceling-your-account/": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -14534,8 +14744,8 @@
     "result": "walled",
     "status": 403
   },
-  "https://www.gopuff.com/join-fam": {
-    "checked": "2026-12-23",
+  "https://www.gopuff.com/e/fam-terms": {
+    "checked": "2026-12-25",
     "result": "walled",
     "status": 403
   },
@@ -15284,6 +15494,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.joyn.at/abo-kuendigen": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.joyn.de/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -15501,6 +15716,11 @@
   },
   "https://www.langchain.com/": {
     "checked": "2026-12-05",
+    "result": "ok",
+    "status": 200
+  },
+  "https://www.lanterninsurance.com/faq": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -16049,8 +16269,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.mgmplus.com/help": {
-    "checked": "2026-12-23",
+  "https://www.mgmplus.com/contact": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -16169,8 +16389,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.moengage.com/docs/user-guide/contact-support/raise-a-support-ticket-through-moengage-dashboard": {
-    "checked": "2026-12-23",
+  "https://www.moengage.com/docs/user-guide/settings/account/billing/billing-and-contract-faqs": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -16909,6 +17129,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.packpnt.com/": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.paddle.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -17094,8 +17319,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.photopea.com/privacy.html": {
-    "checked": "2026-12-23",
+  "https://www.photopea.com/": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -18074,6 +18299,11 @@
     "result": "ok",
     "status": 200
   },
+  "https://www.simplecast.com/terms-conditions": {
+    "checked": "2026-12-25",
+    "result": "ok",
+    "status": 200
+  },
   "https://www.simplepractice.com/": {
     "checked": "2026-12-05",
     "result": "ok",
@@ -18421,11 +18651,6 @@
   },
   "https://www.spotdraft.com/": {
     "checked": "2026-12-05",
-    "result": "ok",
-    "status": 200
-  },
-  "https://www.spotdraft.com/about-us": {
-    "checked": "2026-12-23",
     "result": "ok",
     "status": 200
   },
@@ -19089,8 +19314,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.totalwireless.com/support/contact-us": {
-    "checked": "2026-12-23",
+  "https://www.totalwireless.com/my-account/manage-auto-refill": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -19439,8 +19664,8 @@
     "result": "ok",
     "status": 200
   },
-  "https://www.vellum.ai/docs/pricing": {
-    "checked": "2026-12-23",
+  "https://www.vellum.ai/docs/pricing#changing-your-plan": {
+    "checked": "2026-12-25",
     "result": "ok",
     "status": 200
   },
@@ -19946,11 +20171,6 @@
   },
   "https://www.zenbusiness.com/": {
     "checked": "2026-12-05",
-    "result": "ok",
-    "status": 200
-  },
-  "https://www.zenbusiness.com/dashboard": {
-    "checked": "2026-12-23",
     "result": "ok",
     "status": 200
   },

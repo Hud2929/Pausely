@@ -3,6 +3,14 @@ import Foundation
 extension ServiceDomains {
     /// Lowercase service name -> canonical brand domain for on-site icon loading.
     static let domains: [String: String] = [
+        // No longer in the catalog; people who track them keep their logo.
+        "marvel unlimited": "marvel.com", "bet+": "bet.com", "adore me": "adoreme.com",
+        "gitpod": "gitpod.io", "delighted": "delighted.com", "jump": "jump.gg",
+        "carvana": "carvana.com", "mem ai": "mem.ai", "rewind ai": "rewind.ai",
+        "bloomscape": "bloomscape.com", "tripadvisor plus": "tripadvisor.com", "youper premium": "youper.ai",
+        "loungebuddy": "loungebuddy.com", "loungebuddy access": "loungebuddy.com", "waze carpool": "waze.com",
+        "turo all-star host": "turo.com", "rover sitter premium": "rover.com", "taskrabbit elite": "taskrabbit.com",
+        "hello dental insurance": "joinhello.com", "dayforward life insurance": "dayforward.com",
         "1password": "1password.com", "aaa": "aaa.com", "abema": "abema.tv",
         "acorn tv": "acorn.tv", "acorns": "acorns.com", "adobe": "adobe.com",
         "adobe cc": "adobe.com", "adobe creative cloud": "adobe.com", "airbnb": "airbnb.com",
